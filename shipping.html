@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shipping Services — The Tropical Ocean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal-void: #0B0D10;
+      --charcoal-abyss: #12151A;
+      --charcoal-slate: #1A1F26;
+      --charcoal-steel: #252C36;
+      --charcoal-iron: #343D4B;
+      --platinum-bright: #F5F7FA;
+      --platinum-silver: #D7DEE7;
+      --platinum-mist: #ABB5C2;
+      --platinum-muted: #7F8A99;
+      --glass-charcoal: rgba(14, 17, 22, 0.78);
+      --topbar-height: 76px;
+      --hairline-border: rgba(215, 222, 231, 0.22);
+      --hairline-strong: rgba(245, 247, 250, 0.46);
+      --ok-accent: #7EC8A9;
+      --ok-text: #C4F0DD;
+      --ok-border: rgba(126, 200, 169, 0.42);
+      --info-accent: #B8C7DB;
+      --info-text: #E2EAF4;
+      --info-border: rgba(184, 199, 219, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: var(--charcoal-void);
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--platinum-bright);
+      background-color: var(--charcoal-void);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Full-Bleed Background Image Layer with Charcoal & Platinum Grading */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.78;
+      filter: grayscale(35%) contrast(1.05);
+    }
+
+    .bg-photo-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.62) 0%,
+        rgba(22, 26, 33, 0.56) 50%,
+        rgba(11, 13, 16, 0.78) 100%
+      );
+    }
+
+    /* Fixed Top Bar — Same Text Navigation Size Across Links/Controls */
+    .fixed-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      padding: 0 6%;
+      padding-left: max(6%, env(safe-area-inset-left));
+      padding-right: max(6%, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: var(--glass-charcoal);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline-border);
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.92rem, 1.9vw, 1.2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: clamp(1.4px, 0.35vw, 3px);
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .nav-top-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      padding: 0.62rem 1.2rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
+      transition: all 0.24s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .nav-top-item:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
+      transform: translateY(-1px);
+    }
+
+    .btn-admin-mode {
+      display: none;
+    }
+
+    .btn-admin-mode.revealed {
+      display: inline-flex;
+    }
+
+    .btn-admin-mode.unlocked {
+      background: rgba(126, 200, 169, 0.2);
+      border-color: var(--ok-accent);
+      color: var(--ok-text);
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: calc(var(--topbar-height) + clamp(1.2rem, 3.2vw, 1.9rem))
+        clamp(1rem, 4vw, 2.4rem)
+        calc(clamp(2.5rem, 5vw, 3.5rem) + env(safe-area-inset-bottom));
+      padding-left: max(clamp(1rem, 4vw, 2.4rem), env(safe-area-inset-left));
+      padding-right: max(clamp(1rem, 4vw, 2.4rem), env(safe-area-inset-right));
+    }
+
+    /* Header Card */
+    .desk-header-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.15rem 1.5rem;
+      padding: clamp(1.15rem, 3vw, 2rem);
+      margin-bottom: 1.25rem;
+      background: linear-gradient(
+        145deg,
+        rgba(215, 222, 231, 0.12),
+        rgba(26, 31, 38, 0.84) 52%,
+        rgba(11, 13, 16, 0.92) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      border-left: 3px solid var(--platinum-silver);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .desk-header-main {
+      max-width: 780px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .desk-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--platinum-mist);
+      margin-bottom: 0.45rem;
+    }
+
+    .desk-header-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.5px;
+      color: var(--platinum-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    .desk-header-card p {
+      font-size: clamp(0.84rem, 1.4vw, 0.92rem);
+      line-height: 1.55;
+      color: var(--platinum-silver);
+    }
+
+    .session-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .identity-chip {
+      padding: 0.46rem 0.85rem;
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      font-size: 0.75rem;
+      color: var(--platinum-silver);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .identity-chip strong {
+      color: var(--platinum-bright);
+    }
+
+    .role-badge-pill {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.14rem 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--ok-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--ok-border);
+    }
+
+    .role-badge-pill.restricted {
+      color: var(--platinum-mist);
+      background: rgba(215, 222, 231, 0.08);
+      border-color: var(--hairline-border);
+    }
+
+    .filter-pill-btn {
+      padding: 0.48rem 0.86rem;
+      background: rgba(26, 31, 38, 0.78);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .filter-pill-btn:hover,
+    .filter-pill-btn.active {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-add-agent {
+      padding: 0.84rem 1.45rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.24s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      touch-action: manipulation;
+    }
+
+    .btn-add-agent.role-hidden {
+      display: none !important;
+    }
+
+    .btn-add-agent:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Top Search Bar (Reachable by Pincode & Places) */
+    .top-search-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      padding: clamp(0.9rem, 2.2vw, 1.15rem);
+      margin-bottom: 1.35rem;
+      background: linear-gradient(
+        145deg,
+        rgba(215, 222, 231, 0.11),
+        rgba(26, 31, 38, 0.86) 60%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .search-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .search-field-wrap label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--platinum-mist);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 0.88rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.86rem, 16px);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.9);
+    }
+
+    .search-input::placeholder {
+      color: rgba(171, 181, 194, 0.62);
+    }
+
+    .search-actions-col {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .btn-clear-search {
+      padding: 0.72rem 1rem;
+      background: rgba(26, 31, 38, 0.82);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-clear-search:hover {
+      background: rgba(215, 222, 231, 0.18);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    /* Collapsible Add Shipping Agent Box */
+    .agent-box-wrap {
+      display: none;
+      margin-bottom: 1.65rem;
+    }
+
+    .agent-box-wrap.open {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .platinum-box {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.13),
+        rgba(26, 31, 38, 0.88) 55%,
+        rgba(11, 13, 16, 0.95) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1.15rem, 3vw, 1.95rem);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+    }
+
+    .box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .box-top h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+    }
+
+    .btn-close-box {
+      background: rgba(26, 31, 38, 0.8);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      padding: 0.46rem 0.88rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-close-box:hover {
+      background: rgba(215, 222, 231, 0.2);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    .agent-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      color: var(--platinum-silver);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .optional-tag {
+      font-size: 0.64rem;
+      font-style: italic;
+      text-transform: lowercase;
+      letter-spacing: 0.4px;
+      color: var(--platinum-muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-width: 0;
+      padding: 0.74rem 0.88rem;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.86rem, 16px);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.92);
+    }
+
+    .field input::placeholder {
+      color: rgba(171, 181, 194, 0.58);
+    }
+
+    .status-msg {
+      display: none;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      border-left: 3px solid var(--platinum-bright);
+      color: var(--platinum-bright);
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn-save-agent {
+      padding: 0.8rem 1.7rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-save-agent:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Directory Section */
+    .directory-section {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.11),
+        rgba(26, 31, 38, 0.86) 55%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      padding: clamp(1.15rem, 3vw, 1.95rem);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .directory-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .directory-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+    }
+
+    .directory-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.4rem 0.78rem;
+      color: var(--platinum-silver);
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      white-space: nowrap;
+    }
+
+    .agent-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .agent-card {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.1),
+        rgba(26, 31, 38, 0.86) 55%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--hairline-border);
+      border-left: 3px solid var(--platinum-silver);
+      padding: clamp(1rem, 2.4vw, 1.4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .agent-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .agent-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1rem, 1.7vw, 1.16rem);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      overflow-wrap: anywhere;
+    }
+
+    .service-area-pill {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 0.26rem 0.62rem;
+      color: var(--ok-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--ok-border);
+      white-space: nowrap;
+    }
+
+    .service-area-pill.kerala {
+      color: var(--info-text);
+      background: rgba(184, 199, 219, 0.14);
+      border-color: var(--info-border);
+    }
+
+    .agent-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--platinum-silver);
+    }
+
+    .agent-spec-item {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .agent-spec-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .agent-spec-item span {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+      margin-bottom: 0.14rem;
+    }
+
+    .agent-card-footer {
+      padding-top: 0.78rem;
+      border-top: 1px solid var(--hairline-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      color: var(--platinum-muted);
+    }
+
+    .agent-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-copy-info,
+    .btn-delete-agent {
+      padding: 0.42rem 0.78rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-copy-info {
+      background: rgba(37, 44, 54, 0.82);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+    }
+
+    .btn-copy-info:hover,
+    .btn-copy-info.copied {
+      background: rgba(126, 200, 169, 0.2);
+      border-color: var(--ok-accent);
+      color: var(--ok-text);
+    }
+
+    .btn-delete-agent {
+      background: transparent;
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-mist);
+    }
+
+    .btn-delete-agent:hover {
+      background: rgba(242, 162, 162, 0.14);
+      border-color: rgba(242, 162, 162, 0.55);
+      color: #ffd4d4;
+    }
+
+    .empty-directory {
+      padding: 2.2rem 1.25rem;
+      text-align: center;
+      border: 1px dashed var(--hairline-strong);
+      background: rgba(11, 13, 16, 0.78);
+      color: var(--platinum-silver);
+      font-size: 0.88rem;
+    }
+
+    /* Admin Passcode Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 1.25rem);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1.2rem, 3.5vw, 1.65rem);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--platinum-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-card p {
+      font-size: 0.8rem;
+      color: var(--platinum-silver);
+      margin-bottom: 1rem;
+      line-height: 1.45;
+    }
+
+    .modal-error {
+      display: none;
+      font-size: 0.76rem;
+      color: #f2a2a2;
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0.65rem;
+      background: rgba(242, 162, 162, 0.1);
+      border: 1px solid rgba(242, 162, 162, 0.35);
+    }
+
+    .modal-error.show {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: flex-end;
+      margin-top: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .top-search-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .search-actions-col {
+        justify-content: flex-end;
+      }
+
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .form-grid-2,
+      .agent-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .desk-header-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-add-agent {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .fixed-topbar {
+        padding: 0 4.5%;
+        padding-left: max(4.5%, env(safe-area-inset-left));
+        padding-right: max(4.5%, env(safe-area-inset-right));
+      }
+
+      .nav-top-item {
+        padding: 0.56rem 0.9rem;
+      }
+
+      .agent-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Layer with shipping.jpg & Safe Fallbacks -->
+  <div class="bg-photo-layer" aria-hidden="true">
+    <img id="shippingBgImg" class="bg-photo-img" src="shipping.jpg" alt="" />
+  </div>
+  <div class="bg-photo-scrim" aria-hidden="true"></div>
+
+  <!-- Fixed Top Bar (Consistent Text Navigation Sizing) -->
+  <header class="fixed-topbar">
+    <a href="trade.html" class="brand" id="holdTitleTrigger" title="Click to go to Trade · Hold 5s for Admin Lock">The Tropical Ocean</a>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-top-item btn-admin-mode" id="adminAuthBtn">Admin Lock</button>
+      <a href="trade.html" class="nav-top-item" id="backToTradeBtn">Back</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <!-- Page Header -->
+    <section class="desk-header-card" aria-label="Shipping Services Directory">
+      <div class="desk-header-main">
+        <div class="desk-eyebrow">Logistics &amp; Live Transit &middot; Shipping Services</div>
+        <h1>Shipping Services</h1>
+        <p>Find verified shipping agents and shops by pincode or place. Only shipping persons and administrators can add shipping agent details.</p>
+        <div class="session-controls-row">
+          <div class="identity-chip" id="sessionIdentityBar">
+            Session: <strong id="sessionUserDisplay">Guest</strong>
+            <span class="role-badge-pill restricted" id="sessionRoleBadge">Role: Guest</span>
+          </div>
+          <button type="button" class="filter-pill-btn active" data-area-filter="all">All Areas</button>
+          <button type="button" class="filter-pill-btn" data-area-filter="All India">All India</button>
+          <button type="button" class="filter-pill-btn" data-area-filter="All Kerala">All Kerala</button>
+        </div>
+      </div>
+      <button type="button" class="btn-add-agent role-hidden" id="openAddAgentBtn">+ Add Shipping Agent</button>
+    </section>
+
+    <!-- Top Search Bar Reachable by Pincode & Places -->
+    <section class="top-search-panel" aria-label="Search shipping services by pincode or place">
+      <div class="search-field-wrap">
+        <label for="searchPlaceInput">Search by Places (State, District, City, Local Place / Post Office)</label>
+        <input
+          type="search"
+          id="searchPlaceInput"
+          class="search-input"
+          placeholder="e.g. Kochi, Ernakulam, Thrissur, Post Office, Kerala..."
+        />
+      </div>
+
+      <div class="search-field-wrap">
+        <label for="searchPincodeInput">Search by Pin Code</label>
+        <input
+          type="search"
+          id="searchPincodeInput"
+          class="search-input"
+          inputmode="numeric"
+          placeholder="e.g. 682001, 680001..."
+        />
+      </div>
+
+      <div class="search-actions-col">
+        <button type="button" class="btn-clear-search" id="clearSearchBtn">Reset</button>
+      </div>
+    </section>
+
+    <!-- Add Shipping Agent Form (Shipping Person & Admin Only) -->
+    <section class="agent-box-wrap" id="addAgentBoxWrap" aria-label="Add Shipping Agent Details">
+      <div class="platinum-box">
+        <div class="box-top">
+          <h2>Add Shipping Agent Details</h2>
+          <button type="button" class="btn-close-box" id="closeAddAgentBtn">Close</button>
+        </div>
+
+        <div class="status-msg" id="agentStatusMsg"></div>
+
+        <form id="shippingAgentForm" class="agent-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="agentShopName">Name of the Shipping Agent / Shop</label>
+              <input type="text" id="agentShopName" placeholder="e.g. Aqua Express Cargo &amp; Pet Logistics" required />
+            </div>
+
+            <div class="field">
+              <label for="agentContact">Contact</label>
+              <input type="text" id="agentContact" placeholder="e.g. +91 98765 43210" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="agentState">State</label>
+              <input type="text" id="agentState" placeholder="e.g. Kerala" required />
+            </div>
+
+            <div class="field">
+              <label for="agentDistrict">District</label>
+              <input type="text" id="agentDistrict" placeholder="e.g. Ernakulam" required />
+            </div>
+
+            <div class="field">
+              <label for="agentCity">City</label>
+              <input type="text" id="agentCity" placeholder="e.g. Kochi" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="agentLocalPlace">Local Place [Post Office]</label>
+              <input type="text" id="agentLocalPlace" placeholder="e.g. Fort Kochi / Ernakulam North PO" required />
+            </div>
+
+            <div class="field">
+              <label for="agentPincode">Pin Code</label>
+              <input type="text" id="agentPincode" inputmode="numeric" placeholder="e.g. 682001" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="agentEmail">Email <span class="optional-tag">(optional)</span></label>
+              <input type="email" id="agentEmail" placeholder="e.g. dispatch@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="agentServiceArea">Service Area</label>
+              <select id="agentServiceArea" required>
+                <option value="All Kerala">All Kerala</option>
+                <option value="All India">All India</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-save-agent">Save Shipping Agent</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Shipping Agents Directory -->
+    <section class="directory-section" aria-label="Available Shipping Agents">
+      <div class="directory-header">
+        <h2>Shipping Agents Directory</h2>
+        <span class="directory-count" id="agentCountBadge">0 Agents</span>
+      </div>
+      <div class="agent-cards" id="agentCardsContainer"></div>
+    </section>
+  </main>
+
+  <!-- Admin Passcode Modal -->
+  <div class="modal-backdrop" id="adminModalBackdrop">
+    <div class="modal-card">
+      <h3>Admin Passcode</h3>
+      <p>Enter administrator passcode to unlock admin shipping management.</p>
+      <div class="modal-error" id="adminModalError">Incorrect administrator passcode.</div>
+      <form id="adminUnlockForm">
+        <div class="field">
+          <label for="adminPasscodeField">Passcode</label>
+          <input type="password" id="adminPasscodeField" placeholder="Enter passcode" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-close-box" id="cancelAdminModalBtn">Cancel</button>
+          <button type="submit" class="btn-save-agent" style="padding: 0.55rem 1.2rem;">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Background image fallback chain for shipping.jpg
+    (function setupShippingBgFallback() {
+      const bgImg = document.getElementById('shippingBgImg');
+      if (!bgImg) return;
+
+      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#252C36"/>
+              <stop offset="50%" stop-color="#14181F"/>
+              <stop offset="100%" stop-color="#0B0D10"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#cg)"/>
+          <circle cx="1220" cy="220" r="240" fill="#D7DEE7" fill-opacity="0.05"/>
+          <circle cx="340" cy="680" r="280" fill="#ABB5C2" fill-opacity="0.04"/>
+        </svg>
+      `);
+
+      const candidates = [
+        'shipping.jpg',
+        './shipping.jpg',
+        'images/shipping.jpg',
+        './images/shipping.jpg',
+        'assets/shipping.jpg',
+        './assets/shipping.jpg',
+        svgFallback
+      ];
+      let idx = 0;
+
+      bgImg.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          bgImg.src = candidates[idx];
+        }
+      });
+    })();
+
+    const SHIPPING_AGENTS_KEY = 'tropical_ocean_shipping_agents';
+    const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
+    const SESSION_KEY = 'tropical_ocean_active_user';
+    const ADMIN_SESSION_KEY = 'tropical_ocean_admin_unlocked';
+    const ADMIN_PASS = '126542';
+
+    const holdTitleTrigger = document.getElementById('holdTitleTrigger');
+    const backToTradeBtn = document.getElementById('backToTradeBtn');
+    const adminAuthBtn = document.getElementById('adminAuthBtn');
+    const sessionUserDisplay = document.getElementById('sessionUserDisplay');
+    const sessionRoleBadge = document.getElementById('sessionRoleBadge');
+    const openAddAgentBtn = document.getElementById('openAddAgentBtn');
+    const closeAddAgentBtn = document.getElementById('closeAddAgentBtn');
+    const addAgentBoxWrap = document.getElementById('addAgentBoxWrap');
+    const shippingAgentForm = document.getElementById('shippingAgentForm');
+    const agentStatusMsg = document.getElementById('agentStatusMsg');
+    const agentCardsContainer = document.getElementById('agentCardsContainer');
+    const agentCountBadge = document.getElementById('agentCountBadge');
+
+    const searchPlaceInput = document.getElementById('searchPlaceInput');
+    const searchPincodeInput = document.getElementById('searchPincodeInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    const adminModalBackdrop = document.getElementById('adminModalBackdrop');
+    const adminUnlockForm = document.getElementById('adminUnlockForm');
+    const cancelAdminModalBtn = document.getElementById('cancelAdminModalBtn');
+    const adminModalError = document.getElementById('adminModalError');
+
+    const agentShopNameInput = document.getElementById('agentShopName');
+    const agentContactInput = document.getElementById('agentContact');
+    const agentStateInput = document.getElementById('agentState');
+    const agentDistrictInput = document.getElementById('agentDistrict');
+    const agentCityInput = document.getElementById('agentCity');
+    const agentLocalPlaceInput = document.getElementById('agentLocalPlace');
+    const agentPincodeInput = document.getElementById('agentPincode');
+    const agentEmailInput = document.getElementById('agentEmail');
+    const agentServiceAreaInput = document.getElementById('agentServiceArea');
+
+    let placeQuery = '';
+    let pincodeQuery = '';
+    let serviceAreaFilter = 'all';
+    let holdTimer = null;
+    let holdTriggered = false;
+    const copyStore = new Map();
+
+    function navigateToTrade() {
+      window.location.href = 'trade.html';
+    }
+
+    if (backToTradeBtn) {
+      backToTradeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToTrade();
+      });
+    }
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
+    function setAdminUnlocked(val) {
+      if (val) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      } else {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
+      hydrateSessionUI();
+      renderAgentCards();
+    }
+
+    function getActiveUser() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.name ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function lookupGuildMember(user) {
+      try {
+        const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
+        if (!Array.isArray(members) || !user) return null;
+        return members.find(m =>
+          (user.id && m.id === user.id) ||
+          (user.mobile && m.mobile === user.mobile) ||
+          (user.email && m.email && m.email.toLowerCase() === user.email.toLowerCase()) ||
+          (user.name && m.name && m.name.toLowerCase() === user.name.toLowerCase())
+        ) || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // Only shipping person or admin can add/manage shipping agent details
+    function isShippingPerson(user = getActiveUser()) {
+      if (!user) return false;
+      const member = lookupGuildMember(user);
+      const rawRole = String(
+        user.role ||
+        user.accountType ||
+        user.userType ||
+        user.memberType ||
+        (member && (member.role || member.accountType || member.userType || member.memberType)) ||
+        ''
+      ).trim().toLowerCase();
+
+      return (
+        rawRole.includes('shipping') ||
+        rawRole.includes('logistics') ||
+        rawRole.includes('courier') ||
+        rawRole.includes('agent')
+      );
+    }
+
+    function canManageShippingAgents() {
+      return isAdminUnlocked() || isShippingPerson();
+    }
+
+    function getRoleDisplayText() {
+      if (isAdminUnlocked()) return 'Admin';
+      const user = getActiveUser();
+      if (isShippingPerson(user)) {
+        const member = lookupGuildMember(user);
+        return String(user.role || (member && member.role) || 'Shipping Person');
+      }
+      return user ? (user.role || 'Member') : 'Guest';
+    }
+
+    function hydrateSessionUI() {
+      const user = getActiveUser();
+      sessionUserDisplay.textContent = user
+        ? `${user.name} (${user.mobile || user.email || 'Active'})`
+        : 'Guest';
+
+      const roleText = getRoleDisplayText();
+      const allowed = canManageShippingAgents();
+      sessionRoleBadge.textContent = `Role: ${roleText}`;
+      sessionRoleBadge.classList.toggle('restricted', !allowed);
+
+      openAddAgentBtn.classList.toggle('role-hidden', !allowed);
+      if (!allowed) {
+        addAgentBoxWrap.classList.remove('open');
+      }
+
+      if (isAdminUnlocked()) {
+        adminAuthBtn.classList.add('revealed', 'unlocked');
+        adminAuthBtn.textContent = 'Admin Unlocked';
+      } else {
+        adminAuthBtn.classList.remove('unlocked');
+        adminAuthBtn.textContent = 'Admin Lock';
+      }
+    }
+
+    // Hold brand title for 5s to reveal Admin Lock button
+    function startHold() {
+      holdTriggered = false;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        holdTriggered = true;
+        adminAuthBtn.classList.add('revealed');
+      }, 5000);
+    }
+
+    function cancelHold() {
+      clearTimeout(holdTimer);
+    }
+
+    holdTitleTrigger.addEventListener('mousedown', startHold);
+    holdTitleTrigger.addEventListener('touchstart', startHold, { passive: true });
+    holdTitleTrigger.addEventListener('mouseup', cancelHold);
+    holdTitleTrigger.addEventListener('mouseleave', cancelHold);
+    holdTitleTrigger.addEventListener('touchend', cancelHold);
+    holdTitleTrigger.addEventListener('touchcancel', cancelHold);
+    holdTitleTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (holdTriggered) holdTriggered = false;
+      navigateToTrade();
+    });
+
+    adminAuthBtn.addEventListener('click', () => {
+      if (isAdminUnlocked()) {
+        setAdminUnlocked(false);
+        return;
+      }
+      adminModalError.classList.remove('show');
+      document.getElementById('adminPasscodeField').value = '';
+      adminModalBackdrop.classList.add('open');
+      setTimeout(() => document.getElementById('adminPasscodeField').focus(), 80);
+    });
+
+    cancelAdminModalBtn.addEventListener('click', () => {
+      adminModalBackdrop.classList.remove('open');
+    });
+
+    adminUnlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('adminPasscodeField').value;
+      if (code === ADMIN_PASS) {
+        adminModalBackdrop.classList.remove('open');
+        setAdminUnlocked(true);
+      } else {
+        adminModalError.classList.add('show');
+      }
+    });
+
+    openAddAgentBtn.addEventListener('click', () => {
+      if (!canManageShippingAgents()) {
+        alert('Only shipping persons and administrators can add shipping agent details.');
+        return;
+      }
+      addAgentBoxWrap.classList.toggle('open');
+      if (addAgentBoxWrap.classList.contains('open')) {
+        setTimeout(() => agentShopNameInput.focus(), 80);
+      }
+    });
+
+    closeAddAgentBtn.addEventListener('click', () => {
+      addAgentBoxWrap.classList.remove('open');
+    });
+
+    // Search & filter listeners
+    searchPlaceInput.addEventListener('input', (e) => {
+      placeQuery = e.target.value.trim().toLowerCase();
+      renderAgentCards();
+    });
+
+    searchPincodeInput.addEventListener('input', (e) => {
+      pincodeQuery = e.target.value.trim().toLowerCase();
+      renderAgentCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      placeQuery = '';
+      pincodeQuery = '';
+      serviceAreaFilter = 'all';
+      searchPlaceInput.value = '';
+      searchPincodeInput.value = '';
+      document.querySelectorAll('.filter-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-area-filter') === 'all');
+      });
+      renderAgentCards();
+    });
+
+    document.querySelectorAll('.filter-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        serviceAreaFilter = btn.getAttribute('data-area-filter') || 'all';
+        document.querySelectorAll('.filter-pill-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderAgentCards();
+      });
+    });
+
+    function getAgents() {
+      try {
+        const list = JSON.parse(localStorage.getItem(SHIPPING_AGENTS_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveAgents(list) {
+      localStorage.setItem(SHIPPING_AGENTS_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function formatStamp(dateObj = new Date()) {
+      const d = dateObj.toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const t = dateObj.toLocaleTimeString('en-US', {
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+      return `${d}, ${t}`;
+    }
+
+    shippingAgentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!canManageShippingAgents()) {
+        agentStatusMsg.textContent = 'Access denied: Only shipping persons and administrators can add shipping agent details.';
+        agentStatusMsg.classList.add('show');
+        return;
+      }
+
+      const shopName = agentShopNameInput.value.trim();
+      const contact = agentContactInput.value.trim();
+      const state = agentStateInput.value.trim();
+      const district = agentDistrictInput.value.trim();
+      const city = agentCityInput.value.trim();
+      const localPlace = agentLocalPlaceInput.value.trim();
+      const pincode = agentPincodeInput.value.trim();
+      const email = agentEmailInput.value.trim();
+      const serviceArea = agentServiceAreaInput.value === 'All India' ? 'All India' : 'All Kerala';
+
+      if (!shopName || !contact || !state || !district || !city || !localPlace || !pincode) {
+        agentStatusMsg.textContent = 'Please fill all required fields (Agent/Shop Name, Contact, State, District, City, Local Place [Post Office], Pin Code, and Service Area).';
+        agentStatusMsg.classList.add('show');
+        return;
+      }
+
+      const user = getActiveUser();
+      const entry = {
+        id: Date.now().toString(),
+        shopName,
+        contact,
+        state,
+        district,
+        city,
+        localPlace,
+        pincode,
+        email,
+        serviceArea,
+        addedBy: isAdminUnlocked() ? 'Admin' : ((user && user.name) || 'Shipping Person'),
+        createdAt: formatStamp(new Date())
+      };
+
+      const updated = [entry, ...getAgents()];
+      saveAgents(updated);
+
+      shippingAgentForm.reset();
+      agentServiceAreaInput.value = 'All Kerala';
+      agentStatusMsg.classList.remove('show');
+      addAgentBoxWrap.classList.remove('open');
+      renderAgentCards();
+    });
+
+    window.deleteShippingAgent = function(id) {
+      if (!canManageShippingAgents()) {
+        alert('Only shipping persons and administrators can remove shipping agent details.');
+        return;
+      }
+      if (!confirm('Remove this shipping agent entry?')) return;
+      const updated = getAgents().filter(item => item.id !== id);
+      saveAgents(updated);
+      renderAgentCards();
+    };
+
+    agentCardsContainer.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.btn-copy-info');
+      if (!btn) return;
+      const key = btn.getAttribute('data-copy-key');
+      const text = key ? copyStore.get(key) : '';
+      if (!text) return;
+
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      const prevLabel = btn.getAttribute('data-label') || 'Copy Details';
+      btn.textContent = ok ? '✓ Copied' : 'Copy Failed';
+      btn.classList.toggle('copied', ok);
+      setTimeout(() => {
+        btn.textContent = prevLabel;
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+
+    function renderAgentCards() {
+      copyStore.clear();
+      const canManage = canManageShippingAgents();
+      const allAgents = getAgents();
+
+      const filtered = allAgents.filter(item => {
+        if (serviceAreaFilter !== 'all' && item.serviceArea !== serviceAreaFilter) {
+          return false;
+        }
+
+        if (pincodeQuery) {
+          const pin = String(item.pincode || '').toLowerCase();
+          if (!pin.includes(pincodeQuery)) return false;
+        }
+
+        if (placeQuery) {
+          const placeHaystack = [
+            item.shopName,
+            item.state,
+            item.district,
+            item.city,
+            item.localPlace,
+            item.serviceArea
+          ].map(v => String(v || '').toLowerCase()).join(' ');
+          if (!placeHaystack.includes(placeQuery)) return false;
+        }
+
+        return true;
+      });
+
+      agentCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Agent' : 'Agents'}`;
+
+      if (filtered.length === 0) {
+        agentCardsContainer.innerHTML = `
+          <div class="empty-directory" style="grid-column: 1 / -1;">
+            No shipping agents match your current search or filter.
+          </div>
+        `;
+        return;
+      }
+
+      agentCardsContainer.innerHTML = filtered.map(item => {
+        const copyKey = `agent_${item.id}`;
+        const copyLines = [
+          `Shipping Agent / Shop: ${item.shopName}`,
+          `Contact: ${item.contact}`,
+          `Place: ${item.localPlace}, ${item.city}, ${item.district}, ${item.state} - ${item.pincode}`,
+          `Service Area: ${item.serviceArea}`
+        ];
+        if (item.email) copyLines.push(`Email: ${item.email}`);
+        copyStore.set(copyKey, copyLines.join(' | '));
+
+        const areaClass = item.serviceArea === 'All Kerala' ? 'service-area-pill kerala' : 'service-area-pill';
+
+        return `
+          <article class="agent-card">
+            <div>
+              <div class="agent-card-top">
+                <h3 class="agent-card-title">${escapeHtml(item.shopName)}</h3>
+                <span class="${areaClass}">${escapeHtml(item.serviceArea)}</span>
+              </div>
+
+              <div class="agent-specs">
+                <div class="agent-spec-item">
+                  <span>Contact</span>
+                  ${escapeHtml(item.contact)}
+                </div>
+                <div class="agent-spec-item">
+                  <span>Pin Code</span>
+                  ${escapeHtml(item.pincode)}
+                </div>
+                <div class="agent-spec-item">
+                  <span>Local Place [Post Office]</span>
+                  ${escapeHtml(item.localPlace)}
+                </div>
+                <div class="agent-spec-item">
+                  <span>City &amp; District</span>
+                  ${escapeHtml(item.city)}, ${escapeHtml(item.district)}
+                </div>
+                <div class="agent-spec-item">
+                  <span>State</span>
+                  ${escapeHtml(item.state)}
+                </div>
+                <div class="agent-spec-item">
+                  <span>Email</span>
+                  ${item.email ? escapeHtml(item.email) : 'Optional / Not provided'}
+                </div>
+              </div>
+            </div>
+
+            <div class="agent-card-footer">
+              <span>Added: ${escapeHtml(item.createdAt || 'Recorded')} &middot; By ${escapeHtml(item.addedBy || 'Shipping')}</span>
+              <div class="agent-card-actions">
+                <button
+                  type="button"
+                  class="btn-copy-info"
+                  data-label="Copy"
+                  data-copy-key="${escapeHtml(copyKey)}"
+                >Copy</button>
+                ${canManage ? `
+                  <button type="button" class="btn-delete-agent" onclick="deleteShippingAgent('${item.id}')">Remove</button>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    hydrateSessionUI();
+    renderAgentCards();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>How to Use Guide — The Tropical Ocean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal-void: #0B0D10;
+      --charcoal-base: #14181F;
+      --charcoal-elevated: #1A1F26;
+      --charcoal-surface: #252C36;
+      --platinum-bright: #F3F6FA;
+      --platinum-silver: #D7DEE7;
+      --platinum-mist: #ABB5C2;
+      --platinum-muted: #8490A1;
+      --glass-charcoal: rgba(14, 17, 22, 0.8);
+      --topbar-height: 76px;
+      --hairline-border: rgba(215, 222, 231, 0.22);
+      --hairline-strong: rgba(243, 246, 250, 0.44);
+      --avail-accent: #7EC8A9;
+      --avail-text: #C4F0DD;
+      --avail-border: rgba(126, 200, 169, 0.42);
+      --done-acc-accent: #B8C7DB;
+      --done-acc-text: #DCE6F2;
+      --done-acc-border: rgba(184, 199, 219, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: var(--charcoal-void);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--platinum-bright);
+      background-color: var(--charcoal-void);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Full-Bleed Charcoal & Platinum Background Layer */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.68;
+      filter: grayscale(46%) contrast(1.06) brightness(0.8);
+    }
+
+    .bg-photo-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.6) 0%,
+        rgba(20, 24, 31, 0.52) 50%,
+        rgba(11, 13, 16, 0.78) 100%
+      );
+    }
+
+    /* Fixed Top Bar */
+    .fixed-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      padding: 0 6%;
+      padding-left: max(6%, env(safe-area-inset-left));
+      padding-right: max(6%, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--glass-charcoal);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline-border);
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .btn-arctic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      padding: 0.6rem 1.35rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-arctic:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
+    }
+
+    /* Editorial Article Container */
+    .article-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: calc(var(--topbar-height) + clamp(1.5rem, 4vw, 2.75rem)) clamp(1rem, 4vw, 2rem) calc(clamp(3rem, 6vw, 4.5rem) + env(safe-area-inset-bottom));
+      padding-left: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left));
+      padding-right: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-right));
+    }
+
+    .editorial-paper {
+      background: linear-gradient(
+        160deg,
+        rgba(215, 222, 231, 0.1),
+        rgba(22, 26, 33, 0.9) 42%,
+        rgba(11, 13, 16, 0.96) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline-border);
+      border-top: 3px solid var(--platinum-silver);
+      padding: clamp(1.65rem, 5vw, 3.75rem) clamp(1.35rem, 5vw, 4rem);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(243, 246, 250, 0.14);
+    }
+
+    /* Article Masthead */
+    .article-masthead {
+      text-align: center;
+      padding-bottom: 2.15rem;
+      margin-bottom: 2.35rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .article-kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+      margin-bottom: 0.95rem;
+    }
+
+    .article-masthead h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.15rem, 5vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.4px;
+      color: var(--platinum-bright);
+      margin-bottom: 1.05rem;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .article-deck {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.38rem);
+      line-height: 1.55;
+      color: var(--platinum-silver);
+      max-width: 680px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .article-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem 1.15rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+    }
+
+    .article-byline span.dot {
+      color: var(--platinum-silver);
+    }
+
+    /* Chapter Jump Index */
+    .chapter-index {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.65rem;
+    }
+
+    .chapter-link {
+      padding: 0.44rem 0.85rem;
+      background: rgba(11, 13, 16, 0.75);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .chapter-link:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    /* Editorial Prose Styling */
+    .article-body {
+      font-size: clamp(0.96rem, 1.5vw, 1.04rem);
+      line-height: 1.85;
+      color: var(--platinum-silver);
+    }
+
+    .article-body p {
+      margin-bottom: 1.35rem;
+    }
+
+    .article-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-body strong {
+      color: var(--platinum-bright);
+      font-weight: 600;
+    }
+
+    .lead-paragraph::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.9rem;
+      font-weight: 600;
+      line-height: 0.82;
+      padding-top: 0.18rem;
+      padding-right: 0.72rem;
+      padding-bottom: 0.1rem;
+      color: var(--platinum-bright);
+    }
+
+    /* Editorial Section Headings */
+    .chapter-block {
+      padding-top: 2.35rem;
+      margin-top: 2.35rem;
+      border-top: 1px solid var(--hairline-border);
+      scroll-margin-top: calc(var(--topbar-height) + 20px);
+    }
+
+    .chapter-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .chapter-label.silver {
+      color: var(--done-acc-text);
+    }
+
+    .chapter-block h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 3.3vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: 0.3px;
+      color: var(--platinum-bright);
+      margin-bottom: 1.15rem;
+    }
+
+    /* Editorial Pull Quote / Callout */
+    .editorial-pullquote {
+      margin: 2rem 0;
+      padding: 1.35rem 1.6rem;
+      background: linear-gradient(
+        135deg,
+        rgba(126, 200, 169, 0.1),
+        rgba(11, 13, 16, 0.85) 75%
+      );
+      border-left: 3px solid var(--avail-accent);
+      border-top: 1px solid var(--hairline-border);
+      border-right: 1px solid var(--hairline-border);
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .editorial-pullquote.silver {
+      background: linear-gradient(
+        135deg,
+        rgba(184, 199, 219, 0.11),
+        rgba(11, 13, 16, 0.85) 75%
+      );
+      border-left-color: var(--done-acc-accent);
+    }
+
+    .editorial-pullquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.1vw, 1.36rem);
+      line-height: 1.55;
+      color: var(--platinum-bright);
+      margin-bottom: 0.45rem !important;
+    }
+
+    .editorial-pullquote cite {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+    }
+
+    .editorial-pullquote.silver cite {
+      color: var(--done-acc-text);
+    }
+
+    /* Editorial Ornamental Divider */
+    .ornament-divider {
+      text-align: center;
+      margin: 2.4rem 0 0.4rem;
+      color: var(--platinum-muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 10px;
+      user-select: none;
+    }
+
+    /* Closing Navigation Footer inside Article */
+    .article-footer-nav {
+      margin-top: 2.65rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: var(--platinum-mist);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary-platinum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.78rem 1.55rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary-platinum:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .fixed-topbar {
+        padding: 0 4.5%;
+      }
+
+      .btn-arctic {
+        padding: 0.52rem 0.88rem;
+        font-size: 0.72rem;
+      }
+
+      .editorial-paper {
+        padding: 1.5rem 1.15rem;
+      }
+
+      .footer-links,
+      .footer-links a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dedicated Background Image Layer -->
+  <div class="bg-photo-layer" aria-hidden="true">
+    <img id="guideBgImg" class="bg-photo-img" src="wholesale.jpg" alt="" />
+  </div>
+  <div class="bg-photo-scrim" aria-hidden="true"></div>
+
+  <!-- Fixed Top Bar (Navigation only to trade.html) -->
+  <header class="fixed-topbar">
+    <a href="trade.html" class="brand">The Tropical Ocean</a>
+    <div class="topbar-actions">
+      <a href="trade.html" class="btn-arctic">Back to Trade</a>
+    </div>
+  </header>
+
+  <main class="article-stage">
+    <article class="editorial-paper">
+
+      <!-- Editorial Masthead -->
+      <header class="article-masthead">
+        <span class="article-kicker">Simple User Guide &middot; How It Works</span>
+        <h1>How to Use The Tropical Ocean</h1>
+        <p class="article-deck">
+          A simple guide explaining what Breeders, Shop Owners, Wholesale Dealers, and Shipping Services can do—and how direct payments work.
+        </p>
+        <div class="article-byline">
+          <span>4 Member Categories</span>
+          <span class="dot">&bull;</span>
+          <span>Easy Step-by-Step Guide</span>
+          <span class="dot">&bull;</span>
+          <span>100% Direct Payments</span>
+        </div>
+
+        <nav class="chapter-index" aria-label="Article Chapters">
+          <a href="#cat-breeders" class="chapter-link">1. Breeders</a>
+          <a href="#cat-shop-owners" class="chapter-link">2. Shop Owners</a>
+          <a href="#cat-wholesale-dealers" class="chapter-link">3. Wholesale Dealers</a>
+          <a href="#cat-shipping" class="chapter-link">4. Shipping Services</a>
+          <a href="#payments-policy" class="chapter-link">5. Payments</a>
+        </nav>
+      </header>
+
+      <!-- Article Prose Body -->
+      <div class="article-body">
+        <p class="lead-paragraph">
+          <strong>The Tropical Ocean</strong> connects four key groups in the aquarium fish trade: <strong>Breeders</strong>, <strong>Shop Owners</strong>, <strong>Wholesale Dealers</strong>, and <strong>Shipping Services</strong>. Each category has a clear role so fish can move smoothly from hatcheries to shops and bulk buyers without middlemen or platform fees.
+        </p>
+
+        <p>
+          When you sign up, select the category that matches your work and enter your correct <strong>Name</strong>, <strong>Mobile Number</strong>, and <strong>Pincode</strong>. Your account role automatically shows you the exact tools meant for you.
+        </p>
+
+        <!-- CATEGORY 1: BREEDERS -->
+        <section id="cat-breeders" class="chapter-block">
+          <span class="chapter-label">Category 01 &middot; Fish Producers</span>
+          <h2>1. What a Breeder Can Do</h2>
+
+          <p>
+            <strong>Breeders</strong> raise ornamental fish and supply them to both shop owners and wholesale dealers. As a breeder, you can <strong>add your available stocks</strong> on the Trade Desk by entering the fish name, strain, available pairs, and price per pair so buyers can see what is ready in your tanks.
+          </p>
+
+          <p>
+            You can also <strong>check demands posted by Shop Owners and Wholesale Dealers</strong>. Whenever you have the required strain and quantity ready, accept their request to supply the fish. Once you accept, the buyer’s contact details unlock so you can talk directly, pack the fish, and press <strong>Send</strong> once dispatched.
+          </p>
+        </section>
+
+        <!-- CATEGORY 2: SHOP OWNERS -->
+        <section id="cat-shop-owners" class="chapter-block">
+          <span class="chapter-label silver">Category 02 &middot; Retail Aquarium Shops</span>
+          <h2>2. What a Shop Owner Can Do</h2>
+
+          <p>
+            <strong>Shop Owners</strong> use the platform to restock their retail aquarium shops directly from breeders. You can browse and <strong>check available stocks posted by breeders</strong>, filter by pincode, fish name, or strain, and <strong>make requests for supply inside the Shop Owner card</strong>.
+          </p>
+
+          <p>
+            Please note one important rule: <strong>Shop Owners cannot sell to Wholesale Dealers</strong>. The wholesale section is strictly for breeders supplying wholesale dealers, while shop owners use the platform to source healthy fish from breeders for their shops. Once a breeder accepts and sends your order, press <strong>Received</strong> after the fish arrive at your shop.
+          </p>
+        </section>
+
+        <!-- CATEGORY 3: WHOLESALE DEALERS -->
+        <section id="cat-wholesale-dealers" class="chapter-block">
+          <span class="chapter-label">Category 03 &middot; Bulk Buyers</span>
+          <h2>3. What a Wholesale Dealer Can Do</h2>
+
+          <p>
+            <strong>Wholesale Dealers</strong> buy ornamental fish in large volumes. As a wholesale dealer, you can <strong>buy available stocks directly from breeders</strong> on the Trade Desk, and you can also <strong>make bulk requests for any fish strain and quantity</strong> (such as 100 pairs, 500 pairs, or more) inside the <strong>Wholesale space</strong>.
+          </p>
+
+          <p>
+            When you post a bulk request with your required quantity and offered price per pair, breeders can view your demand and accept to supply it. Once a breeder accepts, their phone number and address appear on your order card. After the breeder dispatches the stock and presses <strong>Send</strong>, inspect your delivery and press <strong>Received</strong> to complete the order.
+          </p>
+        </section>
+
+        <!-- CATEGORY 4: SHIPPING SERVICES -->
+        <section id="cat-shipping" class="chapter-block">
+          <span class="chapter-label silver">Category 04 &middot; Live Fish Transport &amp; Courier Support</span>
+          <h2>4. What Shipping Services Do</h2>
+
+          <p>
+            The <strong>Shipping</strong> section exists solely to <strong>assist with shipping and courier services</strong> for live fish transport. It does not buy or sell fish—instead, it helps members move fish safely between locations.
+          </p>
+
+          <p>
+            <strong>Breeders, Shop Owners, and Wholesale Dealers</strong> can use the Shipping section to <strong>find nearby shipping services according to their send and delivery locations</strong>. You can easily search by <strong>pincode</strong> or <strong>place name</strong> to locate reliable couriers, bus cargo operators, and live-fish transport services along your route.
+          </p>
+        </section>
+
+        <blockquote class="editorial-pullquote">
+          <p>
+            “Every member stays in full control: Breeders supply stock, Shop Owners source for retail, Wholesale Dealers place bulk demands, and Shipping connects the route.”
+          </p>
+          <cite>The Tropical Ocean &middot; Ecosystem Overview</cite>
+        </blockquote>
+
+        <!-- SECTION 5: ABOUT PAYMENTS -->
+        <section id="payments-policy" class="chapter-block">
+          <span class="chapter-label">Category 05 &middot; Direct Settlement</span>
+          <h2>5. About Payments</h2>
+
+          <p>
+            All payments happen <strong>directly between the buyer and the seller</strong> (for example, between a Breeder and a Shop Owner, or between a Breeder and a Wholesale Dealer). <strong>This website never asks for, collects, holds, or processes any money</strong>, and there are zero commissions or hidden charges.
+          </p>
+
+          <p>
+            As soon as an order or supply request is accepted, the mobile number, email, and address of both parties unlock on the order card. Use the <strong>Copy Contact</strong> button to message or call the other person directly and settle payment via UPI, bank transfer, or cash before the supplier presses <strong>Send</strong>.
+          </p>
+        </section>
+
+        <div class="ornament-divider" aria-hidden="true">&bull; &bull; &bull;</div>
+
+        <!-- Editorial Footer Navigation (Only to trade.html) -->
+        <footer class="article-footer-nav">
+          <p class="footer-note">
+            Everything is simple and direct. Return to the Trade Desk to post stock, check demands, or manage your orders.
+          </p>
+          <div class="footer-links">
+            <a href="trade.html" class="btn-primary-platinum">Go to Trade Desk</a>
+          </div>
+        </footer>
+      </div>
+
+    </article>
+  </main>
+
+  <script>
+    // Background image path fallback chain
+    (function setupBackgroundImageFallback() {
+      const bgImg = document.getElementById('guideBgImg');
+      if (!bgImg) return;
+
+      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#252C36"/>
+              <stop offset="50%" stop-color="#14181F"/>
+              <stop offset="100%" stop-color="#0B0D10"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#cg)"/>
+          <circle cx="320" cy="220" r="180" fill="#D7DEE7" fill-opacity="0.05"/>
+          <circle cx="1240" cy="640" r="240" fill="#ABB5C2" fill-opacity="0.04"/>
+        </svg>
+      `);
+
+      const candidates = [
+        'wholesale.jpg',
+        './wholesale.jpg',
+        'images/wholesale.jpg',
+        './images/wholesale.jpg',
+        'assets/wholesale.jpg',
+        './assets/wholesale.jpg',
+        svgFallback
+      ];
+      let idx = 0;
+
+      bgImg.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          bgImg.src = candidates[idx];
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

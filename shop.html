@@ -1,0 +1,3679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shop Requirements Sanctuary — The Tropical Ocean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal-void: #0B0D10;
+      --charcoal-base: #14181F;
+      --charcoal-elevated: #1A1F26;
+      --charcoal-surface: #252C36;
+      --platinum-bright: #F3F6FA;
+      --platinum-silver: #D7DEE7;
+      --platinum-mist: #ABB5C2;
+      --platinum-muted: #8490A1;
+      --glass-charcoal: rgba(14, 17, 22, 0.78);
+      --topbar-height: 76px;
+      --hairline-border: rgba(215, 222, 231, 0.24);
+      --hairline-strong: rgba(243, 246, 250, 0.46);
+      --ok-accent: #7EC8A9;
+      --ok-text: #C4F0DD;
+      --ok-border: rgba(126, 200, 169, 0.44);
+      --info-accent: #B8C7DB;
+      --info-text: #DCE6F2;
+      --info-border: rgba(184, 199, 219, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: var(--charcoal-void);
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--platinum-bright);
+      background-color: var(--charcoal-void);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Dedicated Full-Bleed Background Image Layer with Charcoal & Platinum Grading */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.72;
+      filter: grayscale(42%) contrast(1.06) brightness(0.84);
+    }
+
+    .bg-photo-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.56) 0%,
+        rgba(20, 24, 31, 0.48) 50%,
+        rgba(11, 13, 16, 0.74) 100%
+      );
+    }
+
+    /* Fixed Non-Scrolling Top Bar */
+    .fixed-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      padding: 0 6%;
+      padding-left: max(6%, env(safe-area-inset-left));
+      padding-right: max(6%, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--glass-charcoal);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline-border);
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .btn-admin-mode {
+      display: none;
+      padding: 0.52rem 0.88rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-admin-mode.revealed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-admin-mode.unlocked {
+      background: rgba(126, 200, 169, 0.2);
+      border-color: var(--ok-accent);
+      color: var(--ok-text);
+    }
+
+    .btn-arctic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      padding: 0.62rem 1.45rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-arctic:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(var(--topbar-height) + clamp(1.15rem, 3vw, 1.85rem)) clamp(0.95rem, 3.5vw, 2rem) calc(clamp(2.5rem, 4.5vw, 3.25rem) + env(safe-area-inset-bottom));
+      padding-left: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-left));
+      padding-right: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-right));
+    }
+
+    .desk-header-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem 1.35rem;
+      padding: clamp(1.05rem, 2.5vw, 1.75rem);
+      margin-bottom: 1.1rem;
+      background: linear-gradient(
+        145deg,
+        rgba(215, 222, 231, 0.12),
+        rgba(26, 31, 38, 0.84) 52%,
+        rgba(11, 13, 16, 0.92) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      border-left: 3px solid var(--platinum-silver);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 246, 250, 0.12);
+    }
+
+    .desk-header-main {
+      max-width: 720px;
+      min-width: 0;
+      flex: 1 1 300px;
+    }
+
+    .desk-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--platinum-mist);
+      margin-bottom: 0.35rem;
+    }
+
+    .desk-header-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+      color: var(--platinum-bright);
+      margin-bottom: 0.45rem;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .desk-header-card p {
+      font-size: clamp(0.82rem, 1.3vw, 0.9rem);
+      line-height: 1.5;
+      color: var(--platinum-silver);
+    }
+
+    .session-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .identity-chip {
+      padding: 0.4rem 0.75rem;
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      font-size: 0.72rem;
+      color: var(--platinum-silver);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .identity-chip strong {
+      color: var(--platinum-bright);
+    }
+
+    .order-filter-btn {
+      padding: 0.44rem 0.8rem;
+      background: rgba(26, 31, 38, 0.78);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      touch-action: manipulation;
+    }
+
+    .order-filter-btn.role-hidden {
+      display: none;
+    }
+
+    .order-filter-btn:hover,
+    .order-filter-btn.active {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-add-stock {
+      padding: 0.72rem 1.25rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      touch-action: manipulation;
+    }
+
+    .btn-add-stock.role-hidden {
+      display: none;
+    }
+
+    .btn-add-stock:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Direct Payment Policy Notice Banner */
+    .payment-notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: clamp(0.75rem, 1.8vw, 0.95rem) clamp(0.85rem, 2vw, 1.1rem);
+      margin-bottom: 1.2rem;
+      background: linear-gradient(
+        135deg,
+        rgba(184, 199, 219, 0.14),
+        rgba(26, 31, 38, 0.84) 65%,
+        rgba(11, 13, 16, 0.92) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--info-accent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .payment-notice-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(184, 199, 219, 0.16);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      margin-top: 0.05rem;
+    }
+
+    .payment-notice-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      min-width: 0;
+    }
+
+    .payment-notice-title {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--info-text);
+    }
+
+    .payment-notice-text {
+      font-size: 0.76rem;
+      line-height: 1.44;
+      color: var(--platinum-silver);
+    }
+
+    .payment-notice-text strong {
+      color: var(--platinum-bright);
+      font-weight: 700;
+    }
+
+    /* Collapsible Box */
+    .stock-box-wrap {
+      display: none;
+      margin-bottom: 1.35rem;
+    }
+
+    .stock-box-wrap.open {
+      display: block;
+      animation: fadeSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .platinum-box {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.13),
+        rgba(26, 31, 38, 0.88) 55%,
+        rgba(11, 13, 16, 0.95) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1rem, 2.4vw, 1.65rem);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(243, 246, 250, 0.12);
+    }
+
+    .box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .box-top h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+    }
+
+    .btn-close-box {
+      background: rgba(26, 31, 38, 0.8);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      padding: 0.4rem 0.78rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-close-box:hover {
+      background: rgba(215, 222, 231, 0.2);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    .stock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      color: var(--platinum-silver);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+    }
+
+    .optional-tag {
+      font-size: 0.62rem;
+      font-style: italic;
+      text-transform: lowercase;
+      letter-spacing: 0.35px;
+      color: var(--platinum-muted);
+    }
+
+    .locked-tag {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      color: var(--platinum-silver);
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-border);
+      padding: 0.1rem 0.38rem;
+    }
+
+    .field input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.68rem 0.82rem;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.85rem, 16px);
+      outline: none;
+      transition: border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .field input:read-only,
+    .field input[readonly] {
+      background: rgba(26, 31, 38, 0.82);
+      border-color: var(--hairline-border);
+      color: var(--platinum-mist);
+      cursor: not-allowed;
+    }
+
+    .field input::placeholder {
+      color: rgba(171, 181, 194, 0.58);
+    }
+
+    .field input:not(:read-only):focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.92);
+    }
+
+    .form-total-box {
+      padding: 0.8rem 1rem;
+      background: linear-gradient(
+        135deg,
+        rgba(126, 200, 169, 0.14),
+        rgba(26, 31, 38, 0.86) 65%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--ok-border);
+      border-left: 4px solid var(--ok-accent);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .form-total-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      min-width: 0;
+    }
+
+    .form-total-eyebrow {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ok-text);
+    }
+
+    .form-total-formula {
+      font-size: 0.74rem;
+      color: var(--platinum-silver);
+    }
+
+    .form-total-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--platinum-bright);
+    }
+
+    .card-total-price-box {
+      grid-column: 1 / -1;
+      margin-top: 0.1rem;
+      padding: 0.62rem 0.78rem;
+      min-height: 54px;
+      background: linear-gradient(
+        135deg,
+        rgba(126, 200, 169, 0.14),
+        rgba(26, 31, 38, 0.84) 70%
+      );
+      border: 1px solid var(--ok-border);
+      border-left: 3px solid var(--ok-accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.65rem;
+      min-width: 0;
+    }
+
+    .stock-card.is-accepted-completed .card-total-price-box {
+      background: linear-gradient(
+        135deg,
+        rgba(184, 199, 219, 0.15),
+        rgba(26, 31, 38, 0.84) 70%
+      );
+      border-color: var(--info-border);
+      border-left-color: var(--info-accent);
+    }
+
+    .card-total-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .card-total-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--ok-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stock-card.is-accepted-completed .card-total-label {
+      color: var(--info-text);
+    }
+
+    .card-total-sub {
+      font-size: 0.66rem;
+      color: var(--platinum-silver);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-total-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: var(--platinum-bright);
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-save-stock {
+      padding: 0.72rem 1.5rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.24s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-save-stock:hover:not(:disabled) {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-save-stock:disabled {
+      background: rgba(26, 31, 38, 0.55);
+      color: var(--platinum-muted);
+      border-color: var(--hairline-border);
+      cursor: not-allowed;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    .status-msg {
+      display: none;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.78rem;
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      border-left: 3px solid var(--platinum-bright);
+      color: var(--platinum-bright);
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    /* Requirements Ledger */
+    .ledger-section {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.11),
+        rgba(26, 31, 38, 0.86) 55%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      padding: clamp(1rem, 2.4vw, 1.65rem);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .ledger-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 0.9rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .ledger-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 0.85rem;
+      flex: 1 1 460px;
+      min-width: 0;
+    }
+
+    .ledger-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+    }
+
+    .ledger-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .ledger-search-input {
+      flex: 1 1 155px;
+      min-width: 130px;
+      padding: 0.44rem 0.68rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.78rem, 16px);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ledger-search-input:focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.9);
+    }
+
+    .ledger-search-input::placeholder {
+      color: rgba(171, 181, 194, 0.62);
+    }
+
+    .ledger-sort-select {
+      padding: 0.44rem 0.6rem;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .ledger-sort-select:focus {
+      border-color: var(--platinum-bright);
+      color: var(--platinum-bright);
+    }
+
+    .btn-sort-dir {
+      padding: 0.44rem 0.6rem;
+      background: rgba(26, 31, 38, 0.78);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-sort-dir:hover {
+      background: rgba(215, 222, 231, 0.18);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    .ledger-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-clear-filter {
+      display: none;
+      padding: 0.34rem 0.65rem;
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-clear-filter.show {
+      display: inline-block;
+    }
+
+    .ledger-count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 0.34rem 0.68rem;
+      color: var(--platinum-silver);
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      white-space: nowrap;
+    }
+
+    .color-legend {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.9rem;
+      margin-bottom: 1rem;
+      padding: 0.52rem 0.78rem;
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      font-size: 0.68rem;
+      color: var(--platinum-silver);
+    }
+
+    .color-legend.show {
+      display: flex;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .legend-swatch.swatch-active-acc {
+      background: var(--ok-accent);
+      box-shadow: 0 0 7px rgba(126, 200, 169, 0.45);
+    }
+
+    .legend-swatch.swatch-completed {
+      background: var(--info-accent);
+      box-shadow: 0 0 7px rgba(184, 199, 219, 0.4);
+    }
+
+    /* Card Grid & Uniform Alignment */
+    .stock-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+      align-items: stretch;
+    }
+
+    @keyframes availableSubtleGlow {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(126, 200, 169, 0.14), 0 12px 28px rgba(0, 0, 0, 0.42);
+        border-color: var(--ok-border);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(126, 200, 169, 0.25), 0 14px 30px rgba(0, 0, 0, 0.48);
+        border-color: rgba(196, 240, 221, 0.58);
+      }
+    }
+
+    .stock-card {
+      height: 100%;
+      border-radius: 0;
+      padding: clamp(0.88rem, 1.9vw, 1.15rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.78rem;
+      min-width: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .stock-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .stock-card.is-available {
+      background: linear-gradient(
+        155deg,
+        rgba(126, 200, 169, 0.11),
+        rgba(26, 31, 38, 0.86) 55%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--ok-border);
+      border-left: 3px solid var(--ok-accent);
+      animation: availableSubtleGlow 2.8s ease-in-out infinite;
+    }
+
+    .stock-card.is-accepted-active {
+      animation: none !important;
+      background: linear-gradient(
+        158deg,
+        rgba(126, 200, 169, 0.12),
+        rgba(26, 31, 38, 0.86) 54%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--ok-border);
+      border-left: 3px solid var(--ok-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .stock-card.is-accepted-completed {
+      animation: none !important;
+      background: linear-gradient(
+        158deg,
+        rgba(184, 199, 219, 0.12),
+        rgba(26, 31, 38, 0.86) 54%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--info-border);
+      border-left: 3px solid var(--info-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .stock-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem 0.65rem;
+      min-height: 46px;
+    }
+
+    .stock-card-heading {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .fish-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
+    }
+
+    .fish-name-highlight {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .strain-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 0.2rem 0.54rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stock-card.is-available .strain-pill-btn,
+    .stock-card.is-accepted-active .strain-pill-btn {
+      color: var(--ok-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--ok-border);
+    }
+
+    .stock-card.is-accepted-completed .strain-pill-btn {
+      color: var(--info-text);
+      background: rgba(184, 199, 219, 0.14);
+      border: 1px solid var(--info-border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.35rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      padding: 0.24rem 0.56rem;
+      white-space: nowrap;
+    }
+
+    .stock-card.is-available .status-pill,
+    .stock-card.is-accepted-active .status-pill {
+      color: var(--ok-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--ok-border);
+    }
+
+    .stock-card.is-accepted-completed .status-pill {
+      color: var(--info-text);
+      background: rgba(184, 199, 219, 0.14);
+      border: 1px solid var(--info-border);
+    }
+
+    .btn-delete-completed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      background: rgba(184, 199, 219, 0.12);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    .btn-delete-completed:hover {
+      background: rgba(242, 162, 162, 0.18);
+      border-color: rgba(242, 162, 162, 0.65);
+      color: #ffd4d4;
+      transform: translateY(-1px);
+    }
+
+    .seller-line {
+      margin-top: 0.32rem;
+      font-size: 0.73rem;
+      line-height: 1.3;
+      color: var(--platinum-silver);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seller-line strong {
+      color: var(--platinum-bright);
+      font-weight: 600;
+    }
+
+    .stock-card.is-available .seller-line strong,
+    .stock-card.is-accepted-active .seller-line strong {
+      color: var(--ok-text);
+    }
+
+    .stock-card.is-accepted-completed .seller-line strong {
+      color: var(--info-text);
+    }
+
+    /* Active Order Box (Contact & Order Summary) */
+    .accepted-dossier {
+      margin-top: 0.62rem;
+      padding: 0.62rem 0.74rem;
+      min-height: 112px;
+      font-size: 0.74rem;
+      color: var(--platinum-bright);
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.28rem;
+    }
+
+    .stock-card.is-available .accepted-dossier,
+    .stock-card.is-accepted-active .accepted-dossier {
+      border-left: 2px solid var(--ok-accent);
+    }
+
+    .stock-card.is-accepted-completed .accepted-dossier {
+      border-left: 2px solid var(--info-accent);
+    }
+
+    .accepted-dossier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      min-height: 28px;
+    }
+
+    .accepted-dossier-headline {
+      color: var(--platinum-bright);
+      font-weight: 600;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .stock-card.is-available .accepted-dossier-headline strong,
+    .stock-card.is-accepted-active .accepted-dossier-headline strong {
+      color: var(--ok-text);
+    }
+
+    .stock-card.is-accepted-completed .accepted-dossier-headline strong {
+      color: var(--info-text);
+    }
+
+    .btn-copy-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.26rem 0.56rem;
+      min-height: 26px;
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .btn-copy-contact:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-copy-contact.copied {
+      background: rgba(126, 200, 169, 0.2);
+      border-color: var(--ok-accent);
+      color: var(--ok-text);
+    }
+
+    .accepted-dossier-meta {
+      font-size: 0.7rem;
+      color: var(--platinum-silver);
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      min-width: 0;
+    }
+
+    .accepted-dossier-meta > div {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .accepted-dossier-meta strong {
+      color: var(--platinum-bright);
+      font-weight: 500;
+    }
+
+    .dossier-direct-pay-note {
+      margin-top: 0.08rem;
+      padding-top: 0.26rem;
+      border-top: 1px dashed var(--hairline-border);
+      font-size: 0.64rem;
+      line-height: 1.3;
+      color: var(--info-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .waiting-buyer-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ok-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--ok-border);
+      padding: 0.16rem 0.44rem;
+      width: fit-content;
+    }
+
+    .stock-specs {
+      margin-top: 0.68rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.52rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--platinum-silver);
+      align-items: stretch;
+    }
+
+    .stock-spec-item {
+      min-width: 0;
+      padding: 0.42rem 0.56rem;
+      min-height: 48px;
+      background: rgba(11, 13, 16, 0.62);
+      border: 1px solid var(--hairline-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.1rem;
+    }
+
+    .stock-spec-item span {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+      line-height: 1.2;
+    }
+
+    .stock-spec-value {
+      color: var(--platinum-bright);
+      font-size: 0.75rem;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fulfillment / Active Order Action Box */
+    .fulfillment-panel {
+      margin-top: 0.7rem;
+      padding-top: 0.68rem;
+      border-top: 1px solid var(--hairline-border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      align-items: stretch;
+    }
+
+    .fulfillment-slot {
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      padding: 0.54rem 0.64rem;
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 0.34rem;
+      min-width: 0;
+    }
+
+    .btn-fulfill-send {
+      width: 100%;
+      min-height: 32px;
+      padding: 0.44rem 0.65rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-fulfill-send:hover:not(:disabled) {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-fulfill-waiting {
+      width: 100%;
+      min-height: 32px;
+      padding: 0.44rem 0.65rem;
+      background: rgba(126, 200, 169, 0.14) !important;
+      color: var(--ok-text) !important;
+      border: 1px solid var(--ok-border) !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: not-allowed !important;
+      opacity: 0.95;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .btn-fulfill-received {
+      width: 100%;
+      min-height: 32px;
+      padding: 0.44rem 0.65rem;
+      background: rgba(126, 200, 169, 0.22);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-accent);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-fulfill-received:hover:not(:disabled) {
+      background: var(--ok-accent);
+      color: var(--charcoal-void);
+      border-color: var(--ok-accent);
+    }
+
+    .btn-fulfill-locked,
+    .btn-fulfill-received.locked-before-send {
+      background: rgba(26, 31, 38, 0.6) !important;
+      color: var(--platinum-muted) !important;
+      border: 1px solid var(--hairline-border) !important;
+      opacity: 0.62 !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .btn-fulfill-done,
+    .btn-fulfill-send:disabled,
+    .btn-fulfill-received:disabled {
+      background: rgba(184, 199, 219, 0.14) !important;
+      color: var(--info-text) !important;
+      border: 1px solid var(--info-border) !important;
+      opacity: 0.95;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .btn-fulfill-waiting:disabled {
+      background: rgba(126, 200, 169, 0.14) !important;
+      color: var(--ok-text) !important;
+      border: 1px solid var(--ok-border) !important;
+      opacity: 0.95;
+    }
+
+    .fulfill-time-caption {
+      font-size: 0.63rem;
+      color: var(--platinum-muted);
+      line-height: 1.3;
+      min-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fulfill-time-caption strong {
+      color: var(--platinum-silver);
+      font-weight: 600;
+    }
+
+    .stock-card-footer {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      min-height: 48px;
+      border-top: 1px solid var(--hairline-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+
+    .timestamps-row {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.14rem;
+      min-height: 32px;
+      font-size: 0.67rem;
+      color: var(--platinum-muted);
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .timestamps-row > span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timestamps-row span strong {
+      color: var(--platinum-silver);
+      font-weight: 500;
+    }
+
+    .card-btn-group {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .btn-accept-order {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border: 1px solid var(--platinum-bright);
+      color: var(--charcoal-void);
+      padding: 0.38rem 0.72rem;
+      min-height: 32px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-accept-order:hover {
+      background: #ffffff;
+    }
+
+    .btn-edit-stock {
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      padding: 0.38rem 0.66rem;
+      min-height: 32px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-edit-stock:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-delete-stock {
+      background: transparent;
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-mist);
+      padding: 0.38rem 0.66rem;
+      min-height: 32px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-delete-stock:hover {
+      background: rgba(242, 162, 162, 0.14);
+      color: #ffd4d4;
+      border-color: rgba(242, 162, 162, 0.55);
+    }
+
+    .empty-ledger {
+      padding: 1.85rem 1.1rem;
+      text-align: center;
+      border: 1px dashed var(--hairline-strong);
+      background: rgba(11, 13, 16, 0.78);
+      color: var(--platinum-silver);
+      font-size: 0.84rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 1.25rem);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1.05rem, 3vw, 1.5rem);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.6rem);
+      font-weight: 600;
+      color: var(--platinum-bright);
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-card p {
+      font-size: 0.78rem;
+      color: var(--platinum-silver);
+      margin-bottom: 0.85rem;
+      line-height: 1.42;
+    }
+
+    .confirm-summary-box {
+      padding: 0.68rem 0.82rem;
+      margin-bottom: 0.8rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      border-left: 2px solid var(--ok-accent);
+      font-size: 0.74rem;
+      color: var(--platinum-silver);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .confirm-summary-box strong {
+      color: var(--platinum-bright);
+    }
+
+    .modal-payment-disclaimer {
+      padding: 0.68rem 0.82rem;
+      margin-bottom: 0.8rem;
+      background: rgba(184, 199, 219, 0.12);
+      border: 1px solid var(--info-border);
+      border-left: 3px solid var(--info-accent);
+      font-size: 0.73rem;
+      line-height: 1.44;
+      color: var(--info-text);
+    }
+
+    .manual-copy-box {
+      display: none;
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.7rem;
+      background: rgba(11, 13, 16, 0.92);
+      border: 1px solid var(--hairline-strong);
+      font-size: 0.72rem;
+      color: var(--platinum-bright);
+    }
+
+    .manual-copy-box.show {
+      display: block;
+    }
+
+    .manual-copy-box textarea {
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.45rem;
+      background: rgba(26, 31, 38, 0.82);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.74rem, 15px);
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .modal-error {
+      display: none;
+      font-size: 0.74rem;
+      color: #f2a2a2;
+      margin-bottom: 0.65rem;
+      padding: 0.45rem 0.6rem;
+      background: rgba(242, 162, 162, 0.1);
+      border: 1px solid rgba(242, 162, 162, 0.35);
+    }
+
+    .modal-error.show {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: flex-end;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .stock-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.88rem;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .form-grid-2,
+      .stock-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .stock-card {
+        height: auto;
+      }
+
+      .desk-header-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-add-stock {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .fixed-topbar {
+        height: var(--topbar-height);
+        padding: 0 4.5%;
+        padding-left: max(4.5%, env(safe-area-inset-left));
+        padding-right: max(4.5%, env(safe-area-inset-right));
+      }
+
+      .btn-arctic {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.74rem;
+      }
+
+      .btn-admin-mode,
+      .order-filter-btn,
+      .btn-close-box,
+      .btn-save-stock,
+      .btn-edit-stock,
+      .btn-delete-stock,
+      .btn-accept-order,
+      .btn-sort-dir,
+      .ledger-sort-select {
+        min-height: 40px;
+      }
+
+      .btn-admin-mode {
+        padding: 0.48rem 0.72rem;
+        font-size: 0.66rem;
+      }
+
+      .session-controls-row .order-filter-btn:not(.role-hidden) {
+        flex: 1 1 calc(33.333% - 0.35rem);
+        text-align: center;
+      }
+
+      .ledger-search-bar,
+      .ledger-search-input {
+        flex: 1 1 100%;
+      }
+
+      .ledger-sort-select,
+      .btn-sort-dir {
+        flex: 1 1 auto;
+      }
+
+      .stock-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .accepted-dossier-header {
+        flex-wrap: wrap;
+      }
+
+      .accepted-dossier-header .btn-copy-contact {
+        width: 100%;
+      }
+
+      .stock-card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .card-btn-group {
+        flex-wrap: wrap;
+      }
+
+      .card-btn-group,
+      .card-btn-group button,
+      .modal-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .session-controls-row .order-filter-btn:not(.role-hidden) {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dedicated Background Image Layer with Automatic Path Fallback -->
+  <div class="bg-photo-layer" aria-hidden="true">
+    <img id="shopBgImg" class="bg-photo-img" src="shop.jpg" alt="" />
+  </div>
+  <div class="bg-photo-scrim" aria-hidden="true"></div>
+
+  <header class="fixed-topbar">
+    <a href="trade.html" class="brand" id="holdTitleTrigger" title="Go to Trade · Hold 5s for Admin Lock">The Tropical Ocean</a>
+    <div class="topbar-actions">
+      <button type="button" class="btn-admin-mode" id="adminAuthBtn">Admin Lock</button>
+      <a href="trade.html" class="btn-arctic" id="backToTradeBtn" aria-label="Back">Back</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="desk-header-card" aria-label="Shop Requirements Sanctuary">
+      <div class="desk-header-main">
+        <div class="desk-eyebrow">Shop Requirements Sanctuary &middot; Demand &amp; Fulfillment</div>
+        <h1>Shop Requirements Sanctuary</h1>
+        <p id="deskSubtitleText">Publish shop fish demand, track required pairs &amp; target budgets, and coordinate breeder &amp; wholesale supply handoffs.</p>
+        <div class="session-controls-row">
+          <div class="identity-chip" id="sessionIdentityBar">
+            Active Session: <strong id="sessionUserDisplay">Guest</strong>
+          </div>
+          <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Active Demands</button>
+          <button type="button" class="order-filter-btn" id="buyOrdersBtn">My Requirements</button>
+          <button type="button" class="order-filter-btn" id="sellOrdersBtn">Supplied Orders</button>
+        </div>
+      </div>
+      <button type="button" class="btn-add-stock" id="openStockBoxBtn">+ Add Required Stock</button>
+    </section>
+
+    <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
+      <div class="payment-notice-icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </div>
+      <div class="payment-notice-content">
+        <span class="payment-notice-title">Direct Payment Notice</span>
+        <p class="payment-notice-text">
+          Payments must be made <strong>directly between shop buyers and breeders or wholesalers</strong> using the contact details provided after accepting a requirement. <strong>This website never asks for or processes any payment transactions.</strong>
+        </p>
+      </div>
+    </aside>
+
+    <section class="stock-box-wrap" id="stockBoxWrap" aria-label="ADD REQUIRED STOCKS Form">
+      <div class="platinum-box">
+        <div class="box-top">
+          <h2>ADD REQUIRED STOCKS</h2>
+          <button type="button" class="btn-close-box" id="closeStockBoxBtn">Close</button>
+        </div>
+
+        <div class="status-msg" id="stockStatusMsg"></div>
+
+        <form id="shopRequirementForm" class="stock-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="shopOwnerName">Shop Buyer Name <span class="locked-tag">Fixed · From Sign Up</span></label>
+              <input type="text" id="shopOwnerName" placeholder="Sign up required" readonly required>
+            </div>
+
+            <div class="field">
+              <label for="shopContact">Shop Contact <span class="optional-tag">(optional)</span></label>
+              <input type="text" id="shopContact" placeholder="Optional contact number or email">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fishCategory">Fish Name / Category</label>
+              <input type="text" id="fishCategory" placeholder="e.g. Guppy, Betta, Cichlids" required>
+            </div>
+
+            <div class="field">
+              <label for="fishStrain">Required Strain</label>
+              <input type="text" id="fishStrain" placeholder="e.g. Full Black, Tuxedo" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="requiredQuantity">Required Quantity (Pairs)</label>
+              <input type="text" id="requiredQuantity" value="100 pairs" placeholder="100 pairs" required>
+            </div>
+
+            <div class="field">
+              <label for="targetPrice">Offer Price per Pair</label>
+              <input type="text" id="targetPrice" placeholder="e.g. ₹450 / pair" required>
+            </div>
+          </div>
+
+          <div class="form-total-box" id="addStockPricePreview">
+            <div class="form-total-meta">
+              <span class="form-total-eyebrow">Total Budget Box (Required Pairs &times; Offer Price per Pair)</span>
+              <span class="form-total-formula" id="addPerPairPreview">100 pairs · Per Pair: —</span>
+            </div>
+            <div class="form-total-amount" id="addTotalPricePreview">—</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-save-stock" id="publishRequirementBtn" disabled>Publish Requirement</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ledger-section" aria-label="Shop Fish Requirements">
+      <div class="ledger-header">
+        <div class="ledger-title-group">
+          <h2 id="ledgerHeading">REQUIRED STOCKS</h2>
+          <div class="ledger-search-bar" role="search" aria-label="Search and sort requirements">
+            <input
+              type="search"
+              id="stockSearchInput"
+              class="ledger-search-input"
+              placeholder="Search pincode, fish, strain..."
+              aria-label="Search by pincode, name of fish, or strain"
+            >
+            <select id="stockSortField" class="ledger-sort-select" aria-label="Sort by field">
+              <option value="default">Sort: Default</option>
+              <option value="pincode">Pincode</option>
+              <option value="fish">Name of Fish</option>
+              <option value="strain">Strain</option>
+            </select>
+            <button type="button" id="stockSortDirBtn" class="btn-sort-dir" title="Toggle sort direction (Asc / Desc)">ASC</button>
+          </div>
+        </div>
+        <div class="ledger-right-controls">
+          <button type="button" class="btn-clear-filter" id="clearFilterBtn">REQUIRED STOCKS</button>
+          <span class="ledger-count" id="stockCountBadge">0 Listings</span>
+        </div>
+      </div>
+
+      <div class="color-legend" id="orderColorLegend">
+        <span class="legend-item">
+          <span class="legend-swatch swatch-active-acc"></span>
+          <span>Currently Activated (In Progress)</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch swatch-completed"></span>
+          <span>Completed (Sent &amp; Received)</span>
+        </span>
+      </div>
+
+      <div class="stock-cards" id="stockCardsContainer"></div>
+
+      <div class="manual-copy-box" id="manualCopyFallbackBox">
+        <div>Select and copy contact details below:</div>
+        <textarea id="manualCopyTextarea" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="fulfillConfirmModalBackdrop">
+    <div class="modal-card">
+      <h3 id="fulfillConfirmTitle">Confirm Action</h3>
+      <p id="fulfillConfirmDesc">Please confirm before recording this action.</p>
+      <div class="confirm-summary-box" id="fulfillConfirmSummary"></div>
+      <div class="modal-payment-disclaimer">
+        Reminder: Payments must be settled directly between shop buyer and breeder or wholesale supplier via shared contact details. This website never asks for or processes payment transactions.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-box" id="cancelFulfillConfirmBtn">Cancel</button>
+        <button type="button" class="btn-save-stock" id="confirmFulfillActionBtn" style="padding: 0.5rem 1.1rem;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supply Order Confirmation Box with Order Details & Payment Notification -->
+  <div class="modal-backdrop" id="supplyConfirmModalBackdrop">
+    <div class="modal-card">
+      <h3>Confirm Supply Order</h3>
+      <p>Review the requirement details below before accepting this supply order.</p>
+      <div class="confirm-summary-box" id="supplyConfirmSummary"></div>
+      <div class="modal-payment-disclaimer">
+        Payment Notification: Payments must be made directly between shop buyer and supplier using shared contact details. This website never asks for or processes any payment transactions.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-box" id="cancelSupplyConfirmBtn">Cancel</button>
+        <button type="button" class="btn-save-stock" id="confirmSupplyOrderBtn" style="padding: 0.5rem 1.1rem;">Confirm &amp; Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editStockModalBackdrop">
+    <div class="modal-card">
+      <h3>Edit Required Stock</h3>
+      <p>Update your required fish demand. Shop buyer name stays fixed to your sign-up name; contact is optional.</p>
+      <div class="modal-error" id="editStockError"></div>
+      <form id="editStockForm" class="stock-form">
+        <input type="hidden" id="editEntryId">
+        <div class="field">
+          <label for="editShopOwnerName">Shop Buyer Name <span class="locked-tag">Fixed · From Sign Up</span></label>
+          <input type="text" id="editShopOwnerName" readonly required>
+        </div>
+        <div class="field">
+          <label for="editShopContact">Shop Contact <span class="optional-tag">(optional)</span></label>
+          <input type="text" id="editShopContact">
+        </div>
+        <div class="field">
+          <label for="editFishCategory">Fish Name / Category</label>
+          <input type="text" id="editFishCategory" required>
+        </div>
+        <div class="field">
+          <label for="editFishStrain">Required Strain</label>
+          <input type="text" id="editFishStrain" required>
+        </div>
+        <div class="field">
+          <label for="editRequiredQuantity">Required Quantity (Pairs)</label>
+          <input type="text" id="editRequiredQuantity" placeholder="100 pairs" required>
+        </div>
+        <div class="field">
+          <label for="editTargetPrice">Offer Price per Pair</label>
+          <input type="text" id="editTargetPrice" placeholder="e.g. ₹450 / pair" required>
+        </div>
+        <div class="form-total-box" id="editStockPricePreview">
+          <div class="form-total-meta">
+            <span class="form-total-eyebrow">Total Budget Box</span>
+            <span class="form-total-formula" id="editPerPairPreview">Per Pair: —</span>
+          </div>
+          <div class="form-total-amount" id="editTotalPricePreview">—</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-close-box" id="cancelEditStockBtn">Cancel</button>
+          <button type="submit" class="btn-save-stock" id="saveEditStockBtn" style="padding: 0.5rem 1.1rem;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModalBackdrop">
+    <div class="modal-card">
+      <h3>Admin Passcode</h3>
+      <p>Enter administrator passcode to unlock admin controls.</p>
+      <div class="modal-error" id="adminModalError">Incorrect administrator passcode.</div>
+      <form id="adminUnlockForm">
+        <div class="field">
+          <label for="adminPasscodeField">Passcode</label>
+          <input type="password" id="adminPasscodeField" placeholder="Enter passcode" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-close-box" id="cancelAdminModalBtn">Cancel</button>
+          <button type="submit" class="btn-save-stock" style="padding: 0.5rem 1.05rem;">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Background image path fallback chain with charcoal & platinum grading
+    (function setupBackgroundImageFallback() {
+      const bgImg = document.getElementById('shopBgImg');
+      if (!bgImg) return;
+
+      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#252C36"/>
+              <stop offset="50%" stop-color="#14181F"/>
+              <stop offset="100%" stop-color="#0B0D10"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#cg)"/>
+          <circle cx="1220" cy="220" r="240" fill="#D7DEE7" fill-opacity="0.05"/>
+          <circle cx="340" cy="680" r="280" fill="#ABB5C2" fill-opacity="0.04"/>
+        </svg>
+      `);
+
+      const candidates = [
+        'shop.jpg',
+        './shop.jpg',
+        'breeder.jpg',
+        './breeder.jpg',
+        'images/shop.jpg',
+        'images/breeder.jpg',
+        svgFallback
+      ];
+      let idx = 0;
+
+      bgImg.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          bgImg.src = candidates[idx];
+        }
+      });
+    })();
+
+    const SHOP_REQUIREMENTS_KEY = 'tropical_ocean_shop_required_stock';
+    const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
+    const SESSION_KEY = 'tropical_ocean_active_user';
+    const ADMIN_SESSION_KEY = 'tropical_ocean_admin_unlocked';
+    const ADMIN_PASS = '126542';
+
+    const holdTitleTrigger = document.getElementById('holdTitleTrigger');
+    const backToTradeBtn = document.getElementById('backToTradeBtn');
+    const openStockBoxBtn = document.getElementById('openStockBoxBtn');
+    const closeStockBoxBtn = document.getElementById('closeStockBoxBtn');
+    const stockBoxWrap = document.getElementById('stockBoxWrap');
+    const shopRequirementForm = document.getElementById('shopRequirementForm');
+    const publishRequirementBtn = document.getElementById('publishRequirementBtn');
+    const stockStatusMsg = document.getElementById('stockStatusMsg');
+    const stockCardsContainer = document.getElementById('stockCardsContainer');
+    const stockCountBadge = document.getElementById('stockCountBadge');
+    const sessionUserDisplay = document.getElementById('sessionUserDisplay');
+    const adminAuthBtn = document.getElementById('adminAuthBtn');
+    const orderColorLegend = document.getElementById('orderColorLegend');
+    const deskSubtitleText = document.getElementById('deskSubtitleText');
+
+    const stockSearchInput = document.getElementById('stockSearchInput');
+    const stockSortField = document.getElementById('stockSortField');
+    const stockSortDirBtn = document.getElementById('stockSortDirBtn');
+
+    const fulfillConfirmModalBackdrop = document.getElementById('fulfillConfirmModalBackdrop');
+    const fulfillConfirmTitle = document.getElementById('fulfillConfirmTitle');
+    const fulfillConfirmDesc = document.getElementById('fulfillConfirmDesc');
+    const fulfillConfirmSummary = document.getElementById('fulfillConfirmSummary');
+    const cancelFulfillConfirmBtn = document.getElementById('cancelFulfillConfirmBtn');
+    const confirmFulfillActionBtn = document.getElementById('confirmFulfillActionBtn');
+
+    const shopOwnerNameInput = document.getElementById('shopOwnerName');
+    const shopContactInput = document.getElementById('shopContact');
+    const fishCategoryInput = document.getElementById('fishCategory');
+    const fishStrainInput = document.getElementById('fishStrain');
+    const requiredQuantityInput = document.getElementById('requiredQuantity');
+    const targetPriceInput = document.getElementById('targetPrice');
+    const addPerPairPreview = document.getElementById('addPerPairPreview');
+    const addTotalPricePreview = document.getElementById('addTotalPricePreview');
+
+    const editRequiredQuantityInput = document.getElementById('editRequiredQuantity');
+    const editTargetPriceInput = document.getElementById('editTargetPrice');
+    const editPerPairPreview = document.getElementById('editPerPairPreview');
+    const editTotalPricePreview = document.getElementById('editTotalPricePreview');
+
+    const adminModalBackdrop = document.getElementById('adminModalBackdrop');
+    const adminUnlockForm = document.getElementById('adminUnlockForm');
+    const cancelAdminModalBtn = document.getElementById('cancelAdminModalBtn');
+    const adminModalError = document.getElementById('adminModalError');
+
+    const supplyConfirmModalBackdrop = document.getElementById('supplyConfirmModalBackdrop');
+    const supplyConfirmSummary = document.getElementById('supplyConfirmSummary');
+    const cancelSupplyConfirmBtn = document.getElementById('cancelSupplyConfirmBtn');
+    const confirmSupplyOrderBtn = document.getElementById('confirmSupplyOrderBtn');
+
+    const editStockModalBackdrop = document.getElementById('editStockModalBackdrop');
+    const editStockForm = document.getElementById('editStockForm');
+    const editStockError = document.getElementById('editStockError');
+    const cancelEditStockBtn = document.getElementById('cancelEditStockBtn');
+
+    const activeOrdersBtn = document.getElementById('activeOrdersBtn');
+    const buyOrdersBtn = document.getElementById('buyOrdersBtn');
+    const sellOrdersBtn = document.getElementById('sellOrdersBtn');
+    const clearFilterBtn = document.getElementById('clearFilterBtn');
+    const ledgerHeading = document.getElementById('ledgerHeading');
+
+    const manualCopyFallbackBox = document.getElementById('manualCopyFallbackBox');
+    const manualCopyTextarea = document.getElementById('manualCopyTextarea');
+
+    // 'active' = all open demands, 'buy' = requirements posted by current shop owner, 'sell' = requirements supplied by current breeder/wholesale user
+    let currentFilter = 'active';
+    let searchQuery = '';
+    let sortField = 'default';
+    let sortAsc = true;
+    let holdTimer = null;
+    let holdTriggered = false;
+    let pendingSupplyOrderId = null;
+    let pendingFulfillCallback = null;
+    const copyPayloadStore = new Map();
+
+    function navigateToTrade() {
+      window.location.href = 'trade.html';
+    }
+
+    if (backToTradeBtn) {
+      backToTradeBtn.setAttribute('href', 'trade.html');
+      backToTradeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToTrade();
+      });
+    }
+
+    function parseNumericValue(rawStr) {
+      if (!rawStr) return null;
+      const cleaned = String(rawStr).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+      if (!cleaned) return null;
+      const num = parseFloat(cleaned[0]);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function formatPairsLabel(quantityRaw) {
+      const raw = String(quantityRaw || '').trim();
+      if (!raw) return '100 pairs';
+      const qtyNum = parseNumericValue(raw);
+      if (qtyNum === null) return raw;
+      if (/pair/i.test(raw)) return raw;
+      return `${qtyNum} pairs`;
+    }
+
+    function extractCurrencyPrefix(rawStr) {
+      if (!rawStr) return '₹';
+      const str = String(rawStr).trim();
+      const symMatch = str.match(/[₹$€£¥]|Rs\.?/i);
+      return symMatch ? symMatch[0] : '₹';
+    }
+
+    function formatAmount(amount, currencySymbol = '₹') {
+      const hasDecimals = Math.abs(amount % 1) > 0.001;
+      const formattedNum = amount.toLocaleString('en-IN', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: hasDecimals ? 2 : 0
+      });
+      return `${currencySymbol}${formattedNum}`;
+    }
+
+    function computePriceBreakdown(quantityRaw, priceRaw) {
+      const qtyNum = parseNumericValue(quantityRaw);
+      const unitNum = parseNumericValue(priceRaw);
+      const symbol = extractCurrencyPrefix(priceRaw);
+      const pairsDisplay = formatPairsLabel(quantityRaw);
+
+      const perPairText = unitNum !== null
+        ? `${formatAmount(unitNum, symbol)} / pair`
+        : (String(priceRaw || '').trim() || '—');
+
+      const totalAmountText = (qtyNum !== null && unitNum !== null)
+        ? formatAmount(qtyNum * unitNum, symbol)
+        : '—';
+
+      const formulaText = (qtyNum !== null && unitNum !== null)
+        ? `${qtyNum} pairs × ${formatAmount(unitNum, symbol)} / pair`
+        : `Per Pair: ${perPairText}`;
+
+      return {
+        qtyNum,
+        unitNum,
+        pairsDisplay,
+        perPairText,
+        totalAmountText,
+        formulaText
+      };
+    }
+
+    function syncAddPricePreview() {
+      const info = computePriceBreakdown(requiredQuantityInput.value, targetPriceInput.value);
+      addPerPairPreview.textContent = `${info.pairsDisplay} · ${info.perPairText}`;
+      addTotalPricePreview.textContent = info.totalAmountText;
+    }
+
+    function syncEditPricePreview() {
+      const info = computePriceBreakdown(editRequiredQuantityInput.value, editTargetPriceInput.value);
+      editPerPairPreview.textContent = `${info.pairsDisplay} · ${info.perPairText}`;
+      editTotalPricePreview.textContent = info.totalAmountText;
+    }
+
+    requiredQuantityInput.addEventListener('input', syncAddPricePreview);
+    targetPriceInput.addEventListener('input', syncAddPricePreview);
+    editRequiredQuantityInput.addEventListener('input', syncEditPricePreview);
+    editTargetPriceInput.addEventListener('input', syncEditPricePreview);
+
+    stockSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderStockCards();
+    });
+
+    stockSortField.addEventListener('change', (e) => {
+      sortField = e.target.value;
+      renderStockCards();
+    });
+
+    stockSortDirBtn.addEventListener('click', () => {
+      sortAsc = !sortAsc;
+      stockSortDirBtn.textContent = sortAsc ? 'ASC' : 'DESC';
+      renderStockCards();
+    });
+
+    function extractPincode(item) {
+      const buyer = item.buyerDetails || {};
+      const supplier = item.supplierDetails || {};
+      const candidates = [
+        item.pincode,
+        item.pin,
+        buyer.pin,
+        buyer.address,
+        supplier.pin,
+        supplier.address
+      ];
+      for (const val of candidates) {
+        if (!val) continue;
+        const str = String(val);
+        const match = str.match(/\b[1-9][0-9]{5}\b/) || str.match(/\b[0-9]{4,8}\b/);
+        if (match) return match[0];
+      }
+      return '';
+    }
+
+    function formatTimestamp(dateObj = new Date()) {
+      const datePart = dateObj.toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const timePart = dateObj.toLocaleTimeString('en-US', {
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+      return `${datePart}, ${timePart}`;
+    }
+
+    function openFulfillConfirmation({ title, desc, summaryHtml, confirmLabel, onConfirm }) {
+      pendingFulfillCallback = onConfirm;
+      fulfillConfirmTitle.textContent = title;
+      fulfillConfirmDesc.textContent = desc;
+      fulfillConfirmSummary.innerHTML = summaryHtml;
+      confirmFulfillActionBtn.textContent = confirmLabel || 'Confirm';
+      fulfillConfirmModalBackdrop.classList.add('open');
+      setTimeout(() => confirmFulfillActionBtn.focus(), 80);
+    }
+
+    function closeFulfillConfirmation() {
+      pendingFulfillCallback = null;
+      fulfillConfirmModalBackdrop.classList.remove('open');
+    }
+
+    cancelFulfillConfirmBtn.addEventListener('click', closeFulfillConfirmation);
+
+    confirmFulfillActionBtn.addEventListener('click', () => {
+      const cb = pendingFulfillCallback;
+      closeFulfillConfirmation();
+      if (typeof cb === 'function') {
+        cb();
+      }
+    });
+
+    function showManualCopyFallback(text) {
+      if (!manualCopyFallbackBox || !manualCopyTextarea) return;
+      manualCopyTextarea.value = text;
+      manualCopyFallbackBox.classList.add('show');
+      manualCopyTextarea.focus();
+      manualCopyTextarea.select();
+      try {
+        manualCopyTextarea.setSelectionRange(0, text.length);
+      } catch (_) {}
+    }
+
+    function performClipboardCopy(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(execCommandCopy(text));
+          });
+          return;
+        }
+        resolve(execCommandCopy(text));
+      });
+    }
+
+    function execCommandCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (_) {}
+
+      let succeeded = false;
+      try {
+        succeeded = Boolean(document.execCommand('copy'));
+      } catch (_) {
+        succeeded = false;
+      }
+      document.body.removeChild(ta);
+      return succeeded;
+    }
+
+    stockCardsContainer.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.btn-copy-contact');
+      if (!btn) return;
+      const key = btn.getAttribute('data-copy-key');
+      const contactText = key ? copyPayloadStore.get(key) : '';
+      if (!contactText) return;
+
+      const originalText = btn.getAttribute('data-label') || 'Copy Contact';
+      const copied = await performClipboardCopy(contactText);
+
+      if (copied) {
+        manualCopyFallbackBox.classList.remove('show');
+        btn.textContent = '✓ Copied';
+        btn.classList.add('copied');
+      } else {
+        showManualCopyFallback(contactText);
+        btn.textContent = 'Select Below';
+        btn.classList.add('copied');
+      }
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove('copied');
+      }, 2200);
+    });
+
+    function startTitleHold() {
+      holdTriggered = false;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        holdTriggered = true;
+        adminAuthBtn.classList.add('revealed');
+      }, 5000);
+    }
+
+    function cancelTitleHold() {
+      clearTimeout(holdTimer);
+    }
+
+    holdTitleTrigger.setAttribute('href', 'trade.html');
+    holdTitleTrigger.addEventListener('mousedown', startTitleHold);
+    holdTitleTrigger.addEventListener('touchstart', startTitleHold, { passive: true });
+    holdTitleTrigger.addEventListener('mouseup', cancelTitleHold);
+    holdTitleTrigger.addEventListener('mouseleave', cancelTitleHold);
+    holdTitleTrigger.addEventListener('touchend', cancelTitleHold);
+    holdTitleTrigger.addEventListener('touchcancel', cancelTitleHold);
+
+    holdTitleTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (holdTriggered) {
+        holdTriggered = false;
+      }
+      navigateToTrade();
+    });
+
+    function getActiveUser() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function lookupGuildMemberDetails(nameOrUser) {
+      try {
+        const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
+        if (!Array.isArray(members)) return null;
+
+        if (nameOrUser && typeof nameOrUser === 'object') {
+          return members.find(m =>
+            (nameOrUser.id && m.id === nameOrUser.id) ||
+            (nameOrUser.mobile && m.mobile === nameOrUser.mobile) ||
+            (nameOrUser.email && m.email && m.email.toLowerCase() === nameOrUser.email.toLowerCase()) ||
+            (nameOrUser.name && m.name && m.name.toLowerCase() === nameOrUser.name.toLowerCase())
+          ) || null;
+        }
+
+        const targetName = String(nameOrUser || '').trim().toLowerCase();
+        if (!targetName) return null;
+        return members.find(m => m.name && m.name.toLowerCase() === targetName) || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function getUserRoleGroup() {
+      const user = getActiveUser();
+      if (!user) return 'general';
+
+      const member = lookupGuildMemberDetails(user);
+      const rawRole = String(user.role || (member && member.role) || '').trim().toLowerCase();
+
+      if (!rawRole) return 'general';
+      if (rawRole.includes('shop') || rawRole.includes('retail')) {
+        return 'shop_owner';
+      }
+      if (
+        rawRole.includes('breeder') ||
+        rawRole.includes('wholesale') ||
+        rawRole.includes('wholesaler')
+      ) {
+        return 'supplier';
+      }
+      return 'general';
+    }
+
+    function canUseShopOwnerControls() {
+      const roleGroup = getUserRoleGroup();
+      return roleGroup === 'shop_owner' || roleGroup === 'general';
+    }
+
+    function canUseSupplierControls() {
+      const roleGroup = getUserRoleGroup();
+      return roleGroup === 'supplier' || roleGroup === 'general';
+    }
+
+    function enforceRoleVisibility() {
+      const roleGroup = getUserRoleGroup();
+      const allowShopOwner = canUseShopOwnerControls();
+      const allowSupplier = canUseSupplierControls();
+
+      openStockBoxBtn.classList.toggle('role-hidden', !allowShopOwner);
+      buyOrdersBtn.classList.toggle('role-hidden', !allowShopOwner);
+      sellOrdersBtn.classList.toggle('role-hidden', !allowSupplier);
+
+      if (!allowShopOwner) {
+        stockBoxWrap.classList.remove('open');
+        if (currentFilter === 'buy') {
+          currentFilter = 'active';
+        }
+      }
+
+      if (!allowSupplier && currentFilter === 'sell') {
+        currentFilter = 'active';
+      }
+
+      if (roleGroup === 'shop_owner') {
+        deskSubtitleText.textContent = 'Publish shop fish demand, track required pairs & target budgets, and manage your requirements.';
+      } else if (roleGroup === 'supplier') {
+        deskSubtitleText.textContent = 'Browse open shop requirements, accept supply orders, and track your supplied orders.';
+      } else {
+        deskSubtitleText.textContent = 'Publish shop fish demand, track required pairs & target budgets, and coordinate breeder & wholesale supply handoffs.';
+      }
+
+      syncFilterButtons();
+    }
+
+    function getSignUpContact(user) {
+      if (!user) return '';
+      if (user.mobile) return String(user.mobile).trim();
+      const member = lookupGuildMemberDetails(user);
+      if (member && member.mobile) return String(member.mobile).trim();
+      if (user.email) return String(user.email).trim();
+      if (member && member.email) return String(member.email).trim();
+      return '';
+    }
+
+    function getShopBuyerProfileDetails(item) {
+      const stored = item.buyerDetails || {};
+      const matchedMember = lookupGuildMemberDetails({
+        id: item.ownerId || stored.id || '',
+        mobile: item.ownerMobile || stored.mobile || '',
+        email: item.ownerEmail || stored.email || '',
+        name: item.postedByName || item.name || ''
+      });
+
+      const buyerName = item.postedByName || item.name || stored.name || (matchedMember && matchedMember.name) || 'Shop Buyer';
+      const role = stored.role || (matchedMember && matchedMember.role) || 'Shop Owner';
+      const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
+      const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
+
+      let rawAddress = stored.address || (matchedMember && matchedMember.address) || '';
+      const rawPin = stored.pin || (matchedMember && matchedMember.pin) || '';
+      let formattedAddress = 'Not listed';
+      if (rawAddress && rawAddress !== 'Not listed') {
+        formattedAddress = (rawPin && !rawAddress.includes(rawPin)) ? `${rawAddress} - ${rawPin}` : rawAddress;
+      }
+
+      return {
+        name: buyerName,
+        role,
+        mobile,
+        email,
+        address: formattedAddress,
+        pin: rawPin
+      };
+    }
+
+    function closeSupplyConfirmModal() {
+      pendingSupplyOrderId = null;
+      supplyConfirmModalBackdrop.classList.remove('open');
+    }
+
+    cancelSupplyConfirmBtn.addEventListener('click', closeSupplyConfirmModal);
+
+    confirmSupplyOrderBtn.addEventListener('click', () => {
+      const id = pendingSupplyOrderId;
+      closeSupplyConfirmModal();
+      if (!id) return;
+
+      if (!canUseSupplierControls()) {
+        alert('Only breeders and wholesale suppliers can accept supply orders.');
+        return;
+      }
+
+      const target = getStockList().find(item => item.id === id);
+      if (!target || target.status === 'accepted' || isPostedByCurrentUser(target)) return;
+
+      const user = getActiveUser();
+      const matchedMember = lookupGuildMemberDetails(user);
+      const supplierName = (user && user.name) ? user.name : 'Supplier';
+      let address = (user && user.address) || (matchedMember && matchedMember.address) || '';
+      const pin = (user && user.pin) || (matchedMember && matchedMember.pin) || '';
+      const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
+      const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
+      const role = (user && user.role) || (matchedMember && matchedMember.role) || 'Breeder / Wholesale';
+
+      const acceptedStamp = formatTimestamp(new Date());
+      const buyerProfile = getShopBuyerProfileDetails(target);
+
+      const updated = getStockList().map(item => {
+        if (item.id !== id || item.status === 'accepted') return item;
+        return {
+          ...item,
+          status: 'accepted',
+          buyerDetails: {
+            id: item.ownerId || '',
+            name: buyerProfile.name,
+            role: buyerProfile.role,
+            mobile: buyerProfile.mobile,
+            email: buyerProfile.email,
+            address: buyerProfile.address,
+            pin: buyerProfile.pin || ''
+          },
+          acceptedBy: supplierName,
+          acceptedById: (user && user.id) || '',
+          acceptedByMobile: mobile,
+          acceptedByEmail: email,
+          supplierDetails: {
+            id: (user && user.id) || '',
+            name: supplierName,
+            role: role,
+            mobile: mobile || 'Not listed',
+            email: email || 'Not listed',
+            address: address ? (pin ? `${address} - ${pin}` : address) : 'Not listed',
+            pin: pin || ''
+          },
+          acceptedTime: acceptedStamp,
+          acceptedAt: acceptedStamp
+        };
+      });
+
+      saveStockList(updated);
+      renderStockCards();
+    });
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
+    function setAdminUnlocked(val) {
+      if (val) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      } else {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
+      syncAdminButton();
+      renderStockCards();
+    }
+
+    function syncAdminButton() {
+      if (isAdminUnlocked()) {
+        adminAuthBtn.classList.add('revealed');
+        adminAuthBtn.textContent = 'Admin Unlocked';
+        adminAuthBtn.classList.add('unlocked');
+      } else {
+        adminAuthBtn.textContent = 'Admin Lock';
+        adminAuthBtn.classList.remove('unlocked');
+      }
+    }
+
+    function updatePublishButtonState() {
+      if (!canUseShopOwnerControls()) {
+        publishRequirementBtn.disabled = true;
+        return;
+      }
+      const user = getActiveUser();
+      const hasFixedName = Boolean(user && user.name && shopOwnerNameInput.value.trim());
+      const hasCategory = Boolean(fishCategoryInput.value.trim());
+      const hasStrain = Boolean(fishStrainInput.value.trim());
+      const hasQuantity = Boolean(requiredQuantityInput.value.trim());
+      const hasPrice = Boolean(targetPriceInput.value.trim());
+      publishRequirementBtn.disabled = !(hasFixedName && hasCategory && hasStrain && hasQuantity && hasPrice);
+    }
+
+    function syncLockedSignUpFields() {
+      const user = getActiveUser();
+      if (user) {
+        shopOwnerNameInput.value = user.name || '';
+        if (!shopContactInput.value.trim()) {
+          shopContactInput.value = getSignUpContact(user);
+        }
+        shopOwnerNameInput.placeholder = 'Fixed sign-up name';
+        shopContactInput.placeholder = 'Optional contact';
+      } else {
+        shopOwnerNameInput.value = '';
+        shopOwnerNameInput.placeholder = 'Sign up / Log in on Home required';
+        shopContactInput.placeholder = 'Optional contact';
+      }
+      updatePublishButtonState();
+    }
+
+    [fishCategoryInput, fishStrainInput, requiredQuantityInput, targetPriceInput].forEach(inp => {
+      inp.addEventListener('input', updatePublishButtonState);
+    });
+
+    function hydrateSessionUI() {
+      const user = getActiveUser();
+      const member = lookupGuildMemberDetails(user);
+      const roleLabel = (user && user.role) || (member && member.role) || '';
+      if (user) {
+        const loginId = user.mobile || user.email || user.id || 'Verified';
+        const rolePart = roleLabel ? ` · ${roleLabel}` : '';
+        sessionUserDisplay.textContent = `${user.name} (${loginId})${rolePart}`;
+      } else {
+        sessionUserDisplay.textContent = 'Guest (Sign up / Log in on Home to post requirements)';
+      }
+      syncLockedSignUpFields();
+      enforceRoleVisibility();
+      syncAdminButton();
+    }
+
+    adminAuthBtn.addEventListener('click', () => {
+      if (isAdminUnlocked()) {
+        setAdminUnlocked(false);
+        return;
+      }
+      adminModalError.classList.remove('show');
+      document.getElementById('adminPasscodeField').value = '';
+      adminModalBackdrop.classList.add('open');
+      setTimeout(() => document.getElementById('adminPasscodeField').focus(), 100);
+    });
+
+    cancelAdminModalBtn.addEventListener('click', () => {
+      adminModalBackdrop.classList.remove('open');
+    });
+
+    adminUnlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('adminPasscodeField').value;
+      if (code === ADMIN_PASS) {
+        adminModalBackdrop.classList.remove('open');
+        setAdminUnlocked(true);
+      } else {
+        adminModalError.classList.add('show');
+      }
+    });
+
+    function isPostedByCurrentUser(item) {
+      const user = getActiveUser();
+      if (!user) return false;
+
+      const userId = (user.id || '').toString().trim();
+      const userMobile = (user.mobile || '').toString().trim();
+      const userEmail = (user.email || '').toString().trim().toLowerCase();
+      const userName = (user.name || '').toString().trim().toLowerCase();
+
+      const ownerId = (item.ownerId || '').toString().trim();
+      const ownerMobile = (item.ownerMobile || '').toString().trim();
+      const ownerEmail = (item.ownerEmail || '').toString().trim().toLowerCase();
+      const buyerName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
+
+      if (ownerId && userId && ownerId === userId) return true;
+      if (ownerMobile && userMobile && ownerMobile === userMobile) return true;
+      if (ownerEmail && userEmail && ownerEmail === userEmail) return true;
+      if (buyerName && userName && buyerName === userName) return true;
+
+      return false;
+    }
+
+    function isAcceptedByCurrentUser(item) {
+      const user = getActiveUser();
+      if (!user || item.status !== 'accepted') return false;
+
+      const userId = (user.id || '').toString().trim();
+      const userMobile = (user.mobile || '').toString().trim();
+      const userEmail = (user.email || '').toString().trim().toLowerCase();
+      const userName = (user.name || '').toString().trim().toLowerCase();
+
+      const sup = item.supplierDetails || {};
+      const supId = (item.acceptedById || sup.id || '').toString().trim();
+      const supMobile = (item.acceptedByMobile || sup.mobile || '').toString().trim();
+      const supEmail = (item.acceptedByEmail || sup.email || '').toString().trim().toLowerCase();
+      const supName = (item.acceptedBy || sup.name || '').toString().trim().toLowerCase();
+
+      if (supId && userId && supId === userId) return true;
+      if (supMobile && userMobile && supMobile !== 'not listed' && supMobile === userMobile) return true;
+      if (supEmail && userEmail && supEmail !== 'not listed' && supEmail === userEmail) return true;
+      if (supName && userName && supName === userName) return true;
+
+      return false;
+    }
+
+    function isOrderCompleted(item) {
+      return Boolean(item.sentAt && item.receivedAt);
+    }
+
+    function isHiddenForCurrentParty(item) {
+      if (!isOrderCompleted(item)) return false;
+      if (currentFilter === 'buy' && isPostedByCurrentUser(item)) {
+        return Boolean(item.hiddenForBuyer);
+      }
+      if (currentFilter === 'sell' && isAcceptedByCurrentUser(item)) {
+        return Boolean(item.hiddenForSupplier);
+      }
+      return false;
+    }
+
+    function setOrderFilter(mode) {
+      if (mode === 'buy' && !canUseShopOwnerControls()) {
+        alert('My Requirements are only available for shop owners.');
+        return;
+      }
+      if (mode === 'sell' && !canUseSupplierControls()) {
+        alert('Supplied Orders are only available for breeders and wholesale suppliers.');
+        return;
+      }
+      if ((mode === 'buy' || mode === 'sell') && !getActiveUser()) {
+        alert('Please sign up or log in on the home page first to view My Requirements and Supplied Orders.');
+        return;
+      }
+      currentFilter = mode;
+      syncFilterButtons();
+      renderStockCards();
+    }
+
+    function syncFilterButtons() {
+      if (currentFilter === 'buy' && !canUseShopOwnerControls()) {
+        currentFilter = 'active';
+      }
+      if (currentFilter === 'sell' && !canUseSupplierControls()) {
+        currentFilter = 'active';
+      }
+
+      activeOrdersBtn.classList.toggle('active', currentFilter === 'active');
+      buyOrdersBtn.classList.toggle('active', currentFilter === 'buy');
+      sellOrdersBtn.classList.toggle('active', currentFilter === 'sell');
+      clearFilterBtn.classList.toggle('show', currentFilter !== 'active');
+
+      if (currentFilter === 'buy') {
+        ledgerHeading.textContent = 'MY REQUIREMENTS';
+        orderColorLegend.classList.add('show');
+      } else if (currentFilter === 'sell') {
+        ledgerHeading.textContent = 'SUPPLIED ORDERS';
+        orderColorLegend.classList.add('show');
+      } else {
+        ledgerHeading.textContent = 'REQUIRED STOCKS';
+        orderColorLegend.classList.remove('show');
+      }
+    }
+
+    activeOrdersBtn.addEventListener('click', () => setOrderFilter('active'));
+    buyOrdersBtn.addEventListener('click', () => setOrderFilter('buy'));
+    sellOrdersBtn.addEventListener('click', () => setOrderFilter('sell'));
+    clearFilterBtn.addEventListener('click', () => setOrderFilter('active'));
+
+    function toggleStockBox(forceOpen = null) {
+      if (!canUseShopOwnerControls()) {
+        stockBoxWrap.classList.remove('open');
+        return;
+      }
+      const shouldOpen = forceOpen !== null ? forceOpen : !stockBoxWrap.classList.contains('open');
+      if (shouldOpen) {
+        if (!requiredQuantityInput.value.trim()) {
+          requiredQuantityInput.value = '100 pairs';
+        }
+        syncLockedSignUpFields();
+        syncAddPricePreview();
+      }
+      stockBoxWrap.classList.toggle('open', shouldOpen);
+      if (shouldOpen) {
+        setTimeout(() => fishCategoryInput.focus(), 120);
+      }
+    }
+
+    openStockBoxBtn.addEventListener('click', () => toggleStockBox());
+    closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
+
+    function getStockList() {
+      return JSON.parse(localStorage.getItem(SHOP_REQUIREMENTS_KEY) || '[]');
+    }
+
+    function saveStockList(list) {
+      localStorage.setItem(SHOP_REQUIREMENTS_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function canEditEntry(item) {
+      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+    }
+
+    function canRemoveEntry(item) {
+      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+    }
+
+    function canClearCompletedOrder(item) {
+      if (item.status !== 'accepted' || !isOrderCompleted(item)) return false;
+      if (currentFilter === 'buy') return isPostedByCurrentUser(item) && !item.hiddenForBuyer;
+      if (currentFilter === 'sell') return isAcceptedByCurrentUser(item) && !item.hiddenForSupplier;
+      return false;
+    }
+
+    window.deleteCompletedOrder = function(id) {
+      const target = getStockList().find(item => item.id === id);
+      if (!target || !canClearCompletedOrder(target)) return;
+
+      const isBuyerDelete = currentFilter === 'buy' && isPostedByCurrentUser(target);
+      const isSupplierDelete = currentFilter === 'sell' && isAcceptedByCurrentUser(target);
+      const fishLabel = `${target.category || 'REQUIREMENT'}${target.strain ? ` (${target.strain})` : ''}`;
+      const buyerLabel = target.postedByName || target.name || 'Shop Buyer';
+      const supplierLabel = target.acceptedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Clear Completed Order',
+        desc: 'Data will be permanently deleted. Are you sure?',
+        confirmLabel: 'Delete Permanently',
+        summaryHtml: `
+          <div><strong>Requirement:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Shop Buyer &rarr; Supplier:</strong> ${escapeHtml(buyerLabel)} &rarr; ${escapeHtml(supplierLabel)}</div>
+          <div><strong>Pairs &amp; Price:</strong> ${escapeHtml(priceInfo.pairsDisplay)} &middot; ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Completed:</strong> Sent (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
+        `,
+        onConfirm: () => {
+          const updated = getStockList()
+            .map(item => {
+              if (item.id !== id) return item;
+              return {
+                ...item,
+                hiddenForBuyer: isBuyerDelete ? true : Boolean(item.hiddenForBuyer),
+                hiddenForSupplier: isSupplierDelete ? true : Boolean(item.hiddenForSupplier)
+              };
+            })
+            .filter(item => !(item.hiddenForBuyer && item.hiddenForSupplier));
+          saveStockList(updated);
+          renderStockCards();
+        }
+      });
+    };
+
+    shopRequirementForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!canUseShopOwnerControls()) {
+        stockStatusMsg.textContent = 'Only shop owners can add required stock.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      const activeUser = getActiveUser();
+      if (!activeUser || !activeUser.name) {
+        stockStatusMsg.textContent = 'Please sign up or log in on the home page first so your fixed shop buyer name is loaded.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      const categoryVal = fishCategoryInput.value.trim();
+      const strainVal = fishStrainInput.value.trim();
+      const quantityVal = requiredQuantityInput.value.trim() || '100 pairs';
+      const priceVal = targetPriceInput.value.trim();
+
+      if (!categoryVal || !strainVal || !quantityVal || !priceVal) {
+        stockStatusMsg.textContent = 'Please fill Fish Name / Category, Required Strain, Required Quantity (Pairs), and Offer Price per Pair before publishing.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      const matchedBuyerMember = lookupGuildMemberDetails(activeUser);
+      const lockedName = activeUser.name.trim();
+      const optionalContact = shopContactInput.value.trim();
+      const buyerMobile = optionalContact || activeUser.mobile || (matchedBuyerMember && matchedBuyerMember.mobile) || '';
+      const buyerEmail = activeUser.email || (matchedBuyerMember && matchedBuyerMember.email) || '';
+      const buyerRole = activeUser.role || (matchedBuyerMember && matchedBuyerMember.role) || 'Shop Owner';
+      const buyerAddress = activeUser.address || (matchedBuyerMember && matchedBuyerMember.address) || '';
+      const buyerPin = activeUser.pin || (matchedBuyerMember && matchedBuyerMember.pin) || '';
+      const nowStamp = formatTimestamp(new Date());
+      const priceInfo = computePriceBreakdown(quantityVal, priceVal);
+
+      const entry = {
+        id: Date.now().toString(),
+        name: lockedName,
+        postedByName: lockedName,
+        ownerId: activeUser.id || '',
+        ownerMobile: buyerMobile,
+        ownerEmail: buyerEmail,
+        buyerDetails: {
+          id: activeUser.id || '',
+          name: lockedName,
+          role: buyerRole,
+          mobile: buyerMobile || 'Not listed',
+          email: buyerEmail || 'Not listed',
+          address: buyerAddress ? (buyerPin ? `${buyerAddress} - ${buyerPin}` : buyerAddress) : 'Not listed',
+          pin: buyerPin || ''
+        },
+        category: categoryVal.toUpperCase(),
+        strain: strainVal.toUpperCase(),
+        quantity: priceInfo.pairsDisplay,
+        price: priceVal,
+        totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
+        contact: optionalContact,
+        status: 'available',
+        acceptedBy: null,
+        acceptedById: '',
+        acceptedByMobile: '',
+        acceptedByEmail: '',
+        supplierDetails: null,
+        sentAt: null,
+        receivedAt: null,
+        hiddenForBuyer: false,
+        hiddenForSupplier: false,
+        postedTime: nowStamp,
+        acceptedTime: null,
+        createdAt: nowStamp
+      };
+
+      const updated = [entry, ...getStockList()];
+      saveStockList(updated);
+
+      fishCategoryInput.value = '';
+      fishStrainInput.value = '';
+      requiredQuantityInput.value = '100 pairs';
+      targetPriceInput.value = '';
+      shopContactInput.value = getSignUpContact(activeUser);
+      stockStatusMsg.classList.remove('show');
+      syncLockedSignUpFields();
+      syncAddPricePreview();
+
+      toggleStockBox(false);
+      renderStockCards();
+    });
+
+    window.acceptStockOrder = function(id) {
+      if (!canUseSupplierControls()) {
+        alert('Only breeders and wholesale suppliers can accept supply orders.');
+        return;
+      }
+
+      const target = getStockList().find(item => item.id === id);
+      if (!target || target.status === 'accepted') return;
+      if (isPostedByCurrentUser(target)) return;
+
+      const buyerProfile = getShopBuyerProfileDetails(target);
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+      const pinValue = extractPincode(target);
+
+      pendingSupplyOrderId = id;
+      supplyConfirmSummary.innerHTML = `
+        <div><strong>Shop Buyer:</strong> ${escapeHtml(buyerProfile.name)}</div>
+        <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category || '—')} &middot; ${escapeHtml(target.strain || '—')}</div>
+        <div><strong>Required Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+        <div><strong>Offer per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+        <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        <div><strong>Shop Contact:</strong> ${escapeHtml(target.contact || buyerProfile.mobile || 'Not listed')}</div>
+        <div><strong>Pincode:</strong> ${escapeHtml(pinValue || 'Not listed')}</div>
+      `;
+      supplyConfirmModalBackdrop.classList.add('open');
+      setTimeout(() => confirmSupplyOrderBtn.focus(), 80);
+    };
+
+    window.markOrderSent = function(id) {
+      const target = getStockList().find(item => item.id === id);
+      if (!target || target.status !== 'accepted' || target.sentAt) return;
+      if (!isAcceptedByCurrentUser(target)) {
+        alert('Only the accepting supplier can mark this order as Sent.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'REQUIREMENT'}${target.strain ? ` (${target.strain})` : ''}`;
+      const buyerLabel = target.postedByName || target.name || 'Shop Buyer';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Order Dispatch (Send)',
+        desc: 'Are you sure you want to confirm that this required stock has been sent?',
+        confirmLabel: 'Confirm Send',
+        summaryHtml: `
+          <div><strong>Requirement:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Shop Buyer:</strong> ${escapeHtml(buyerLabel)}</div>
+        `,
+        onConfirm: () => {
+          const sentStamp = formatTimestamp(new Date());
+          const updated = getStockList().map(item => {
+            if (item.id !== id || item.sentAt) return item;
+            return {
+              ...item,
+              sentAt: sentStamp
+            };
+          });
+          saveStockList(updated);
+          renderStockCards();
+        }
+      });
+    };
+
+    window.markOrderReceived = function(id) {
+      const target = getStockList().find(item => item.id === id);
+      if (!target || target.status !== 'accepted' || target.receivedAt) return;
+      if (!target.sentAt) {
+        alert('Confirm Received unlocks after the supplier marks the order as Sent.');
+        return;
+      }
+      if (!isPostedByCurrentUser(target)) {
+        alert('Only the shop buyer who posted this requirement can confirm receipt.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'REQUIREMENT'}${target.strain ? ` (${target.strain})` : ''}`;
+      const supplierLabel = target.acceptedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Order Receipt',
+        desc: 'Confirming receipt will mark this order as Completed.',
+        confirmLabel: 'Confirm Received',
+        summaryHtml: `
+          <div><strong>Requirement:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Supplier:</strong> ${escapeHtml(supplierLabel)}</div>
+          <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
+        `,
+        onConfirm: () => {
+          const receivedStamp = formatTimestamp(new Date());
+          const updated = getStockList().map(item => {
+            if (item.id !== id || item.receivedAt) return item;
+            return {
+              ...item,
+              receivedAt: receivedStamp
+            };
+          });
+          saveStockList(updated);
+          renderStockCards();
+        }
+      });
+    };
+
+    window.removeStockEntry = function(id) {
+      const target = getStockList().find(item => item.id === id);
+      if (!target || !canRemoveEntry(target)) {
+        alert('Accepted requirements cannot be removed, and only the shop owner who posted it can remove it.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'REQUIREMENT'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Remove Requirement',
+        desc: 'Are you sure you want to remove this required stock listing?',
+        confirmLabel: 'Yes, Remove',
+        summaryHtml: `
+          <div><strong>Requirement:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: () => {
+          const updated = getStockList().filter(item => item.id !== id);
+          saveStockList(updated);
+          renderStockCards();
+        }
+      });
+    };
+
+    function performOpenEditModal(target) {
+      const activeUser = getActiveUser();
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+
+      document.getElementById('editEntryId').value = target.id;
+      document.getElementById('editShopOwnerName').value = lockedName;
+      document.getElementById('editShopContact').value = target.contact || '';
+      document.getElementById('editFishCategory').value = target.category || '';
+      document.getElementById('editFishStrain').value = target.strain || '';
+      document.getElementById('editRequiredQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
+      document.getElementById('editTargetPrice').value = target.price || '';
+      syncEditPricePreview();
+      editStockError.classList.remove('show');
+      editStockModalBackdrop.classList.add('open');
+    }
+
+    window.openEditStockModal = function(id) {
+      const target = getStockList().find(item => item.id === id);
+      if (!target || !canEditEntry(target)) {
+        alert('Accepted requirements cannot be edited, and only the shop owner who posted it can edit it.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'REQUIREMENT'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Edit Requirement',
+        desc: 'Do you want to open the editor for this required stock listing?',
+        confirmLabel: 'Open Editor',
+        summaryHtml: `
+          <div><strong>Requirement:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: () => {
+          performOpenEditModal(target);
+        }
+      });
+    };
+
+    cancelEditStockBtn.addEventListener('click', () => {
+      editStockModalBackdrop.classList.remove('open');
+    });
+
+    editStockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entryId = document.getElementById('editEntryId').value;
+      const list = getStockList();
+      const target = list.find(item => item.id === entryId);
+
+      if (!target || !canEditEntry(target)) {
+        editStockError.textContent = 'Accepted requirements cannot be edited, and only the shop owner who posted it can save edits.';
+        editStockError.classList.add('show');
+        return;
+      }
+
+      const cat = document.getElementById('editFishCategory').value.trim();
+      const strn = document.getElementById('editFishStrain').value.trim();
+      const qty = document.getElementById('editRequiredQuantity').value.trim() || '100 pairs';
+      const prc = document.getElementById('editTargetPrice').value.trim();
+
+      if (!cat || !strn || !qty || !prc) {
+        editStockError.textContent = 'Fish Name / Category, Required Strain, Required Quantity (Pairs), and Offer Price per Pair are required.';
+        editStockError.classList.add('show');
+        return;
+      }
+
+      const activeUser = getActiveUser();
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const optionalContact = document.getElementById('editShopContact').value.trim();
+      const priceInfo = computePriceBreakdown(qty, prc);
+
+      const updated = list.map(item => {
+        if (item.id !== entryId) return item;
+        return {
+          ...item,
+          name: lockedName,
+          postedByName: lockedName,
+          contact: optionalContact,
+          category: cat.toUpperCase(),
+          strain: strn.toUpperCase(),
+          quantity: priceInfo.pairsDisplay,
+          price: prc,
+          totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
+          editedTime: formatTimestamp(new Date())
+        };
+      });
+
+      saveStockList(updated);
+      editStockModalBackdrop.classList.remove('open');
+      renderStockCards();
+    });
+
+    function renderFulfillmentPanel(item) {
+      const isShopBuyer = isPostedByCurrentUser(item);
+      const isSupplier = isAcceptedByCurrentUser(item);
+      const isAccepted = item.status === 'accepted';
+      const isSuppliedView = currentFilter === 'sell' && isAccepted;
+      const sentDone = Boolean(item.sentAt);
+      const receivedDone = Boolean(item.receivedAt);
+
+      if (currentFilter === 'buy' && isShopBuyer && !isAccepted) {
+        return `
+          <div class="fulfillment-panel">
+            <div class="fulfillment-slot">
+              <button type="button" class="btn-fulfill-waiting" disabled>
+                Waiting for Supplier
+              </button>
+              <div class="fulfill-time-caption">
+                Open until a supplier accepts
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!isAccepted) {
+        return '';
+      }
+
+      // Supplier's own card in Supplied Orders: show Send button (never show buyer's "Accepted by Supplier")
+      if (isSuppliedView || (isSupplier && !isShopBuyer)) {
+        return `
+          <div class="fulfillment-panel">
+            <div class="fulfillment-slot">
+              <button
+                type="button"
+                class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
+                ${sentDone ? 'disabled' : `onclick="markOrderSent('${item.id}')"`}
+              >
+                ${sentDone ? '✓ Sent · Done' : 'Send'}
+              </button>
+              <div class="fulfill-time-caption">
+                ${receivedDone
+                  ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · <strong>Completed</strong>`
+                  : sentDone
+                    ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Awaiting buyer receipt`
+                    : 'Press Send once supply is dispatched'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Buyer's card in My Requirements: Accepted by Supplier -> Received -> Completed
+      if (isShopBuyer) {
+        let buyerBtnHtml = '';
+        let buyerCaptionHtml = '';
+
+        if (receivedDone) {
+          buyerBtnHtml = `
+            <button type="button" class="btn-fulfill-received btn-fulfill-done" disabled>
+              ✓ Completed
+            </button>
+          `;
+          buyerCaptionHtml = `<strong>Received:</strong> ${escapeHtml(item.receivedAt)} · Order Completed`;
+        } else if (!sentDone) {
+          buyerBtnHtml = `
+            <button type="button" class="btn-fulfill-received btn-fulfill-locked locked-before-send" disabled>
+              Accepted by Supplier
+            </button>
+          `;
+          buyerCaptionHtml = 'Waiting for supplier to send';
+        } else {
+          buyerBtnHtml = `
+            <button type="button" class="btn-fulfill-received" onclick="markOrderReceived('${item.id}')">
+              Received · Confirm
+            </button>
+          `;
+          buyerCaptionHtml = `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Confirm receipt to complete`;
+        }
+
+        return `
+          <div class="fulfillment-panel">
+            <div class="fulfillment-slot">
+              ${buyerBtnHtml}
+              <div class="fulfill-time-caption">
+                ${buyerCaptionHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderStockCards() {
+      copyPayloadStore.clear();
+      const allList = getStockList();
+      const openTotal = allList.filter(i => i.status !== 'accepted').length;
+
+      let filteredList = allList;
+      if (currentFilter === 'active') {
+        filteredList = allList.filter(item => item.status !== 'accepted');
+      } else if (currentFilter === 'buy') {
+        filteredList = allList.filter(item => isPostedByCurrentUser(item) && !isHiddenForCurrentParty(item));
+      } else if (currentFilter === 'sell') {
+        filteredList = allList.filter(item => isAcceptedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item));
+      }
+
+      if (searchQuery) {
+        filteredList = filteredList.filter(item => {
+          const fish = String(item.category || '').toLowerCase();
+          const strain = String(item.strain || '').toLowerCase();
+          const pin = extractPincode(item).toLowerCase();
+          const buyerAddr = String((item.buyerDetails && item.buyerDetails.address) || '').toLowerCase();
+          const supAddr = String((item.supplierDetails && item.supplierDetails.address) || '').toLowerCase();
+          return (
+            fish.includes(searchQuery) ||
+            strain.includes(searchQuery) ||
+            pin.includes(searchQuery) ||
+            buyerAddr.includes(searchQuery) ||
+            supAddr.includes(searchQuery)
+          );
+        });
+      }
+
+      const factor = sortAsc ? 1 : -1;
+      if (sortField !== 'default') {
+        filteredList = [...filteredList].sort((a, b) => {
+          let valA = '';
+          let valB = '';
+          if (sortField === 'pincode') {
+            valA = extractPincode(a);
+            valB = extractPincode(b);
+          } else if (sortField === 'fish') {
+            valA = String(a.category || '');
+            valB = String(b.category || '');
+          } else if (sortField === 'strain') {
+            valA = String(a.strain || '');
+            valB = String(b.strain || '');
+          }
+          if (!valA && valB) return 1;
+          if (valA && !valB) return -1;
+          return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' }) * factor;
+        });
+      } else if (currentFilter === 'buy' || currentFilter === 'sell') {
+        filteredList = [...filteredList].sort((a, b) => {
+          const rank = item => {
+            if (item.status !== 'accepted') return 0;
+            if (!isOrderCompleted(item)) return 1;
+            return 2;
+          };
+          return rank(a) - rank(b);
+        });
+      }
+
+      stockCountBadge.textContent = currentFilter === 'active'
+        ? `${filteredList.length} Shown · ${openTotal} Required`
+        : `${filteredList.length} Matching`;
+
+      if (filteredList.length === 0) {
+        const emptyText = searchQuery
+          ? `No matching requirements found for "<strong>${escapeHtml(searchQuery)}</strong>".`
+          : currentFilter === 'buy'
+            ? 'No requirements posted by your shop yet.'
+            : currentFilter === 'sell'
+              ? 'No shop requirements supplied by you yet.'
+              : 'No required stocks listed right now.';
+
+        stockCardsContainer.innerHTML = `
+          <div class="empty-ledger" style="grid-column: 1 / -1;">
+            ${emptyText}
+          </div>
+        `;
+        return;
+      }
+
+      stockCardsContainer.innerHTML = filteredList.map(item => {
+        const isAccepted = item.status === 'accepted';
+        const isShopBuyerOfCard = isPostedByCurrentUser(item);
+        const isSuppliedView = currentFilter === 'sell' && isAccepted;
+        const sentDone = Boolean(item.sentAt);
+        const completed = isAccepted && isOrderCompleted(item);
+
+        let cardStateClass = 'is-available';
+        let statusLabel = 'Required';
+
+        if (isAccepted) {
+          if (completed) {
+            cardStateClass = 'is-accepted-completed';
+            statusLabel = 'Completed';
+          } else if (isSuppliedView) {
+            cardStateClass = 'is-accepted-active';
+            statusLabel = sentDone ? 'Sent' : 'Currently Activated';
+          } else {
+            cardStateClass = 'is-accepted-active';
+            statusLabel = sentDone ? 'Received' : 'Accepted by Supplier';
+          }
+        }
+
+        const buyerProfile = getShopBuyerProfileDetails(item);
+        const shopBuyerName = buyerProfile.name;
+        const fishUpper = (item.category || '').toUpperCase();
+        const strainUpper = (item.strain || '').toUpperCase();
+        const pinValue = extractPincode(item);
+        const priceInfo = computePriceBreakdown(item.quantity, item.price);
+        const allowEdit = canEditEntry(item);
+        const allowDelete = canRemoveEntry(item);
+        const showCompletedDeleteBtn = canClearCompletedOrder(item);
+        const showAcceptOrderBtn = !isAccepted && !isShopBuyerOfCard && canUseSupplierControls();
+        const postedTimeText = item.postedTime || item.createdAt || 'Recorded';
+        const acceptedTimeText = item.acceptedTime || item.acceptedAt || '';
+        const sup = item.supplierDetails || {
+          name: item.acceptedBy || 'Supplier',
+          role: 'Breeder / Wholesale',
+          mobile: 'Not listed',
+          email: 'Not listed',
+          address: 'Not listed'
+        };
+        const supplierName = item.acceptedBy || sup.name;
+
+        const topPartyLineHtml = isSuppliedView
+          ? `<div class="seller-line">Supplier: <strong>${escapeHtml(supplierName)}</strong></div>`
+          : `<div class="seller-line">Shop Buyer: <strong>${escapeHtml(shopBuyerName)}</strong></div>`;
+
+        let dossierBoxHtml = '';
+        if (isSuppliedView) {
+          const buyerCopyKey = `buyer_${item.id}`;
+          copyPayloadStore.set(buyerCopyKey, [
+            `Shop Buyer: ${shopBuyerName}`,
+            `Role: ${buyerProfile.role}`,
+            `Mobile: ${buyerProfile.mobile}`,
+            `Email: ${buyerProfile.email}`,
+            `Address: ${buyerProfile.address}`
+          ].join(' | '));
+
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-header">
+                <div class="accepted-dossier-headline">Shop Buyer Contact: <strong>${escapeHtml(shopBuyerName)}</strong></div>
+                <button
+                  type="button"
+                  class="btn-copy-contact"
+                  data-label="Copy Contact"
+                  data-copy-key="${escapeHtml(buyerCopyKey)}"
+                >Copy Contact</button>
+              </div>
+              <div class="accepted-dossier-meta">
+                <div><strong>Role:</strong> ${escapeHtml(buyerProfile.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(buyerProfile.mobile)}</div>
+                <div><strong>Email:</strong> ${escapeHtml(buyerProfile.email)}</div>
+                <div><strong>Shop Address:</strong> ${escapeHtml(buyerProfile.address)}</div>
+              </div>
+              <div class="dossier-direct-pay-note">
+                Direct Payment: Coordinate payment directly using the contact above. This site never handles payments.
+              </div>
+            </div>
+          `;
+        } else if (isAccepted) {
+          const showDetailedSupplier = currentFilter === 'buy' || isShopBuyerOfCard;
+          const supplierCopyKey = `supplier_${item.id}`;
+          copyPayloadStore.set(supplierCopyKey, showDetailedSupplier
+            ? [
+                `Supplier: ${supplierName}`,
+                `Role: ${sup.role}`,
+                `Mobile: ${sup.mobile}`,
+                `Email: ${sup.email}`,
+                `Address: ${sup.address}`
+              ].join(' | ')
+            : `Supplier: ${supplierName}`);
+
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-header">
+                <div class="accepted-dossier-headline">Supplier Contact: <strong>${escapeHtml(supplierName)}</strong></div>
+                <button
+                  type="button"
+                  class="btn-copy-contact"
+                  data-label="Copy Contact"
+                  data-copy-key="${escapeHtml(supplierCopyKey)}"
+                >Copy Contact</button>
+              </div>
+              <div class="accepted-dossier-meta">
+                ${showDetailedSupplier ? `
+                  <div><strong>Role:</strong> ${escapeHtml(sup.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sup.mobile)}</div>
+                  <div><strong>Email:</strong> ${escapeHtml(sup.email)}</div>
+                  <div><strong>Address:</strong> ${escapeHtml(sup.address)}</div>
+                ` : `
+                  <div><strong>Status:</strong> Accepted &amp; assigned to supplier</div>
+                  <div><strong>Role:</strong> ${escapeHtml(sup.role)}</div>
+                  <div><strong>Contact:</strong> Available on accept</div>
+                `}
+              </div>
+              <div class="dossier-direct-pay-note">
+                Direct Payment: Payments must be made directly between shop buyer and supplier. This site never processes payments.
+              </div>
+            </div>
+          `;
+        } else if (currentFilter === 'buy' && isShopBuyerOfCard) {
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-header">
+                <div class="accepted-dossier-headline">Supplier Information</div>
+                <span class="waiting-buyer-badge">Waiting for Supplier</span>
+              </div>
+              <div class="accepted-dossier-meta">
+                <div><strong>Status:</strong> Open requirement awaiting supplier</div>
+                <div><strong>Contact:</strong> Appears after acceptance</div>
+                <div><strong>Settlement:</strong> Direct between buyer &amp; supplier</div>
+              </div>
+              <div class="dossier-direct-pay-note">
+                Direct Payment: Payments must be made directly between shop buyer and supplier. This site never processes payments.
+              </div>
+            </div>
+          `;
+        }
+
+        const thirdSpecHtml = isSuppliedView
+          ? `
+            <div class="stock-spec-item">
+              <span>Supplier</span>
+              <div class="stock-spec-value">${escapeHtml(supplierName)}</div>
+            </div>
+            <div class="stock-spec-item">
+              <span>Pincode</span>
+              <div class="stock-spec-value">${pinValue ? escapeHtml(pinValue) : 'Not listed'}</div>
+            </div>
+          `
+          : `
+            <div class="stock-spec-item">
+              <span>Shop Contact</span>
+              <div class="stock-spec-value">${item.contact ? escapeHtml(item.contact) : 'Optional / Not listed'}</div>
+            </div>
+            <div class="stock-spec-item">
+              <span>Pincode</span>
+              <div class="stock-spec-value">${pinValue ? escapeHtml(pinValue) : 'Not listed'}</div>
+            </div>
+          `;
+
+        const showFulfillmentSection = isAccepted || (currentFilter === 'buy' && isShopBuyerOfCard);
+
+        const completedDeleteIconHtml = showCompletedDeleteBtn ? `
+          <button
+            type="button"
+            class="btn-delete-completed"
+            title="Clear completed order"
+            aria-label="Clear completed order"
+            onclick="deleteCompletedOrder('${item.id}')"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+        ` : '';
+
+        return `
+          <article class="stock-card ${cardStateClass}">
+            <div class="stock-card-body">
+              <div class="stock-card-top">
+                <div class="stock-card-heading">
+                  <div class="fish-title-row">
+                    <h3 class="fish-name-highlight">${escapeHtml(fishUpper)}</h3>
+                    <button type="button" class="strain-pill-btn" title="Strain: ${escapeHtml(strainUpper)}">${escapeHtml(strainUpper)}</button>
+                  </div>
+                  ${topPartyLineHtml}
+                </div>
+                <div class="badge-row">
+                  <span class="status-pill">${statusLabel}</span>
+                  ${completedDeleteIconHtml}
+                </div>
+              </div>
+
+              ${dossierBoxHtml}
+
+              <div class="stock-specs">
+                <div class="stock-spec-item">
+                  <span>Required (Pairs)</span>
+                  <div class="stock-spec-value">${escapeHtml(priceInfo.pairsDisplay)}</div>
+                </div>
+                <div class="stock-spec-item">
+                  <span>Offer per Pair</span>
+                  <div class="stock-spec-value">${escapeHtml(priceInfo.perPairText)}</div>
+                </div>
+                ${thirdSpecHtml}
+                <div class="card-total-price-box">
+                  <div class="card-total-label-group">
+                    <span class="card-total-label">Total Budget</span>
+                    <span class="card-total-sub">${escapeHtml(priceInfo.formulaText)}</span>
+                  </div>
+                  <div class="card-total-value">${escapeHtml(priceInfo.totalAmountText)}</div>
+                </div>
+              </div>
+
+              ${showFulfillmentSection ? renderFulfillmentPanel(item) : ''}
+            </div>
+
+            <div class="stock-card-footer">
+              <div class="timestamps-row">
+                <span><strong>Posted:</strong> ${escapeHtml(postedTimeText)}</span>
+                ${isAccepted && acceptedTimeText ? `<span><strong>Accepted:</strong> ${escapeHtml(acceptedTimeText)}</span>` : ''}
+              </div>
+              <div class="card-btn-group">
+                ${showAcceptOrderBtn ? `
+                  <button type="button" class="btn-accept-order" onclick="acceptStockOrder('${item.id}')">Supply Order</button>
+                ` : ''}
+                ${allowEdit ? `
+                  <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${item.id}')">Edit</button>
+                ` : ''}
+                ${allowDelete ? `
+                  <button type="button" class="btn-delete-stock" onclick="removeStockEntry('${item.id}')">Remove</button>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    hydrateSessionUI();
+    syncAddPricePreview();
+    renderStockCards();
+  </script>
+
+</body>
+</html>

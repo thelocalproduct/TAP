@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Tropical Ocean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #06181f;
+      color: #f4f7f8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: url('bg.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.2rem 6% 3rem 6%;
+      overflow-x: hidden;
+    }
+
+    /* Moody editorial ocean gradient overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 22, 29, 0.72) 0%,
+        rgba(5, 22, 29, 0.35) 45%,
+        rgba(6, 24, 31, 0.92) 100%
+      ),
+      radial-gradient(
+        circle at 20% 50%,
+        rgba(4, 18, 24, 0.68) 0%,
+        rgba(4, 18, 24, 0.1) 70%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Minimal Top Editorial Navbar */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Unified Premium Editorial Button Style */
+    .btn-premium {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.7px;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      padding: 0.65rem 1.45rem;
+      background: rgba(6, 24, 31, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .btn-premium:hover {
+      background: #6bc4b8;
+      border-color: #6bc4b8;
+      color: #06181f;
+      transform: translateY(-1px);
+    }
+
+    /* Main Split Area: Left Editorial Title + Right Minimal Login/Signup */
+    .hero-main {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      margin: auto 0;
+      padding: 2rem 0;
+    }
+
+    .editorial-copy {
+      max-width: 540px;
+    }
+
+    .editorial-copy h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.1rem, 5.6vw, 4.85rem);
+      font-weight: 500;
+      line-height: 1.02;
+      color: #ffffff;
+      margin-bottom: 1.35rem;
+    }
+
+    .editorial-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.32rem, 2.05vw, 1.72rem);
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: 0.02em;
+      color: #eceae4;
+      max-width: 470px;
+      margin-bottom: 2.15rem;
+      padding-left: 1rem;
+      border-left: 1.5px solid rgba(229, 228, 226, 0.55);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hero Log In button matching Join the Trade */
+    .hero-login-btn {
+      padding: 0.78rem 2.1rem;
+      font-size: 0.86rem;
+    }
+
+    /* Minimal Editorial Auth Panel with Premium Transition */
+    .auth-panel {
+      width: 100%;
+      max-width: 455px;
+      background: rgba(6, 24, 31, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 2rem 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.985);
+      pointer-events: none;
+      transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.5s;
+    }
+
+    .auth-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 1.4rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding-bottom: 0.7rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background-color: #6bc4b8;
+    }
+
+    .auth-form {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .auth-form.active {
+      display: flex;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.68rem;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field label span.optional-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.6px;
+      color: #e5e4e2;
+      text-transform: lowercase;
+      font-style: italic;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #6bc4b8;
+      background-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .status-result-card {
+      display: none;
+      padding: 0.85rem 0.95rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #e5e4e2;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .status-result-card.show {
+      display: block;
+    }
+
+    .status-result-card.state-approved {
+      border-left-color: #6bc4b8;
+      background: rgba(107, 196, 184, 0.14);
+      color: #84d6cb;
+    }
+
+    .status-result-card.state-pending {
+      border-left-color: #e5e4e2;
+      background: rgba(229, 228, 226, 0.1);
+      color: #f4f7f8;
+    }
+
+    .status-result-card.state-revoked {
+      border-left-color: #e5b869;
+      background: rgba(229, 184, 105, 0.14);
+      color: #f2cb80;
+    }
+
+    .status-result-card.state-declined {
+      border-left-color: #f6876b;
+      background: rgba(246, 135, 107, 0.14);
+      color: #fba28b;
+    }
+
+    .status-result-card.state-notfound {
+      border-left-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .status-result-heading {
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .status-result-reason {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    /* Custom Platinum Dropdown */
+    .platinum-select {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+
+    .platinum-select-trigger {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      background: rgba(229, 228, 226, 0.06);
+      border: 1px solid rgba(229, 228, 226, 0.28);
+      color: rgba(229, 228, 226, 0.55);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .platinum-select-trigger.has-value {
+      color: #e5e4e2;
+      border-color: rgba(229, 228, 226, 0.55);
+      background: rgba(229, 228, 226, 0.11);
+    }
+
+    .platinum-select.open .platinum-select-trigger,
+    .platinum-select-trigger:hover {
+      border-color: #e5e4e2;
+      background: rgba(229, 228, 226, 0.14);
+    }
+
+    .platinum-select-trigger svg {
+      transition: transform 0.28s ease;
+      flex-shrink: 0;
+    }
+
+    .platinum-select.open .platinum-select-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .platinum-options {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #0a2029;
+      border: 1px solid rgba(229, 228, 226, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+    }
+
+    .platinum-select.open .platinum-options {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0s;
+    }
+
+    .platinum-option {
+      padding: 0.72rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #d8d7d5;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(229, 228, 226, 0.08);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .platinum-option:last-child {
+      border-bottom: none;
+    }
+
+    .platinum-option:hover,
+    .platinum-option.selected {
+      background-color: #e5e4e2;
+      color: #06181f;
+      font-weight: 600;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .form-footer a {
+      color: #6bc4b8;
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      margin-top: 0.35rem;
+      width: 100%;
+      padding: 0.85rem;
+      background-color: #6bc4b8;
+      color: #05171e;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #84d6cb;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Status Banners */
+    .status-banner {
+      display: none;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      border-left: 3px solid #e5e4e2;
+      background: rgba(229, 228, 226, 0.09);
+      color: #f4f7f8;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.pending {
+      border-left-color: #e5e4e2;
+    }
+
+    .status-banner.error {
+      border-left-color: #e07a7a;
+      background: rgba(224, 122, 122, 0.12);
+    }
+
+    .status-banner.success {
+      border-left-color: #6bc4b8;
+      background: rgba(107, 196, 184, 0.14);
+    }
+
+    .reapply-alert-banner {
+      display: none;
+      padding: 0.72rem 0.85rem;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #fba28b;
+      background: rgba(246, 135, 107, 0.14);
+      border: 1px solid rgba(246, 135, 107, 0.45);
+      border-left: 3px solid #f6876b;
+      margin-bottom: 1rem;
+    }
+
+    .reapply-alert-banner.show {
+      display: block;
+    }
+
+    /* Hidden Admin Modal Overlay */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+    }
+
+    .admin-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease, visibility 0s linear 0s;
+    }
+
+    .admin-modal {
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #071c24;
+      border: 1px solid rgba(229, 228, 226, 0.32);
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .admin-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e5e4e2;
+    }
+
+    .admin-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-side-list-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(107, 196, 184, 0.16);
+      border: 1px solid rgba(107, 196, 184, 0.5);
+      color: #84d6cb;
+      padding: 0.38rem 0.82rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-side-list-toggle:hover,
+    .btn-side-list-toggle.active {
+      background: #6bc4b8;
+      color: #06181f;
+      border-color: #6bc4b8;
+    }
+
+    .admin-close {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .admin-close:hover {
+      background: #e5e4e2;
+      color: #06181f;
+    }
+
+    /* Click-to-Open Side List Drawer inside Vault */
+    .side-list-drawer {
+      display: none;
+      margin-bottom: 1.25rem;
+      padding: 1.15rem;
+      background: rgba(5, 20, 27, 0.96);
+      border: 1px solid rgba(107, 196, 184, 0.38);
+      border-left: 3px solid #6bc4b8;
+    }
+
+    .side-list-drawer.open {
+      display: block;
+    }
+
+    .side-drawer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .side-drawer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #e5e4e2;
+    }
+
+    .side-list-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .side-tab-btn {
+      padding: 0.45rem 0.78rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.75);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .side-tab-btn.active {
+      background: rgba(107, 196, 184, 0.2);
+      border-color: #6bc4b8;
+      color: #ffffff;
+    }
+
+    .side-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .side-search-wrap svg {
+      position: absolute;
+      left: 0.8rem;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .side-search-wrap input {
+      width: 100%;
+      padding: 0.58rem 0.85rem 0.58rem 2.2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 228, 226, 0.28);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .side-search-wrap input:focus {
+      border-color: #6bc4b8;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .side-list-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .side-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.72rem 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .side-item-main {
+      font-size: 0.8rem;
+      color: #f4f7f8;
+    }
+
+    .side-item-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 0.2rem;
+    }
+
+    .repeat-flag {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.14rem 0.45rem;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #fba28b;
+      background: rgba(246, 135, 107, 0.18);
+      border: 1px solid rgba(246, 135, 107, 0.45);
+    }
+
+    /* Premium Top Bar with 4 Guild Category Buttons */
+    .guild-top-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .guild-top-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(145deg, rgba(229, 228, 226, 0.08), rgba(6, 24, 31, 0.75));
+      border: 1px solid rgba(229, 228, 226, 0.22);
+      backdrop-filter: blur(8px);
+      color: #f4f7f8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .guild-top-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 228, 226, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .guild-top-btn .top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .guild-top-btn .top-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .guild-top-btn .top-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .guild-top-btn .top-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .guild-top-btn .top-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      background: rgba(229, 228, 226, 0.12);
+      border: 1px solid rgba(229, 228, 226, 0.2);
+      color: #e5e4e2;
+    }
+
+    /* 4 Distinct Premium Category Button Themes */
+    .guild-top-btn[data-role="BREEDER"] {
+      border-bottom: 2px solid #4fd1c5;
+    }
+    .guild-top-btn[data-role="BREEDER"] .top-dot {
+      background: #4fd1c5;
+      box-shadow: 0 0 8px rgba(79, 209, 197, 0.6);
+    }
+    .guild-top-btn[data-role="BREEDER"].active,
+    .guild-top-btn[data-role="BREEDER"]:hover {
+      background: linear-gradient(145deg, rgba(79, 209, 197, 0.2), rgba(7, 28, 36, 0.92));
+      border-color: #4fd1c5;
+      color: #63e6d8;
+    }
+
+    .guild-top-btn[data-role="SHOP OWNER"] {
+      border-bottom: 2px solid #e5b869;
+    }
+    .guild-top-btn[data-role="SHOP OWNER"] .top-dot {
+      background: #e5b869;
+      box-shadow: 0 0 8px rgba(229, 184, 105, 0.6);
+    }
+    .guild-top-btn[data-role="SHOP OWNER"].active,
+    .guild-top-btn[data-role="SHOP OWNER"]:hover {
+      background: linear-gradient(145deg, rgba(229, 184, 105, 0.2), rgba(7, 28, 36, 0.92));
+      border-color: #e5b869;
+      color: #f2cb80;
+    }
+
+    .guild-top-btn[data-role="WHOLESALE"] {
+      border-bottom: 2px solid #b794f4;
+    }
+    .guild-top-btn[data-role="WHOLESALE"] .top-dot {
+      background: #b794f4;
+      box-shadow: 0 0 8px rgba(183, 148, 244, 0.6);
+    }
+    .guild-top-btn[data-role="WHOLESALE"].active,
+    .guild-top-btn[data-role="WHOLESALE"]:hover {
+      background: linear-gradient(145deg, rgba(183, 148, 244, 0.22), rgba(7, 28, 36, 0.92));
+      border-color: #b794f4;
+      color: #cbb0fa;
+    }
+
+    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"] {
+      border-bottom: 2px solid #f6876b;
+    }
+    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"] .top-dot {
+      background: #f6876b;
+      box-shadow: 0 0 8px rgba(246, 135, 107, 0.6);
+    }
+    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"].active,
+    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"]:hover {
+      background: linear-gradient(145deg, rgba(246, 135, 107, 0.2), rgba(7, 28, 36, 0.92));
+      border-color: #f6876b;
+      color: #fba28b;
+    }
+
+    /* Active Category Dossier Banner */
+    .category-dossier-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1rem;
+      background: rgba(229, 228, 226, 0.06);
+      border: 1px solid rgba(229, 228, 226, 0.24);
+    }
+
+    .category-dossier-header.show {
+      display: flex;
+    }
+
+    .dossier-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #e5e4e2;
+    }
+
+    .dossier-meta {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .btn-reset-category {
+      padding: 0.35rem 0.7rem;
+      background: transparent;
+      border: 1px solid rgba(229, 228, 226, 0.35);
+      color: #e5e4e2;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-reset-category:hover {
+      background: #e5e4e2;
+      color: #06181f;
+    }
+
+    .admin-lock-box {
+      max-width: 340px;
+      margin: 1.5rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Search & View Mode Toolbar */
+    .vault-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vault-search {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .vault-search svg {
+      position: absolute;
+      left: 0.85rem;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .vault-search input {
+      width: 100%;
+      padding: 0.62rem 0.9rem 0.62rem 2.3rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 228, 226, 0.25);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .vault-search input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .vault-search input:focus {
+      border-color: #e5e4e2;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .view-mode-group {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .view-mode-btn {
+      padding: 0.58rem 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-mode-btn.active {
+      background: rgba(229, 228, 226, 0.18);
+      border-color: #e5e4e2;
+      color: #ffffff;
+    }
+
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .member-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid rgba(229, 228, 226, 0.35);
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Role-Specific Left Accent Borders */
+    .member-card.role-breeder { border-left-color: #4fd1c5; }
+    .member-card.role-shop-owner { border-left-color: #e5b869; }
+    .member-card.role-wholesale { border-left-color: #b794f4; }
+    .member-card.role-shipping { border-left-color: #f6876b; }
+
+    .member-info h4 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .member-meta {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.6;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.35rem 1rem;
+      margin-top: 0.35rem;
+    }
+
+    .detail-item strong {
+      color: #e5e4e2;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+      letter-spacing: 0.7px;
+      margin-right: 0.3rem;
+    }
+
+    /* Distinct Role Badges in Verification Vault */
+    .badge-role {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      padding: 0.2rem 0.55rem;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .badge-role.role-breeder {
+      background: rgba(79, 209, 197, 0.16);
+      color: #63e6d8;
+      border-color: rgba(79, 209, 197, 0.45);
+    }
+
+    .badge-role.role-shop-owner {
+      background: rgba(229, 184, 105, 0.16);
+      color: #f2cb80;
+      border-color: rgba(229, 184, 105, 0.45);
+    }
+
+    .badge-role.role-wholesale {
+      background: rgba(183, 148, 244, 0.16);
+      color: #cbb0fa;
+      border-color: rgba(183, 148, 244, 0.45);
+    }
+
+    .badge-role.role-shipping {
+      background: rgba(246, 135, 107, 0.16);
+      color: #fba28b;
+      border-color: rgba(246, 135, 107, 0.45);
+    }
+
+    .badge-status {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      padding: 0.2rem 0.55rem;
+      text-transform: uppercase;
+    }
+
+    .badge-status.pending {
+      background: rgba(229, 228, 226, 0.15);
+      color: #e5e4e2;
+    }
+
+    .badge-status.approved {
+      background: rgba(107, 196, 184, 0.2);
+      color: #6bc4b8;
+    }
+
+    .badge-status.revoked {
+      background: rgba(229, 184, 105, 0.18);
+      color: #f2cb80;
+    }
+
+    .badge-status.declined {
+      background: rgba(224, 122, 122, 0.2);
+      color: #f2a2a2;
+    }
+
+    .member-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-approve,
+    .btn-decline,
+    .btn-revoke,
+    .btn-delete,
+    .btn-clear-notif {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-approve:hover,
+    .btn-decline:hover,
+    .btn-revoke:hover,
+    .btn-delete:hover {
+      opacity: 0.85;
+    }
+
+    .btn-approve {
+      background: #6bc4b8;
+      color: #06181f;
+    }
+
+    .btn-decline {
+      background: rgba(224, 122, 122, 0.2);
+      color: #f2a2a2;
+      border: 1px solid rgba(224, 122, 122, 0.42);
+    }
+
+    .btn-revoke {
+      background: rgba(229, 184, 105, 0.18);
+      color: #f2cb80;
+      border: 1px solid rgba(229, 184, 105, 0.42);
+    }
+
+    .btn-delete {
+      background: rgba(224, 90, 90, 0.28);
+      color: #ffb3b3;
+      border: 1px solid rgba(224, 90, 90, 0.55);
+    }
+
+    .btn-clear-notif {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-clear-notif:hover {
+      background: rgba(229, 228, 226, 0.14);
+      color: #ffffff;
+    }
+
+    /* Action Confirmation Modal */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 9, 13, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .confirm-overlay.open {
+      display: flex;
+    }
+
+    .confirm-box {
+      width: 100%;
+      max-width: 440px;
+      background: #082029;
+      border: 1px solid rgba(229, 228, 226, 0.36);
+      border-top: 3px solid #f6876b;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .confirm-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+    }
+
+    .confirm-box p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 0.95rem;
+    }
+
+    .confirm-reason-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 0.38rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .confirm-reason-wrap.show {
+      display: flex;
+    }
+
+    .confirm-reason-wrap label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e5e4e2;
+    }
+
+    .confirm-reason-wrap textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 0.68rem 0.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 228, 226, 0.3);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .confirm-reason-wrap textarea:focus {
+      border-color: #6bc4b8;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2.5rem;
+      }
+
+      .auth-panel {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .guild-top-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .header-actions {
+        gap: 0.6rem;
+      }
+
+      .btn-premium {
+        padding: 0.55rem 1rem;
+        font-size: 0.78rem;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-tabs {
+        gap: 0.85rem;
+      }
+
+      .tab-btn {
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <!-- Top Editorial Navigation -->
+    <header>
+      <span class="brand" id="secretAdminTrigger" title="The Tropical Ocean">The Tropical Ocean</span>
+
+      <div class="header-actions">
+        <a href="aboutus.html" class="btn-premium">About Us</a>
+        <button type="button" class="btn-premium" id="headerJoinBtn">Join the Trade</button>
+      </div>
+    </header>
+
+    <!-- Hero Center Content -->
+    <div class="hero-main">
+      <div class="editorial-copy">
+        <h1>Into the<br>Tropical Ocean</h1>
+        <p class="editorial-caption">Elevating the art of aquatic commerce through verified craft, quiet precision, and global reach.</p>
+        <button type="button" class="btn-premium hero-login-btn" id="heroExploreBtn">Log In</button>
+      </div>
+
+      <!-- Minimal Log In / Sign Up / Check Status Card -->
+      <div class="auth-panel" id="authPanel">
+        <div class="auth-tabs">
+          <button type="button" class="tab-btn active" data-tab="loginForm">Log In</button>
+          <button type="button" class="tab-btn" data-tab="signupForm">Sign Up</button>
+          <button type="button" class="tab-btn" data-tab="statusForm">Check Status</button>
+        </div>
+
+        <!-- Log In Form -->
+        <form id="loginForm" class="auth-form active">
+          <div class="status-banner" id="loginStatus"></div>
+
+          <div class="field">
+            <label for="loginIdentifier">Registered Email</label>
+            <input type="email" id="loginIdentifier" placeholder="concierge@domain.com" required>
+          </div>
+
+          <div class="field">
+            <label for="loginPass">Access Passcode</label>
+            <input type="password" id="loginPass" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-footer">
+            <label><input type="checkbox" id="keepSignedIn"> Keep signed in</label>
+            <a href="#" id="resetPasscodeLink">Reset passcode</a>
+          </div>
+
+          <button type="submit" class="btn-submit" id="loginSubmitBtn">Enter Trade Sanctuary</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form">
+          <div class="status-banner" id="signupStatus"></div>
+
+          <div class="field">
+            <label for="fullName">Curator / Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Julian Vance" required>
+          </div>
+
+          <div class="field">
+            <label>Trade Guild / Designation</label>
+            <input type="hidden" id="tradeRole" required>
+            <div class="platinum-select" id="platinumDropdown">
+              <div class="platinum-select-trigger" id="dropdownTrigger" tabindex="0">
+                <span id="dropdownLabel">SELECT YOUR SPECIALIZATION</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e5e4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <div class="platinum-options" id="dropdownOptions">
+                <div class="platinum-option" data-value="BREEDER">BREEDER</div>
+                <div class="platinum-option" data-value="SHOP OWNER">SHOP OWNER</div>
+                <div class="platinum-option" data-value="WHOLESALE">WHOLESALE</div>
+                <div class="platinum-option" data-value="SHIPPING AND LOGISTIC">SHIPPING AND LOGISTIC</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tradeAddress">Sanctuary / Facility Address</label>
+            <input type="text" id="tradeAddress" placeholder="Street, Harbor District, City" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pinCode">Postal / Pin Code</label>
+              <input type="text" id="pinCode" placeholder="e.g. 682001" required>
+            </div>
+
+            <div class="field">
+              <label for="mobileNumber">Direct Mobile</label>
+              <input type="tel" id="mobileNumber" placeholder="+91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="signupEmail">Dispatch Email</label>
+              <input type="email" id="signupEmail" placeholder="concierge@domain.com" required>
+            </div>
+
+            <div class="field">
+              <label for="signupPass">Create Passcode</label>
+              <input type="password" id="signupPass" placeholder="••••••••" minlength="6" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="signupSubmitBtn">Submit for Guild Verification</button>
+        </form>
+
+        <!-- Check Status Tab View (Mobile Number Only) -->
+        <form id="statusForm" class="auth-form" novalidate>
+          <div class="field">
+            <label for="statusLookupInput">Registered Mobile Number</label>
+            <input type="tel" id="statusLookupInput" placeholder="Enter registered mobile number">
+          </div>
+
+          <button type="button" class="btn-submit" id="checkStatusBtn">Check Account Status</button>
+
+          <div class="status-result-card" id="statusResultCard"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Admin Verification Modal -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-modal">
+      <div class="admin-header">
+        <h2>Guild Verification Vault</h2>
+        <div class="admin-header-controls">
+          <button type="button" class="btn-side-list-toggle" id="toggleSideListBtn" aria-expanded="false">Side List</button>
+          <button type="button" class="admin-close" id="closeAdminBtn">Close</button>
+        </div>
+      </div>
+
+      <!-- Admin Password Prompt -->
+      <form id="adminAuthForm" class="admin-lock-box">
+        <div class="status-banner error" id="adminErrorBanner"></div>
+        <div class="field">
+          <label for="adminPassInput">Curator Admin Passcode</label>
+          <input type="password" id="adminPassInput" placeholder="Enter passcode" required>
+        </div>
+        <button type="submit" class="btn-submit">Unlock Vault</button>
+      </form>
+
+      <!-- Admin Vault Dashboard -->
+      <div id="adminDashboard" style="display: none;">
+        <!-- Repeat Request Alert from Permanently Deleted Numbers -->
+        <div class="reapply-alert-banner" id="repeatDeletedAlert"></div>
+
+        <!-- Click-to-Open Side List Drawer -->
+        <aside class="side-list-drawer" id="sideListDrawer" aria-label="Guild Side List">
+          <div class="side-drawer-top">
+            <div class="side-drawer-title">Guild Side List</div>
+            <button type="button" class="btn-reset-category" id="closeSideListBtn">Hide List</button>
+          </div>
+
+          <div class="side-list-tabs" role="tablist">
+            <button type="button" class="side-tab-btn active" data-side-tab="members" id="sideTabMembers">Members</button>
+            <button type="button" class="side-tab-btn" data-side-tab="pending" id="sideTabPending">Pending Requests</button>
+            <button type="button" class="side-tab-btn" data-side-tab="revoked" id="sideTabRevoked">Revoked</button>
+            <button type="button" class="side-tab-btn" data-side-tab="deleted" id="sideTabDeleted">Deleted Contacts</button>
+          </div>
+
+          <div class="side-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e5e4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="sideListSearchInput" placeholder="Find name or number in side list...">
+          </div>
+
+          <div class="side-list-items" id="sideListItems"></div>
+        </aside>
+
+        <!-- Premium Top Bar with 4 Guild Category Buttons -->
+        <div class="guild-top-bar" id="guildTopBar">
+          <button type="button" class="guild-top-btn" data-role="BREEDER">
+            <div class="top-row">
+              <span class="top-left"><span class="top-dot"></span>Breeder</span>
+              <span class="top-count" id="count-BREEDER">0</span>
+            </div>
+            <span class="top-sub">View all breeder dossiers</span>
+          </button>
+
+          <button type="button" class="guild-top-btn" data-role="SHOP OWNER">
+            <div class="top-row">
+              <span class="top-left"><span class="top-dot"></span>Shop Owner</span>
+              <span class="top-count" id="count-SHOP OWNER">0</span>
+            </div>
+            <span class="top-sub">View all shop owner dossiers</span>
+          </button>
+
+          <button type="button" class="guild-top-btn" data-role="WHOLESALE">
+            <div class="top-row">
+              <span class="top-left"><span class="top-dot"></span>Wholesale</span>
+              <span class="top-count" id="count-WHOLESALE">0</span>
+            </div>
+            <span class="top-sub">View all wholesale dossiers</span>
+          </button>
+
+          <button type="button" class="guild-top-btn" data-role="SHIPPING AND LOGISTIC">
+            <div class="top-row">
+              <span class="top-left"><span class="top-dot"></span>Shipping</span>
+              <span class="top-count" id="count-SHIPPING AND LOGISTIC">0</span>
+            </div>
+            <span class="top-sub">View all logistics dossiers</span>
+          </button>
+        </div>
+
+        <!-- Active Category Dossier Header -->
+        <div class="category-dossier-header" id="categoryDossierHeader">
+          <div>
+            <div class="dossier-title" id="dossierTitle">Category Dossier</div>
+            <div class="dossier-meta" id="dossierMeta">Showing all registered records in this guild</div>
+          </div>
+          <button type="button" class="btn-reset-category" id="resetCategoryBtn">Show All Categories</button>
+        </div>
+
+        <!-- Search & View Mode Toolbar -->
+        <div class="vault-toolbar">
+          <div class="vault-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e5e4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="vaultSearchInput" placeholder="Search by name or mobile number...">
+          </div>
+
+          <div class="view-mode-group">
+            <button type="button" class="view-mode-btn active" id="viewAllBtn">Notifications</button>
+            <button type="button" class="view-mode-btn" id="viewApprovedBtn">Approved Directory</button>
+          </div>
+        </div>
+
+        <div class="member-list" id="memberList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Remove / Revoke / Delete / Decline -->
+  <div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-box">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMessage">Are you sure you want to proceed with this action?</p>
+
+      <div class="confirm-reason-wrap" id="confirmReasonWrap">
+        <label for="confirmReasonInput">Reason to Notify Person</label>
+        <textarea id="confirmReasonInput" placeholder="Type the reason so the person sees it when checking their status..."></textarea>
+      </div>
+
+      <div class="confirm-actions">
+        <button type="button" class="btn-clear-notif" id="cancelConfirmBtn">Cancel</button>
+        <button type="button" class="btn-delete" id="proceedConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://ijrgmtiizujcctrifvvu.supabase.co';
+    // Replace with your full publishable key (sb_publishable_...) from API Keys — never use a secret key here
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlfC_14LlEMUvQQ_-hMYE...';
+
+    export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const DELETED_CONTACTS_KEY = 'tropical_ocean_deleted_contacts';
+    const SESSION_KEY = 'tropical_ocean_active_user';
+    const ADMIN_PASS = '126542';
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const authForms = document.querySelectorAll('.auth-form');
+    const authPanel = document.getElementById('authPanel');
+    const headerJoinBtn = document.getElementById('headerJoinBtn');
+    const heroExploreBtn = document.getElementById('heroExploreBtn');
+
+    // Platinum Custom Dropdown Logic
+    const platinumDropdown = document.getElementById('platinumDropdown');
+    const dropdownTrigger = document.getElementById('dropdownTrigger');
+    const dropdownLabel = document.getElementById('dropdownLabel');
+    const tradeRoleInput = document.getElementById('tradeRole');
+    const dropdownOptions = document.querySelectorAll('.platinum-option');
+
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      platinumDropdown.classList.toggle('open');
+    });
+
+    dropdownOptions.forEach(option => {
+      option.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownOptions.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        tradeRoleInput.value = option.dataset.value;
+        dropdownLabel.textContent = option.textContent;
+        dropdownTrigger.classList.add('has-value');
+        platinumDropdown.classList.remove('open');
+      });
+    });
+
+    function clearStatusCard() {
+      const statusCard = document.getElementById('statusResultCard');
+      statusCard.className = 'status-result-card';
+      statusCard.style.display = 'none';
+      statusCard.innerHTML = '';
+    }
+
+    // Reset & Refresh Auth Box whenever closed
+    function resetAuthBox() {
+      document.getElementById('loginForm').reset();
+      document.getElementById('signupForm').reset();
+      document.getElementById('statusForm').reset();
+
+      tradeRoleInput.value = '';
+      dropdownLabel.textContent = 'SELECT YOUR SPECIALIZATION';
+      dropdownTrigger.classList.remove('has-value');
+      dropdownOptions.forEach(o => o.classList.remove('selected'));
+      platinumDropdown.classList.remove('open');
+
+      document.getElementById('loginStatus').className = 'status-banner';
+      document.getElementById('loginStatus').textContent = '';
+      document.getElementById('signupStatus').className = 'status-banner';
+      document.getElementById('signupStatus').textContent = '';
+
+      clearStatusCard();
+      setActiveTab('loginForm');
+    }
+
+    function closeAuthPanel() {
+      if (!authPanel.classList.contains('open')) return;
+      authPanel.classList.remove('open');
+      resetAuthBox();
+    }
+
+    // Close auth box when clicking outside of it
+    document.addEventListener('click', (e) => {
+      platinumDropdown.classList.remove('open');
+
+      const clickedInsidePanel = authPanel.contains(e.target);
+      const clickedToggleBtn = headerJoinBtn.contains(e.target) || heroExploreBtn.contains(e.target);
+      const clickedOverlay = adminOverlay.contains(e.target) || confirmOverlay.contains(e.target);
+
+      if (!clickedInsidePanel && !clickedToggleBtn && !clickedOverlay && authPanel.classList.contains('open')) {
+        closeAuthPanel();
+      }
+    });
+
+    // Auth Panel Toggle (One click show, one click hide + refresh)
+    function setActiveTab(targetId) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === targetId));
+      authForms.forEach(f => f.classList.toggle('active', f.id === targetId));
+      clearStatusCard();
+    }
+
+    function toggleAuth(targetId, focusId) {
+      const isOpen = authPanel.classList.contains('open');
+      const isSameTab = document.getElementById(targetId).classList.contains('active');
+
+      if (isOpen && isSameTab) {
+        closeAuthPanel();
+        return;
+      }
+
+      setActiveTab(targetId);
+      authPanel.classList.add('open');
+      setTimeout(() => {
+        const input = document.getElementById(focusId);
+        if (input) input.focus();
+      }, 250);
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveTab(btn.dataset.tab);
+      });
+    });
+
+    headerJoinBtn.addEventListener('click', () => toggleAuth('signupForm', 'fullName'));
+    heroExploreBtn.addEventListener('click', () => toggleAuth('loginForm', 'loginIdentifier'));
+
+    // Supabase Member Helpers
+    function normalizeMemberRow(row) {
+      return {
+        id: row.id,
+        userId: row.user_id,
+        name: row.name || '',
+        role: row.role || 'BREEDER',
+        mobile: row.mobile || '',
+        status: row.status || 'pending',
+        statusReason: row.status_reason || '',
+        notifCleared: Boolean(row.notif_cleared),
+        createdAt: row.created_at
+          ? new Date(row.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+          : 'Recorded'
+      };
+    }
+
+    export async function signUpMember(email, password, name, mobile = '', role = 'BREEDER') {
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) throw error;
+
+      const user = data.user;
+      if (!user) return { memberRow: null, needsEmailConfirmation: true };
+
+      if (!data.session) {
+        return { memberRow: null, needsEmailConfirmation: true };
+      }
+
+      const { data: memberRow, error: insertError } = await supabase
+        .from('members')
+        .insert({
+          user_id: user.id,
+          name,
+          mobile,
+          role
+        })
+        .select()
+        .single();
+
+      if (insertError) throw insertError;
+      return { memberRow: normalizeMemberRow(memberRow), needsEmailConfirmation: false };
+    }
+
+    export async function getMyMemberProfile() {
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!user) return null;
+
+      const { data, error } = await supabase
+        .from('members')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+      return data ? normalizeMemberRow(data) : null;
+    }
+
+    async function fetchAllMembers() {
+      const { data, error } = await supabase
+        .from('members')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      return (data || []).map(normalizeMemberRow);
+    }
+
+    let cachedMembers = [];
+
+    function getDeletedContacts() {
+      try {
+        const raw = localStorage.getItem(DELETED_CONTACTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveDeletedContacts(contacts) {
+      localStorage.setItem(DELETED_CONTACTS_KEY, JSON.stringify(contacts));
+    }
+
+    function normalizePhone(num) {
+      return String(num || '').replace(/\D+/g, '');
+    }
+
+    function matchesMobileNumber(query, recordMobile) {
+      const normQueryPhone = normalizePhone(query);
+      const normRecPhone = normalizePhone(recordMobile);
+      if (normQueryPhone.length < 3 || normRecPhone.length < 3) {
+        return false;
+      }
+      return (
+        normQueryPhone === normRecPhone ||
+        normQueryPhone.endsWith(normRecPhone) ||
+        normRecPhone.endsWith(normQueryPhone)
+      );
+    }
+
+    function getRoleClass(role) {
+      const normalized = (role || '').toUpperCase();
+      if (normalized === 'BREEDER') return 'role-breeder';
+      if (normalized === 'SHOP OWNER') return 'role-shop-owner';
+      if (normalized === 'WHOLESALE') return 'role-wholesale';
+      if (normalized.includes('SHIPPING')) return 'role-shipping';
+      return '';
+    }
+
+    // Status Tab Lookup Logic: Checks signed-in member row or cached/fetched members
+    const statusForm = document.getElementById('statusForm');
+    const statusLookupInput = document.getElementById('statusLookupInput');
+    const statusResultCard = document.getElementById('statusResultCard');
+    const checkStatusBtn = document.getElementById('checkStatusBtn');
+
+    function renderStatusForRecord(memberMatch) {
+      statusResultCard.className = 'status-result-card show';
+      statusResultCard.style.display = 'block';
+
+      if (!memberMatch) {
+        statusResultCard.classList.add('state-notfound');
+        statusResultCard.innerHTML = '<div class="status-result-heading">NO DATA FOUND</div>';
+        return;
+      }
+
+      const normalizedStatus = String(memberMatch.status || 'pending').toLowerCase().trim();
+
+      if (normalizedStatus === 'approved') {
+        statusResultCard.classList.add('state-approved');
+        statusResultCard.innerHTML = '<div class="status-result-heading">YOU ARE AN APPROVED MEMBER</div>';
+        return;
+      }
+
+      if (normalizedStatus === 'declined') {
+        statusResultCard.classList.add('state-declined');
+        const reasonText = String(memberMatch.statusReason || '').trim();
+        const reasonHtml = reasonText
+          ? `<div class="status-result-reason"><strong>Reason:</strong> ${reasonText}</div>`
+          : '';
+        statusResultCard.innerHTML = `
+          <div class="status-result-heading">DECLINED</div>
+          ${reasonHtml}
+        `;
+        return;
+      }
+
+      if (normalizedStatus === 'revoked') {
+        statusResultCard.classList.add('state-revoked');
+        const reasonText = String(memberMatch.statusReason || '').trim();
+        const reasonHtml = reasonText
+          ? `<div class="status-result-reason"><strong>Reason:</strong> ${reasonText}</div>`
+          : '';
+        statusResultCard.innerHTML = `
+          <div class="status-result-heading">TEMPORARILY REVOKED</div>
+          ${reasonHtml}
+        `;
+        return;
+      }
+
+      statusResultCard.classList.add('state-pending');
+      statusResultCard.innerHTML = '<div class="status-result-heading">WAITING FOR APPROVAL</div>';
+    }
+
+    async function runStatusCheck() {
+      const query = statusLookupInput.value.trim();
+      const digitsOnly = normalizePhone(query);
+
+      if (!query || query.includes('@') || digitsOnly.length < 3) {
+        statusResultCard.className = 'status-result-card show state-notfound';
+        statusResultCard.style.display = 'block';
+        statusResultCard.innerHTML = '<div class="status-result-heading">ENTER A VALID MOBILE NUMBER TO CHECK STATUS</div>';
+        return;
+      }
+
+      try {
+        const myProfile = await getMyMemberProfile();
+        if (myProfile && matchesMobileNumber(digitsOnly, myProfile.mobile)) {
+          renderStatusForRecord(myProfile);
+          return;
+        }
+      } catch (_) {}
+
+      const memberMatch = cachedMembers.find(m => matchesMobileNumber(digitsOnly, m.mobile));
+      renderStatusForRecord(memberMatch || null);
+    }
+
+    statusForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runStatusCheck();
+    });
+
+    checkStatusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      runStatusCheck();
+    });
+
+    // Confirmation Dialog Helper (with Reason text box)
+    const confirmOverlay = document.getElementById('confirmOverlay');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmMessage = document.getElementById('confirmMessage');
+    const confirmReasonWrap = document.getElementById('confirmReasonWrap');
+    const confirmReasonInput = document.getElementById('confirmReasonInput');
+    const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+    const proceedConfirmBtn = document.getElementById('proceedConfirmBtn');
+    let pendingConfirmCallback = null;
+
+    function askConfirmation({ title, message, confirmText = 'Confirm', requireReason = false, onConfirm }) {
+      confirmTitle.textContent = title;
+      confirmMessage.textContent = message;
+      proceedConfirmBtn.textContent = confirmText;
+      confirmReasonWrap.classList.toggle('show', requireReason);
+      confirmReasonInput.value = '';
+      pendingConfirmCallback = onConfirm;
+      confirmOverlay.classList.add('open');
+      if (requireReason) {
+        setTimeout(() => confirmReasonInput.focus(), 60);
+      }
+    }
+
+    function closeConfirmation() {
+      confirmOverlay.classList.remove('open');
+      confirmReasonWrap.classList.remove('show');
+      confirmReasonInput.value = '';
+      pendingConfirmCallback = null;
+    }
+
+    cancelConfirmBtn.addEventListener('click', closeConfirmation);
+    proceedConfirmBtn.addEventListener('click', () => {
+      const reasonValue = confirmReasonInput.value.trim();
+      const cb = pendingConfirmCallback;
+      closeConfirmation();
+      if (typeof cb === 'function') cb(reasonValue);
+    });
+    confirmOverlay.addEventListener('click', (e) => {
+      if (e.target === confirmOverlay) closeConfirmation();
+    });
+
+    // Sign Up Submission via Supabase Auth + public.members
+    const signupForm = document.getElementById('signupForm');
+    const signupStatus = document.getElementById('signupStatus');
+    const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      signupStatus.className = 'status-banner';
+
+      if (!tradeRoleInput.value) {
+        signupStatus.textContent = 'Please select a Trade Guild specialization.';
+        signupStatus.classList.add('show', 'error');
+        return;
+      }
+
+      const nameVal = document.getElementById('fullName').value.trim();
+      const roleVal = tradeRoleInput.value;
+      const mobile = document.getElementById('mobileNumber').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const passcodeVal = document.getElementById('signupPass').value;
+
+      signupSubmitBtn.disabled = true;
+      signupSubmitBtn.textContent = 'Submitting...';
+
+      try {
+        const result = await signUpMember(email, passcodeVal, nameVal, mobile, roleVal);
+        signupForm.reset();
+        tradeRoleInput.value = '';
+        dropdownLabel.textContent = 'SELECT YOUR SPECIALIZATION';
+        dropdownTrigger.classList.remove('has-value');
+        dropdownOptions.forEach(o => o.classList.remove('selected'));
+
+        if (result.needsEmailConfirmation) {
+          signupStatus.textContent = 'Account created. Check your email to confirm your address, then sign in to complete and check your guild status.';
+        } else {
+          signupStatus.textContent = 'Registration submitted to Supabase. Use Check Status with your mobile number to view approval status.';
+        }
+        signupStatus.classList.add('show', 'pending');
+      } catch (err) {
+        signupStatus.textContent = err.message || 'Could not complete registration.';
+        signupStatus.classList.add('show', 'error');
+      } finally {
+        signupSubmitBtn.disabled = false;
+        signupSubmitBtn.textContent = 'Submit for Guild Verification';
+      }
+    });
+
+    // Log In Verification via Supabase Auth + public.members
+    const loginForm = document.getElementById('loginForm');
+    const loginStatus = document.getElementById('loginStatus');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginStatus.className = 'status-banner';
+
+      const email = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPass').value;
+
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = 'Signing In...';
+
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+          loginStatus.textContent = error.message || 'NO DATA FOUND';
+          loginStatus.classList.add('show', 'error');
+          return;
+        }
+
+        const profile = await getMyMemberProfile();
+        if (!profile && data.user) {
+          const { data: insertedRow, error: insertErr } = await supabase
+            .from('members')
+            .insert({
+              user_id: data.user.id,
+              name: email.split('@')[0],
+              mobile: ''
+            })
+            .select()
+            .single();
+
+          if (insertErr) throw insertErr;
+          const created = normalizeMemberRow(insertedRow);
+          loginStatus.textContent = 'WAITING FOR APPROVAL';
+          loginStatus.classList.add('show', 'pending');
+          renderStatusForRecord(created);
+          return;
+        }
+
+        if (profile.status === 'declined') {
+          const reasonSuffix = profile.statusReason ? ` — Reason: ${profile.statusReason}` : '';
+          loginStatus.textContent = `DECLINED${reasonSuffix}`;
+          loginStatus.classList.add('show', 'error');
+          return;
+        }
+
+        if (profile.status === 'revoked') {
+          const reasonSuffix = profile.statusReason ? ` — Reason: ${profile.statusReason}` : '';
+          loginStatus.textContent = `TEMPORARILY REVOKED${reasonSuffix}`;
+          loginStatus.classList.add('show', 'error');
+          return;
+        }
+
+        if (profile.status !== 'approved') {
+          loginStatus.textContent = 'WAITING FOR APPROVAL';
+          loginStatus.classList.add('show', 'pending');
+          return;
+        }
+
+        localStorage.setItem(SESSION_KEY, JSON.stringify(profile));
+        loginStatus.textContent = 'YOU ARE AN APPROVED MEMBER';
+        loginStatus.classList.add('show', 'success');
+
+        setTimeout(() => {
+          window.location.href = 'trade.html';
+        }, 650);
+      } catch (err) {
+        loginStatus.textContent = err.message || 'Sign-in failed.';
+        loginStatus.classList.add('show', 'error');
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = 'Enter Trade Sanctuary';
+      }
+    });
+
+    // Hidden Admin Panel Access (5 quick clicks on "The Tropical Ocean" or press Alt + A)
+    const adminOverlay = document.getElementById('adminOverlay');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const adminAuthForm = document.getElementById('adminAuthForm');
+    const adminDashboard = document.getElementById('adminDashboard');
+    const adminErrorBanner = document.getElementById('adminErrorBanner');
+    const secretAdminTrigger = document.getElementById('secretAdminTrigger');
+    const vaultSearchInput = document.getElementById('vaultSearchInput');
+    const guildTopBtns = document.querySelectorAll('.guild-top-btn');
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    const viewApprovedBtn = document.getElementById('viewApprovedBtn');
+    const categoryDossierHeader = document.getElementById('categoryDossierHeader');
+    const dossierTitle = document.getElementById('dossierTitle');
+    const dossierMeta = document.getElementById('dossierMeta');
+    const resetCategoryBtn = document.getElementById('resetCategoryBtn');
+
+    // Side List Drawer Controls (Only opens by click)
+    const toggleSideListBtn = document.getElementById('toggleSideListBtn');
+    const closeSideListBtn = document.getElementById('closeSideListBtn');
+    const sideListDrawer = document.getElementById('sideListDrawer');
+    const sideListSearchInput = document.getElementById('sideListSearchInput');
+    const sideListItems = document.getElementById('sideListItems');
+    const sideTabBtns = document.querySelectorAll('.side-tab-btn');
+    const repeatDeletedAlert = document.getElementById('repeatDeletedAlert');
+
+    let selectedRole = null;
+    let viewMode = 'notifications';
+    let activeSideTab = 'members';
+    let brandClicks = 0;
+    let brandClickTimer = null;
+
+    function openAdminModal() {
+      adminOverlay.classList.add('open');
+      adminAuthForm.style.display = 'flex';
+      adminDashboard.style.display = 'none';
+      sideListDrawer.classList.remove('open');
+      toggleSideListBtn.classList.remove('active');
+      toggleSideListBtn.setAttribute('aria-expanded', 'false');
+      adminErrorBanner.classList.remove('show');
+      document.getElementById('adminPassInput').value = '';
+      setTimeout(() => document.getElementById('adminPassInput').focus(), 150);
+    }
+
+    secretAdminTrigger.addEventListener('click', () => {
+      brandClicks++;
+      clearTimeout(brandClickTimer);
+      if (brandClicks >= 5) {
+        brandClicks = 0;
+        openAdminModal();
+      } else {
+        brandClickTimer = setTimeout(() => { brandClicks = 0; }, 1200);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key.toLowerCase() === 'a') {
+        openAdminModal();
+      } else if (e.key === 'Escape') {
+        if (confirmOverlay.classList.contains('open')) {
+          closeConfirmation();
+        } else if (adminOverlay.classList.contains('open')) {
+          adminOverlay.classList.remove('open');
+        } else if (authPanel.classList.contains('open')) {
+          closeAuthPanel();
+        }
+      }
+    });
+
+    closeAdminBtn.addEventListener('click', () => {
+      adminOverlay.classList.remove('open');
+    });
+
+    toggleSideListBtn.addEventListener('click', () => {
+      const willOpen = !sideListDrawer.classList.contains('open');
+      sideListDrawer.classList.toggle('open', willOpen);
+      toggleSideListBtn.classList.toggle('active', willOpen);
+      toggleSideListBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        renderSideList();
+        setTimeout(() => sideListSearchInput.focus(), 60);
+      }
+    });
+
+    closeSideListBtn.addEventListener('click', () => {
+      sideListDrawer.classList.remove('open');
+      toggleSideListBtn.classList.remove('active');
+      toggleSideListBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    sideTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSideTab = btn.dataset.sideTab;
+        sideTabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderSideList();
+      });
+    });
+
+    sideListSearchInput.addEventListener('input', renderSideList);
+
+    adminAuthForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('adminPassInput').value;
+      if (entered === ADMIN_PASS) {
+        adminAuthForm.style.display = 'none';
+        adminDashboard.style.display = 'block';
+        vaultSearchInput.value = '';
+        sideListSearchInput.value = '';
+        sideListDrawer.classList.remove('open');
+        toggleSideListBtn.classList.remove('active');
+        toggleSideListBtn.setAttribute('aria-expanded', 'false');
+        selectedRole = null;
+        viewMode = 'notifications';
+        activeSideTab = 'members';
+        sideTabBtns.forEach(b => b.classList.toggle('active', b.dataset.sideTab === 'members'));
+        syncTopBarAndViewButtons();
+        await refreshAndRenderVault();
+      } else {
+        adminErrorBanner.textContent = 'Access Denied: Incorrect Administrator Passcode.';
+        adminErrorBanner.classList.add('show');
+      }
+    });
+
+    function syncTopBarAndViewButtons() {
+      guildTopBtns.forEach(btn => {
+        btn.classList.toggle('active', selectedRole === btn.dataset.role);
+      });
+      viewAllBtn.classList.toggle('active', viewMode === 'notifications');
+      viewApprovedBtn.classList.toggle('active', viewMode === 'approved');
+    }
+
+    guildTopBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const clickedRole = btn.dataset.role;
+        if (selectedRole === clickedRole) {
+          selectedRole = null;
+        } else {
+          selectedRole = clickedRole;
+          viewMode = 'category_all';
+        }
+        syncTopBarAndViewButtons();
+        renderVault();
+      });
+    });
+
+    resetCategoryBtn.addEventListener('click', () => {
+      selectedRole = null;
+      viewMode = 'notifications';
+      syncTopBarAndViewButtons();
+      renderVault();
+    });
+
+    viewAllBtn.addEventListener('click', () => {
+      viewMode = 'notifications';
+      syncTopBarAndViewButtons();
+      renderVault();
+    });
+
+    viewApprovedBtn.addEventListener('click', () => {
+      viewMode = 'approved';
+      syncTopBarAndViewButtons();
+      renderVault();
+    });
+
+    vaultSearchInput.addEventListener('input', renderVault);
+
+    function updateRoleCounts(members) {
+      const roles = ['BREEDER', 'SHOP OWNER', 'WHOLESALE', 'SHIPPING AND LOGISTIC'];
+      roles.forEach(role => {
+        const countEl = document.getElementById(`count-${role}`);
+        if (countEl) {
+          countEl.textContent = members.filter(m => (m.role || '').toUpperCase() === role && m.status === 'approved').length;
+        }
+      });
+    }
+
+    function renderRepeatDeletedAlert() {
+      repeatDeletedAlert.classList.remove('show');
+      repeatDeletedAlert.textContent = '';
+    }
+
+    function renderSideList() {
+      const allMembers = cachedMembers;
+      const deletedContacts = getDeletedContacts();
+      const query = sideListSearchInput.value.trim().toLowerCase();
+
+      const matchesSearch = (name, mobile) => {
+        if (!query) return true;
+        return (
+          (name || '').toLowerCase().includes(query) ||
+          (mobile || '').toLowerCase().includes(query)
+        );
+      };
+
+      let rows = [];
+
+      if (activeSideTab === 'members') {
+        rows = allMembers
+          .filter(m => m.status === 'approved' && matchesSearch(m.name, m.mobile))
+          .map(m => ({
+            title: m.name,
+            badge: m.role,
+            sub: `Mobile: ${m.mobile || 'N/A'} • Role: ${m.role}`
+          }));
+      } else if (activeSideTab === 'pending') {
+        rows = allMembers
+          .filter(m => m.status === 'pending' && matchesSearch(m.name, m.mobile))
+          .map(m => ({
+            title: m.name,
+            badge: 'PENDING',
+            sub: `Mobile: ${m.mobile || 'N/A'} • Role: ${m.role} • Applied: ${m.createdAt}`
+          }));
+      } else if (activeSideTab === 'revoked') {
+        rows = allMembers
+          .filter(m => m.status === 'revoked' && matchesSearch(m.name, m.mobile))
+          .map(m => ({
+            title: m.name,
+            badge: 'REVOKED',
+            sub: `Mobile: ${m.mobile || 'N/A'} • Role: ${m.role}${m.statusReason ? ` • Reason: ${m.statusReason}` : ''}`
+          }));
+      } else if (activeSideTab === 'deleted') {
+        rows = deletedContacts
+          .filter(c => matchesSearch(c.name, c.mobile))
+          .map(c => ({
+            title: c.name || 'Unnamed Contact',
+            badge: 'DELETED CONTACT',
+            sub: `Number: ${c.mobile || 'N/A'} • Role: ${c.role || 'N/A'} • Deleted: ${c.deletedAt || 'Recorded'}${c.reason ? ` • Reason: ${c.reason}` : ''}`
+          }));
+      }
+
+      if (rows.length === 0) {
+        sideListItems.innerHTML = `<p style="font-size:0.78rem; color:rgba(255,255,255,0.58);">No matching records in ${activeSideTab}.</p>`;
+        return;
+      }
+
+      sideListItems.innerHTML = rows.map(r => `
+        <div class="side-item-row">
+          <div>
+            <div class="side-item-main">
+              <strong>${r.title}</strong>
+              <span class="badge-status ${activeSideTab === 'revoked' ? 'revoked' : activeSideTab === 'pending' ? 'pending' : 'approved'}">${r.badge}</span>
+            </div>
+            <div class="side-item-sub">${r.sub}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function refreshAndRenderVault() {
+      const listContainer = document.getElementById('memberList');
+      listContainer.innerHTML = `<p style="font-size:0.85rem; color:rgba(255,255,255,0.6);">Loading records from Supabase...</p>`;
+      try {
+        cachedMembers = await fetchAllMembers();
+        renderVault();
+      } catch (err) {
+        listContainer.innerHTML = `<p style="font-size:0.85rem; color:#f2a2a2;">${err.message || 'Unable to load members. Check RLS policies or sign-in session.'}</p>`;
+      }
+    }
+
+    function renderVault() {
+      const listContainer = document.getElementById('memberList');
+      const query = vaultSearchInput.value.trim().toLowerCase();
+      const allMembers = cachedMembers;
+      updateRoleCounts(allMembers);
+      renderRepeatDeletedAlert();
+
+      if (sideListDrawer.classList.contains('open')) {
+        renderSideList();
+      }
+
+      if (selectedRole) {
+        const roleTotal = allMembers.filter(m => (m.role || '').toUpperCase() === selectedRole).length;
+        const roleApproved = allMembers.filter(m => (m.role || '').toUpperCase() === selectedRole && m.status === 'approved').length;
+        categoryDossierHeader.classList.add('show');
+        dossierTitle.textContent = `${selectedRole} — Full Category Dossier`;
+        dossierMeta.textContent = `${roleTotal} total record${roleTotal === 1 ? '' : 's'} (${roleApproved} approved)`;
+      } else {
+        categoryDossierHeader.classList.remove('show');
+      }
+
+      const list = allMembers.filter(m => {
+        const matchesQuery =
+          !query ||
+          m.name.toLowerCase().includes(query) ||
+          (m.mobile || '').toLowerCase().includes(query);
+
+        const matchesRole = !selectedRole || (m.role || '').toUpperCase() === selectedRole;
+
+        if (selectedRole) {
+          return matchesQuery && matchesRole;
+        }
+
+        if (viewMode === 'approved') {
+          return matchesQuery && m.status === 'approved';
+        }
+
+        return matchesQuery && !m.notifCleared;
+      });
+
+      if (list.length === 0) {
+        const emptyMsg = selectedRole
+          ? `No records found in ${selectedRole}.`
+          : viewMode === 'approved'
+            ? 'No approved guild members match this filter.'
+            : 'No active verification notifications.';
+        listContainer.innerHTML = `<p style="font-size:0.85rem; color:rgba(255,255,255,0.6);">${emptyMsg}</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = list.map(m => {
+        const roleClass = getRoleClass(m.role);
+        let actionButtons = '';
+
+        if (m.status === 'pending') {
+          actionButtons = `
+            <button class="btn-approve" onclick="updateMemberStatus('${m.id}', 'approved')">Approve</button>
+            <button class="btn-decline" onclick="updateMemberStatus('${m.id}', 'declined')">Decline</button>
+          `;
+        } else if (m.status === 'approved') {
+          actionButtons = `
+            <button class="btn-revoke" onclick="updateMemberStatus('${m.id}', 'revoked')">Revoke (Temp)</button>
+            <button class="btn-delete" onclick="deleteMemberPermanent('${m.id}')">Delete (Perm)</button>
+          `;
+        } else if (m.status === 'revoked') {
+          actionButtons = `
+            <button class="btn-approve" onclick="updateMemberStatus('${m.id}', 'approved')">Re-Approve</button>
+            <button class="btn-delete" onclick="deleteMemberPermanent('${m.id}')">Delete (Perm)</button>
+          `;
+        } else {
+          actionButtons = `
+            <button class="btn-approve" onclick="updateMemberStatus('${m.id}', 'approved')">Approve</button>
+            <button class="btn-delete" onclick="deleteMemberPermanent('${m.id}')">Delete (Perm)</button>
+          `;
+        }
+
+        if (!m.notifCleared && viewMode !== 'approved') {
+          actionButtons += `<button class="btn-clear-notif" onclick="clearNotification('${m.id}')" title="Remove notification only">Remove</button>`;
+        }
+
+        const reasonDetail = m.statusReason
+          ? `<div class="detail-item"><strong>Reason:</strong>${m.statusReason}</div>`
+          : '';
+
+        return `
+          <div class="member-card ${roleClass}">
+            <div class="member-info">
+              <h4>
+                <span>${m.name}</span>
+                <span class="badge-role ${roleClass}">${m.role}</span>
+                <span class="badge-status ${m.status}">${m.status}</span>
+              </h4>
+              <div class="member-meta">
+                <div class="detail-grid">
+                  <div class="detail-item"><strong>Mobile:</strong>${m.mobile || 'Not provided'}</div>
+                  <div class="detail-item"><strong>Registered:</strong>${m.createdAt || 'Recorded'}</div>
+                  ${reasonDetail}
+                </div>
+              </div>
+            </div>
+            <div class="member-actions">
+              ${actionButtons}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.updateMemberStatus = function(id, status) {
+      const target = cachedMembers.find(m => m.id === id);
+      if (!target) return;
+
+      const applyStatus = async (reasonText = '') => {
+        const nextReason = status === 'approved' ? '' : (reasonText || target.statusReason || '');
+        const { error } = await supabase
+          .from('members')
+          .update({
+            status,
+            status_reason: nextReason,
+            notif_cleared: false
+          })
+          .eq('id', id);
+
+        if (error) {
+          alert(error.message || 'Could not update member status.');
+          return;
+        }
+        await refreshAndRenderVault();
+      };
+
+      if (status === 'revoked') {
+        askConfirmation({
+          title: 'Confirm Revoke Access',
+          message: `Temporarily revoke sanctuary access for ${target.name} (${target.mobile})? Enter a reason below to notify them.`,
+          confirmText: 'Revoke',
+          requireReason: true,
+          onConfirm: (reasonText) => applyStatus(reasonText)
+        });
+        return;
+      }
+
+      if (status === 'declined') {
+        askConfirmation({
+          title: 'Confirm Decline Request',
+          message: `Decline membership request from ${target.name} (${target.mobile})? Enter a reason below to notify them.`,
+          confirmText: 'Decline',
+          requireReason: true,
+          onConfirm: (reasonText) => applyStatus(reasonText)
+        });
+        return;
+      }
+
+      applyStatus('');
+    };
+
+    window.clearNotification = function(id) {
+      const target = cachedMembers.find(m => m.id === id);
+      if (!target) return;
+
+      askConfirmation({
+        title: 'Confirm Remove Notification',
+        message: `Remove record/notification for ${target.name} (${target.mobile})? Enter a reason below to notify them.`,
+        confirmText: 'Remove',
+        requireReason: true,
+        onConfirm: async (reasonText) => {
+          const { error } = await supabase
+            .from('members')
+            .update({
+              notif_cleared: true,
+              status_reason: reasonText || target.statusReason || ''
+            })
+            .eq('id', id);
+
+          if (error) {
+            alert(error.message || 'Could not clear notification.');
+            return;
+          }
+          await refreshAndRenderVault();
+        }
+      });
+    };
+
+    window.deleteMemberPermanent = function(id) {
+      const target = cachedMembers.find(m => m.id === id);
+      if (!target) return;
+
+      askConfirmation({
+        title: 'Confirm Permanent Deletion',
+        message: `Permanently delete ${target.name} (${target.mobile})? Enter a reason below to notify them.`,
+        confirmText: 'Delete Permanently',
+        requireReason: true,
+        onConfirm: async (reasonText) => {
+          const { error } = await supabase
+            .from('members')
+            .delete()
+            .eq('id', id);
+
+          if (error) {
+            alert(error.message || 'Could not delete member.');
+            return;
+          }
+
+          const deletedList = getDeletedContacts();
+          deletedList.unshift({
+            name: target.name,
+            mobile: target.mobile,
+            role: target.role,
+            reason: reasonText || '',
+            deletedAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+          });
+          saveDeletedContacts(deletedList);
+          await refreshAndRenderVault();
+        }
+      });
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wholesale Bulk Requests — The Tropical Ocean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal-void: #0B0D10;
+      --charcoal-base: #14181F;
+      --charcoal-elevated: #1A1F26;
+      --charcoal-surface: #252C36;
+      --platinum-bright: #F3F6FA;
+      --platinum-silver: #D7DEE7;
+      --platinum-mist: #ABB5C2;
+      --platinum-muted: #8490A1;
+      --glass-charcoal: rgba(14, 17, 22, 0.78);
+      --topbar-height: 76px;
+      --hairline-border: rgba(215, 222, 231, 0.24);
+      --hairline-strong: rgba(243, 246, 250, 0.46);
+      --avail-accent: #7EC8A9;
+      --avail-text: #C4F0DD;
+      --avail-border: rgba(126, 200, 169, 0.44);
+      --done-acc-accent: #B8C7DB;
+      --done-acc-text: #DCE6F2;
+      --done-acc-border: rgba(184, 199, 219, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: var(--charcoal-void);
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--platinum-bright);
+      background-color: var(--charcoal-void);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Dedicated Full-Bleed Background Image Layer with Charcoal & Platinum Grading */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.72;
+      filter: grayscale(42%) contrast(1.06) brightness(0.84);
+    }
+
+    .bg-photo-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.56) 0%,
+        rgba(20, 24, 31, 0.48) 50%,
+        rgba(11, 13, 16, 0.74) 100%
+      );
+    }
+
+    /* Fixed Non-Scrolling Top Bar */
+    .fixed-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      padding: 0 6%;
+      padding-left: max(6%, env(safe-area-inset-left));
+      padding-right: max(6%, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--glass-charcoal);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline-border);
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .btn-admin-mode {
+      display: none;
+      padding: 0.56rem 0.95rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-admin-mode.revealed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-admin-mode.unlocked {
+      background: rgba(126, 200, 169, 0.2);
+      border-color: var(--avail-accent);
+      color: var(--avail-text);
+    }
+
+    .btn-arctic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      padding: 0.62rem 1.45rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-arctic:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: calc(var(--topbar-height) + clamp(1.25rem, 3.5vw, 2rem)) clamp(1rem, 4vw, 2.5rem) calc(clamp(2.75rem, 5vw, 3.75rem) + env(safe-area-inset-bottom));
+      padding-left: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left));
+      padding-right: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right));
+    }
+
+    .desk-header-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.15rem 1.5rem;
+      padding: clamp(1.15rem, 3vw, 2.15rem);
+      margin-bottom: 1.25rem;
+      background: linear-gradient(
+        145deg,
+        rgba(215, 222, 231, 0.12),
+        rgba(26, 31, 38, 0.84) 52%,
+        rgba(11, 13, 16, 0.92) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      border-left: 3px solid var(--platinum-silver);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 246, 250, 0.12);
+    }
+
+    .desk-header-main {
+      max-width: 760px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .desk-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--platinum-mist);
+      margin-bottom: 0.45rem;
+    }
+
+    .desk-header-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 4vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.5px;
+      color: var(--platinum-bright);
+      margin-bottom: 0.55rem;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .desk-header-card p {
+      font-size: clamp(0.84rem, 1.4vw, 0.92rem);
+      line-height: 1.55;
+      color: var(--platinum-silver);
+    }
+
+    .session-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .identity-chip {
+      padding: 0.45rem 0.82rem;
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      font-size: 0.74rem;
+      color: var(--platinum-silver);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .identity-chip strong {
+      color: var(--platinum-bright);
+    }
+
+    .role-badge-pill {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.12rem 0.48rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+      background: rgba(126, 200, 169, 0.16);
+      border: 1px solid var(--avail-border);
+    }
+
+    .order-filter-btn {
+      padding: 0.48rem 0.88rem;
+      background: rgba(26, 31, 38, 0.78);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      touch-action: manipulation;
+    }
+
+    .order-filter-btn.role-hidden {
+      display: none !important;
+    }
+
+    .order-filter-btn:hover,
+    .order-filter-btn.active {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-add-stock {
+      padding: 0.82rem 1.45rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      touch-action: manipulation;
+    }
+
+    .btn-add-stock.role-hidden {
+      display: none !important;
+    }
+
+    .btn-add-stock:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Direct Payment Policy Notice Banner */
+    .payment-notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: clamp(0.85rem, 2.2vw, 1.15rem);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(
+        135deg,
+        rgba(184, 199, 219, 0.14),
+        rgba(26, 31, 38, 0.84) 65%,
+        rgba(11, 13, 16, 0.92) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--done-acc-border);
+      border-left: 4px solid var(--done-acc-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .payment-notice-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(184, 199, 219, 0.16);
+      border: 1px solid var(--done-acc-border);
+      color: var(--done-acc-text);
+      margin-top: 0.05rem;
+    }
+
+    .payment-notice-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-width: 0;
+    }
+
+    .payment-notice-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+      color: var(--done-acc-text);
+    }
+
+    .payment-notice-text {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--platinum-silver);
+    }
+
+    .payment-notice-text strong {
+      color: var(--platinum-bright);
+      font-weight: 700;
+    }
+
+    /* Collapsible Box */
+    .stock-box-wrap {
+      display: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .stock-box-wrap.open {
+      display: block;
+      animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .platinum-box {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.13),
+        rgba(26, 31, 38, 0.88) 55%,
+        rgba(11, 13, 16, 0.95) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1.1rem, 3vw, 2rem);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(243, 246, 250, 0.12);
+    }
+
+    .box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.3rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .box-top h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+    }
+
+    .btn-close-box {
+      background: rgba(26, 31, 38, 0.8);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      padding: 0.45rem 0.85rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-close-box:hover {
+      background: rgba(215, 222, 231, 0.2);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    .stock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-silver);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .optional-tag {
+      font-size: 0.64rem;
+      font-style: italic;
+      text-transform: lowercase;
+      letter-spacing: 0.4px;
+      color: var(--platinum-muted);
+    }
+
+    .locked-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--platinum-silver);
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-border);
+      padding: 0.12rem 0.42rem;
+    }
+
+    .field input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.76rem 0.9rem;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.88rem, 16px);
+      outline: none;
+      transition: border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .field input:read-only,
+    .field input[readonly] {
+      background: rgba(26, 31, 38, 0.82);
+      border-color: var(--hairline-border);
+      color: var(--platinum-mist);
+      cursor: not-allowed;
+    }
+
+    .field input::placeholder {
+      color: rgba(171, 181, 194, 0.58);
+    }
+
+    .field input:not(:read-only):focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.92);
+    }
+
+    .form-total-box {
+      padding: 0.95rem 1.15rem;
+      background: linear-gradient(
+        135deg,
+        rgba(126, 200, 169, 0.14),
+        rgba(26, 31, 38, 0.86) 65%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--avail-border);
+      border-left: 4px solid var(--avail-accent);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .form-total-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-width: 0;
+    }
+
+    .form-total-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+    }
+
+    .form-total-formula {
+      font-size: 0.78rem;
+      color: var(--platinum-silver);
+    }
+
+    .form-total-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--platinum-bright);
+    }
+
+    .card-total-price-box {
+      grid-column: 1 / -1;
+      margin-top: 0.25rem;
+      padding: 0.78rem 0.95rem;
+      background: linear-gradient(
+        135deg,
+        rgba(126, 200, 169, 0.14),
+        rgba(26, 31, 38, 0.84) 70%
+      );
+      border: 1px solid var(--avail-border);
+      border-left: 4px solid var(--avail-accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .stock-card.is-accepted-completed .card-total-price-box {
+      background: linear-gradient(
+        135deg,
+        rgba(184, 199, 219, 0.15),
+        rgba(26, 31, 38, 0.84) 70%
+      );
+      border-color: var(--done-acc-border);
+      border-left-color: var(--done-acc-accent);
+    }
+
+    .card-total-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+      min-width: 0;
+    }
+
+    .card-total-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+    }
+
+    .stock-card.is-accepted-completed .card-total-label {
+      color: var(--done-acc-text);
+    }
+
+    .card-total-sub {
+      font-size: 0.7rem;
+      color: var(--platinum-silver);
+    }
+
+    .card-total-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--platinum-bright);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn-save-stock {
+      padding: 0.82rem 1.75rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.24s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-save-stock:hover:not(:disabled) {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-save-stock:disabled {
+      background: rgba(26, 31, 38, 0.55);
+      color: var(--platinum-muted);
+      border-color: var(--hairline-border);
+      cursor: not-allowed;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    .status-msg {
+      display: none;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      border-left: 3px solid var(--platinum-bright);
+      color: var(--platinum-bright);
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    /* Second Card / Stock Ledger */
+    .ledger-section {
+      background: linear-gradient(
+        155deg,
+        rgba(215, 222, 231, 0.11),
+        rgba(26, 31, 38, 0.86) 55%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      padding: clamp(1.1rem, 3vw, 2rem);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+    }
+
+    .ledger-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .ledger-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 0.95rem;
+      flex: 1 1 480px;
+      min-width: 0;
+    }
+
+    .ledger-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+    }
+
+    .ledger-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .ledger-search-input {
+      flex: 1 1 170px;
+      min-width: 140px;
+      padding: 0.5rem 0.75rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.8rem, 16px);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ledger-search-input:focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.9);
+    }
+
+    .ledger-search-input::placeholder {
+      color: rgba(171, 181, 194, 0.62);
+    }
+
+    .ledger-sort-select {
+      padding: 0.5rem 0.68rem;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .ledger-sort-select:focus {
+      border-color: var(--platinum-bright);
+      color: var(--platinum-bright);
+    }
+
+    .btn-sort-dir {
+      padding: 0.5rem 0.68rem;
+      background: rgba(26, 31, 38, 0.78);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-sort-dir:hover {
+      background: rgba(215, 222, 231, 0.18);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    .ledger-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-clear-filter {
+      display: none;
+      padding: 0.38rem 0.72rem;
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-clear-filter.show {
+      display: inline-block;
+    }
+
+    .ledger-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.38rem 0.75rem;
+      color: var(--platinum-silver);
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      white-space: nowrap;
+    }
+
+    .color-legend {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      margin-bottom: 1.25rem;
+      padding: 0.65rem 0.9rem;
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      font-size: 0.72rem;
+      color: var(--platinum-silver);
+    }
+
+    .color-legend.show {
+      display: flex;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .legend-swatch.swatch-active-acc {
+      background: var(--avail-accent);
+      box-shadow: 0 0 7px rgba(126, 200, 169, 0.45);
+    }
+
+    .legend-swatch.swatch-completed {
+      background: var(--done-acc-accent);
+      box-shadow: 0 0 7px rgba(184, 199, 219, 0.4);
+    }
+
+    .stock-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @keyframes availableGreenGlow {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(126, 200, 169, 0.14), 0 12px 26px rgba(0, 0, 0, 0.42);
+        border-color: var(--avail-border);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(126, 200, 169, 0.25), 0 14px 30px rgba(0, 0, 0, 0.48);
+        border-color: rgba(196, 240, 221, 0.58);
+      }
+    }
+
+    .stock-card {
+      border-radius: 0;
+      padding: clamp(1rem, 2.4vw, 1.4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .stock-card.is-available {
+      background: linear-gradient(
+        155deg,
+        rgba(126, 200, 169, 0.11),
+        rgba(26, 31, 38, 0.86) 55%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--avail-border);
+      border-left: 3px solid var(--avail-accent);
+      animation: availableGreenGlow 2.8s ease-in-out infinite;
+    }
+
+    .stock-card.is-accepted-active {
+      animation: none !important;
+      background: linear-gradient(
+        158deg,
+        rgba(126, 200, 169, 0.12),
+        rgba(26, 31, 38, 0.86) 54%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--avail-border);
+      border-left: 3px solid var(--avail-accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .stock-card.is-accepted-completed {
+      animation: none !important;
+      background: linear-gradient(
+        158deg,
+        rgba(184, 199, 219, 0.12),
+        rgba(26, 31, 38, 0.86) 54%,
+        rgba(11, 13, 16, 0.94) 100%
+      );
+      border: 1px solid var(--done-acc-border);
+      border-left: 3px solid var(--done-acc-accent);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .stock-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem 0.75rem;
+    }
+
+    .stock-card-heading {
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .fish-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.55rem;
+    }
+
+    .fish-name-highlight {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1rem, 1.7vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      overflow-wrap: anywhere;
+    }
+
+    .stock-card.is-available .fish-name-highlight,
+    .stock-card.is-accepted-active .fish-name-highlight {
+      color: var(--platinum-bright);
+    }
+
+    .stock-card.is-accepted-completed .fish-name-highlight {
+      color: var(--platinum-bright);
+    }
+
+    .strain-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.24rem 0.62rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-card.is-available .strain-pill-btn,
+    .stock-card.is-accepted-active .strain-pill-btn {
+      color: var(--avail-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--avail-border);
+    }
+
+    .stock-card.is-accepted-completed .strain-pill-btn {
+      color: var(--done-acc-text);
+      background: rgba(184, 199, 219, 0.14);
+      border: 1px solid var(--done-acc-border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      justify-content: flex-end;
+    }
+
+    .status-pill {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.26rem 0.62rem;
+      white-space: nowrap;
+    }
+
+    .stock-card.is-available .status-pill,
+    .stock-card.is-accepted-active .status-pill {
+      color: var(--avail-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--avail-border);
+    }
+
+    .stock-card.is-accepted-completed .status-pill {
+      color: var(--done-acc-text);
+      background: rgba(184, 199, 219, 0.14);
+      border: 1px solid var(--done-acc-border);
+    }
+
+    .btn-delete-completed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      background: rgba(184, 199, 219, 0.12);
+      border: 1px solid var(--done-acc-border);
+      color: var(--done-acc-text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    .btn-delete-completed:hover {
+      background: rgba(242, 162, 162, 0.18);
+      border-color: rgba(242, 162, 162, 0.65);
+      color: #ffd4d4;
+      transform: translateY(-1px);
+    }
+
+    .seller-line {
+      margin-top: 0.44rem;
+      font-size: 0.77rem;
+      color: var(--platinum-silver);
+      overflow-wrap: anywhere;
+    }
+
+    .seller-line strong {
+      color: var(--platinum-bright);
+      font-weight: 600;
+    }
+
+    .stock-card.is-available .seller-line strong,
+    .stock-card.is-accepted-active .seller-line strong {
+      color: var(--avail-text);
+    }
+
+    .stock-card.is-accepted-completed .seller-line strong {
+      color: var(--done-acc-text);
+    }
+
+    .accepted-dossier {
+      margin-top: 0.8rem;
+      padding: 0.78rem 0.92rem;
+      font-size: 0.78rem;
+      color: var(--platinum-bright);
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .stock-card.is-available .accepted-dossier,
+    .stock-card.is-accepted-active .accepted-dossier {
+      border-left: 2px solid var(--avail-accent);
+    }
+
+    .stock-card.is-accepted-completed .accepted-dossier {
+      border-left: 2px solid var(--done-acc-accent);
+    }
+
+    .accepted-dossier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .accepted-dossier-headline {
+      color: var(--platinum-bright);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      min-width: 0;
+      flex: 1 1 160px;
+    }
+
+    .stock-card.is-available .accepted-dossier-headline strong,
+    .stock-card.is-accepted-active .accepted-dossier-headline strong {
+      color: var(--avail-text);
+    }
+
+    .stock-card.is-accepted-completed .accepted-dossier-headline strong {
+      color: var(--done-acc-text);
+    }
+
+    .btn-copy-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.34rem 0.68rem;
+      min-height: 32px;
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-contact:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-copy-contact.copied {
+      background: rgba(126, 200, 169, 0.2);
+      border-color: var(--avail-accent);
+      color: var(--avail-text);
+    }
+
+    .accepted-dossier-meta {
+      font-size: 0.73rem;
+      color: var(--platinum-silver);
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+    }
+
+    .accepted-dossier-meta strong {
+      color: var(--platinum-bright);
+      font-weight: 500;
+    }
+
+    .dossier-direct-pay-note {
+      margin-top: 0.15rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--hairline-border);
+      font-size: 0.69rem;
+      color: var(--done-acc-text);
+    }
+
+    .waiting-buyer-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      color: var(--avail-text);
+      background: rgba(126, 200, 169, 0.14);
+      border: 1px solid var(--avail-border);
+      padding: 0.22rem 0.52rem;
+      width: fit-content;
+    }
+
+    .stock-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--platinum-silver);
+    }
+
+    .stock-spec-item {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .stock-spec-item span {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+      margin-bottom: 0.12rem;
+    }
+
+    .fulfillment-panel {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--hairline-border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .fulfillment-slot {
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid var(--hairline-border);
+      padding: 0.68rem 0.78rem;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.45rem;
+    }
+
+    .btn-fulfill-send {
+      width: 100%;
+      padding: 0.56rem 0.82rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      touch-action: manipulation;
+    }
+
+    .btn-fulfill-send:hover:not(:disabled) {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-fulfill-waiting {
+      width: 100%;
+      padding: 0.56rem 0.82rem;
+      background: rgba(126, 200, 169, 0.14) !important;
+      color: var(--avail-text) !important;
+      border: 1px solid var(--avail-border) !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: not-allowed !important;
+      opacity: 0.92;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .btn-fulfill-received {
+      width: 100%;
+      padding: 0.56rem 0.82rem;
+      background: rgba(126, 200, 169, 0.22);
+      color: var(--avail-text);
+      border: 1px solid var(--avail-accent);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      touch-action: manipulation;
+    }
+
+    .btn-fulfill-received:hover:not(:disabled) {
+      background: var(--avail-accent);
+      color: var(--charcoal-void);
+      border-color: var(--avail-accent);
+    }
+
+    .btn-fulfill-locked,
+    .btn-fulfill-received.locked-before-send {
+      background: rgba(26, 31, 38, 0.6) !important;
+      color: var(--platinum-muted) !important;
+      border: 1px solid var(--hairline-border) !important;
+      opacity: 0.62 !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .btn-fulfill-done,
+    .btn-fulfill-send:disabled,
+    .btn-fulfill-received:disabled {
+      background: rgba(184, 199, 219, 0.14) !important;
+      color: var(--done-acc-text) !important;
+      border: 1px solid var(--done-acc-border) !important;
+      opacity: 0.95;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .btn-fulfill-waiting:disabled {
+      background: rgba(126, 200, 169, 0.14) !important;
+      color: var(--avail-text) !important;
+      border: 1px solid var(--avail-border) !important;
+      opacity: 0.92;
+    }
+
+    .fulfill-time-caption {
+      font-size: 0.67rem;
+      color: var(--platinum-muted);
+      line-height: 1.38;
+      min-height: 1.15em;
+    }
+
+    .fulfill-time-caption strong {
+      color: var(--platinum-silver);
+      font-weight: 600;
+    }
+
+    .timestamps-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      font-size: 0.71rem;
+      color: var(--platinum-muted);
+      min-width: 0;
+    }
+
+    .timestamps-row span strong {
+      color: var(--platinum-silver);
+      font-weight: 500;
+    }
+
+    .stock-card-footer {
+      padding-top: 0.78rem;
+      border-top: 1px solid var(--hairline-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .card-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-accept-order {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border: 1px solid var(--platinum-bright);
+      color: var(--charcoal-void);
+      padding: 0.42rem 0.82rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-accept-order:hover {
+      background: #ffffff;
+    }
+
+    .btn-edit-stock {
+      background: rgba(37, 44, 54, 0.85);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      padding: 0.42rem 0.76rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-edit-stock:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-delete-stock {
+      background: transparent;
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-mist);
+      padding: 0.42rem 0.76rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-delete-stock:hover {
+      background: rgba(242, 162, 162, 0.14);
+      color: #ffd4d4;
+      border-color: rgba(242, 162, 162, 0.55);
+    }
+
+    .empty-ledger {
+      padding: 2.2rem 1.25rem;
+      text-align: center;
+      border: 1px dashed var(--hairline-strong);
+      background: rgba(11, 13, 16, 0.78);
+      color: var(--platinum-silver);
+      font-size: 0.88rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 1.25rem);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1.15rem, 3.5vw, 1.65rem);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 3vw, 1.7rem);
+      font-weight: 600;
+      color: var(--platinum-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-card p {
+      font-size: 0.8rem;
+      color: var(--platinum-silver);
+      margin-bottom: 1rem;
+      line-height: 1.45;
+    }
+
+    .confirm-summary-box {
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.9rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      border-left: 2px solid var(--avail-accent);
+      font-size: 0.78rem;
+      color: var(--platinum-silver);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .confirm-summary-box strong {
+      color: var(--platinum-bright);
+    }
+
+    .modal-payment-disclaimer {
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.9rem;
+      background: rgba(184, 199, 219, 0.12);
+      border: 1px solid var(--done-acc-border);
+      border-left: 3px solid var(--done-acc-accent);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--done-acc-text);
+    }
+
+    .manual-copy-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      background: rgba(11, 13, 16, 0.92);
+      border: 1px solid var(--hairline-strong);
+      font-size: 0.75rem;
+      color: var(--platinum-bright);
+    }
+
+    .manual-copy-box.show {
+      display: block;
+    }
+
+    .manual-copy-box textarea {
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.5rem;
+      background: rgba(26, 31, 38, 0.82);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.76rem, 15px);
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .modal-error {
+      display: none;
+      font-size: 0.76rem;
+      color: #f2a2a2;
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0.65rem;
+      background: rgba(242, 162, 162, 0.1);
+      border: 1px solid rgba(242, 162, 162, 0.35);
+    }
+
+    .modal-error.show {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: flex-end;
+      margin-top: 1.15rem;
+    }
+
+    @media (max-width: 1024px) {
+      .stock-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .form-grid-2,
+      .stock-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .desk-header-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-add-stock {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .fixed-topbar {
+        height: var(--topbar-height);
+        padding: 0 4.5%;
+        padding-left: max(4.5%, env(safe-area-inset-left));
+        padding-right: max(4.5%, env(safe-area-inset-right));
+      }
+
+      .btn-arctic {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.74rem;
+      }
+
+      .btn-admin-mode,
+      .order-filter-btn,
+      .btn-close-box,
+      .btn-save-stock,
+      .btn-edit-stock,
+      .btn-delete-stock,
+      .btn-accept-order,
+      .btn-copy-contact,
+      .btn-sort-dir,
+      .ledger-sort-select {
+        min-height: 42px;
+      }
+
+      .btn-admin-mode {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.68rem;
+      }
+
+      .session-controls-row .order-filter-btn {
+        flex: 1 1 calc(33.333% - 0.35rem);
+        text-align: center;
+      }
+
+      .ledger-search-bar,
+      .ledger-search-input {
+        flex: 1 1 100%;
+      }
+
+      .ledger-sort-select,
+      .btn-sort-dir {
+        flex: 1 1 auto;
+      }
+
+      .stock-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .accepted-dossier-header .btn-copy-contact {
+        width: 100%;
+      }
+
+      .stock-card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .card-btn-group,
+      .card-btn-group button,
+      .modal-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .session-controls-row .order-filter-btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dedicated Background Image Layer with Automatic Path Fallback -->
+  <div class="bg-photo-layer" aria-hidden="true">
+    <img id="wholesaleBgImg" class="bg-photo-img" src="wholesale.jpg" alt="" />
+  </div>
+  <div class="bg-photo-scrim" aria-hidden="true"></div>
+
+  <header class="fixed-topbar">
+    <a href="trade.html" class="brand" id="holdTitleTrigger" title="Click to go to Trade · Hold 5s for Admin Lock">The Tropical Ocean</a>
+    <div class="topbar-actions">
+      <button type="button" class="btn-admin-mode" id="adminAuthBtn">Admin Lock</button>
+      <a href="trade.html" class="btn-arctic" id="backToTradeBtn" aria-label="Back">Back</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="desk-header-card" aria-label="Wholesale Bulk Order Requests">
+      <div class="desk-header-main">
+        <div class="desk-eyebrow">Wholesale Bulk Desk &middot; Dealer Requests &amp; Supply</div>
+        <h1>Wholesale Bulk Order Requests</h1>
+        <p>Wholesale dealers request bulk orders here; breeders and shop owners accept orders and supply stock.</p>
+        <div class="session-controls-row">
+          <div class="identity-chip" id="sessionIdentityBar">
+            Active Session: <strong id="sessionUserDisplay">Guest</strong>
+            <span class="role-badge-pill" id="sessionRoleBadge">Role: Guest</span>
+          </div>
+          <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Open Requests</button>
+          <button type="button" class="order-filter-btn role-hidden" id="myRequestsBtn">My Requests</button>
+          <button type="button" class="order-filter-btn role-hidden" id="supplyOrdersBtn">Supply Orders</button>
+        </div>
+      </div>
+      <button type="button" class="btn-add-stock role-hidden" id="openStockBoxBtn">+ Request Bulk Order</button>
+    </section>
+
+    <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
+      <div class="payment-notice-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </div>
+      <div class="payment-notice-content">
+        <span class="payment-notice-title">Direct Payment Notice</span>
+        <p class="payment-notice-text">
+          Payments must be made <strong>directly between wholesale dealers and suppliers (breeders / shop owners)</strong> using the contact details shared after accepting a request. <strong>This website never asks for or processes any payment transactions.</strong>
+        </p>
+      </div>
+    </aside>
+
+    <section class="stock-box-wrap" id="stockBoxWrap" aria-label="REQUEST BULK ORDER Form">
+      <div class="platinum-box">
+        <div class="box-top">
+          <h2>REQUEST BULK ORDER</h2>
+          <button type="button" class="btn-close-box" id="closeStockBoxBtn">Close</button>
+        </div>
+
+        <div class="status-msg" id="stockStatusMsg"></div>
+
+        <form id="wholesaleRequestForm" class="stock-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="dealerName">Wholesale Dealer Name <span class="locked-tag">Fixed · From Sign Up</span></label>
+              <input type="text" id="dealerName" placeholder="Sign up required" readonly required>
+            </div>
+
+            <div class="field">
+              <label for="dealerContact">Dealer Contact <span class="optional-tag">(optional)</span></label>
+              <input type="text" id="dealerContact" placeholder="Optional contact number or email">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fishCategory">Fish Name / Category</label>
+              <input type="text" id="fishCategory" placeholder="e.g. Guppy, Betta, Cichlids" required>
+            </div>
+
+            <div class="field">
+              <label for="fishStrain">Strain</label>
+              <input type="text" id="fishStrain" placeholder="e.g. Full Black, Tuxedo" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="requestedQuantity">Required Quantity (Pairs)</label>
+              <input type="text" id="requestedQuantity" value="100 pairs" placeholder="100 pairs" required>
+            </div>
+
+            <div class="field">
+              <label for="offerPrice">Offered Price per Pair</label>
+              <input type="text" id="offerPrice" placeholder="e.g. ₹350 / pair" required>
+            </div>
+          </div>
+
+          <div class="form-total-box" id="addStockPricePreview">
+            <div class="form-total-meta">
+              <span class="form-total-eyebrow">Estimated Bulk Value (Pairs &times; Price per Pair)</span>
+              <span class="form-total-formula" id="addPerPairPreview">100 pairs · Per Pair: —</span>
+            </div>
+            <div class="form-total-amount" id="addTotalPricePreview">—</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-save-stock" id="publishStockBtn" disabled>Publish Bulk Request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ledger-section" aria-label="Wholesale Bulk Order Requests">
+      <div class="ledger-header">
+        <div class="ledger-title-group">
+          <h2 id="ledgerHeading">OPEN BULK REQUESTS</h2>
+          <div class="ledger-search-bar" role="search" aria-label="Search and sort bulk requests">
+            <input
+              type="search"
+              id="stockSearchInput"
+              class="ledger-search-input"
+              placeholder="Search pincode, fish, strain..."
+              aria-label="Search by pincode, name of fish, or strain"
+            >
+            <select id="stockSortField" class="ledger-sort-select" aria-label="Sort by field">
+              <option value="default">Sort: Default</option>
+              <option value="pincode">Pincode</option>
+              <option value="fish">Name of Fish</option>
+              <option value="strain">Strain</option>
+            </select>
+            <button type="button" id="stockSortDirBtn" class="btn-sort-dir" title="Toggle sort direction (Asc / Desc)">ASC</button>
+          </div>
+        </div>
+        <div class="ledger-right-controls">
+          <button type="button" class="btn-clear-filter" id="clearFilterBtn">OPEN REQUESTS</button>
+          <span class="ledger-count" id="stockCountBadge">0 Requests</span>
+        </div>
+      </div>
+
+      <div class="color-legend" id="orderColorLegend">
+        <span class="legend-item">
+          <span class="legend-swatch swatch-active-acc"></span>
+          <span>Supply Active (In Progress)</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch swatch-completed"></span>
+          <span>Completed (Supplied &amp; Received)</span>
+        </span>
+      </div>
+
+      <div class="stock-cards" id="stockCardsContainer"></div>
+
+      <div class="manual-copy-box" id="manualCopyFallbackBox">
+        <div>Select and copy contact details below:</div>
+        <textarea id="manualCopyTextarea" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="fulfillConfirmModalBackdrop">
+    <div class="modal-card">
+      <h3 id="fulfillConfirmTitle">Confirm Action</h3>
+      <p id="fulfillConfirmDesc">Please confirm before recording this action.</p>
+      <div class="confirm-summary-box" id="fulfillConfirmSummary"></div>
+      <div class="modal-payment-disclaimer">
+        Reminder: Payments must be settled directly between dealer and supplier via shared contact details. This website never asks for or processes payment transactions.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-box" id="cancelFulfillConfirmBtn">Cancel</button>
+        <button type="button" class="btn-save-stock" id="confirmFulfillActionBtn" style="padding: 0.55rem 1.2rem;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accept Supply Confirmation Modal (Order Details + Payment Notification, No Password) -->
+  <div class="modal-backdrop" id="acceptOrderConfirmModalBackdrop">
+    <div class="modal-card">
+      <h3>Confirm Supply Order</h3>
+      <p>Review the bulk order request details below before accepting to supply stock.</p>
+      <div class="confirm-summary-box" id="acceptOrderConfirmSummary"></div>
+      <div class="modal-payment-disclaimer">
+        Payment Notification: Payments must be made directly between the wholesale dealer and supplier using shared contact details. This website never asks for or processes any payment transactions.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-box" id="cancelAcceptOrderConfirmBtn">Cancel</button>
+        <button type="button" class="btn-save-stock" id="confirmAcceptOrderBtn" style="padding: 0.55rem 1.2rem;">Accept &amp; Supply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editStockModalBackdrop">
+    <div class="modal-card">
+      <h3>Edit Bulk Request</h3>
+      <p>Update your wholesale bulk request details. Dealer name stays fixed to your sign-up name; contact is optional.</p>
+      <div class="modal-error" id="editStockError"></div>
+      <form id="editStockForm" class="stock-form">
+        <input type="hidden" id="editEntryId">
+        <div class="field">
+          <label for="editDealerName">Wholesale Dealer Name <span class="locked-tag">Fixed · From Sign Up</span></label>
+          <input type="text" id="editDealerName" readonly required>
+        </div>
+        <div class="field">
+          <label for="editDealerContact">Dealer Contact <span class="optional-tag">(optional)</span></label>
+          <input type="text" id="editDealerContact">
+        </div>
+        <div class="field">
+          <label for="editFishCategory">Fish Name / Category</label>
+          <input type="text" id="editFishCategory" required>
+        </div>
+        <div class="field">
+          <label for="editFishStrain">Strain</label>
+          <input type="text" id="editFishStrain" required>
+        </div>
+        <div class="field">
+          <label for="editRequestedQuantity">Required Quantity (Pairs)</label>
+          <input type="text" id="editRequestedQuantity" placeholder="100 pairs" required>
+        </div>
+        <div class="field">
+          <label for="editOfferPrice">Offered Price per Pair</label>
+          <input type="text" id="editOfferPrice" placeholder="e.g. ₹350 / pair" required>
+        </div>
+        <div class="form-total-box" id="editStockPricePreview">
+          <div class="form-total-meta">
+            <span class="form-total-eyebrow">Estimated Bulk Value</span>
+            <span class="form-total-formula" id="editPerPairPreview">Per Pair: —</span>
+          </div>
+          <div class="form-total-amount" id="editTotalPricePreview">—</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-close-box" id="cancelEditStockBtn">Cancel</button>
+          <button type="submit" class="btn-save-stock" id="saveEditStockBtn" style="padding: 0.55rem 1.2rem;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModalBackdrop">
+    <div class="modal-card">
+      <h3>Admin Passcode</h3>
+      <p>Enter administrator passcode to unlock admin controls.</p>
+      <div class="modal-error" id="adminModalError">Incorrect administrator passcode.</div>
+      <form id="adminUnlockForm">
+        <div class="field">
+          <label for="adminPasscodeField">Passcode</label>
+          <input type="password" id="adminPasscodeField" placeholder="Enter passcode" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-close-box" id="cancelAdminModalBtn">Cancel</button>
+          <button type="submit" class="btn-save-stock" style="padding: 0.55rem 1.15rem;">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Background image path fallback chain with charcoal & platinum grading
+    (function setupBackgroundImageFallback() {
+      const bgImg = document.getElementById('wholesaleBgImg');
+      if (!bgImg) return;
+
+      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#252C36"/>
+              <stop offset="50%" stop-color="#14181F"/>
+              <stop offset="100%" stop-color="#0B0D10"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#cg)"/>
+          <circle cx="320" cy="220" r="180" fill="#D7DEE7" fill-opacity="0.05"/>
+          <circle cx="1240" cy="640" r="240" fill="#ABB5C2" fill-opacity="0.04"/>
+        </svg>
+      `);
+
+      const candidates = [
+        'wholesale.jpg',
+        './wholesale.jpg',
+        'images/wholesale.jpg',
+        './images/wholesale.jpg',
+        'assets/wholesale.jpg',
+        './assets/wholesale.jpg',
+        svgFallback
+      ];
+      let idx = 0;
+
+      bgImg.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          bgImg.src = candidates[idx];
+        }
+      });
+    })();
+
+    const WHOLESALE_REQUESTS_KEY = 'tropical_ocean_wholesale_bulk_requests';
+    const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
+    const SESSION_KEY = 'tropical_ocean_active_user';
+    const ADMIN_SESSION_KEY = 'tropical_ocean_admin_unlocked';
+    const ADMIN_PASS = '126542';
+
+    const holdTitleTrigger = document.getElementById('holdTitleTrigger');
+    const backToTradeBtn = document.getElementById('backToTradeBtn');
+    const openStockBoxBtn = document.getElementById('openStockBoxBtn');
+    const closeStockBoxBtn = document.getElementById('closeStockBoxBtn');
+    const stockBoxWrap = document.getElementById('stockBoxWrap');
+    const wholesaleRequestForm = document.getElementById('wholesaleRequestForm');
+    const publishStockBtn = document.getElementById('publishStockBtn');
+    const stockStatusMsg = document.getElementById('stockStatusMsg');
+    const stockCardsContainer = document.getElementById('stockCardsContainer');
+    const stockCountBadge = document.getElementById('stockCountBadge');
+    const sessionUserDisplay = document.getElementById('sessionUserDisplay');
+    const sessionRoleBadge = document.getElementById('sessionRoleBadge');
+    const adminAuthBtn = document.getElementById('adminAuthBtn');
+    const orderColorLegend = document.getElementById('orderColorLegend');
+
+    const stockSearchInput = document.getElementById('stockSearchInput');
+    const stockSortField = document.getElementById('stockSortField');
+    const stockSortDirBtn = document.getElementById('stockSortDirBtn');
+
+    const fulfillConfirmModalBackdrop = document.getElementById('fulfillConfirmModalBackdrop');
+    const fulfillConfirmTitle = document.getElementById('fulfillConfirmTitle');
+    const fulfillConfirmDesc = document.getElementById('fulfillConfirmDesc');
+    const fulfillConfirmSummary = document.getElementById('fulfillConfirmSummary');
+    const cancelFulfillConfirmBtn = document.getElementById('cancelFulfillConfirmBtn');
+    const confirmFulfillActionBtn = document.getElementById('confirmFulfillActionBtn');
+
+    const dealerNameInput = document.getElementById('dealerName');
+    const dealerContactInput = document.getElementById('dealerContact');
+    const fishCategoryInput = document.getElementById('fishCategory');
+    const fishStrainInput = document.getElementById('fishStrain');
+    const requestedQuantityInput = document.getElementById('requestedQuantity');
+    const offerPriceInput = document.getElementById('offerPrice');
+    const addPerPairPreview = document.getElementById('addPerPairPreview');
+    const addTotalPricePreview = document.getElementById('addTotalPricePreview');
+
+    const editRequestedQuantityInput = document.getElementById('editRequestedQuantity');
+    const editOfferPriceInput = document.getElementById('editOfferPrice');
+    const editPerPairPreview = document.getElementById('editPerPairPreview');
+    const editTotalPricePreview = document.getElementById('editTotalPricePreview');
+
+    const adminModalBackdrop = document.getElementById('adminModalBackdrop');
+    const adminUnlockForm = document.getElementById('adminUnlockForm');
+    const cancelAdminModalBtn = document.getElementById('cancelAdminModalBtn');
+    const adminModalError = document.getElementById('adminModalError');
+
+    const acceptOrderConfirmModalBackdrop = document.getElementById('acceptOrderConfirmModalBackdrop');
+    const acceptOrderConfirmSummary = document.getElementById('acceptOrderConfirmSummary');
+    const cancelAcceptOrderConfirmBtn = document.getElementById('cancelAcceptOrderConfirmBtn');
+    const confirmAcceptOrderBtn = document.getElementById('confirmAcceptOrderBtn');
+
+    const editStockModalBackdrop = document.getElementById('editStockModalBackdrop');
+    const editStockForm = document.getElementById('editStockForm');
+    const editStockError = document.getElementById('editStockError');
+    const cancelEditStockBtn = document.getElementById('cancelEditStockBtn');
+
+    const activeOrdersBtn = document.getElementById('activeOrdersBtn');
+    const myRequestsBtn = document.getElementById('myRequestsBtn');
+    const supplyOrdersBtn = document.getElementById('supplyOrdersBtn');
+    const clearFilterBtn = document.getElementById('clearFilterBtn');
+    const ledgerHeading = document.getElementById('ledgerHeading');
+
+    const manualCopyFallbackBox = document.getElementById('manualCopyFallbackBox');
+    const manualCopyTextarea = document.getElementById('manualCopyTextarea');
+
+    let currentFilter = 'open';
+    let searchQuery = '';
+    let sortField = 'default';
+    let sortAsc = true;
+    let holdTimer = null;
+    let holdTriggered = false;
+    let pendingAcceptRequestId = null;
+    let pendingFulfillCallback = null;
+    const copyPayloadStore = new Map();
+
+    function navigateToTrade() {
+      window.location.href = 'trade.html';
+    }
+
+    if (backToTradeBtn) {
+      backToTradeBtn.setAttribute('href', 'trade.html');
+      backToTradeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToTrade();
+      });
+    }
+
+    function getActiveUser() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function lookupGuildMemberDetails(nameOrUser) {
+      try {
+        const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
+        if (!Array.isArray(members)) return null;
+
+        if (nameOrUser && typeof nameOrUser === 'object') {
+          return members.find(m =>
+            (nameOrUser.id && m.id === nameOrUser.id) ||
+            (nameOrUser.mobile && m.mobile === nameOrUser.mobile) ||
+            (nameOrUser.email && m.email && m.email.toLowerCase() === nameOrUser.email.toLowerCase()) ||
+            (nameOrUser.name && m.name && m.name.toLowerCase() === nameOrUser.name.toLowerCase())
+          ) || null;
+        }
+
+        const targetName = String(nameOrUser || '').trim().toLowerCase();
+        if (!targetName) return null;
+        return members.find(m => m.name && m.name.toLowerCase() === targetName) || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // Role detection:
+    // - 'dealer'   : Wholesale Dealers
+    // - 'supplier' : Breeders & Shop Owners
+    // - 'guest'    : Unauthenticated / role not set
+    function getUserRoleType(user = getActiveUser()) {
+      if (!user) return 'guest';
+      const member = lookupGuildMemberDetails(user);
+      const rawRole = String(
+        user.role ||
+        user.accountType ||
+        user.userType ||
+        user.memberType ||
+        (member && (member.role || member.accountType || member.userType || member.memberType)) ||
+        ''
+      ).trim().toLowerCase();
+
+      if (rawRole.includes('dealer') || rawRole.includes('wholesale')) {
+        return 'dealer';
+      }
+      if (
+        rawRole.includes('breeder') ||
+        rawRole.includes('shop') ||
+        rawRole.includes('supplier') ||
+        rawRole.includes('seller') ||
+        rawRole.includes('vendor')
+      ) {
+        return 'supplier';
+      }
+      return 'guest';
+    }
+
+    function getRoleDisplayLabel(user = getActiveUser()) {
+      const roleType = getUserRoleType(user);
+      if (roleType === 'dealer') return 'Wholesale Dealer';
+      if (roleType === 'supplier') {
+        const member = lookupGuildMemberDetails(user);
+        const raw = String((user && user.role) || (member && member.role) || '').trim();
+        if (/shop/i.test(raw) && /breed/i.test(raw)) return raw;
+        if (/shop/i.test(raw)) return 'Shop Owner';
+        if (/breed/i.test(raw)) return 'Breeder';
+        return raw || 'Breeder / Shop Owner';
+      }
+      return 'Guest';
+    }
+
+    function applyRoleVisibility() {
+      const roleType = getUserRoleType();
+      const roleLabel = getRoleDisplayLabel();
+      sessionRoleBadge.textContent = `Role: ${roleLabel}`;
+
+      const isDealer = roleType === 'dealer';
+      const isSupplier = roleType === 'supplier';
+
+      // + Request Bulk Order and My Requests: visible ONLY for wholesale dealers
+      openStockBoxBtn.classList.toggle('role-hidden', !isDealer);
+      myRequestsBtn.classList.toggle('role-hidden', !isDealer);
+
+      // Supply Orders: visible ONLY for breeders and shop owners
+      supplyOrdersBtn.classList.toggle('role-hidden', !isSupplier);
+
+      if (!isDealer) {
+        toggleStockBox(false);
+      }
+
+      // Reset current filter if it belongs to a role that is not active
+      if (currentFilter === 'dealer' && !isDealer) {
+        currentFilter = 'open';
+      } else if (currentFilter === 'supply' && !isSupplier) {
+        currentFilter = 'open';
+      }
+
+      syncFilterButtons();
+    }
+
+    function parseNumericValue(rawStr) {
+      if (!rawStr) return null;
+      const cleaned = String(rawStr).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+      if (!cleaned) return null;
+      const num = parseFloat(cleaned[0]);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function formatPairsLabel(quantityRaw) {
+      const raw = String(quantityRaw || '').trim();
+      if (!raw) return '100 pairs';
+      const qtyNum = parseNumericValue(raw);
+      if (qtyNum === null) return raw;
+      if (/pair/i.test(raw)) return raw;
+      return `${qtyNum} pairs`;
+    }
+
+    function extractCurrencyPrefix(rawStr) {
+      if (!rawStr) return '₹';
+      const str = String(rawStr).trim();
+      const symMatch = str.match(/[₹$€£¥]|Rs\.?/i);
+      return symMatch ? symMatch[0] : '₹';
+    }
+
+    function formatAmount(amount, currencySymbol = '₹') {
+      const hasDecimals = Math.abs(amount % 1) > 0.001;
+      const formattedNum = amount.toLocaleString('en-IN', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: hasDecimals ? 2 : 0
+      });
+      return `${currencySymbol}${formattedNum}`;
+    }
+
+    function computePriceBreakdown(quantityRaw, priceRaw) {
+      const qtyNum = parseNumericValue(quantityRaw);
+      const unitNum = parseNumericValue(priceRaw);
+      const symbol = extractCurrencyPrefix(priceRaw);
+      const pairsDisplay = formatPairsLabel(quantityRaw);
+
+      const perPairText = unitNum !== null
+        ? `${formatAmount(unitNum, symbol)} / pair`
+        : (String(priceRaw || '').trim() || '—');
+
+      const totalAmountText = (qtyNum !== null && unitNum !== null)
+        ? formatAmount(qtyNum * unitNum, symbol)
+        : '—';
+
+      const formulaText = (qtyNum !== null && unitNum !== null)
+        ? `${qtyNum} pairs × ${formatAmount(unitNum, symbol)} / pair`
+        : `Per Pair: ${perPairText}`;
+
+      return {
+        qtyNum,
+        unitNum,
+        pairsDisplay,
+        perPairText,
+        totalAmountText,
+        formulaText
+      };
+    }
+
+    function syncAddPricePreview() {
+      const info = computePriceBreakdown(requestedQuantityInput.value, offerPriceInput.value);
+      addPerPairPreview.textContent = `${info.pairsDisplay} · ${info.perPairText}`;
+      addTotalPricePreview.textContent = info.totalAmountText;
+    }
+
+    function syncEditPricePreview() {
+      const info = computePriceBreakdown(editRequestedQuantityInput.value, editOfferPriceInput.value);
+      editPerPairPreview.textContent = `${info.pairsDisplay} · ${info.perPairText}`;
+      editTotalPricePreview.textContent = info.totalAmountText;
+    }
+
+    requestedQuantityInput.addEventListener('input', syncAddPricePreview);
+    offerPriceInput.addEventListener('input', syncAddPricePreview);
+    editRequestedQuantityInput.addEventListener('input', syncEditPricePreview);
+    editOfferPriceInput.addEventListener('input', syncEditPricePreview);
+
+    stockSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderRequestCards();
+    });
+
+    stockSortField.addEventListener('change', (e) => {
+      sortField = e.target.value;
+      renderRequestCards();
+    });
+
+    stockSortDirBtn.addEventListener('click', () => {
+      sortAsc = !sortAsc;
+      stockSortDirBtn.textContent = sortAsc ? 'ASC' : 'DESC';
+      renderRequestCards();
+    });
+
+    function extractPincode(item) {
+      const dealer = item.dealerDetails || {};
+      const supplier = item.supplierDetails || {};
+      const candidates = [
+        item.pincode,
+        item.pin,
+        dealer.pin,
+        dealer.address,
+        supplier.pin,
+        supplier.address
+      ];
+      for (const val of candidates) {
+        if (!val) continue;
+        const str = String(val);
+        const match = str.match(/\b[1-9][0-9]{5}\b/) || str.match(/\b[0-9]{4,8}\b/);
+        if (match) return match[0];
+      }
+      return '';
+    }
+
+    function formatTimestamp(dateObj = new Date()) {
+      const datePart = dateObj.toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const timePart = dateObj.toLocaleTimeString('en-US', {
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+      return `${datePart}, ${timePart}`;
+    }
+
+    function openFulfillConfirmation({ title, desc, summaryHtml, confirmLabel, onConfirm }) {
+      pendingFulfillCallback = onConfirm;
+      fulfillConfirmTitle.textContent = title;
+      fulfillConfirmDesc.textContent = desc;
+      fulfillConfirmSummary.innerHTML = summaryHtml;
+      confirmFulfillActionBtn.textContent = confirmLabel || 'Confirm';
+      fulfillConfirmModalBackdrop.classList.add('open');
+      setTimeout(() => confirmFulfillActionBtn.focus(), 80);
+    }
+
+    function closeFulfillConfirmation() {
+      pendingFulfillCallback = null;
+      fulfillConfirmModalBackdrop.classList.remove('open');
+    }
+
+    cancelFulfillConfirmBtn.addEventListener('click', closeFulfillConfirmation);
+
+    confirmFulfillActionBtn.addEventListener('click', () => {
+      const cb = pendingFulfillCallback;
+      closeFulfillConfirmation();
+      if (typeof cb === 'function') {
+        cb();
+      }
+    });
+
+    function showManualCopyFallback(text) {
+      if (!manualCopyFallbackBox || !manualCopyTextarea) return;
+      manualCopyTextarea.value = text;
+      manualCopyFallbackBox.classList.add('show');
+      manualCopyTextarea.focus();
+      manualCopyTextarea.select();
+      try {
+        manualCopyTextarea.setSelectionRange(0, text.length);
+      } catch (_) {}
+    }
+
+    function performClipboardCopy(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(execCommandCopy(text));
+          });
+          return;
+        }
+        resolve(execCommandCopy(text));
+      });
+    }
+
+    function execCommandCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (_) {}
+
+      let succeeded = false;
+      try {
+        succeeded = Boolean(document.execCommand('copy'));
+      } catch (_) {
+        succeeded = false;
+      }
+      document.body.removeChild(ta);
+      return succeeded;
+    }
+
+    stockCardsContainer.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.btn-copy-contact');
+      if (!btn) return;
+      const key = btn.getAttribute('data-copy-key');
+      const contactText = key ? copyPayloadStore.get(key) : '';
+      if (!contactText) return;
+
+      const originalText = btn.getAttribute('data-label') || 'Copy Contact';
+      const copied = await performClipboardCopy(contactText);
+
+      if (copied) {
+        manualCopyFallbackBox.classList.remove('show');
+        btn.textContent = '✓ Copied';
+        btn.classList.add('copied');
+      } else {
+        showManualCopyFallback(contactText);
+        btn.textContent = 'Select Below';
+        btn.classList.add('copied');
+      }
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove('copied');
+      }, 2200);
+    });
+
+    function startTitleHold() {
+      holdTriggered = false;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        holdTriggered = true;
+        adminAuthBtn.classList.add('revealed');
+      }, 5000);
+    }
+
+    function cancelTitleHold() {
+      clearTimeout(holdTimer);
+    }
+
+    holdTitleTrigger.setAttribute('href', 'trade.html');
+    holdTitleTrigger.addEventListener('mousedown', startTitleHold);
+    holdTitleTrigger.addEventListener('touchstart', startTitleHold, { passive: true });
+    holdTitleTrigger.addEventListener('mouseup', cancelTitleHold);
+    holdTitleTrigger.addEventListener('mouseleave', cancelTitleHold);
+    holdTitleTrigger.addEventListener('touchend', cancelTitleHold);
+    holdTitleTrigger.addEventListener('touchcancel', cancelTitleHold);
+
+    holdTitleTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (holdTriggered) {
+        holdTriggered = false;
+      }
+      navigateToTrade();
+    });
+
+    function getSignUpContact(user) {
+      if (!user) return '';
+      if (user.mobile) return String(user.mobile).trim();
+      const member = lookupGuildMemberDetails(user);
+      if (member && member.mobile) return String(member.mobile).trim();
+      if (user.email) return String(user.email).trim();
+      if (member && member.email) return String(member.email).trim();
+      return '';
+    }
+
+    function getDealerProfileDetails(item) {
+      const stored = item.dealerDetails || {};
+      const matchedMember = lookupGuildMemberDetails({
+        id: item.ownerId || stored.id || '',
+        mobile: item.ownerMobile || stored.mobile || '',
+        email: item.ownerEmail || stored.email || '',
+        name: item.postedByName || item.name || ''
+      });
+
+      const dealerName = item.postedByName || item.name || stored.name || (matchedMember && matchedMember.name) || 'Wholesale Dealer';
+      const role = stored.role || (matchedMember && matchedMember.role) || 'Wholesale Dealer';
+      const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
+      const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
+
+      let rawAddress = stored.address || (matchedMember && matchedMember.address) || '';
+      const rawPin = stored.pin || (matchedMember && matchedMember.pin) || '';
+      let formattedAddress = 'Not listed';
+      if (rawAddress && rawAddress !== 'Not listed') {
+        formattedAddress = (rawPin && !rawAddress.includes(rawPin)) ? `${rawAddress} - ${rawPin}` : rawAddress;
+      }
+
+      return {
+        name: dealerName,
+        role,
+        mobile,
+        email,
+        address: formattedAddress,
+        pin: rawPin
+      };
+    }
+
+    function closeAcceptOrderConfirmModal() {
+      pendingAcceptRequestId = null;
+      acceptOrderConfirmModalBackdrop.classList.remove('open');
+    }
+
+    cancelAcceptOrderConfirmBtn.addEventListener('click', closeAcceptOrderConfirmModal);
+
+    confirmAcceptOrderBtn.addEventListener('click', () => {
+      const id = pendingAcceptRequestId;
+      closeAcceptOrderConfirmModal();
+      if (!id) return;
+
+      if (getUserRoleType() !== 'supplier') {
+        alert('Only breeders and shop owners can accept bulk orders to supply.');
+        return;
+      }
+
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || target.status === 'accepted' || isRequestedByCurrentUser(target)) return;
+
+      const user = getActiveUser();
+      const matchedMember = lookupGuildMemberDetails(user);
+      const supplierName = (user && user.name) ? user.name : 'Supplier';
+      let address = (user && user.address) || (matchedMember && matchedMember.address) || '';
+      const pin = (user && user.pin) || (matchedMember && matchedMember.pin) || '';
+      const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
+      const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
+      const role = getRoleDisplayLabel(user);
+
+      const acceptedStamp = formatTimestamp(new Date());
+      const dealerProfile = getDealerProfileDetails(target);
+
+      const updated = getRequestList().map(item => {
+        if (item.id !== id || item.status === 'accepted') return item;
+        return {
+          ...item,
+          status: 'accepted',
+          dealerDetails: {
+            id: item.ownerId || '',
+            name: dealerProfile.name,
+            role: dealerProfile.role,
+            mobile: dealerProfile.mobile,
+            email: dealerProfile.email,
+            address: dealerProfile.address,
+            pin: dealerProfile.pin || ''
+          },
+          suppliedBy: supplierName,
+          suppliedById: (user && user.id) || '',
+          suppliedByMobile: mobile,
+          suppliedByEmail: email,
+          supplierDetails: {
+            id: (user && user.id) || '',
+            name: supplierName,
+            role: role,
+            mobile: mobile || 'Not listed',
+            email: email || 'Not listed',
+            address: address ? (pin ? `${address} - ${pin}` : address) : 'Not listed',
+            pin: pin || ''
+          },
+          acceptedTime: acceptedStamp,
+          acceptedAt: acceptedStamp
+        };
+      });
+
+      saveRequestList(updated);
+      renderRequestCards();
+    });
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
+    function setAdminUnlocked(val) {
+      if (val) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      } else {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
+      syncAdminButton();
+      renderRequestCards();
+    }
+
+    function syncAdminButton() {
+      if (isAdminUnlocked()) {
+        adminAuthBtn.classList.add('revealed');
+        adminAuthBtn.textContent = 'Admin Unlocked';
+        adminAuthBtn.classList.add('unlocked');
+      } else {
+        adminAuthBtn.textContent = 'Admin Lock';
+        adminAuthBtn.classList.remove('unlocked');
+      }
+    }
+
+    function updatePublishButtonState() {
+      const user = getActiveUser();
+      const isDealer = getUserRoleType(user) === 'dealer';
+      const hasFixedName = Boolean(user && user.name && dealerNameInput.value.trim());
+      const hasCategory = Boolean(fishCategoryInput.value.trim());
+      const hasStrain = Boolean(fishStrainInput.value.trim());
+      const hasQuantity = Boolean(requestedQuantityInput.value.trim());
+      const hasPrice = Boolean(offerPriceInput.value.trim());
+      publishStockBtn.disabled = !(isDealer && hasFixedName && hasCategory && hasStrain && hasQuantity && hasPrice);
+    }
+
+    function syncLockedSignUpFields() {
+      const user = getActiveUser();
+      if (user) {
+        dealerNameInput.value = user.name || '';
+        if (!dealerContactInput.value.trim()) {
+          dealerContactInput.value = getSignUpContact(user);
+        }
+        dealerNameInput.placeholder = 'Fixed sign-up name';
+        dealerContactInput.placeholder = 'Optional contact';
+      } else {
+        dealerNameInput.value = '';
+        dealerNameInput.placeholder = 'Sign up / Log in on Home required';
+        dealerContactInput.placeholder = 'Optional contact';
+      }
+      updatePublishButtonState();
+    }
+
+    [fishCategoryInput, fishStrainInput, requestedQuantityInput, offerPriceInput].forEach(inp => {
+      inp.addEventListener('input', updatePublishButtonState);
+    });
+
+    function hydrateSessionUI() {
+      const user = getActiveUser();
+      if (user) {
+        const loginId = user.mobile || user.email || user.id || 'Verified';
+        sessionUserDisplay.textContent = `${user.name} (${loginId})`;
+      } else {
+        sessionUserDisplay.textContent = 'Guest (Sign up / Log in on Home)';
+      }
+      applyRoleVisibility();
+      syncLockedSignUpFields();
+      syncAdminButton();
+    }
+
+    adminAuthBtn.addEventListener('click', () => {
+      if (isAdminUnlocked()) {
+        setAdminUnlocked(false);
+        return;
+      }
+      adminModalError.classList.remove('show');
+      document.getElementById('adminPasscodeField').value = '';
+      adminModalBackdrop.classList.add('open');
+      setTimeout(() => document.getElementById('adminPasscodeField').focus(), 100);
+    });
+
+    cancelAdminModalBtn.addEventListener('click', () => {
+      adminModalBackdrop.classList.remove('open');
+    });
+
+    adminUnlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('adminPasscodeField').value;
+      if (code === ADMIN_PASS) {
+        adminModalBackdrop.classList.remove('open');
+        setAdminUnlocked(true);
+      } else {
+        adminModalError.classList.add('show');
+      }
+    });
+
+    function isRequestedByCurrentUser(item) {
+      const user = getActiveUser();
+      if (!user) return false;
+
+      const userId = (user.id || '').toString().trim();
+      const userMobile = (user.mobile || '').toString().trim();
+      const userEmail = (user.email || '').toString().trim().toLowerCase();
+      const userName = (user.name || '').toString().trim().toLowerCase();
+
+      const ownerId = (item.ownerId || '').toString().trim();
+      const ownerMobile = (item.ownerMobile || '').toString().trim();
+      const ownerEmail = (item.ownerEmail || '').toString().trim().toLowerCase();
+      const dealerName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
+
+      if (ownerId && userId && ownerId === userId) return true;
+      if (ownerMobile && userMobile && ownerMobile === userMobile) return true;
+      if (ownerEmail && userEmail && ownerEmail === userEmail) return true;
+      if (dealerName && userName && dealerName === userName) return true;
+
+      return false;
+    }
+
+    function isSuppliedByCurrentUser(item) {
+      const user = getActiveUser();
+      if (!user || item.status !== 'accepted') return false;
+
+      const userId = (user.id || '').toString().trim();
+      const userMobile = (user.mobile || '').toString().trim();
+      const userEmail = (user.email || '').toString().trim().toLowerCase();
+      const userName = (user.name || '').toString().trim().toLowerCase();
+
+      const sup = item.supplierDetails || {};
+      const supId = (item.suppliedById || sup.id || '').toString().trim();
+      const supMobile = (item.suppliedByMobile || sup.mobile || '').toString().trim();
+      const supEmail = (item.suppliedByEmail || sup.email || '').toString().trim().toLowerCase();
+      const supName = (item.suppliedBy || sup.name || '').toString().trim().toLowerCase();
+
+      if (supId && userId && supId === userId) return true;
+      if (supMobile && userMobile && supMobile !== 'not listed' && supMobile === userMobile) return true;
+      if (supEmail && userEmail && supEmail !== 'not listed' && supEmail === userEmail) return true;
+      if (supName && userName && supName === userName) return true;
+
+      return false;
+    }
+
+    function isOrderCompleted(item) {
+      return Boolean(item.sentAt && item.receivedAt);
+    }
+
+    function isHiddenForCurrentParty(item) {
+      if (!isOrderCompleted(item)) return false;
+      if (currentFilter === 'dealer' && isRequestedByCurrentUser(item)) {
+        return Boolean(item.hiddenForDealer);
+      }
+      if (currentFilter === 'supply' && isSuppliedByCurrentUser(item)) {
+        return Boolean(item.hiddenForSupplier);
+      }
+      return false;
+    }
+
+    function setOrderFilter(mode) {
+      const roleType = getUserRoleType();
+      if (mode === 'dealer' && roleType !== 'dealer') {
+        alert('My Requests is only visible for wholesale dealers.');
+        return;
+      }
+      if (mode === 'supply' && roleType !== 'supplier') {
+        alert('Supply Orders is only visible for breeders and shop owners.');
+        return;
+      }
+      currentFilter = mode;
+      syncFilterButtons();
+      renderRequestCards();
+    }
+
+    function syncFilterButtons() {
+      activeOrdersBtn.classList.toggle('active', currentFilter === 'open');
+      myRequestsBtn.classList.toggle('active', currentFilter === 'dealer');
+      supplyOrdersBtn.classList.toggle('active', currentFilter === 'supply');
+      clearFilterBtn.classList.toggle('show', currentFilter !== 'open');
+
+      if (currentFilter === 'dealer') {
+        ledgerHeading.textContent = 'MY BULK REQUESTS';
+        orderColorLegend.classList.add('show');
+      } else if (currentFilter === 'supply') {
+        ledgerHeading.textContent = 'SUPPLY ORDERS';
+        orderColorLegend.classList.add('show');
+      } else {
+        ledgerHeading.textContent = 'OPEN BULK REQUESTS';
+        orderColorLegend.classList.remove('show');
+      }
+    }
+
+    activeOrdersBtn.addEventListener('click', () => setOrderFilter('open'));
+    myRequestsBtn.addEventListener('click', () => setOrderFilter('dealer'));
+    supplyOrdersBtn.addEventListener('click', () => setOrderFilter('supply'));
+    clearFilterBtn.addEventListener('click', () => setOrderFilter('open'));
+
+    function toggleStockBox(forceOpen = null) {
+      const isDealer = getUserRoleType() === 'dealer';
+      const shouldOpen = forceOpen !== null ? (forceOpen && isDealer) : (!stockBoxWrap.classList.contains('open') && isDealer);
+      if (shouldOpen) {
+        if (!requestedQuantityInput.value.trim()) {
+          requestedQuantityInput.value = '100 pairs';
+        }
+        syncLockedSignUpFields();
+        syncAddPricePreview();
+      }
+      stockBoxWrap.classList.toggle('open', shouldOpen);
+      if (shouldOpen) {
+        setTimeout(() => fishCategoryInput.focus(), 120);
+      }
+    }
+
+    openStockBoxBtn.addEventListener('click', () => toggleStockBox());
+    closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
+
+    function getRequestList() {
+      return JSON.parse(localStorage.getItem(WHOLESALE_REQUESTS_KEY) || '[]');
+    }
+
+    function saveRequestList(list) {
+      localStorage.setItem(WHOLESALE_REQUESTS_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function canEditEntry(item) {
+      return getUserRoleType() === 'dealer' && item.status !== 'accepted' && isRequestedByCurrentUser(item);
+    }
+
+    function canRemoveEntry(item) {
+      return getUserRoleType() === 'dealer' && item.status !== 'accepted' && isRequestedByCurrentUser(item);
+    }
+
+    function canClearCompletedOrder(item) {
+      if (item.status !== 'accepted' || !isOrderCompleted(item)) return false;
+      if (currentFilter === 'supply' && getUserRoleType() === 'supplier') {
+        return isSuppliedByCurrentUser(item) && !item.hiddenForSupplier;
+      }
+      if (currentFilter === 'dealer' && getUserRoleType() === 'dealer') {
+        return isRequestedByCurrentUser(item) && !item.hiddenForDealer;
+      }
+      return false;
+    }
+
+    window.deleteCompletedOrder = function(id) {
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || !canClearCompletedOrder(target)) return;
+
+      const isSupplierDelete = currentFilter === 'supply' && isSuppliedByCurrentUser(target);
+      const isDealerDelete = currentFilter === 'dealer' && isRequestedByCurrentUser(target);
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const dealerLabel = target.postedByName || target.name || 'Dealer';
+      const supplierLabel = target.suppliedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Clear Completed Order',
+        desc: 'Data will be permanently deleted. Are you sure?',
+        confirmLabel: 'Delete Permanently',
+        summaryHtml: `
+          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Dealer &larr; Supplier:</strong> ${escapeHtml(dealerLabel)} &larr; ${escapeHtml(supplierLabel)}</div>
+          <div><strong>Pairs &amp; Price:</strong> ${escapeHtml(priceInfo.pairsDisplay)} &middot; ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Completed:</strong> Supplied (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
+        `,
+        onConfirm: () => {
+          const updated = getRequestList()
+            .map(item => {
+              if (item.id !== id) return item;
+              return {
+                ...item,
+                hiddenForSupplier: isSupplierDelete ? true : Boolean(item.hiddenForSupplier),
+                hiddenForDealer: isDealerDelete ? true : Boolean(item.hiddenForDealer)
+              };
+            })
+            .filter(item => !(item.hiddenForSupplier && item.hiddenForDealer));
+          saveRequestList(updated);
+          renderRequestCards();
+        }
+      });
+    };
+
+    wholesaleRequestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const activeUser = getActiveUser();
+      if (!activeUser || !activeUser.name) {
+        stockStatusMsg.textContent = 'Please sign up or log in on the home page first so your fixed dealer name is loaded.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      if (getUserRoleType(activeUser) !== 'dealer') {
+        stockStatusMsg.textContent = 'Only wholesale dealers can post bulk order requests.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      const categoryVal = fishCategoryInput.value.trim();
+      const strainVal = fishStrainInput.value.trim();
+      const quantityVal = requestedQuantityInput.value.trim() || '100 pairs';
+      const priceVal = offerPriceInput.value.trim();
+
+      if (!categoryVal || !strainVal || !quantityVal || !priceVal) {
+        stockStatusMsg.textContent = 'Please fill Fish Name / Category, Strain, Required Quantity (Pairs), and Offered Price per Pair.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      const matchedDealerMember = lookupGuildMemberDetails(activeUser);
+      const lockedName = activeUser.name.trim();
+      const optionalContact = dealerContactInput.value.trim();
+      const dealerMobile = optionalContact || activeUser.mobile || (matchedDealerMember && matchedDealerMember.mobile) || '';
+      const dealerEmail = activeUser.email || (matchedDealerMember && matchedDealerMember.email) || '';
+      const dealerRole = 'Wholesale Dealer';
+      const dealerAddress = activeUser.address || (matchedDealerMember && matchedDealerMember.address) || '';
+      const dealerPin = activeUser.pin || (matchedDealerMember && matchedDealerMember.pin) || '';
+      const nowStamp = formatTimestamp(new Date());
+      const priceInfo = computePriceBreakdown(quantityVal, priceVal);
+
+      const entry = {
+        id: Date.now().toString(),
+        name: lockedName,
+        postedByName: lockedName,
+        ownerId: activeUser.id || '',
+        ownerMobile: dealerMobile,
+        ownerEmail: dealerEmail,
+        dealerDetails: {
+          id: activeUser.id || '',
+          name: lockedName,
+          role: dealerRole,
+          mobile: dealerMobile || 'Not listed',
+          email: dealerEmail || 'Not listed',
+          address: dealerAddress ? (dealerPin ? `${dealerAddress} - ${dealerPin}` : dealerAddress) : 'Not listed',
+          pin: dealerPin || ''
+        },
+        category: categoryVal.toUpperCase(),
+        strain: strainVal.toUpperCase(),
+        quantity: priceInfo.pairsDisplay,
+        price: priceVal,
+        totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
+        contact: optionalContact,
+        status: 'available',
+        suppliedBy: null,
+        suppliedById: '',
+        suppliedByMobile: '',
+        suppliedByEmail: '',
+        supplierDetails: null,
+        sentAt: null,
+        receivedAt: null,
+        hiddenForSupplier: false,
+        hiddenForDealer: false,
+        postedTime: nowStamp,
+        acceptedTime: null,
+        createdAt: nowStamp
+      };
+
+      const updated = [entry, ...getRequestList()];
+      saveRequestList(updated);
+
+      fishCategoryInput.value = '';
+      fishStrainInput.value = '';
+      requestedQuantityInput.value = '100 pairs';
+      offerPriceInput.value = '';
+      dealerContactInput.value = getSignUpContact(activeUser);
+      stockStatusMsg.classList.remove('show');
+      syncLockedSignUpFields();
+      syncAddPricePreview();
+
+      toggleStockBox(false);
+      renderRequestCards();
+    });
+
+    window.acceptBulkRequest = function(id) {
+      if (getUserRoleType() !== 'supplier') {
+        alert('Only breeders and shop owners can accept bulk orders to supply.');
+        return;
+      }
+
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || target.status === 'accepted') return;
+      if (isRequestedByCurrentUser(target)) return;
+
+      const dealerProfile = getDealerProfileDetails(target);
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+      const pinValue = extractPincode(target);
+
+      pendingAcceptRequestId = id;
+      acceptOrderConfirmSummary.innerHTML = `
+        <div><strong>Wholesale Dealer:</strong> ${escapeHtml(dealerProfile.name)}</div>
+        <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category || '—')} &middot; ${escapeHtml(target.strain || '—')}</div>
+        <div><strong>Required Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+        <div><strong>Offered Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+        <div><strong>Estimated Bulk Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        <div><strong>Dealer Contact:</strong> ${escapeHtml(target.contact || dealerProfile.mobile || 'Not listed')}</div>
+        <div><strong>Pincode:</strong> ${escapeHtml(pinValue || 'Not listed')}</div>
+      `;
+      acceptOrderConfirmModalBackdrop.classList.add('open');
+      setTimeout(() => confirmAcceptOrderBtn.focus(), 80);
+    };
+
+    window.markOrderSent = function(id) {
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || target.status !== 'accepted' || target.sentAt) return;
+      if (getUserRoleType() !== 'supplier' || !isSuppliedByCurrentUser(target)) {
+        alert('Only the accepting breeder or shop owner supplier can mark this supply as Sent.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const dealerLabel = target.postedByName || target.name || 'Wholesale Dealer';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Supply Dispatch (Send)',
+        desc: 'Are you sure you want to confirm that this bulk supply has been sent?',
+        confirmLabel: 'Confirm Send',
+        summaryHtml: `
+          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Wholesale Dealer:</strong> ${escapeHtml(dealerLabel)}</div>
+        `,
+        onConfirm: () => {
+          const sentStamp = formatTimestamp(new Date());
+          const updated = getRequestList().map(item => {
+            if (item.id !== id || item.sentAt) return item;
+            return {
+              ...item,
+              sentAt: sentStamp
+            };
+          });
+          saveRequestList(updated);
+          renderRequestCards();
+        }
+      });
+    };
+
+    window.markOrderReceived = function(id) {
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || target.status !== 'accepted' || target.receivedAt) return;
+      if (!target.sentAt) {
+        alert('Received button remains locked until the supplier marks the supply as Sent.');
+        return;
+      }
+      if (getUserRoleType() !== 'dealer' || !isRequestedByCurrentUser(target)) {
+        alert('Only the wholesale dealer who posted this request can mark it as Received.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const supplierLabel = target.suppliedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Supply Receipt (Received)',
+        desc: 'Are you sure you want to confirm that you have received this bulk supply?',
+        confirmLabel: 'Confirm Received',
+        summaryHtml: `
+          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Supplier:</strong> ${escapeHtml(supplierLabel)}</div>
+          <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
+        `,
+        onConfirm: () => {
+          const receivedStamp = formatTimestamp(new Date());
+          const updated = getRequestList().map(item => {
+            if (item.id !== id || item.receivedAt) return item;
+            return {
+              ...item,
+              receivedAt: receivedStamp
+            };
+          });
+          saveRequestList(updated);
+          renderRequestCards();
+        }
+      });
+    };
+
+    window.removeStockEntry = function(id) {
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || !canRemoveEntry(target)) {
+        alert('Accepted supply orders cannot be removed, and only the wholesale dealer who posted an open request can remove it.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Remove Request',
+        desc: 'Are you sure you want to remove this open bulk order request?',
+        confirmLabel: 'Yes, Remove',
+        summaryHtml: `
+          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: () => {
+          const updated = getRequestList().filter(item => item.id !== id);
+          saveRequestList(updated);
+          renderRequestCards();
+        }
+      });
+    };
+
+    function performOpenEditModal(target) {
+      const activeUser = getActiveUser();
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+
+      document.getElementById('editEntryId').value = target.id;
+      document.getElementById('editDealerName').value = lockedName;
+      document.getElementById('editDealerContact').value = target.contact || '';
+      document.getElementById('editFishCategory').value = target.category || '';
+      document.getElementById('editFishStrain').value = target.strain || '';
+      document.getElementById('editRequestedQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
+      document.getElementById('editOfferPrice').value = target.price || '';
+      syncEditPricePreview();
+      editStockError.classList.remove('show');
+      editStockModalBackdrop.classList.add('open');
+    }
+
+    window.openEditStockModal = function(id) {
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || !canEditEntry(target)) {
+        alert('Accepted supply orders cannot be edited, and only the wholesale dealer who posted this request can edit it.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Edit Request',
+        desc: 'Do you want to open the editor for this bulk order request?',
+        confirmLabel: 'Open Editor',
+        summaryHtml: `
+          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: () => {
+          performOpenEditModal(target);
+        }
+      });
+    };
+
+    cancelEditStockBtn.addEventListener('click', () => {
+      editStockModalBackdrop.classList.remove('open');
+    });
+
+    editStockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entryId = document.getElementById('editEntryId').value;
+      const list = getRequestList();
+      const target = list.find(item => item.id === entryId);
+
+      if (!target || !canEditEntry(target)) {
+        editStockError.textContent = 'Accepted supply orders cannot be edited, and only the wholesale dealer who posted this request can save edits.';
+        editStockError.classList.add('show');
+        return;
+      }
+
+      const cat = document.getElementById('editFishCategory').value.trim();
+      const strn = document.getElementById('editFishStrain').value.trim();
+      const qty = document.getElementById('editRequestedQuantity').value.trim() || '100 pairs';
+      const prc = document.getElementById('editOfferPrice').value.trim();
+
+      if (!cat || !strn || !qty || !prc) {
+        editStockError.textContent = 'Fish Name / Category, Strain, Required Quantity (Pairs), and Offered Price per Pair are required.';
+        editStockError.classList.add('show');
+        return;
+      }
+
+      const activeUser = getActiveUser();
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const optionalContact = document.getElementById('editDealerContact').value.trim();
+      const priceInfo = computePriceBreakdown(qty, prc);
+
+      const updated = list.map(item => {
+        if (item.id !== entryId) return item;
+        return {
+          ...item,
+          name: lockedName,
+          postedByName: lockedName,
+          contact: optionalContact,
+          category: cat.toUpperCase(),
+          strain: strn.toUpperCase(),
+          quantity: priceInfo.pairsDisplay,
+          price: prc,
+          totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
+          editedTime: formatTimestamp(new Date())
+        };
+      });
+
+      saveRequestList(updated);
+      editStockModalBackdrop.classList.remove('open');
+      renderRequestCards();
+    });
+
+    function renderFulfillmentPanel(item) {
+      const roleType = getUserRoleType();
+      const isDealer = roleType === 'dealer' && isRequestedByCurrentUser(item);
+      const isSupplier = roleType === 'supplier' && isSuppliedByCurrentUser(item);
+      const isAccepted = item.status === 'accepted';
+      const sentDone = Boolean(item.sentAt);
+      const receivedDone = Boolean(item.receivedAt);
+
+      if (currentFilter === 'dealer' && isDealer && !isAccepted) {
+        return `
+          <div class="fulfillment-panel">
+            <div class="fulfillment-slot">
+              <button
+                type="button"
+                class="btn-fulfill-waiting"
+                disabled
+              >
+                Waiting for Supplier
+              </button>
+              <div class="fulfill-time-caption">
+                Open until a breeder or shop owner accepts to supply
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!isDealer && !isSupplier && !sentDone && !receivedDone) {
+        return '';
+      }
+
+      const sendSlotHtml = isSupplier ? `
+        <div class="fulfillment-slot">
+          <button
+            type="button"
+            class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
+            ${sentDone ? 'disabled' : `onclick="markOrderSent('${item.id}')"`}
+          >
+            ${sentDone ? '✓ Sent · Done' : 'Send'}
+          </button>
+          <div class="fulfill-time-caption">
+            ${sentDone
+              ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}`
+              : 'Supplier dispatch confirmation'}
+          </div>
+        </div>
+      ` : '';
+
+      const canPressReceived = sentDone && !receivedDone;
+      const receivedBtnClass = receivedDone
+        ? 'btn-fulfill-done'
+        : (!sentDone ? 'btn-fulfill-locked locked-before-send' : '');
+
+      const receivedCaptionHtml = receivedDone
+        ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}`
+        : (!sentDone
+            ? 'Waiting for supplier to press Send first'
+            : 'Dealer receipt confirmation');
+
+      const receivedSlotHtml = isDealer ? `
+        <div class="fulfillment-slot">
+          <button
+            type="button"
+            class="btn-fulfill-received ${receivedBtnClass}"
+            ${canPressReceived ? `onclick="markOrderReceived('${item.id}')"` : 'disabled'}
+          >
+            ${receivedDone ? '✓ Received · Done' : 'Received'}
+          </button>
+          <div class="fulfill-time-caption">
+            ${receivedCaptionHtml}
+          </div>
+        </div>
+      ` : '';
+
+      const statusSummaryHtml = (!isDealer && !isSupplier) ? `
+        <div class="fulfillment-slot">
+          <div class="fulfill-time-caption">
+            ${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}<br>` : ''}
+            ${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="fulfillment-panel">
+          ${sendSlotHtml}
+          ${receivedSlotHtml}
+          ${statusSummaryHtml}
+        </div>
+      `;
+    }
+
+    function renderRequestCards() {
+      copyPayloadStore.clear();
+      const roleType = getUserRoleType();
+      const allList = getRequestList();
+      const openTotal = allList.filter(i => i.status !== 'accepted').length;
+
+      let filteredList = allList;
+      if (currentFilter === 'open') {
+        filteredList = allList.filter(item => item.status !== 'accepted');
+      } else if (currentFilter === 'dealer') {
+        filteredList = roleType === 'dealer'
+          ? allList.filter(item => isRequestedByCurrentUser(item) && !isHiddenForCurrentParty(item))
+          : [];
+      } else if (currentFilter === 'supply') {
+        filteredList = roleType === 'supplier'
+          ? allList.filter(item => isSuppliedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item))
+          : [];
+      }
+
+      if (searchQuery) {
+        filteredList = filteredList.filter(item => {
+          const fish = String(item.category || '').toLowerCase();
+          const strain = String(item.strain || '').toLowerCase();
+          const pin = extractPincode(item).toLowerCase();
+          const dealerAddr = String((item.dealerDetails && item.dealerDetails.address) || '').toLowerCase();
+          const supplierAddr = String((item.supplierDetails && item.supplierDetails.address) || '').toLowerCase();
+          return (
+            fish.includes(searchQuery) ||
+            strain.includes(searchQuery) ||
+            pin.includes(searchQuery) ||
+            dealerAddr.includes(searchQuery) ||
+            supplierAddr.includes(searchQuery)
+          );
+        });
+      }
+
+      const factor = sortAsc ? 1 : -1;
+      if (sortField !== 'default') {
+        filteredList = [...filteredList].sort((a, b) => {
+          let valA = '';
+          let valB = '';
+          if (sortField === 'pincode') {
+            valA = extractPincode(a);
+            valB = extractPincode(b);
+          } else if (sortField === 'fish') {
+            valA = String(a.category || '');
+            valB = String(b.category || '');
+          } else if (sortField === 'strain') {
+            valA = String(a.strain || '');
+            valB = String(b.strain || '');
+          }
+          if (!valA && valB) return 1;
+          if (valA && !valB) return -1;
+          return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' }) * factor;
+        });
+      } else if (currentFilter === 'dealer' || currentFilter === 'supply') {
+        filteredList = [...filteredList].sort((a, b) => {
+          const rank = item => {
+            if (item.status !== 'accepted') return 0;
+            if (!isOrderCompleted(item)) return 1;
+            return 2;
+          };
+          return rank(a) - rank(b);
+        });
+      }
+
+      stockCountBadge.textContent = currentFilter === 'open'
+        ? `${filteredList.length} Shown · ${openTotal} Open`
+        : `${filteredList.length} Matching`;
+
+      if (filteredList.length === 0) {
+        const emptyText = searchQuery
+          ? `No matching bulk requests found for "<strong>${escapeHtml(searchQuery)}</strong>".`
+          : currentFilter === 'dealer'
+            ? 'No bulk order requests posted by you yet. Click <strong>+ Request Bulk Order</strong> to create one.'
+            : currentFilter === 'supply'
+              ? 'No supply orders accepted by you yet. Open <strong>Open Requests</strong> to accept bulk orders to supply.'
+              : 'No open wholesale bulk requests right now.';
+
+        stockCardsContainer.innerHTML = `
+          <div class="empty-ledger" style="grid-column: 1 / -1;">
+            ${emptyText}
+          </div>
+        `;
+        return;
+      }
+
+      stockCardsContainer.innerHTML = filteredList.map(item => {
+        const isAccepted = item.status === 'accepted';
+        const isDealerOfCard = roleType === 'dealer' && isRequestedByCurrentUser(item);
+        const isSupplyView = currentFilter === 'supply' && isAccepted;
+        const completed = isAccepted && isOrderCompleted(item);
+
+        let cardStateClass = 'is-available';
+        let statusLabel = 'Open Request';
+
+        if (isAccepted) {
+          if (completed) {
+            cardStateClass = 'is-accepted-completed';
+            statusLabel = 'Completed';
+          } else {
+            cardStateClass = 'is-accepted-active';
+            statusLabel = 'Supply Active';
+          }
+        }
+
+        const dealerProfile = getDealerProfileDetails(item);
+        const dealerName = dealerProfile.name;
+        const fishUpper = (item.category || '').toUpperCase();
+        const strainUpper = (item.strain || '').toUpperCase();
+        const pinValue = extractPincode(item);
+        const priceInfo = computePriceBreakdown(item.quantity, item.price);
+        const allowEdit = canEditEntry(item);
+        const allowDelete = canRemoveEntry(item);
+        const showCompletedDeleteBtn = canClearCompletedOrder(item);
+        const showAcceptOrderBtn = roleType === 'supplier' && !isAccepted && !isRequestedByCurrentUser(item);
+        const postedTimeText = item.postedTime || item.createdAt || 'Recorded';
+        const acceptedTimeText = item.acceptedTime || item.acceptedAt || '';
+        const sup = item.supplierDetails || {
+          name: item.suppliedBy || 'Supplier',
+          role: 'Breeder / Shop Owner',
+          mobile: 'Not listed',
+          email: 'Not listed',
+          address: 'Not listed'
+        };
+        const supplierName = item.suppliedBy || sup.name;
+
+        const topPartyLineHtml = isSupplyView
+          ? `<div class="seller-line">Supplier: <strong>${escapeHtml(supplierName)}</strong></div>`
+          : `<div class="seller-line">Wholesale Dealer: <strong>${escapeHtml(dealerName)}</strong></div>`;
+
+        let dossierBoxHtml = '';
+        if (isSupplyView) {
+          const dealerCopyKey = `dealer_${item.id}`;
+          copyPayloadStore.set(dealerCopyKey, [
+            `Dealer: ${dealerName}`,
+            `Role: ${dealerProfile.role}`,
+            `Mobile: ${dealerProfile.mobile}`,
+            `Email: ${dealerProfile.email}`,
+            `Address: ${dealerProfile.address}`
+          ].join(' | '));
+
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-header">
+                <div class="accepted-dossier-headline">Dealer Contact: <strong>${escapeHtml(dealerName)}</strong></div>
+                <button
+                  type="button"
+                  class="btn-copy-contact"
+                  data-label="Copy Contact"
+                  data-copy-key="${escapeHtml(dealerCopyKey)}"
+                >Copy Contact</button>
+              </div>
+              <div class="accepted-dossier-meta">
+                <div><strong>Role:</strong> ${escapeHtml(dealerProfile.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(dealerProfile.mobile)}</div>
+                <div><strong>Email:</strong> ${escapeHtml(dealerProfile.email)}</div>
+                <div><strong>Dealer Address:</strong> ${escapeHtml(dealerProfile.address)}</div>
+              </div>
+              <div class="dossier-direct-pay-note">
+                Direct Payment: Coordinate payment directly with the dealer using the contact above. This site never handles payments.
+              </div>
+            </div>
+          `;
+        } else if (isAccepted) {
+          const showDetailedSupplier = isDealerOfCard || (roleType === 'supplier' && isSuppliedByCurrentUser(item));
+          const supplierCopyKey = `supplier_${item.id}`;
+          copyPayloadStore.set(supplierCopyKey, showDetailedSupplier
+            ? [
+                `Supplier: ${supplierName}`,
+                `Role: ${sup.role}`,
+                `Mobile: ${sup.mobile}`,
+                `Email: ${sup.email}`,
+                `Address: ${sup.address}`
+              ].join(' | ')
+            : `Supplier: ${supplierName}`);
+
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-header">
+                <div class="accepted-dossier-headline">Supplier Contact: <strong>${escapeHtml(supplierName)}</strong></div>
+                <button
+                  type="button"
+                  class="btn-copy-contact"
+                  data-label="Copy Contact"
+                  data-copy-key="${escapeHtml(supplierCopyKey)}"
+                >Copy Contact</button>
+              </div>
+              ${showDetailedSupplier ? `
+                <div class="accepted-dossier-meta">
+                  <div><strong>Role:</strong> ${escapeHtml(sup.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sup.mobile)}</div>
+                  <div><strong>Email:</strong> ${escapeHtml(sup.email)}</div>
+                  <div><strong>Address:</strong> ${escapeHtml(sup.address)}</div>
+                </div>
+              ` : ''}
+              <div class="dossier-direct-pay-note">
+                Direct Payment: Payments must be made directly between dealer and supplier. This site never processes payments.
+              </div>
+            </div>
+          `;
+        } else if (currentFilter === 'dealer' && isDealerOfCard) {
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-headline">Supplier Information</div>
+              <span class="waiting-buyer-badge">Waiting for Supplier</span>
+              <div class="accepted-dossier-meta">Supplier contact details will appear here once a breeder or shop owner accepts to supply this request.</div>
+            </div>
+          `;
+        }
+
+        const thirdSpecHtml = isSupplyView
+          ? `
+            <div class="stock-spec-item">
+              <span>Supplier</span>
+              ${escapeHtml(supplierName)}
+            </div>
+            <div class="stock-spec-item">
+              <span>Pincode</span>
+              ${pinValue ? escapeHtml(pinValue) : 'Not listed'}
+            </div>
+          `
+          : `
+            <div class="stock-spec-item">
+              <span>Dealer Contact</span>
+              ${item.contact ? escapeHtml(item.contact) : 'Optional / Not listed'}
+            </div>
+            <div class="stock-spec-item">
+              <span>Pincode</span>
+              ${pinValue ? escapeHtml(pinValue) : 'Not listed'}
+            </div>
+          `;
+
+        const showFulfillmentSection = isAccepted || (currentFilter === 'dealer' && isDealerOfCard);
+
+        const completedDeleteIconHtml = showCompletedDeleteBtn ? `
+          <button
+            type="button"
+            class="btn-delete-completed"
+            title="Clear completed order"
+            aria-label="Clear completed order"
+            onclick="deleteCompletedOrder('${item.id}')"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+        ` : '';
+
+        return `
+          <article class="stock-card ${cardStateClass}">
+            <div>
+              <div class="stock-card-top">
+                <div class="stock-card-heading">
+                  <div class="fish-title-row">
+                    <h3 class="fish-name-highlight">${escapeHtml(fishUpper)}</h3>
+                    <button type="button" class="strain-pill-btn" title="Strain: ${escapeHtml(strainUpper)}">${escapeHtml(strainUpper)}</button>
+                  </div>
+                  ${topPartyLineHtml}
+                </div>
+                <div class="badge-row">
+                  <span class="status-pill">${statusLabel}</span>
+                  ${completedDeleteIconHtml}
+                </div>
+              </div>
+
+              ${dossierBoxHtml}
+
+              <div class="stock-specs" style="margin-top: 0.85rem;">
+                <div class="stock-spec-item">
+                  <span>Required Quantity</span>
+                  ${escapeHtml(priceInfo.pairsDisplay)}
+                </div>
+                <div class="stock-spec-item">
+                  <span>Offered Price / Pair</span>
+                  ${escapeHtml(priceInfo.perPairText)}
+                </div>
+                ${thirdSpecHtml}
+                <div class="card-total-price-box">
+                  <div class="card-total-label-group">
+                    <span class="card-total-label">Estimated Bulk Value</span>
+                    <span class="card-total-sub">${escapeHtml(priceInfo.formulaText)}</span>
+                  </div>
+                  <div class="card-total-value">${escapeHtml(priceInfo.totalAmountText)}</div>
+                </div>
+              </div>
+
+              ${showFulfillmentSection ? renderFulfillmentPanel(item) : ''}
+            </div>
+
+            <div class="stock-card-footer">
+              <div class="timestamps-row">
+                <span><strong>Posted:</strong> ${escapeHtml(postedTimeText)}</span>
+                ${isAccepted && acceptedTimeText ? `<span><strong>Accepted:</strong> ${escapeHtml(acceptedTimeText)}</span>` : ''}
+              </div>
+              <div class="card-btn-group">
+                ${showAcceptOrderBtn ? `
+                  <button type="button" class="btn-accept-order" onclick="acceptBulkRequest('${item.id}')">Accept Supply</button>
+                ` : ''}
+                ${allowEdit ? `
+                  <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${item.id}')">Edit</button>
+                ` : ''}
+                ${allowDelete ? `
+                  <button type="button" class="btn-delete-stock" onclick="removeStockEntry('${item.id}')">Remove</button>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    hydrateSessionUI();
+    syncAddPricePreview();
+    renderRequestCards();
+  </script>
+
+</body>
+</html>
