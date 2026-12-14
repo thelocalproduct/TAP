@@ -27,6 +27,9 @@
       --done-acc-accent: #B8C7DB;
       --done-acc-text: #DCE6F2;
       --done-acc-border: rgba(184, 199, 219, 0.42);
+      --warn-accent: #F2A2A2;
+      --warn-text: #FFD4D4;
+      --warn-border: rgba(242, 162, 162, 0.45);
     }
 
     * {
@@ -51,7 +54,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Dedicated Full-Bleed Background Image Layer with Charcoal & Platinum Grading */
     .bg-photo-layer {
       position: fixed;
       inset: 0;
@@ -83,7 +85,6 @@
       );
     }
 
-    /* Fixed Non-Scrolling Top Bar */
     .fixed-topbar {
       position: fixed;
       top: 0;
@@ -186,7 +187,6 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
     }
 
-    /* Main Stage */
     .stage {
       position: relative;
       z-index: 2;
@@ -339,13 +339,12 @@
       transform: translateY(-1px);
     }
 
-    /* Direct Payment Policy Notice Banner */
     .payment-notice-banner {
       display: flex;
       align-items: flex-start;
       gap: 0.85rem;
       padding: clamp(0.85rem, 2.2vw, 1.15rem);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       background: linear-gradient(
         135deg,
         rgba(184, 199, 219, 0.14),
@@ -398,7 +397,77 @@
       font-weight: 700;
     }
 
-    /* Collapsible Box */
+    /* Mobile Status Lookup Bar */
+    .mobile-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding: 0.85rem 1.05rem;
+      margin-bottom: 1.35rem;
+      background: rgba(11, 13, 16, 0.84);
+      border: 1px solid var(--hairline-border);
+    }
+
+    .mobile-status-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 280px;
+    }
+
+    .mobile-status-input {
+      flex: 1 1 180px;
+      min-width: 150px;
+      padding: 0.52rem 0.78rem;
+      background: rgba(20, 24, 31, 0.9);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.82rem, 16px);
+      outline: none;
+    }
+
+    .mobile-status-input:focus {
+      border-color: var(--platinum-bright);
+    }
+
+    .btn-status-lookup {
+      padding: 0.54rem 0.95rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mobile-status-output {
+      display: none;
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      background: rgba(26, 31, 38, 0.88);
+      border-left: 3px solid var(--avail-accent);
+      color: var(--platinum-bright);
+    }
+
+    .mobile-status-output.show {
+      display: block;
+    }
+
+    .mobile-status-output.warn {
+      border-left-color: var(--warn-accent);
+      color: var(--warn-text);
+    }
+
     .stock-box-wrap {
       display: none;
       margin-bottom: 1.75rem;
@@ -526,7 +595,8 @@
       padding: 0.12rem 0.42rem;
     }
 
-    .field input {
+    .field input,
+    .field textarea {
       width: 100%;
       min-width: 0;
       padding: 0.76rem 0.9rem;
@@ -539,6 +609,12 @@
       transition: border-color 0.24s ease, background 0.24s ease;
     }
 
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
     .field input:read-only,
     .field input[readonly] {
       background: rgba(26, 31, 38, 0.82);
@@ -547,11 +623,13 @@
       cursor: not-allowed;
     }
 
-    .field input::placeholder {
+    .field input::placeholder,
+    .field textarea::placeholder {
       color: rgba(171, 181, 194, 0.58);
     }
 
-    .field input:not(:read-only):focus {
+    .field input:not(:read-only):focus,
+    .field textarea:focus {
       border-color: var(--platinum-bright);
       background: rgba(37, 44, 54, 0.92);
     }
@@ -717,7 +795,6 @@
       display: block;
     }
 
-    /* Second Card / Stock Ledger */
     .ledger-section {
       background: linear-gradient(
         155deg,
@@ -1005,15 +1082,6 @@
       text-transform: uppercase;
       color: var(--platinum-bright);
       overflow-wrap: anywhere;
-    }
-
-    .stock-card.is-available .fish-name-highlight,
-    .stock-card.is-accepted-active .fish-name-highlight {
-      color: var(--platinum-bright);
-    }
-
-    .stock-card.is-accepted-completed .fish-name-highlight {
-      color: var(--platinum-bright);
     }
 
     .strain-pill-btn {
@@ -1543,6 +1611,17 @@
       color: var(--platinum-bright);
     }
 
+    .modal-reason-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-reason-wrap.show {
+      display: flex;
+    }
+
     .modal-payment-disclaimer {
       padding: 0.75rem 0.9rem;
       margin-bottom: 0.9rem;
@@ -1648,7 +1727,8 @@
       .btn-accept-order,
       .btn-copy-contact,
       .btn-sort-dir,
-      .ledger-sort-select {
+      .ledger-sort-select,
+      .btn-status-lookup {
         min-height: 42px;
       }
 
@@ -1663,7 +1743,9 @@
       }
 
       .ledger-search-bar,
-      .ledger-search-input {
+      .ledger-search-input,
+      .mobile-status-input,
+      .btn-status-lookup {
         flex: 1 1 100%;
       }
 
@@ -1701,7 +1783,6 @@
 </head>
 <body>
 
-  <!-- Dedicated Background Image Layer with Automatic Path Fallback -->
   <div class="bg-photo-layer" aria-hidden="true">
     <img id="wholesaleBgImg" class="bg-photo-img" src="wholesale.jpg" alt="" />
   </div>
@@ -1749,6 +1830,21 @@
         </p>
       </div>
     </aside>
+
+    <!-- Mobile Number Status Checker -->
+    <section class="mobile-status-bar" aria-label="Check Bulk Order Status by Mobile Number">
+      <div class="mobile-status-controls">
+        <input
+          type="tel"
+          id="mobileStatusLookupInput"
+          class="mobile-status-input"
+          placeholder="Check request status by mobile number..."
+          aria-label="Check request status by mobile number"
+        >
+        <button type="button" class="btn-status-lookup" id="mobileStatusLookupBtn">Check Status</button>
+      </div>
+      <div class="mobile-status-output" id="mobileStatusOutput"></div>
+    </section>
 
     <section class="stock-box-wrap" id="stockBoxWrap" aria-label="REQUEST BULK ORDER Form">
       <div class="platinum-box">
@@ -1863,6 +1959,10 @@
       <h3 id="fulfillConfirmTitle">Confirm Action</h3>
       <p id="fulfillConfirmDesc">Please confirm before recording this action.</p>
       <div class="confirm-summary-box" id="fulfillConfirmSummary"></div>
+      <div class="field modal-reason-wrap" id="fulfillReasonWrap">
+        <label for="fulfillReasonInput">Reason <span class="optional-tag">(recorded with action)</span></label>
+        <textarea id="fulfillReasonInput" placeholder="Enter reason for removing or declining this request..."></textarea>
+      </div>
       <div class="modal-payment-disclaimer">
         Reminder: Payments must be settled directly between dealer and supplier via shared contact details. This website never asks for or processes payment transactions.
       </div>
@@ -1873,7 +1973,6 @@
     </div>
   </div>
 
-  <!-- Accept Supply Confirmation Modal (Order Details + Payment Notification, No Password) -->
   <div class="modal-backdrop" id="acceptOrderConfirmModalBackdrop">
     <div class="modal-card">
       <h3>Confirm Supply Order</h3>
@@ -1953,8 +2052,13 @@
     </div>
   </div>
 
-  <script>
-    // Background image path fallback chain with charcoal & platinum grading
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://tap-supabase-proxy.anoopspatteri.workers.dev';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
     (function setupBackgroundImageFallback() {
       const bgImg = document.getElementById('wholesaleBgImg');
       if (!bgImg) return;
@@ -2014,6 +2118,10 @@
     const adminAuthBtn = document.getElementById('adminAuthBtn');
     const orderColorLegend = document.getElementById('orderColorLegend');
 
+    const mobileStatusLookupInput = document.getElementById('mobileStatusLookupInput');
+    const mobileStatusLookupBtn = document.getElementById('mobileStatusLookupBtn');
+    const mobileStatusOutput = document.getElementById('mobileStatusOutput');
+
     const stockSearchInput = document.getElementById('stockSearchInput');
     const stockSortField = document.getElementById('stockSortField');
     const stockSortDirBtn = document.getElementById('stockSortDirBtn');
@@ -2022,6 +2130,8 @@
     const fulfillConfirmTitle = document.getElementById('fulfillConfirmTitle');
     const fulfillConfirmDesc = document.getElementById('fulfillConfirmDesc');
     const fulfillConfirmSummary = document.getElementById('fulfillConfirmSummary');
+    const fulfillReasonWrap = document.getElementById('fulfillReasonWrap');
+    const fulfillReasonInput = document.getElementById('fulfillReasonInput');
     const cancelFulfillConfirmBtn = document.getElementById('cancelFulfillConfirmBtn');
     const confirmFulfillActionBtn = document.getElementById('confirmFulfillActionBtn');
 
@@ -2071,6 +2181,7 @@
     let holdTriggered = false;
     let pendingAcceptRequestId = null;
     let pendingFulfillCallback = null;
+    let cachedRequests = [];
     const copyPayloadStore = new Map();
 
     function navigateToTrade() {
@@ -2117,10 +2228,6 @@
       }
     }
 
-    // Role detection:
-    // - 'dealer'   : Wholesale Dealers
-    // - 'supplier' : Breeders & Shop Owners
-    // - 'guest'    : Unauthenticated / role not set
     function getUserRoleType(user = getActiveUser()) {
       if (!user) return 'guest';
       const member = lookupGuildMemberDetails(user);
@@ -2170,18 +2277,14 @@
       const isDealer = roleType === 'dealer';
       const isSupplier = roleType === 'supplier';
 
-      // + Request Bulk Order and My Requests: visible ONLY for wholesale dealers
       openStockBoxBtn.classList.toggle('role-hidden', !isDealer);
       myRequestsBtn.classList.toggle('role-hidden', !isDealer);
-
-      // Supply Orders: visible ONLY for breeders and shop owners
       supplyOrdersBtn.classList.toggle('role-hidden', !isSupplier);
 
       if (!isDealer) {
         toggleStockBox(false);
       }
 
-      // Reset current filter if it belongs to a role that is not active
       if (currentFilter === 'dealer' && !isDealer) {
         currentFilter = 'open';
       } else if (currentFilter === 'supply' && !isSupplier) {
@@ -2285,6 +2388,69 @@
       renderRequestCards();
     });
 
+    function normalizeDigits(val) {
+      return String(val || '').replace(/\D+/g, '');
+    }
+
+    function runMobileStatusLookup() {
+      const queryDigits = normalizeDigits(mobileStatusLookupInput.value);
+      mobileStatusOutput.classList.add('show');
+
+      if (queryDigits.length < 4) {
+        mobileStatusOutput.classList.add('warn');
+        mobileStatusOutput.innerHTML = 'Enter a valid mobile number (at least 4 digits) to check request status.';
+        return;
+      }
+
+      const matches = getRequestList().filter(item => {
+        const dealer = item.dealerDetails || {};
+        const supplier = item.supplierDetails || {};
+        const candidates = [
+          item.contact,
+          item.ownerMobile,
+          dealer.mobile,
+          item.suppliedByMobile,
+          supplier.mobile
+        ];
+        return candidates.some(num => {
+          const d = normalizeDigits(num);
+          return d.length >= 4 && (d === queryDigits || d.endsWith(queryDigits) || queryDigits.endsWith(d));
+        });
+      });
+
+      if (!matches.length) {
+        mobileStatusOutput.classList.add('warn');
+        mobileStatusOutput.innerHTML = `No wholesale bulk request found for mobile number <strong>${escapeHtml(mobileStatusLookupInput.value.trim())}</strong>.`;
+        return;
+      }
+
+      mobileStatusOutput.classList.remove('warn');
+      mobileStatusOutput.innerHTML = matches.map(item => {
+        const statusText = item.status === 'declined'
+          ? 'Declined'
+          : (item.status === 'accepted'
+              ? (isOrderCompleted(item) ? 'Completed' : 'Supply Active')
+              : 'Open Request');
+        const reasonLine = item.statusReason
+          ? `<div><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>`
+          : '';
+        return `
+          <div style="padding: 0.25rem 0;">
+            <strong>${escapeHtml(item.category || 'BULK ORDER')} (${escapeHtml(item.strain || '—')})</strong> &mdash; Status: <strong>${escapeHtml(statusText)}</strong> (${escapeHtml(formatPairsLabel(item.quantity))})
+            ${reasonLine}
+          </div>
+        `;
+      }).join('');
+    }
+
+    mobileStatusLookupBtn.addEventListener('click', runMobileStatusLookup);
+    mobileStatusLookupInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runMobileStatusLookup();
+      }
+    });
+
     function extractPincode(item) {
       const dealer = item.dealerDetails || {};
       const supplier = item.supplierDetails || {};
@@ -2315,28 +2481,39 @@
       return `${datePart}, ${timePart}`;
     }
 
-    function openFulfillConfirmation({ title, desc, summaryHtml, confirmLabel, onConfirm }) {
+    function openFulfillConfirmation({ title, desc, summaryHtml, confirmLabel, requireReason = false, onConfirm }) {
       pendingFulfillCallback = onConfirm;
       fulfillConfirmTitle.textContent = title;
       fulfillConfirmDesc.textContent = desc;
       fulfillConfirmSummary.innerHTML = summaryHtml;
       confirmFulfillActionBtn.textContent = confirmLabel || 'Confirm';
+      fulfillReasonWrap.classList.toggle('show', Boolean(requireReason));
+      fulfillReasonInput.value = '';
       fulfillConfirmModalBackdrop.classList.add('open');
-      setTimeout(() => confirmFulfillActionBtn.focus(), 80);
+      setTimeout(() => {
+        if (requireReason) {
+          fulfillReasonInput.focus();
+        } else {
+          confirmFulfillActionBtn.focus();
+        }
+      }, 80);
     }
 
     function closeFulfillConfirmation() {
       pendingFulfillCallback = null;
+      fulfillReasonWrap.classList.remove('show');
+      fulfillReasonInput.value = '';
       fulfillConfirmModalBackdrop.classList.remove('open');
     }
 
     cancelFulfillConfirmBtn.addEventListener('click', closeFulfillConfirmation);
 
     confirmFulfillActionBtn.addEventListener('click', () => {
+      const reasonVal = fulfillReasonInput.value.trim();
       const cb = pendingFulfillCallback;
       closeFulfillConfirmation();
       if (typeof cb === 'function') {
-        cb();
+        cb(reasonVal);
       }
     });
 
@@ -2484,6 +2661,107 @@
       };
     }
 
+    // Supabase + localStorage Sync Layer
+    function readLocalRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(WHOLESALE_REQUESTS_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeLocalRequests(list) {
+      try {
+        localStorage.setItem(WHOLESALE_REQUESTS_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function getRequestList() {
+      return cachedRequests;
+    }
+
+    function saveRequestList(list) {
+      cachedRequests = list;
+      writeLocalRequests(list);
+    }
+
+    function mapDbRowToRequest(row) {
+      const payload = row.payload && typeof row.payload === 'object' ? row.payload : {};
+      return {
+        ...payload,
+        id: String(row.id || payload.id || Date.now()),
+        name: row.dealer_name || payload.name || '',
+        postedByName: row.dealer_name || payload.postedByName || payload.name || '',
+        contact: row.contact ?? payload.contact ?? '',
+        category: (row.category || payload.category || '').toUpperCase(),
+        strain: (row.strain || payload.strain || '').toUpperCase(),
+        quantity: row.quantity || payload.quantity || '100 pairs',
+        price: row.price || payload.price || '',
+        status: row.status || payload.status || 'available',
+        statusReason: row.status_reason ?? payload.statusReason ?? '',
+        suppliedBy: row.supplied_by ?? payload.suppliedBy ?? null,
+        sentAt: row.sent_at ?? payload.sentAt ?? null,
+        receivedAt: row.received_at ?? payload.receivedAt ?? null,
+        postedTime: row.posted_time || payload.postedTime || formatTimestamp(new Date())
+      };
+    }
+
+    async function syncRequestsFromDatabase() {
+      const localList = readLocalRequests();
+      try {
+        const { data, error } = await supabase
+          .from('wholesale_requests')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          cachedRequests = localList;
+          return;
+        }
+
+        if (Array.isArray(data) && data.length > 0) {
+          cachedRequests = data.map(mapDbRowToRequest);
+          writeLocalRequests(cachedRequests);
+        } else {
+          cachedRequests = localList;
+        }
+      } catch (_) {
+        cachedRequests = localList;
+      }
+    }
+
+    async function upsertRequestToDatabase(entry) {
+      try {
+        const { data: authData } = await supabase.auth.getUser();
+        const uid = (authData && authData.user && authData.user.id) || entry.ownerId || null;
+        await supabase
+          .from('wholesale_requests')
+          .upsert({
+            id: entry.id,
+            user_id: uid,
+            dealer_name: entry.postedByName || entry.name || '',
+            contact: entry.contact || '',
+            category: entry.category || '',
+            strain: entry.strain || '',
+            quantity: entry.quantity || '100 pairs',
+            price: entry.price || '',
+            status: entry.status || 'available',
+            status_reason: entry.statusReason || '',
+            supplied_by: entry.suppliedBy || null,
+            sent_at: entry.sentAt || null,
+            received_at: entry.receivedAt || null,
+            posted_time: entry.postedTime || '',
+            payload: entry
+          }, { onConflict: 'id' });
+      } catch (_) {}
+    }
+
+    async function deleteRequestFromDatabase(id) {
+      try {
+        await supabase.from('wholesale_requests').delete().eq('id', id);
+      } catch (_) {}
+    }
+
     function closeAcceptOrderConfirmModal() {
       pendingAcceptRequestId = null;
       acceptOrderConfirmModalBackdrop.classList.remove('open');
@@ -2491,7 +2769,7 @@
 
     cancelAcceptOrderConfirmBtn.addEventListener('click', closeAcceptOrderConfirmModal);
 
-    confirmAcceptOrderBtn.addEventListener('click', () => {
+    confirmAcceptOrderBtn.addEventListener('click', async () => {
       const id = pendingAcceptRequestId;
       closeAcceptOrderConfirmModal();
       if (!id) return;
@@ -2515,10 +2793,11 @@
 
       const acceptedStamp = formatTimestamp(new Date());
       const dealerProfile = getDealerProfileDetails(target);
+      let updatedItem = null;
 
       const updated = getRequestList().map(item => {
         if (item.id !== id || item.status === 'accepted') return item;
-        return {
+        updatedItem = {
           ...item,
           status: 'accepted',
           dealerDetails: {
@@ -2546,9 +2825,11 @@
           acceptedTime: acceptedStamp,
           acceptedAt: acceptedStamp
         };
+        return updatedItem;
       });
 
       saveRequestList(updated);
+      if (updatedItem) await upsertRequestToDatabase(updatedItem);
       renderRequestCards();
     });
 
@@ -2765,14 +3046,6 @@
     openStockBoxBtn.addEventListener('click', () => toggleStockBox());
     closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
 
-    function getRequestList() {
-      return JSON.parse(localStorage.getItem(WHOLESALE_REQUESTS_KEY) || '[]');
-    }
-
-    function saveRequestList(list) {
-      localStorage.setItem(WHOLESALE_REQUESTS_KEY, JSON.stringify(list));
-    }
-
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -2784,7 +3057,11 @@
     }
 
     function canRemoveEntry(item) {
-      return getUserRoleType() === 'dealer' && item.status !== 'accepted' && isRequestedByCurrentUser(item);
+      return isAdminUnlocked() || (getUserRoleType() === 'dealer' && item.status !== 'accepted' && isRequestedByCurrentUser(item));
+    }
+
+    function canDeclineEntry(item) {
+      return isAdminUnlocked() && item.status !== 'accepted';
     }
 
     function canClearCompletedOrder(item) {
@@ -2813,6 +3090,7 @@
         title: 'Clear Completed Order',
         desc: 'Data will be permanently deleted. Are you sure?',
         confirmLabel: 'Delete Permanently',
+        requireReason: true,
         summaryHtml: `
           <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
           <div><strong>Dealer &larr; Supplier:</strong> ${escapeHtml(dealerLabel)} &larr; ${escapeHtml(supplierLabel)}</div>
@@ -2820,24 +3098,36 @@
           <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
           <div><strong>Completed:</strong> Supplied (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
         `,
-        onConfirm: () => {
+        onConfirm: async (reasonText) => {
+          let remaining = null;
           const updated = getRequestList()
             .map(item => {
               if (item.id !== id) return item;
-              return {
+              const next = {
                 ...item,
+                statusReason: reasonText || item.statusReason || '',
                 hiddenForSupplier: isSupplierDelete ? true : Boolean(item.hiddenForSupplier),
                 hiddenForDealer: isDealerDelete ? true : Boolean(item.hiddenForDealer)
               };
+              if (!(next.hiddenForSupplier && next.hiddenForDealer)) {
+                remaining = next;
+              }
+              return next;
             })
             .filter(item => !(item.hiddenForSupplier && item.hiddenForDealer));
+
           saveRequestList(updated);
+          if (remaining) {
+            await upsertRequestToDatabase(remaining);
+          } else {
+            await deleteRequestFromDatabase(id);
+          }
           renderRequestCards();
         }
       });
     };
 
-    wholesaleRequestForm.addEventListener('submit', (e) => {
+    wholesaleRequestForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const activeUser = getActiveUser();
@@ -2898,6 +3188,7 @@
         totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
         contact: optionalContact,
         status: 'available',
+        statusReason: '',
         suppliedBy: null,
         suppliedById: '',
         suppliedByMobile: '',
@@ -2914,6 +3205,7 @@
 
       const updated = [entry, ...getRequestList()];
       saveRequestList(updated);
+      await upsertRequestToDatabase(entry);
 
       fishCategoryInput.value = '';
       fishStrainInput.value = '';
@@ -2979,16 +3271,16 @@
           <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
           <div><strong>Wholesale Dealer:</strong> ${escapeHtml(dealerLabel)}</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
           const sentStamp = formatTimestamp(new Date());
+          let updatedItem = null;
           const updated = getRequestList().map(item => {
             if (item.id !== id || item.sentAt) return item;
-            return {
-              ...item,
-              sentAt: sentStamp
-            };
+            updatedItem = { ...item, sentAt: sentStamp };
+            return updatedItem;
           });
           saveRequestList(updated);
+          if (updatedItem) await upsertRequestToDatabase(updatedItem);
           renderRequestCards();
         }
       });
@@ -3022,16 +3314,52 @@
           <div><strong>Supplier:</strong> ${escapeHtml(supplierLabel)}</div>
           <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
           const receivedStamp = formatTimestamp(new Date());
+          let updatedItem = null;
           const updated = getRequestList().map(item => {
             if (item.id !== id || item.receivedAt) return item;
-            return {
-              ...item,
-              receivedAt: receivedStamp
-            };
+            updatedItem = { ...item, receivedAt: receivedStamp };
+            return updatedItem;
           });
           saveRequestList(updated);
+          if (updatedItem) await upsertRequestToDatabase(updatedItem);
+          renderRequestCards();
+        }
+      });
+    };
+
+    window.declineStockEntry = function(id) {
+      const target = getRequestList().find(item => item.id === id);
+      if (!target || !canDeclineEntry(target)) return;
+
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Decline Bulk Request',
+        desc: 'Provide a reason for declining this bulk order request.',
+        confirmLabel: 'Confirm Decline',
+        requireReason: true,
+        summaryHtml: `
+          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: async (reasonText) => {
+          let updatedItem = null;
+          const updated = getRequestList().map(item => {
+            if (item.id !== id) return item;
+            updatedItem = {
+              ...item,
+              status: 'declined',
+              statusReason: reasonText || 'Declined by admin',
+              declinedTime: formatTimestamp(new Date())
+            };
+            return updatedItem;
+          });
+          saveRequestList(updated);
+          if (updatedItem) await upsertRequestToDatabase(updatedItem);
           renderRequestCards();
         }
       });
@@ -3049,17 +3377,19 @@
 
       openFulfillConfirmation({
         title: 'Confirm Remove Request',
-        desc: 'Are you sure you want to remove this open bulk order request?',
+        desc: 'Enter a reason before removing this bulk order request.',
         confirmLabel: 'Yes, Remove',
+        requireReason: true,
         summaryHtml: `
           <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
           <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
           <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
           <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
           const updated = getRequestList().filter(item => item.id !== id);
           saveRequestList(updated);
+          await deleteRequestFromDatabase(id);
           renderRequestCards();
         }
       });
@@ -3111,7 +3441,7 @@
       editStockModalBackdrop.classList.remove('open');
     });
 
-    editStockForm.addEventListener('submit', (e) => {
+    editStockForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const entryId = document.getElementById('editEntryId').value;
       const list = getRequestList();
@@ -3138,10 +3468,11 @@
       const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
       const optionalContact = document.getElementById('editDealerContact').value.trim();
       const priceInfo = computePriceBreakdown(qty, prc);
+      let updatedItem = null;
 
       const updated = list.map(item => {
         if (item.id !== entryId) return item;
-        return {
+        updatedItem = {
           ...item,
           name: lockedName,
           postedByName: lockedName,
@@ -3153,9 +3484,11 @@
           totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
           editedTime: formatTimestamp(new Date())
         };
+        return updatedItem;
       });
 
       saveRequestList(updated);
+      if (updatedItem) await upsertRequestToDatabase(updatedItem);
       editStockModalBackdrop.classList.remove('open');
       renderRequestCards();
     });
@@ -3172,16 +3505,8 @@
         return `
           <div class="fulfillment-panel">
             <div class="fulfillment-slot">
-              <button
-                type="button"
-                class="btn-fulfill-waiting"
-                disabled
-              >
-                Waiting for Supplier
-              </button>
-              <div class="fulfill-time-caption">
-                Open until a breeder or shop owner accepts to supply
-              </div>
+              <button type="button" class="btn-fulfill-waiting" disabled>Waiting for Supplier</button>
+              <div class="fulfill-time-caption">Open until a breeder or shop owner accepts to supply</div>
             </div>
           </div>
         `;
@@ -3201,9 +3526,7 @@
             ${sentDone ? '✓ Sent · Done' : 'Send'}
           </button>
           <div class="fulfill-time-caption">
-            ${sentDone
-              ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}`
-              : 'Supplier dispatch confirmation'}
+            ${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}` : 'Supplier dispatch confirmation'}
           </div>
         </div>
       ` : '';
@@ -3215,9 +3538,7 @@
 
       const receivedCaptionHtml = receivedDone
         ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}`
-        : (!sentDone
-            ? 'Waiting for supplier to press Send first'
-            : 'Dealer receipt confirmation');
+        : (!sentDone ? 'Waiting for supplier to press Send first' : 'Dealer receipt confirmation');
 
       const receivedSlotHtml = isDealer ? `
         <div class="fulfillment-slot">
@@ -3228,9 +3549,7 @@
           >
             ${receivedDone ? '✓ Received · Done' : 'Received'}
           </button>
-          <div class="fulfill-time-caption">
-            ${receivedCaptionHtml}
-          </div>
+          <div class="fulfill-time-caption">${receivedCaptionHtml}</div>
         </div>
       ` : '';
 
@@ -3256,11 +3575,11 @@
       copyPayloadStore.clear();
       const roleType = getUserRoleType();
       const allList = getRequestList();
-      const openTotal = allList.filter(i => i.status !== 'accepted').length;
+      const openTotal = allList.filter(i => i.status !== 'accepted' && i.status !== 'declined').length;
 
       let filteredList = allList;
       if (currentFilter === 'open') {
-        filteredList = allList.filter(item => item.status !== 'accepted');
+        filteredList = allList.filter(item => item.status !== 'accepted' && item.status !== 'declined');
       } else if (currentFilter === 'dealer') {
         filteredList = roleType === 'dealer'
           ? allList.filter(item => isRequestedByCurrentUser(item) && !isHiddenForCurrentParty(item))
@@ -3341,6 +3660,7 @@
 
       stockCardsContainer.innerHTML = filteredList.map(item => {
         const isAccepted = item.status === 'accepted';
+        const isDeclined = item.status === 'declined';
         const isDealerOfCard = roleType === 'dealer' && isRequestedByCurrentUser(item);
         const isSupplyView = currentFilter === 'supply' && isAccepted;
         const completed = isAccepted && isOrderCompleted(item);
@@ -3348,7 +3668,9 @@
         let cardStateClass = 'is-available';
         let statusLabel = 'Open Request';
 
-        if (isAccepted) {
+        if (isDeclined) {
+          statusLabel = 'Declined';
+        } else if (isAccepted) {
           if (completed) {
             cardStateClass = 'is-accepted-completed';
             statusLabel = 'Completed';
@@ -3366,8 +3688,9 @@
         const priceInfo = computePriceBreakdown(item.quantity, item.price);
         const allowEdit = canEditEntry(item);
         const allowDelete = canRemoveEntry(item);
+        const allowDecline = canDeclineEntry(item);
         const showCompletedDeleteBtn = canClearCompletedOrder(item);
-        const showAcceptOrderBtn = roleType === 'supplier' && !isAccepted && !isRequestedByCurrentUser(item);
+        const showAcceptOrderBtn = roleType === 'supplier' && !isAccepted && !isDeclined && !isRequestedByCurrentUser(item);
         const postedTimeText = item.postedTime || item.createdAt || 'Recorded';
         const acceptedTimeText = item.acceptedTime || item.acceptedAt || '';
         const sup = item.supplierDetails || {
@@ -3382,6 +3705,10 @@
         const topPartyLineHtml = isSupplyView
           ? `<div class="seller-line">Supplier: <strong>${escapeHtml(supplierName)}</strong></div>`
           : `<div class="seller-line">Wholesale Dealer: <strong>${escapeHtml(dealerName)}</strong></div>`;
+
+        const reasonNoteHtml = item.statusReason
+          ? `<div class="dossier-direct-pay-note"><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>`
+          : '';
 
         let dossierBoxHtml = '';
         if (isSupplyView) {
@@ -3398,12 +3725,7 @@
             <div class="accepted-dossier">
               <div class="accepted-dossier-header">
                 <div class="accepted-dossier-headline">Dealer Contact: <strong>${escapeHtml(dealerName)}</strong></div>
-                <button
-                  type="button"
-                  class="btn-copy-contact"
-                  data-label="Copy Contact"
-                  data-copy-key="${escapeHtml(dealerCopyKey)}"
-                >Copy Contact</button>
+                <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(dealerCopyKey)}">Copy Contact</button>
               </div>
               <div class="accepted-dossier-meta">
                 <div><strong>Role:</strong> ${escapeHtml(dealerProfile.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(dealerProfile.mobile)}</div>
@@ -3413,6 +3735,7 @@
               <div class="dossier-direct-pay-note">
                 Direct Payment: Coordinate payment directly with the dealer using the contact above. This site never handles payments.
               </div>
+              ${reasonNoteHtml}
             </div>
           `;
         } else if (isAccepted) {
@@ -3432,12 +3755,7 @@
             <div class="accepted-dossier">
               <div class="accepted-dossier-header">
                 <div class="accepted-dossier-headline">Supplier Contact: <strong>${escapeHtml(supplierName)}</strong></div>
-                <button
-                  type="button"
-                  class="btn-copy-contact"
-                  data-label="Copy Contact"
-                  data-copy-key="${escapeHtml(supplierCopyKey)}"
-                >Copy Contact</button>
+                <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(supplierCopyKey)}">Copy Contact</button>
               </div>
               ${showDetailedSupplier ? `
                 <div class="accepted-dossier-meta">
@@ -3449,14 +3767,14 @@
               <div class="dossier-direct-pay-note">
                 Direct Payment: Payments must be made directly between dealer and supplier. This site never processes payments.
               </div>
+              ${reasonNoteHtml}
             </div>
           `;
-        } else if (currentFilter === 'dealer' && isDealerOfCard) {
+        } else if ((currentFilter === 'dealer' && isDealerOfCard) || reasonNoteHtml) {
           dossierBoxHtml = `
             <div class="accepted-dossier">
-              <div class="accepted-dossier-headline">Supplier Information</div>
-              <span class="waiting-buyer-badge">Waiting for Supplier</span>
-              <div class="accepted-dossier-meta">Supplier contact details will appear here once a breeder or shop owner accepts to supply this request.</div>
+              ${!isDeclined ? `<span class="waiting-buyer-badge">Waiting for Supplier</span>` : ''}
+              ${reasonNoteHtml || '<div class="accepted-dossier-meta">Supplier contact details will appear here once a breeder or shop owner accepts to supply this request.</div>'}
             </div>
           `;
         }
@@ -3556,6 +3874,9 @@
                 ${allowEdit ? `
                   <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${item.id}')">Edit</button>
                 ` : ''}
+                ${allowDecline ? `
+                  <button type="button" class="btn-delete-stock" onclick="declineStockEntry('${item.id}')">Decline</button>
+                ` : ''}
                 ${allowDelete ? `
                   <button type="button" class="btn-delete-stock" onclick="removeStockEntry('${item.id}')">Remove</button>
                 ` : ''}
@@ -3568,8 +3889,13 @@
 
     hydrateSessionUI();
     syncAddPricePreview();
+    cachedRequests = readLocalRequests();
     renderRequestCards();
+    syncRequestsFromDatabase().then(() => {
+      renderRequestCards();
+    });
   </script>
 
 </body>
 </html>
+```[cite: 11, 12]

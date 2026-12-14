@@ -751,155 +751,201 @@
     </div>
   </div>
 
-  <script>
-    (function setupOfficialSupport() {
-      const SUPPORT_EMAIL = 'thetropicalocean@gmail.com';
-      const SUPPORT_WHATSAPP_NUMBER = '918592899766';
-      const SESSION_KEY = 'tropical_ocean_active_user';
-      const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-      const DEFAULT_MEMBER_NAME = 'Patteri Subramanniyan Anoop';
-      const DEFAULT_MEMBER_ROLE = 'Registered Member';
-      const DEFAULT_MEMBER_ADDRESS = 'Patteri Thekkepalad, Manimooly, Vazhikkadavu, Malappuram, Kerala 679333';
-      const DEFAULT_MEMBER_CONTACT = '8592899766 / anoopspatteri@gmail.com';
+    const SUPABASE_URL = 'https://tap-supabase-proxy.anoopspatteri.workers.dev';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-      const supportBtn = document.getElementById('supportBtn');
-      const backdrop = document.getElementById('supportModalBackdrop');
-      const closeBtn = document.getElementById('closeSupportModalBtn');
-      const form = document.getElementById('officialSupportForm');
-      const sendMailBtn = document.getElementById('sendViaMailBtn');
-      const sendWhatsappBtn = document.getElementById('sendViaWhatsappBtn');
-      const errorBox = document.getElementById('supportFormError');
+    const SUPPORT_EMAIL = 'thetropicalocean@gmail.com';
+    const SUPPORT_WHATSAPP_NUMBER = '918592899766';
+    const SESSION_KEY = 'tropical_ocean_active_user';
+    const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
 
-      const nameInput = document.getElementById('supportMemberName');
-      const roleInput = document.getElementById('supportMemberRole');
-      const addressInput = document.getElementById('supportMemberAddress');
-      const contactInput = document.getElementById('supportMemberContact');
-      const topicSelect = document.getElementById('supportTopic');
-      const messageInput = document.getElementById('supportMessage');
+    const DEFAULT_MEMBER_NAME = 'Patteri Subramanniyan Anoop';
+    const DEFAULT_MEMBER_ROLE = 'Registered Member';
+    const DEFAULT_MEMBER_ADDRESS = 'Patteri Thekkepalad, Manimooly, Vazhikkadavu, Malappuram, Kerala 679333';
+    const DEFAULT_MEMBER_CONTACT = '8592899766 / anoopspatteri@gmail.com';
 
-      function getLockedMemberProfile() {
-        let user = null;
-        try {
-          const raw = localStorage.getItem(SESSION_KEY);
-          if (raw) user = JSON.parse(raw);
-        } catch (_) {}
+    const supportBtn = document.getElementById('supportBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const backdrop = document.getElementById('supportModalBackdrop');
+    const closeBtn = document.getElementById('closeSupportModalBtn');
+    const form = document.getElementById('officialSupportForm');
+    const sendMailBtn = document.getElementById('sendViaMailBtn');
+    const sendWhatsappBtn = document.getElementById('sendViaWhatsappBtn');
+    const errorBox = document.getElementById('supportFormError');
 
-        let matchedMember = null;
-        try {
-          const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
-          if (Array.isArray(members) && user) {
-            matchedMember = members.find(m =>
-              (user.id && m.id === user.id) ||
-              (user.mobile && m.mobile === user.mobile) ||
-              (user.email && m.email && m.email.toLowerCase() === user.email.toLowerCase()) ||
-              (user.name && m.name && m.name.toLowerCase() === user.name.toLowerCase())
-            ) || null;
-          }
-        } catch (_) {}
+    const nameInput = document.getElementById('supportMemberName');
+    const roleInput = document.getElementById('supportMemberRole');
+    const addressInput = document.getElementById('supportMemberAddress');
+    const contactInput = document.getElementById('supportMemberContact');
+    const topicSelect = document.getElementById('supportTopic');
+    const messageInput = document.getElementById('supportMessage');
 
-        const name = (user && user.name) || (matchedMember && matchedMember.name) || DEFAULT_MEMBER_NAME;
-        const role =
-          (user && (user.role || user.accountType || user.userType || user.memberType)) ||
-          (matchedMember && (matchedMember.role || matchedMember.accountType || matchedMember.userType || matchedMember.memberType)) ||
-          DEFAULT_MEMBER_ROLE;
-        const address =
-          (user && (user.address || user.location)) ||
-          (matchedMember && (matchedMember.address || matchedMember.location)) ||
-          DEFAULT_MEMBER_ADDRESS;
-        const contact =
-          (user && (user.mobile || user.email)) ||
-          (matchedMember && (matchedMember.mobile || matchedMember.email)) ||
-          DEFAULT_MEMBER_CONTACT;
+    function getLocalFallbackProfile() {
+      let user = null;
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) user = JSON.parse(raw);
+      } catch (_) {}
+
+      let matchedMember = null;
+      try {
+        const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
+        if (Array.isArray(members) && user) {
+          matchedMember = members.find(m =>
+            (user.id && m.id === user.id) ||
+            (user.mobile && m.mobile === user.mobile) ||
+            (user.email && m.email && m.email.toLowerCase() === user.email.toLowerCase()) ||
+            (user.name && m.name && m.name.toLowerCase() === user.name.toLowerCase())
+          ) || null;
+        }
+      } catch (_) {}
+
+      const name = (user && user.name) || (matchedMember && matchedMember.name) || DEFAULT_MEMBER_NAME;
+      const role =
+        (user && (user.role || user.accountType || user.userType || user.memberType)) ||
+        (matchedMember && (matchedMember.role || matchedMember.accountType || matchedMember.userType || matchedMember.memberType)) ||
+        DEFAULT_MEMBER_ROLE;
+      const address =
+        (user && (user.address || user.location)) ||
+        (matchedMember && (matchedMember.address || matchedMember.location)) ||
+        DEFAULT_MEMBER_ADDRESS;
+      const contact =
+        (user && (user.mobile || user.email)) ||
+        (matchedMember && (matchedMember.mobile || matchedMember.email)) ||
+        DEFAULT_MEMBER_CONTACT;
+
+      return {
+        name: String(name).trim(),
+        role: String(role).trim(),
+        address: String(address).trim(),
+        contact: String(contact).trim()
+      };
+    }
+
+    async function getLockedMemberProfile() {
+      const fallback = getLocalFallbackProfile();
+
+      try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError || !user) return fallback;
+
+        const { data: memberRow, error: dbError } = await supabase
+          .from('members')
+          .select('*')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (dbError || !memberRow) {
+          return {
+            ...fallback,
+            contact: user.email || fallback.contact
+          };
+        }
 
         return {
-          name: String(name).trim(),
-          role: String(role).trim(),
-          address: String(address).trim(),
-          contact: String(contact).trim()
+          name: String(memberRow.name || fallback.name).trim(),
+          role: String(memberRow.role || fallback.role).trim(),
+          address: String(memberRow.address || memberRow.location || fallback.address).trim(),
+          contact: String(memberRow.mobile || user.email || fallback.contact).trim()
         };
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    async function populateLockedMemberFields() {
+      const profile = await getLockedMemberProfile();
+      nameInput.value = profile.name;
+      roleInput.value = profile.role;
+      addressInput.value = profile.address;
+      contactInput.value = profile.contact;
+      return profile;
+    }
+
+    async function openSupportModal() {
+      await populateLockedMemberFields();
+      errorBox.classList.remove('show');
+      backdrop.classList.add('open');
+      setTimeout(() => messageInput.focus(), 80);
+    }
+
+    function closeSupportModal() {
+      backdrop.classList.remove('open');
+    }
+
+    async function dispatchSupportRequest(channel) {
+      const profile = await populateLockedMemberFields();
+      const topic = topicSelect.value;
+      const assistanceText = messageInput.value.trim();
+
+      if (!assistanceText) {
+        errorBox.classList.add('show');
+        messageInput.focus();
+        return;
+      }
+      errorBox.classList.remove('show');
+
+      const formattedBody = [
+        'THE TROPICAL OCEAN — OFFICIAL SUPPORT REQUEST',
+        '--------------------------------------------------',
+        `Member Name: ${profile.name}`,
+        `Member Role: ${profile.role}`,
+        `Address: ${profile.address}`,
+        `Contact: ${profile.contact}`,
+        `Category: ${topic}`,
+        '--------------------------------------------------',
+        'Assistance Needed:',
+        assistanceText
+      ].join('\n');
+
+      if (channel === 'email') {
+        const subject = encodeURIComponent(`[The Tropical Ocean Support] ${topic} — ${profile.name}`);
+        const body = encodeURIComponent(formattedBody);
+        window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+      } else {
+        const waText = encodeURIComponent(formattedBody);
+        const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${waText}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
 
-      function populateLockedMemberFields() {
-        const profile = getLockedMemberProfile();
-        nameInput.value = profile.name;
-        roleInput.value = profile.role;
-        addressInput.value = profile.address;
-        contactInput.value = profile.contact;
-      }
+      closeSupportModal();
+    }
 
-      function openSupportModal() {
-        populateLockedMemberFields();
-        errorBox.classList.remove('show');
-        backdrop.classList.add('open');
-        setTimeout(() => messageInput.focus(), 80);
-      }
+    logoutBtn?.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await supabase.auth.signOut();
+      } catch (_) {}
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = 'index.html';
+    });
 
-      function closeSupportModal() {
-        backdrop.classList.remove('open');
-      }
+    supportBtn.addEventListener('click', openSupportModal);
+    closeBtn.addEventListener('click', closeSupportModal);
 
-      function dispatchSupportRequest(channel) {
-        const profile = getLockedMemberProfile();
-        const topic = topicSelect.value;
-        const assistanceText = messageInput.value.trim();
+    sendMailBtn.addEventListener('click', () => dispatchSupportRequest('email'));
+    sendWhatsappBtn.addEventListener('click', () => dispatchSupportRequest('whatsapp'));
 
-        if (!assistanceText) {
-          errorBox.classList.add('show');
-          messageInput.focus();
-          return;
-        }
-        errorBox.classList.remove('show');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      dispatchSupportRequest('email');
+    });
 
-        const formattedBody = [
-          'THE TROPICAL OCEAN — OFFICIAL SUPPORT REQUEST',
-          '--------------------------------------------------',
-          `Member Name: ${profile.name}`,
-          `Member Role: ${profile.role}`,
-          `Address: ${profile.address}`,
-          `Contact: ${profile.contact}`,
-          `Category: ${topic}`,
-          '--------------------------------------------------',
-          'Assistance Needed:',
-          assistanceText
-        ].join('\n');
-
-        if (channel === 'email') {
-          const subject = encodeURIComponent(`[The Tropical Ocean Support] ${topic} — ${profile.name}`);
-          const body = encodeURIComponent(formattedBody);
-          window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
-        } else {
-          const waText = encodeURIComponent(formattedBody);
-          const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${waText}`;
-          window.open(waUrl, '_blank', 'noopener,noreferrer');
-        }
-
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) {
         closeSupportModal();
       }
+    });
 
-      supportBtn.addEventListener('click', openSupportModal);
-      closeBtn.addEventListener('click', closeSupportModal);
-
-      sendMailBtn.addEventListener('click', () => dispatchSupportRequest('email'));
-      sendWhatsappBtn.addEventListener('click', () => dispatchSupportRequest('whatsapp'));
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        dispatchSupportRequest('email');
-      });
-
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) {
-          closeSupportModal();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && backdrop.classList.contains('open')) {
-          closeSupportModal();
-        }
-      });
-    })();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+        closeSupportModal();
+      }
+    });
   </script>
 
 </body>

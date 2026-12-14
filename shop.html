@@ -1716,7 +1716,7 @@
 
       .btn-arctic {
         padding: 0.55rem 0.9rem;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
       }
 
       .btn-admin-mode,
@@ -2078,7 +2078,16 @@
         }
       });
     })();
+  </script>
 
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://tap-supabase-proxy.anoopspatteri.workers.dev';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const SHOP_REQUIREMENTS_TABLE = 'shop_orders';
     const SHOP_REQUIREMENTS_KEY = 'tropical_ocean_shop_required_stock';
     const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
     const SESSION_KEY = 'tropical_ocean_active_user';
@@ -2158,6 +2167,9 @@
     let holdTriggered = false;
     let pendingSupplyOrderId = null;
     let pendingFulfillCallback = null;
+    let cachedStockList = [];
+    let currentAuthUser = null;
+    let currentMemberRecord = null;
     const copyPayloadStore = new Map();
 
     function navigateToTrade() {
@@ -2424,7 +2436,7 @@
       navigateToTrade();
     });
 
-    function getActiveUser() {
+    function getLocalFallbackUser() {
       try {
         const raw = localStorage.getItem(SESSION_KEY);
         if (!raw) return null;
@@ -2435,6 +2447,26 @@
     }
 
     function lookupGuildMemberDetails(nameOrUser) {
+      if (currentMemberRecord) {
+        if (!nameOrUser || typeof nameOrUser === 'object') {
+          const ref = nameOrUser || currentMemberRecord;
+          if (
+            (ref.userId && currentMemberRecord.user_id === ref.userId) ||
+            (ref.user_id && currentMemberRecord.user_id === ref.user_id) ||
+            (ref.mobile && currentMemberRecord.mobile === ref.mobile) ||
+            (ref.email && currentMemberRecord.email && currentMemberRecord.email.toLowerCase() === String(ref.email).toLowerCase()) ||
+            (ref.name && currentMemberRecord.name && currentMemberRecord.name.toLowerCase() === String(ref.name).toLowerCase())
+          ) {
+            return currentMemberRecord;
+          }
+        } else {
+          const targetName = String(nameOrUser).trim().toLowerCase();
+          if (targetName && currentMemberRecord.name && currentMemberRecord.name.toLowerCase() === targetName) {
+            return currentMemberRecord;
+          }
+        }
+      }
+
       try {
         const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
         if (!Array.isArray(members)) return null;
@@ -2454,6 +2486,188 @@
       } catch (_) {
         return null;
       }
+    }
+
+    function getActiveUser() {
+      const localUser = getLocalFallbackUser();
+      if (currentAuthUser) {
+        const meta = currentAuthUser.user_metadata || {};
+        const mem = currentMemberRecord || {};
+        const name = mem.name || meta.name || meta.full_name || (localUser && localUser.name) || (currentAuthUser.email ? currentAuthUser.email.split('@')[0] : 'Member');
+        return {
+          id: currentAuthUser.id,
+          name: String(name).trim(),
+          email: currentAuthUser.email || mem.email || (localUser && localUser.email) || '',
+          mobile: mem.mobile || meta.mobile || (localUser && localUser.mobile) || '',
+          role: mem.role || meta.role || (localUser && localUser.role) || '',
+          address: mem.address || meta.address || (localUser && localUser.address) || '',
+          pin: mem.pin || meta.pin || (localUser && localUser.pin) || ''
+        };
+      }
+      return localUser;
+    }
+
+    async function syncSupabaseSession() {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        currentAuthUser = user || null;
+        if (currentAuthUser) {
+          const { data: memberRow } = await supabase
+            .from('members')
+            .select('*')
+            .eq('user_id', currentAuthUser.id)
+            .maybeSingle();
+          currentMemberRecord = memberRow || null;
+        } else {
+          currentMemberRecord = null;
+        }
+      } catch (_) {
+        currentAuthUser = null;
+        currentMemberRecord = null;
+      }
+    }
+
+    function normalizeRequirementRow(row) {
+      const payload = (row && typeof row.payload === 'object' && row.payload !== null) ? row.payload : {};
+      const buyerDetails = (row.buyer_details && typeof row.buyer_details === 'object')
+        ? row.buyer_details
+        : (payload.buyerDetails || null);
+      const supplierDetails = (row.supplier_details && typeof row.supplier_details === 'object')
+        ? row.supplier_details
+        : (payload.supplierDetails || null);
+
+      const name = row.buyer_name || row.posted_by_name || payload.postedByName || payload.name || '';
+      const postedByName = row.posted_by_name || row.buyer_name || payload.postedByName || name;
+      const category = row.fish_category || row.category || payload.category || '';
+      const strain = row.strain || payload.strain || '';
+      const quantity = row.quantity || payload.quantity || '100 pairs';
+      const price = row.price || payload.price || '';
+
+      return {
+        ...payload,
+        id: row.id || payload.id,
+        name,
+        postedByName,
+        ownerId: row.owner_id || row.user_id || payload.ownerId || '',
+        ownerMobile: row.owner_mobile || payload.ownerMobile || '',
+        ownerEmail: row.owner_email || payload.ownerEmail || '',
+        buyerDetails,
+        category,
+        strain,
+        quantity,
+        price,
+        totalPrice: row.total_price || payload.totalPrice || '',
+        contact: row.buyer_contact || row.contact || payload.contact || '',
+        pincode: row.pincode || payload.pincode || '',
+        status: row.status || payload.status || 'available',
+        acceptedBy: row.accepted_by || payload.acceptedBy || null,
+        acceptedById: row.accepted_by_id || payload.acceptedById || '',
+        acceptedByMobile: row.accepted_by_mobile || payload.acceptedByMobile || '',
+        acceptedByEmail: row.accepted_by_email || payload.acceptedByEmail || '',
+        supplierDetails,
+        sentAt: row.sent_at || payload.sentAt || null,
+        receivedAt: row.received_at || payload.receivedAt || null,
+        hiddenForBuyer: Boolean(row.hidden_for_buyer ?? payload.hiddenForBuyer),
+        hiddenForSupplier: Boolean(row.hidden_for_supplier ?? payload.hiddenForSupplier),
+        postedTime: row.posted_time || payload.postedTime || (row.created_at ? formatTimestamp(new Date(row.created_at)) : 'Recorded'),
+        acceptedTime: row.accepted_time || payload.acceptedTime || null,
+        acceptedAt: row.accepted_at || payload.acceptedAt || row.accepted_time || payload.acceptedTime || null,
+        editedTime: row.edited_time || payload.editedTime || null,
+        createdAt: row.created_at ? formatTimestamp(new Date(row.created_at)) : (payload.createdAt || 'Recorded')
+      };
+    }
+
+    function buildDbRecordFromEntry(entry) {
+      const record = {
+        id: entry.id,
+        owner_id: entry.ownerId || (currentAuthUser && currentAuthUser.id) || null,
+        buyer_name: entry.postedByName || entry.name || '',
+        posted_by_name: entry.postedByName || entry.name || '',
+        owner_mobile: entry.ownerMobile || '',
+        owner_email: entry.ownerEmail || '',
+        buyer_contact: entry.contact || '',
+        fish_category: entry.category || '',
+        strain: entry.strain || '',
+        quantity: entry.quantity || '100 pairs',
+        price: entry.price || '',
+        total_price: entry.totalPrice || '',
+        pincode: extractPincode(entry) || '',
+        status: entry.status || 'available',
+        accepted_by: entry.acceptedBy || null,
+        accepted_by_id: entry.acceptedById || null,
+        accepted_by_mobile: entry.acceptedByMobile || null,
+        accepted_by_email: entry.acceptedByEmail || null,
+        buyer_details: entry.buyerDetails || null,
+        supplier_details: entry.supplierDetails || null,
+        sent_at: entry.sentAt || null,
+        received_at: entry.receivedAt || null,
+        hidden_for_buyer: Boolean(entry.hiddenForBuyer),
+        hidden_for_supplier: Boolean(entry.hiddenForSupplier),
+        posted_time: entry.postedTime || null,
+        accepted_time: entry.acceptedTime || null,
+        edited_time: entry.editedTime || null,
+        payload: entry
+      };
+      if (!record.owner_id) {
+        delete record.owner_id;
+      }
+      return record;
+    }
+
+    function readLocalStockList() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SHOP_REQUIREMENTS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeLocalStockList(list) {
+      try {
+        localStorage.setItem(SHOP_REQUIREMENTS_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    async function loadRequirementsFromSupabase() {
+      const localList = readLocalStockList();
+      try {
+        const { data, error } = await supabase
+          .from(SHOP_REQUIREMENTS_TABLE)
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (Array.isArray(data)) {
+          cachedStockList = data.map(normalizeRequirementRow);
+          writeLocalStockList(cachedStockList);
+          return cachedStockList;
+        }
+      } catch (_) {}
+
+      cachedStockList = localList;
+      return cachedStockList;
+    }
+
+    async function upsertRequirementToSupabase(entry) {
+      try {
+        const dbRecord = buildDbRecordFromEntry(entry);
+        const { error } = await supabase
+          .from(SHOP_REQUIREMENTS_TABLE)
+          .upsert(dbRecord, { onConflict: 'id' });
+        if (error) throw error;
+      } catch (_) {}
+    }
+
+    async function deleteRequirementFromSupabase(id) {
+      try {
+        const { error } = await supabase
+          .from(SHOP_REQUIREMENTS_TABLE)
+          .delete()
+          .eq('id', id);
+        if (error) throw error;
+      } catch (_) {}
     }
 
     function getUserRoleGroup() {
@@ -2566,7 +2780,7 @@
 
     cancelSupplyConfirmBtn.addEventListener('click', closeSupplyConfirmModal);
 
-    confirmSupplyOrderBtn.addEventListener('click', () => {
+    confirmSupplyOrderBtn.addEventListener('click', async () => {
       const id = pendingSupplyOrderId;
       closeSupplyConfirmModal();
       if (!id) return;
@@ -2590,10 +2804,11 @@
 
       const acceptedStamp = formatTimestamp(new Date());
       const buyerProfile = getShopBuyerProfileDetails(target);
+      let updatedItem = null;
 
       const updated = getStockList().map(item => {
         if (item.id !== id || item.status === 'accepted') return item;
-        return {
+        updatedItem = {
           ...item,
           status: 'accepted',
           buyerDetails: {
@@ -2606,11 +2821,11 @@
             pin: buyerProfile.pin || ''
           },
           acceptedBy: supplierName,
-          acceptedById: (user && user.id) || '',
+          acceptedById: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
           acceptedByMobile: mobile,
           acceptedByEmail: email,
           supplierDetails: {
-            id: (user && user.id) || '',
+            id: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
             name: supplierName,
             role: role,
             mobile: mobile || 'Not listed',
@@ -2621,9 +2836,13 @@
           acceptedTime: acceptedStamp,
           acceptedAt: acceptedStamp
         };
+        return updatedItem;
       });
 
       saveStockList(updated);
+      if (updatedItem) {
+        await upsertRequirementToSupabase(updatedItem);
+      }
       renderStockCards();
     });
 
@@ -2733,6 +2952,7 @@
       const user = getActiveUser();
       if (!user) return false;
 
+      const authId = (currentAuthUser && currentAuthUser.id ? String(currentAuthUser.id) : '').trim();
       const userId = (user.id || '').toString().trim();
       const userMobile = (user.mobile || '').toString().trim();
       const userEmail = (user.email || '').toString().trim().toLowerCase();
@@ -2743,6 +2963,7 @@
       const ownerEmail = (item.ownerEmail || '').toString().trim().toLowerCase();
       const buyerName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
 
+      if (authId && ownerId && ownerId === authId) return true;
       if (ownerId && userId && ownerId === userId) return true;
       if (ownerMobile && userMobile && ownerMobile === userMobile) return true;
       if (ownerEmail && userEmail && ownerEmail === userEmail) return true;
@@ -2755,6 +2976,7 @@
       const user = getActiveUser();
       if (!user || item.status !== 'accepted') return false;
 
+      const authId = (currentAuthUser && currentAuthUser.id ? String(currentAuthUser.id) : '').trim();
       const userId = (user.id || '').toString().trim();
       const userMobile = (user.mobile || '').toString().trim();
       const userEmail = (user.email || '').toString().trim().toLowerCase();
@@ -2766,6 +2988,7 @@
       const supEmail = (item.acceptedByEmail || sup.email || '').toString().trim().toLowerCase();
       const supName = (item.acceptedBy || sup.name || '').toString().trim().toLowerCase();
 
+      if (authId && supId && supId === authId) return true;
       if (supId && userId && supId === userId) return true;
       if (supMobile && userMobile && supMobile !== 'not listed' && supMobile === userMobile) return true;
       if (supEmail && userEmail && supEmail !== 'not listed' && supEmail === userEmail) return true;
@@ -2860,17 +3083,22 @@
     closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
 
     function getStockList() {
-      return JSON.parse(localStorage.getItem(SHOP_REQUIREMENTS_KEY) || '[]');
+      return cachedStockList;
     }
 
     function saveStockList(list) {
-      localStorage.setItem(SHOP_REQUIREMENTS_KEY, JSON.stringify(list));
+      cachedStockList = Array.isArray(list) ? list : [];
+      writeLocalStockList(cachedStockList);
     }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function sanitizeIdAttr(id) {
+      return String(id || '').replace(/[^a-zA-Z0-9_-]/g, '');
     }
 
     function canEditEntry(item) {
@@ -2910,24 +3138,38 @@
           <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
           <div><strong>Completed:</strong> Sent (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
+          let permanentlyRemovedItem = null;
+          let updatedClearedItem = null;
           const updated = getStockList()
             .map(item => {
               if (item.id !== id) return item;
-              return {
+              const nextItem = {
                 ...item,
                 hiddenForBuyer: isBuyerDelete ? true : Boolean(item.hiddenForBuyer),
                 hiddenForSupplier: isSupplierDelete ? true : Boolean(item.hiddenForSupplier)
               };
+              if (nextItem.hiddenForBuyer && nextItem.hiddenForSupplier) {
+                permanentlyRemovedItem = nextItem;
+              } else {
+                updatedClearedItem = nextItem;
+              }
+              return nextItem;
             })
             .filter(item => !(item.hiddenForBuyer && item.hiddenForSupplier));
+
           saveStockList(updated);
+          if (permanentlyRemovedItem) {
+            await deleteRequirementFromSupabase(id);
+          } else if (updatedClearedItem) {
+            await upsertRequirementToSupabase(updatedClearedItem);
+          }
           renderStockCards();
         }
       });
     };
 
-    shopRequirementForm.addEventListener('submit', (e) => {
+    shopRequirementForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       if (!canUseShopOwnerControls()) {
@@ -2966,14 +3208,14 @@
       const priceInfo = computePriceBreakdown(quantityVal, priceVal);
 
       const entry = {
-        id: Date.now().toString(),
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         name: lockedName,
         postedByName: lockedName,
-        ownerId: activeUser.id || '',
+        ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
         ownerMobile: buyerMobile,
         ownerEmail: buyerEmail,
         buyerDetails: {
-          id: activeUser.id || '',
+          id: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
           name: lockedName,
           role: buyerRole,
           mobile: buyerMobile || 'Not listed',
@@ -3004,6 +3246,7 @@
 
       const updated = [entry, ...getStockList()];
       saveStockList(updated);
+      await upsertRequirementToSupabase(entry);
 
       fishCategoryInput.value = '';
       fishStrainInput.value = '';
@@ -3069,16 +3312,21 @@
           <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
           <div><strong>Shop Buyer:</strong> ${escapeHtml(buyerLabel)}</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
           const sentStamp = formatTimestamp(new Date());
+          let updatedItem = null;
           const updated = getStockList().map(item => {
             if (item.id !== id || item.sentAt) return item;
-            return {
+            updatedItem = {
               ...item,
               sentAt: sentStamp
             };
+            return updatedItem;
           });
           saveStockList(updated);
+          if (updatedItem) {
+            await upsertRequirementToSupabase(updatedItem);
+          }
           renderStockCards();
         }
       });
@@ -3112,16 +3360,21 @@
           <div><strong>Supplier:</strong> ${escapeHtml(supplierLabel)}</div>
           <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
           const receivedStamp = formatTimestamp(new Date());
+          let updatedItem = null;
           const updated = getStockList().map(item => {
             if (item.id !== id || item.receivedAt) return item;
-            return {
+            updatedItem = {
               ...item,
               receivedAt: receivedStamp
             };
+            return updatedItem;
           });
           saveStockList(updated);
+          if (updatedItem) {
+            await upsertRequirementToSupabase(updatedItem);
+          }
           renderStockCards();
         }
       });
@@ -3147,9 +3400,10 @@
           <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
           <div><strong>Total Budget:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
         `,
-        onConfirm: () => {
+        onConfirm: async () => {
           const updated = getStockList().filter(item => item.id !== id);
           saveStockList(updated);
+          await deleteRequirementFromSupabase(id);
           renderStockCards();
         }
       });
@@ -3201,7 +3455,7 @@
       editStockModalBackdrop.classList.remove('open');
     });
 
-    editStockForm.addEventListener('submit', (e) => {
+    editStockForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const entryId = document.getElementById('editEntryId').value;
       const list = getStockList();
@@ -3228,10 +3482,11 @@
       const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
       const optionalContact = document.getElementById('editShopContact').value.trim();
       const priceInfo = computePriceBreakdown(qty, prc);
+      let updatedItem = null;
 
       const updated = list.map(item => {
         if (item.id !== entryId) return item;
-        return {
+        updatedItem = {
           ...item,
           name: lockedName,
           postedByName: lockedName,
@@ -3243,9 +3498,13 @@
           totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
           editedTime: formatTimestamp(new Date())
         };
+        return updatedItem;
       });
 
       saveStockList(updated);
+      if (updatedItem) {
+        await upsertRequirementToSupabase(updatedItem);
+      }
       editStockModalBackdrop.classList.remove('open');
       renderStockCards();
     });
@@ -3257,6 +3516,7 @@
       const isSuppliedView = currentFilter === 'sell' && isAccepted;
       const sentDone = Boolean(item.sentAt);
       const receivedDone = Boolean(item.receivedAt);
+      const safeId = sanitizeIdAttr(item.id);
 
       if (currentFilter === 'buy' && isShopBuyer && !isAccepted) {
         return `
@@ -3285,7 +3545,7 @@
               <button
                 type="button"
                 class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
-                ${sentDone ? 'disabled' : `onclick="markOrderSent('${item.id}')"`}
+                ${sentDone ? 'disabled' : `onclick="markOrderSent('${safeId}')"`}
               >
                 ${sentDone ? '✓ Sent · Done' : 'Send'}
               </button>
@@ -3322,7 +3582,7 @@
           buyerCaptionHtml = 'Waiting for supplier to send';
         } else {
           buyerBtnHtml = `
-            <button type="button" class="btn-fulfill-received" onclick="markOrderReceived('${item.id}')">
+            <button type="button" class="btn-fulfill-received" onclick="markOrderReceived('${safeId}')">
               Received · Confirm
             </button>
           `;
@@ -3427,6 +3687,7 @@
       }
 
       stockCardsContainer.innerHTML = filteredList.map(item => {
+        const safeId = sanitizeIdAttr(item.id);
         const isAccepted = item.status === 'accepted';
         const isShopBuyerOfCard = isPostedByCurrentUser(item);
         const isSuppliedView = currentFilter === 'sell' && isAccepted;
@@ -3476,7 +3737,7 @@
 
         let dossierBoxHtml = '';
         if (isSuppliedView) {
-          const buyerCopyKey = `buyer_${item.id}`;
+          const buyerCopyKey = `buyer_${safeId}`;
           copyPayloadStore.set(buyerCopyKey, [
             `Shop Buyer: ${shopBuyerName}`,
             `Role: ${buyerProfile.role}`,
@@ -3508,7 +3769,7 @@
           `;
         } else if (isAccepted) {
           const showDetailedSupplier = currentFilter === 'buy' || isShopBuyerOfCard;
-          const supplierCopyKey = `supplier_${item.id}`;
+          const supplierCopyKey = `supplier_${safeId}`;
           copyPayloadStore.set(supplierCopyKey, showDetailedSupplier
             ? [
                 `Supplier: ${supplierName}`,
@@ -3595,7 +3856,7 @@
             class="btn-delete-completed"
             title="Clear completed order"
             aria-label="Clear completed order"
-            onclick="deleteCompletedOrder('${item.id}')"
+            onclick="deleteCompletedOrder('${safeId}')"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="3 6 5 6 21 6"></polyline>
@@ -3655,13 +3916,13 @@
               </div>
               <div class="card-btn-group">
                 ${showAcceptOrderBtn ? `
-                  <button type="button" class="btn-accept-order" onclick="acceptStockOrder('${item.id}')">Supply Order</button>
+                  <button type="button" class="btn-accept-order" onclick="acceptStockOrder('${safeId}')">Supply Order</button>
                 ` : ''}
                 ${allowEdit ? `
-                  <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${item.id}')">Edit</button>
+                  <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${safeId}')">Edit</button>
                 ` : ''}
                 ${allowDelete ? `
-                  <button type="button" class="btn-delete-stock" onclick="removeStockEntry('${item.id}')">Remove</button>
+                  <button type="button" class="btn-delete-stock" onclick="removeStockEntry('${safeId}')">Remove</button>
                 ` : ''}
               </div>
             </div>
@@ -3670,9 +3931,17 @@
       }).join('');
     }
 
-    hydrateSessionUI();
-    syncAddPricePreview();
-    renderStockCards();
+    (async function initShopSanctuary() {
+      cachedStockList = readLocalStockList();
+      hydrateSessionUI();
+      syncAddPricePreview();
+      renderStockCards();
+
+      await syncSupabaseSession();
+      hydrateSessionUI();
+      await loadRequirementsFromSupabase();
+      renderStockCards();
+    })();
   </script>
 
 </body>
