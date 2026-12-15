@@ -566,7 +566,6 @@
       background: rgba(37, 44, 54, 0.92);
     }
 
-    /* Two-picture upload styling */
     .photo-upload-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -769,7 +768,7 @@
       font-size: 0.78rem;
       background: rgba(37, 44, 54, 0.85);
       border: 1px solid var(--hairline-strong);
-      border-left: 3px solid var(--platinum-bright);
+      border-left: 3px solid var(--ok-accent);
       color: var(--platinum-bright);
       overflow-wrap: anywhere;
     }
@@ -1147,7 +1146,6 @@
       border: 1px solid var(--info-border);
     }
 
-    /* Small Pictures button on available stock card */
     .btn-card-pictures {
       display: inline-flex;
       align-items: center;
@@ -2021,8 +2019,6 @@
           <button type="button" class="btn-close-box" id="closeStockBoxBtn">Close</button>
         </div>
 
-        <div class="status-msg" id="stockStatusMsg"></div>
-
         <form id="breederStockForm" class="stock-form">
           <div class="form-grid-2">
             <div class="field">
@@ -2116,6 +2112,8 @@
         </div>
       </div>
 
+      <div class="status-msg" id="stockStatusMsg"></div>
+
       <div class="color-legend" id="orderColorLegend">
         <span class="legend-item">
           <span class="legend-swatch swatch-active-acc"></span>
@@ -2136,7 +2134,6 @@
     </section>
   </main>
 
-  <!-- Picture Viewer Modal -->
   <div class="modal-backdrop" id="orderPhotosModalBackdrop" aria-hidden="true">
     <div class="modal-card">
       <h3 id="orderPhotosModalTitle">Stock Pictures</h3>
@@ -2390,6 +2387,14 @@
     let currentMemberRecord = null;
     let activeModalPhotos = ['', ''];
     const copyPayloadStore = new Map();
+
+    function showStatusBanner(msg, isError = false) {
+      if (!stockStatusMsg) return;
+      stockStatusMsg.textContent = msg;
+      stockStatusMsg.style.borderLeftColor = isError ? '#f2a2a2' : 'var(--ok-accent)';
+      stockStatusMsg.style.color = isError ? '#ffd4d4' : 'var(--platinum-bright)';
+      stockStatusMsg.classList.add('show');
+    }
 
     function navigateToTrade() {
       window.location.href = 'trade.html';
@@ -2963,34 +2968,38 @@
         if (error) throw error;
 
         if (Array.isArray(data)) {
-          cachedStockList = data.map(normalizeOrderRow);
+          const remoteList = data.map(normalizeOrderRow);
+          const remoteIds = new Set(remoteList.map(r => String(r.id)));
+          const unsyncedLocal = localList.filter(l => l && l.id && !remoteIds.has(String(l.id)));
+          cachedStockList = [...unsyncedLocal, ...remoteList];
           writeLocalStockList(cachedStockList);
           return cachedStockList;
         }
-      } catch (_) {}
+      } catch (err) {
+        console.warn('Supabase load fallback:', err?.message || err);
+      }
 
       cachedStockList = localList;
       return cachedStockList;
     }
 
     async function upsertOrderToSupabase(entry) {
-      try {
-        const dbRecord = buildDbRecordFromEntry(entry);
-        const { error } = await supabase
-          .from(BREEDER_ORDERS_TABLE)
-          .upsert(dbRecord, { onConflict: 'id' });
-        if (error) throw error;
-      } catch (_) {}
+      const { error } = await supabase
+        .from(BREEDER_ORDERS_TABLE)
+        .upsert(buildDbRecordFromEntry(entry), { onConflict: 'id' });
+      if (error) {
+        throw error;
+      }
     }
 
     async function deleteOrderFromSupabase(id) {
-      try {
-        const { error } = await supabase
-          .from(BREEDER_ORDERS_TABLE)
-          .delete()
-          .eq('id', id);
-        if (error) throw error;
-      } catch (_) {}
+      const { error } = await supabase
+        .from(BREEDER_ORDERS_TABLE)
+        .delete()
+        .eq('id', id);
+      if (error) {
+        throw error;
+      }
     }
 
     function getUserRoleGroup() {
@@ -3164,10 +3173,14 @@
       });
 
       saveStockList(updated);
-      if (updatedItem) {
-        await upsertOrderToSupabase(updatedItem);
-      }
       renderStockCards();
+      if (updatedItem) {
+        try {
+          await upsertOrderToSupabase(updatedItem);
+        } catch (err) {
+          showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+        }
+      }
     });
 
     function isAdminUnlocked() {
@@ -3493,12 +3506,16 @@
             .filter(item => !(item.hiddenForSeller && item.hiddenForBuyer));
 
           saveStockList(updated);
-          if (permanentlyRemovedItem) {
-            await deleteOrderFromSupabase(id);
-          } else if (updatedClearedItem) {
-            await upsertOrderToSupabase(updatedClearedItem);
-          }
           renderStockCards();
+          try {
+            if (permanentlyRemovedItem) {
+              await deleteOrderFromSupabase(id);
+            } else if (updatedClearedItem) {
+              await upsertOrderToSupabase(updatedClearedItem);
+            }
+          } catch (err) {
+            showStatusBanner(`Updated locally; database sync warning: ${err?.message || err}`, true);
+          }
         }
       });
     };
@@ -3507,15 +3524,13 @@
       e.preventDefault();
 
       if (!canUseBreederControls()) {
-        stockStatusMsg.textContent = 'Only breeders can add available stock.';
-        stockStatusMsg.classList.add('show');
+        showStatusBanner('Only breeders can add available stock.', true);
         return;
       }
 
       const activeUser = getActiveUser();
       if (!activeUser || !activeUser.name) {
-        stockStatusMsg.textContent = 'Please sign up or log in on the home page first so your fixed breeder name is loaded.';
-        stockStatusMsg.classList.add('show');
+        showStatusBanner('Please sign up or log in on the home page first so your fixed breeder name is loaded.', true);
         return;
       }
 
@@ -3527,15 +3542,13 @@
       const file2 = orderPhoto2Input.files?.[0];
 
       if (!categoryVal || !strainVal || !quantityVal || !priceVal || !file1 || !file2) {
-        stockStatusMsg.textContent = 'Please fill all stock fields and attach both Picture 1 and Picture 2 before publishing.';
-        stockStatusMsg.classList.add('show');
+        showStatusBanner('Please fill all stock fields and attach both Picture 1 and Picture 2 before publishing.', true);
         return;
       }
 
       publishStockBtn.disabled = true;
       publishStockBtn.textContent = 'Uploading Pictures...';
-      stockStatusMsg.textContent = 'Compressing and uploading Picture 1 and Picture 2...';
-      stockStatusMsg.classList.add('show');
+      showStatusBanner('Compressing and uploading Picture 1 and Picture 2...', false);
 
       const entryId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       let photo1Url = '';
@@ -3549,8 +3562,7 @@
       } catch (uploadErr) {
         publishStockBtn.textContent = 'Publish Stock';
         updatePublishButtonState();
-        stockStatusMsg.textContent = `Picture upload failed: ${uploadErr?.message || 'Check storage bucket permissions.'}`;
-        stockStatusMsg.classList.add('show');
+        showStatusBanner(`Picture upload failed: ${uploadErr?.message || 'Check storage bucket permissions.'}`, true);
         return;
       }
 
@@ -3606,7 +3618,23 @@
 
       const updated = [entry, ...getStockList()];
       saveStockList(updated);
-      await upsertOrderToSupabase(entry);
+
+      searchQuery = '';
+      stockSearchInput.value = '';
+      sortField = 'default';
+      stockSortField.value = 'default';
+      currentFilter = 'active';
+      syncFilterButtons();
+      renderStockCards();
+
+      let dbSynced = false;
+      let dbErrorMsg = '';
+      try {
+        await upsertOrderToSupabase(entry);
+        dbSynced = true;
+      } catch (dbErr) {
+        dbErrorMsg = dbErr?.message || String(dbErr);
+      }
 
       fishCategoryInput.value = '';
       fishStrainInput.value = '';
@@ -3618,11 +3646,15 @@
       orderPhoto1Name.textContent = 'No file selected';
       orderPhoto2Name.textContent = 'No file selected';
       publishStockBtn.textContent = 'Publish Stock';
-      stockStatusMsg.classList.remove('show');
       syncLockedSignUpFields();
       syncAddPricePreview();
-
       toggleStockBox(false);
+
+      if (dbSynced) {
+        showStatusBanner(`Published ${entry.category} (${entry.strain}) with 2 pictures.`, false);
+      } else {
+        showStatusBanner(`Published locally, but Supabase sync reported: ${dbErrorMsg}`, true);
+      }
       renderStockCards();
     });
 
@@ -3689,10 +3721,14 @@
             return updatedItem;
           });
           saveStockList(updated);
-          if (updatedItem) {
-            await upsertOrderToSupabase(updatedItem);
-          }
           renderStockCards();
+          if (updatedItem) {
+            try {
+              await upsertOrderToSupabase(updatedItem);
+            } catch (err) {
+              showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+            }
+          }
         }
       });
     };
@@ -3737,10 +3773,14 @@
             return updatedItem;
           });
           saveStockList(updated);
-          if (updatedItem) {
-            await upsertOrderToSupabase(updatedItem);
-          }
           renderStockCards();
+          if (updatedItem) {
+            try {
+              await upsertOrderToSupabase(updatedItem);
+            } catch (err) {
+              showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+            }
+          }
         }
       });
     };
@@ -3768,8 +3808,12 @@
         onConfirm: async () => {
           const updated = getStockList().filter(item => item.id !== id);
           saveStockList(updated);
-          await deleteOrderFromSupabase(id);
           renderStockCards();
+          try {
+            await deleteOrderFromSupabase(id);
+          } catch (err) {
+            showStatusBanner(`Removed locally; database sync warning: ${err?.message || err}`, true);
+          }
         }
       });
     };
@@ -3867,11 +3911,15 @@
       });
 
       saveStockList(updated);
-      if (updatedItem) {
-        await upsertOrderToSupabase(updatedItem);
-      }
       editStockModalBackdrop.classList.remove('open');
       renderStockCards();
+      if (updatedItem) {
+        try {
+          await upsertOrderToSupabase(updatedItem);
+        } catch (err) {
+          showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+        }
+      }
     });
 
     function renderFulfillmentPanel(item) {
@@ -4101,9 +4149,7 @@
           ? `<button type="button" class="btn-card-pictures" onclick="openOrderPicturesModal('${safeId}')">Pictures (${photoCount})</button>`
           : '';
 
-        const topPartyLineHtml = isSellOrderView
-          ? `<div class="seller-line">Breeder: <strong>${escapeHtml(breederName)}</strong></div>`
-          : `<div class="seller-line">Breeder: <strong>${escapeHtml(breederName)}</strong></div>`;
+        const topPartyLineHtml = `<div class="seller-line">Breeder: <strong>${escapeHtml(breederName)}</strong></div>`;
 
         let dossierBoxHtml = '';
         if (isSellOrderView) {
