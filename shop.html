@@ -43,6 +43,7 @@
     body {
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--platinum-bright);
       background-color: var(--charcoal-void);
@@ -118,6 +119,7 @@
       user-select: none;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
       cursor: pointer;
+      min-width: 0;
     }
 
     .topbar-actions {
@@ -193,17 +195,18 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: calc(var(--topbar-height) + clamp(1.15rem, 3vw, 1.85rem)) clamp(0.95rem, 3.5vw, 2rem) calc(clamp(2.5rem, 4.5vw, 3.25rem) + env(safe-area-inset-bottom));
+      padding: calc(var(--topbar-height) + clamp(1.15rem, 3vw, 1.85rem))
+        clamp(0.95rem, 3.5vw, 2rem)
+        calc(clamp(2.5rem, 4.5vw, 3.25rem) + env(safe-area-inset-bottom));
       padding-left: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-left));
       padding-right: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-right));
     }
 
     .desk-header-card {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem 1.35rem;
+      gap: 0.85rem;
       padding: clamp(1.05rem, 2.5vw, 1.75rem);
       margin-bottom: 1.1rem;
       background: linear-gradient(
@@ -220,9 +223,9 @@
     }
 
     .desk-header-main {
-      max-width: 720px;
+      width: 100%;
+      max-width: 760px;
       min-width: 0;
-      flex: 1 1 300px;
     }
 
     .desk-eyebrow {
@@ -251,21 +254,25 @@
       color: var(--platinum-silver);
     }
 
-    .session-controls-row {
+    .session-stack {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
       margin-top: 0.85rem;
+      width: 100%;
+      min-width: 0;
     }
 
     .identity-chip {
-      padding: 0.4rem 0.75rem;
+      padding: 0.45rem 0.75rem;
       background: rgba(11, 13, 16, 0.82);
       border: 1px solid var(--hairline-border);
       font-size: 0.72rem;
+      line-height: 1.35;
       color: var(--platinum-silver);
       max-width: 100%;
+      min-width: 0;
       overflow-wrap: anywhere;
     }
 
@@ -273,16 +280,35 @@
       color: var(--platinum-bright);
     }
 
+    /* Single-Line Order Filter Tabs Bar */
+    .orders-filter-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      width: 100%;
+      min-width: 0;
+    }
+
     .order-filter-btn {
-      padding: 0.44rem 0.8rem;
-      background: rgba(26, 31, 38, 0.78);
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.56rem 0.75rem;
+      background: rgba(26, 31, 38, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--hairline-border);
       color: var(--platinum-silver);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
+      font-size: clamp(0.62rem, 1.15vw, 0.7rem);
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: clamp(0.3px, 0.08vw, 0.8px);
       text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
       cursor: pointer;
       transition: all 0.22s ease;
       touch-action: manipulation;
@@ -297,6 +323,7 @@
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       color: var(--charcoal-void);
       border-color: var(--platinum-bright);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
     .btn-add-stock {
@@ -332,7 +359,7 @@
       align-items: flex-start;
       gap: 0.75rem;
       padding: clamp(0.75rem, 1.8vw, 0.95rem) clamp(0.85rem, 2vw, 1.1rem);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.05rem;
       background: linear-gradient(
         135deg,
         rgba(184, 199, 219, 0.14),
@@ -378,6 +405,7 @@
       font-size: 0.76rem;
       line-height: 1.44;
       color: var(--platinum-silver);
+      overflow-wrap: anywhere;
     }
 
     .payment-notice-text strong {
@@ -707,6 +735,7 @@
       border: 1px solid var(--hairline-strong);
       border-left: 3px solid var(--platinum-bright);
       color: var(--platinum-bright);
+      overflow-wrap: anywhere;
     }
 
     .status-msg.show {
@@ -794,7 +823,7 @@
       border: 1px solid var(--hairline-border);
       color: var(--platinum-silver);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
+      font-size: max(0.72rem, 15px);
       font-weight: 500;
       outline: none;
       cursor: pointer;
@@ -831,6 +860,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
+      max-width: 100%;
     }
 
     .btn-clear-filter {
@@ -862,6 +892,9 @@
       background: rgba(11, 13, 16, 0.82);
       border: 1px solid var(--hairline-border);
       white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .color-legend {
@@ -988,6 +1021,7 @@
       justify-content: space-between;
       gap: 0.5rem 0.65rem;
       min-height: 46px;
+      min-width: 0;
     }
 
     .stock-card-heading {
@@ -1000,6 +1034,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.4rem 0.5rem;
+      min-width: 0;
     }
 
     .fish-name-highlight {
@@ -1082,8 +1117,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       padding: 0;
       background: rgba(184, 199, 219, 0.12);
       border: 1px solid var(--info-border);
@@ -1138,6 +1173,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.28rem;
+      min-width: 0;
     }
 
     .stock-card.is-available .accepted-dossier,
@@ -1155,6 +1191,7 @@
       justify-content: space-between;
       gap: 0.45rem;
       min-height: 28px;
+      min-width: 0;
     }
 
     .accepted-dossier-headline {
@@ -1183,8 +1220,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.25rem;
-      padding: 0.26rem 0.56rem;
-      min-height: 26px;
+      padding: 0.28rem 0.58rem;
+      min-height: 30px;
       background: rgba(37, 44, 54, 0.85);
       border: 1px solid var(--hairline-strong);
       color: var(--platinum-bright);
@@ -1256,6 +1293,7 @@
       border: 1px solid var(--ok-border);
       padding: 0.16rem 0.44rem;
       width: fit-content;
+      flex-shrink: 0;
     }
 
     .stock-specs {
@@ -1305,7 +1343,7 @@
       padding-top: 0.68rem;
       border-top: 1px solid var(--hairline-border);
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.55rem;
       align-items: stretch;
     }
@@ -1325,7 +1363,7 @@
 
     .btn-fulfill-send {
       width: 100%;
-      min-height: 32px;
+      min-height: 36px;
       padding: 0.44rem 0.65rem;
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       color: var(--charcoal-void);
@@ -1343,6 +1381,8 @@
       gap: 0.3rem;
       touch-action: manipulation;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-fulfill-send:hover:not(:disabled) {
@@ -1352,7 +1392,7 @@
 
     .btn-fulfill-waiting {
       width: 100%;
-      min-height: 32px;
+      min-height: 36px;
       padding: 0.44rem 0.65rem;
       background: rgba(126, 200, 169, 0.14) !important;
       color: var(--ok-text) !important;
@@ -1369,11 +1409,13 @@
       justify-content: center;
       gap: 0.3rem;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-fulfill-received {
       width: 100%;
-      min-height: 32px;
+      min-height: 36px;
       padding: 0.44rem 0.65rem;
       background: rgba(126, 200, 169, 0.22);
       color: var(--ok-text);
@@ -1391,6 +1433,8 @@
       gap: 0.3rem;
       touch-action: manipulation;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-fulfill-received:hover:not(:disabled) {
@@ -1451,6 +1495,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.55rem;
+      min-width: 0;
     }
 
     .timestamps-row {
@@ -1489,7 +1534,7 @@
       border: 1px solid var(--platinum-bright);
       color: var(--charcoal-void);
       padding: 0.38rem 0.72rem;
-      min-height: 32px;
+      min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.64rem;
       font-weight: 700;
@@ -1510,7 +1555,7 @@
       border: 1px solid var(--hairline-strong);
       color: var(--platinum-bright);
       padding: 0.38rem 0.66rem;
-      min-height: 32px;
+      min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.64rem;
       font-weight: 600;
@@ -1533,7 +1578,7 @@
       border: 1px solid var(--hairline-border);
       color: var(--platinum-mist);
       padding: 0.38rem 0.66rem;
-      min-height: 32px;
+      min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.64rem;
       font-weight: 600;
@@ -1558,6 +1603,7 @@
       background: rgba(11, 13, 16, 0.78);
       color: var(--platinum-silver);
       font-size: 0.84rem;
+      overflow-wrap: anywhere;
     }
 
     .modal-backdrop {
@@ -1571,6 +1617,8 @@
       align-items: center;
       justify-content: center;
       padding: clamp(0.75rem, 3vw, 1.25rem);
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
 
     .modal-backdrop.open {
@@ -1580,8 +1628,10 @@
     .modal-card {
       width: 100%;
       max-width: 460px;
+      max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
       border: 1px solid var(--hairline-strong);
       padding: clamp(1.05rem, 3vw, 1.5rem);
@@ -1628,6 +1678,7 @@
       font-size: 0.73rem;
       line-height: 1.44;
       color: var(--info-text);
+      overflow-wrap: anywhere;
     }
 
     .manual-copy-box {
@@ -1665,6 +1716,7 @@
       padding: 0.45rem 0.6rem;
       background: rgba(242, 162, 162, 0.1);
       border: 1px solid rgba(242, 162, 162, 0.35);
+      overflow-wrap: anywhere;
     }
 
     .modal-error.show {
@@ -1696,13 +1748,9 @@
         height: auto;
       }
 
-      .desk-header-card {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
       .btn-add-stock {
         width: 100%;
+        min-height: 44px;
       }
     }
 
@@ -1714,9 +1762,19 @@
         padding-right: max(4.5%, env(safe-area-inset-right));
       }
 
+      .brand {
+        font-size: 0.88rem;
+        letter-spacing: 1.4px;
+      }
+
+      .topbar-actions {
+        gap: 0.45rem;
+      }
+
       .btn-arctic {
-        padding: 0.55rem 0.9rem;
+        padding: 0.55rem 0.88rem;
         font-size: 0.72rem;
+        min-height: 40px;
       }
 
       .btn-admin-mode,
@@ -1736,9 +1794,14 @@
         font-size: 0.66rem;
       }
 
-      .session-controls-row .order-filter-btn:not(.role-hidden) {
-        flex: 1 1 calc(33.333% - 0.35rem);
-        text-align: center;
+      .orders-filter-bar {
+        gap: 0.32rem;
+      }
+
+      .order-filter-btn {
+        padding: 0.46rem 0.35rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.2px;
       }
 
       .ledger-search-bar,
@@ -1755,12 +1818,23 @@
         grid-template-columns: 1fr;
       }
 
+      .stock-card-top {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .badge-row {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
       .accepted-dossier-header {
         flex-wrap: wrap;
       }
 
       .accepted-dossier-header .btn-copy-contact {
         width: 100%;
+        min-height: 36px;
       }
 
       .stock-card-footer {
@@ -1778,17 +1852,11 @@
         width: 100%;
       }
     }
-
-    @media (max-width: 380px) {
-      .session-controls-row .order-filter-btn:not(.role-hidden) {
-        flex: 1 1 100%;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!-- Dedicated Background Image Layer with Automatic Path Fallback -->
+  <!-- Dedicated Full-Bleed Background Image Layer with Automatic Path Fallback -->
   <div class="bg-photo-layer" aria-hidden="true">
     <img id="shopBgImg" class="bg-photo-img" src="shop.jpg" alt="" />
   </div>
@@ -1808,16 +1876,13 @@
         <div class="desk-eyebrow">Shop Requirements Sanctuary &middot; Demand &amp; Fulfillment</div>
         <h1>Shop Requirements Sanctuary</h1>
         <p id="deskSubtitleText">Publish shop fish demand, track required pairs &amp; target budgets, and coordinate breeder &amp; wholesale supply handoffs.</p>
-        <div class="session-controls-row">
+        <div class="session-stack">
           <div class="identity-chip" id="sessionIdentityBar">
             Active Session: <strong id="sessionUserDisplay">Guest</strong>
           </div>
-          <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Active Demands</button>
-          <button type="button" class="order-filter-btn" id="buyOrdersBtn">My Requirements</button>
-          <button type="button" class="order-filter-btn" id="sellOrdersBtn">Supplied Orders</button>
+          <button type="button" class="btn-add-stock" id="openStockBoxBtn">+ Add Required Stock</button>
         </div>
       </div>
-      <button type="button" class="btn-add-stock" id="openStockBoxBtn">+ Add Required Stock</button>
     </section>
 
     <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
@@ -1835,6 +1900,12 @@
         </p>
       </div>
     </aside>
+
+    <div class="orders-filter-bar" role="group" aria-label="Order Views">
+      <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Active Demands</button>
+      <button type="button" class="order-filter-btn" id="buyOrdersBtn">My Requirements</button>
+      <button type="button" class="order-filter-btn" id="sellOrdersBtn">Supplied Orders</button>
+    </div>
 
     <section class="stock-box-wrap" id="stockBoxWrap" aria-label="ADD REQUIRED STOCKS Form">
       <div class="platinum-box">
@@ -3537,7 +3608,7 @@
         return '';
       }
 
-      // Supplier's own card in Supplied Orders: show Send button (never show buyer's "Accepted by Supplier")
+      // Supplier's own card in Supplied Orders: show Send button
       if (isSuppliedView || (isSupplier && !isShopBuyer)) {
         return `
           <div class="fulfillment-panel">
@@ -3547,7 +3618,7 @@
                 class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
                 ${sentDone ? 'disabled' : `onclick="markOrderSent('${safeId}')"`}
               >
-                ${sentDone ? '✓ Sent · Done' : 'Send'}
+                ${sentDone ? '✓ Sent · Done' : 'Send Order'}
               </button>
               <div class="fulfill-time-caption">
                 ${receivedDone
@@ -3576,10 +3647,10 @@
         } else if (!sentDone) {
           buyerBtnHtml = `
             <button type="button" class="btn-fulfill-received btn-fulfill-locked locked-before-send" disabled>
-              Accepted by Supplier
+              Received (Awaiting Send)
             </button>
           `;
-          buyerCaptionHtml = 'Waiting for supplier to send';
+          buyerCaptionHtml = 'Waiting for supplier to press Send';
         } else {
           buyerBtnHtml = `
             <button type="button" class="btn-fulfill-received" onclick="markOrderReceived('${safeId}')">
