@@ -1720,9 +1720,9 @@
         id: row.id,
         userId: row.user_id,
         name: row.name || '',
-        role: row.role || 'BREEDER',
+        role: (row.role || 'BREEDER').toUpperCase(),
         mobile: row.mobile || '',
-        status: row.status || 'pending',
+        status: (row.status || 'pending').toLowerCase(),
         statusReason: row.status_reason || '',
         notifCleared: Boolean(row.notif_cleared),
         createdAt: row.created_at
@@ -1732,7 +1732,13 @@
     }
 
     export async function signUpMember(email, password, name, mobile = '', role = 'BREEDER') {
-      const { data, error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { name, mobile, role }
+        }
+      });
       if (error) throw error;
 
       const user = data.user;
@@ -1742,13 +1748,32 @@
         return { memberRow: null, needsEmailConfirmation: true };
       }
 
+      const { data: existingRow } = await supabase
+        .from('members')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (existingRow) {
+        const { data: updatedRow, error: updateErr } = await supabase
+          .from('members')
+          .update({ name, mobile, role })
+          .eq('user_id', user.id)
+          .select()
+          .maybeSingle();
+
+        if (updateErr) throw updateErr;
+        return { memberRow: normalizeMemberRow(updatedRow || existingRow), needsEmailConfirmation: false };
+      }
+
       const { data: memberRow, error: insertError } = await supabase
         .from('members')
         .insert({
           user_id: user.id,
           name,
           mobile,
-          role
+          role,
+          status: 'pending'
         })
         .select()
         .single();
@@ -1775,11 +1800,12 @@
     async function fetchAllMembers() {
       const { data, error } = await supabase
         .from('members')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .select('*');
 
       if (error) throw error;
-      return (data || []).map(normalizeMemberRow);
+      const rows = (data || []).map(normalizeMemberRow);
+      rows.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      return rows;
     }
 
     let cachedMembers = [];
@@ -1824,7 +1850,7 @@
       return '';
     }
 
-    // Status Tab Lookup Logic: Checks signed-in member row or cached/fetched members
+    // Status Tab Lookup Logic
     const statusForm = document.getElementById('statusForm');
     const statusLookupInput = document.getElementById('statusLookupInput');
     const statusResultCard = document.getElementById('statusResultCard');
@@ -1890,15 +1916,14 @@
       }
 
       try {
-        const myProfile = await getMyMemberProfile();
-        if (myProfile && matchesMobileNumber(digitsOnly, myProfile.mobile)) {
-          renderStatusForRecord(myProfile);
-          return;
-        }
-      } catch (_) {}
-
-      const memberMatch = cachedMembers.find(m => matchesMobileNumber(digitsOnly, m.mobile));
-      renderStatusForRecord(memberMatch || null);
+        const rows = await fetchAllMembers();
+        cachedMembers = rows;
+        const match = rows.find(m => matchesMobileNumber(digitsOnly, m.mobile));
+        renderStatusForRecord(match || null);
+      } catch (_) {
+        const memberMatch = cachedMembers.find(m => matchesMobileNumber(digitsOnly, m.mobile));
+        renderStatusForRecord(memberMatch || null);
+      }
     }
 
     statusForm.addEventListener('submit', (e) => {
@@ -1985,7 +2010,7 @@
         dropdownOptions.forEach(o => o.classList.remove('selected'));
 
         if (result.needsEmailConfirmation) {
-          signupStatus.textContent = 'Account created. Check your email to confirm your address, then sign in to complete and check your guild status.';
+          signupStatus.textContent = 'Registration submitted. Your details are queued for guild approval—check status anytime with your mobile number.';
         } else {
           signupStatus.textContent = 'Registration submitted to Supabase. Use Check Status with your mobile number to view approval status.';
         }
@@ -2028,8 +2053,10 @@
             .from('members')
             .insert({
               user_id: data.user.id,
-              name: email.split('@')[0],
-              mobile: ''
+              name: data.user.user_metadata?.name || email.split('@')[0],
+              mobile: data.user.user_metadata?.mobile || '',
+              role: data.user.user_metadata?.role || 'BREEDER',
+              status: 'pending'
             })
             .select()
             .single();
@@ -2555,3 +2582,4 @@
 
 </body>
 </html>
+```[cite: 1]
