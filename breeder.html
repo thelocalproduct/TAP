@@ -10,24 +10,23 @@
   <style>
     :root {
       --charcoal-void: #0B0D10;
-      --charcoal-abyss: #12151A;
-      --charcoal-slate: #1A1F26;
-      --charcoal-steel: #252C36;
-      --charcoal-iron: #343D4B;
-      --platinum-bright: #F5F7FA;
+      --charcoal-base: #14181F;
+      --charcoal-elevated: #1A1F26;
+      --charcoal-surface: #252C36;
+      --platinum-bright: #F3F6FA;
       --platinum-silver: #D7DEE7;
       --platinum-mist: #ABB5C2;
-      --platinum-muted: #7F8A99;
+      --platinum-muted: #8490A1;
       --glass-charcoal: rgba(14, 17, 22, 0.78);
       --topbar-height: 76px;
       --hairline-border: rgba(215, 222, 231, 0.24);
-      --hairline-strong: rgba(245, 247, 250, 0.46);
+      --hairline-strong: rgba(243, 246, 250, 0.46);
       --ok-accent: #7EC8A9;
       --ok-text: #C4F0DD;
-      --ok-border: rgba(126, 200, 169, 0.42);
+      --ok-border: rgba(126, 200, 169, 0.44);
       --info-accent: #B8C7DB;
-      --info-text: #E2EAF4;
-      --info-border: rgba(184, 199, 219, 0.38);
+      --info-text: #DCE6F2;
+      --info-border: rgba(184, 199, 219, 0.42);
     }
 
     * {
@@ -53,7 +52,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Full-Bleed Background Image Layer with Charcoal & Platinum Grading */
     .bg-photo-layer {
       position: fixed;
       inset: 0;
@@ -68,8 +66,8 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      opacity: 0.78;
-      filter: grayscale(35%) contrast(1.05);
+      opacity: 0.72;
+      filter: grayscale(42%) contrast(1.06) brightness(0.84);
     }
 
     .bg-photo-scrim {
@@ -79,13 +77,12 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(11, 13, 16, 0.62) 0%,
-        rgba(22, 26, 33, 0.56) 50%,
-        rgba(11, 13, 16, 0.78) 100%
+        rgba(11, 13, 16, 0.56) 0%,
+        rgba(20, 24, 31, 0.48) 50%,
+        rgba(11, 13, 16, 0.74) 100%
       );
     }
 
-    /* Fixed Non-Scrolling Top Bar (Matched to trade.html) */
     .fixed-topbar {
       position: fixed;
       top: 0;
@@ -108,9 +105,9 @@
 
     .brand {
       font-family: 'Cinzel', serif;
-      font-size: clamp(0.92rem, 2vw, 1.25rem);
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
       font-weight: 600;
-      letter-spacing: clamp(1.5px, 0.4vw, 3.5px);
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
       text-transform: uppercase;
       color: var(--platinum-bright);
       text-decoration: none;
@@ -118,31 +115,31 @@
       overflow: hidden;
       text-overflow: ellipsis;
       user-select: none;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
       cursor: pointer;
       min-width: 0;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       flex-shrink: 0;
     }
 
     .btn-admin-mode {
       display: none;
-      padding: 0.62rem 1.05rem;
-      background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
+      padding: 0.52rem 0.88rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
       border: 1px solid var(--hairline-strong);
       color: var(--platinum-silver);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.9px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.25s ease;
       white-space: nowrap;
       touch-action: manipulation;
     }
@@ -189,7 +186,6 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
     }
 
-    /* Main Stage */
     .stage {
       position: relative;
       z-index: 2;
@@ -220,7 +216,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--hairline-border);
       border-left: 3px solid var(--platinum-silver);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 246, 250, 0.12);
     }
 
     .desk-header-main {
@@ -246,6 +242,7 @@
       letter-spacing: 0.4px;
       color: var(--platinum-bright);
       margin-bottom: 0.45rem;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     .desk-header-card p {
@@ -280,7 +277,6 @@
       color: var(--platinum-bright);
     }
 
-    /* Single-Line Order Filter Tabs Bar */
     .orders-filter-bar {
       display: flex;
       flex-wrap: nowrap;
@@ -337,7 +333,7 @@
       letter-spacing: 0.95px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.24s ease;
+      transition: all 0.25s ease;
       white-space: nowrap;
       flex-shrink: 0;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
@@ -353,7 +349,6 @@
       transform: translateY(-1px);
     }
 
-    /* Direct Payment Policy Notice Banner */
     .payment-notice-banner {
       display: flex;
       align-items: flex-start;
@@ -413,7 +408,6 @@
       font-weight: 700;
     }
 
-    /* Collapsible Box */
     .stock-box-wrap {
       display: none;
       margin-bottom: 1.35rem;
@@ -446,7 +440,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--hairline-strong);
       padding: clamp(1rem, 2.4vw, 1.65rem);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(243, 246, 250, 0.12);
     }
 
     .box-top {
@@ -511,7 +505,7 @@
 
     .field label {
       font-size: 0.68rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.95px;
       text-transform: uppercase;
       color: var(--platinum-silver);
@@ -541,7 +535,8 @@
       padding: 0.1rem 0.38rem;
     }
 
-    .field input {
+    .field input[type="text"],
+    .field input[type="password"] {
       width: 100%;
       min-width: 0;
       padding: 0.68rem 0.82rem;
@@ -569,6 +564,47 @@
     .field input:not(:read-only):focus {
       border-color: var(--platinum-bright);
       background: rgba(37, 44, 54, 0.92);
+    }
+
+    /* Two-picture upload styling */
+    .photo-upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .photo-file-input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.58rem 0.72rem;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .photo-file-input::file-selector-button {
+      margin-right: 0.65rem;
+      padding: 0.32rem 0.6rem;
+      background: rgba(215, 222, 231, 0.16);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .photo-file-meta {
+      font-size: 0.66rem;
+      color: var(--platinum-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .form-total-box {
@@ -742,7 +778,6 @@
       display: block;
     }
 
-    /* Stock Ledger */
     .ledger-section {
       background: linear-gradient(
         155deg,
@@ -937,7 +972,6 @@
       box-shadow: 0 0 7px rgba(184, 199, 219, 0.4);
     }
 
-    /* Card Grid & Uniform Alignment */
     .stock-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1084,7 +1118,7 @@
 
     .badge-row {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.35rem;
       justify-content: flex-end;
@@ -1111,6 +1145,31 @@
       color: var(--info-text);
       background: rgba(184, 199, 219, 0.14);
       border: 1px solid var(--info-border);
+    }
+
+    /* Small Pictures button on available stock card */
+    .btn-card-pictures {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.22rem 0.52rem;
+      background: rgba(126, 200, 169, 0.18);
+      border: 1px solid var(--ok-accent);
+      color: var(--ok-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-card-pictures:hover {
+      background: var(--ok-accent);
+      color: var(--charcoal-void);
     }
 
     .btn-delete-completed {
@@ -1160,7 +1219,6 @@
       color: var(--info-text);
     }
 
-    /* Active Order Box (Contact & Order Summary) */
     .accepted-dossier {
       margin-top: 0.62rem;
       padding: 0.62rem 0.74rem;
@@ -1337,7 +1395,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Fulfillment / Active Order Action Box */
     .fulfillment-panel {
       margin-top: 0.7rem;
       padding-top: 0.68rem;
@@ -1627,7 +1684,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
@@ -1651,6 +1708,56 @@
       color: var(--platinum-silver);
       margin-bottom: 0.85rem;
       line-height: 1.42;
+    }
+
+    .photo-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .photo-tab-btn {
+      flex: 1 1 0;
+      padding: 0.48rem 0.7rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .photo-tab-btn.active {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+    }
+
+    .photo-tab-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .photo-preview-stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: rgba(11, 13, 16, 0.92);
+      border: 1px solid var(--hairline-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-preview-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .confirm-summary-box {
@@ -1740,6 +1847,7 @@
 
     @media (max-width: 780px) {
       .form-grid-2,
+      .photo-upload-grid,
       .stock-cards {
         grid-template-columns: 1fr;
       }
@@ -1856,7 +1964,6 @@
 </head>
 <body>
 
-  <!-- Dedicated Background Image Layer with Automatic Path Fallback -->
   <div class="bg-photo-layer" aria-hidden="true">
     <img id="breederBgImg" class="bg-photo-img" src="breeder.jpg" alt="" />
   </div>
@@ -1873,9 +1980,9 @@
   <main class="stage">
     <section class="desk-header-card" aria-label="Breeder Stock Sanctuary">
       <div class="desk-header-main">
-        <div class="desk-eyebrow">Breeder Stock Sanctuary &middot; Ledger &amp; Fulfillment</div>
+        <div class="desk-eyebrow">Breeder Stock Sanctuary &middot; Pairs &amp; Order Ledger</div>
         <h1>Breeder Stock Sanctuary</h1>
-        <p id="deskSubtitleText">Publish ready captive-bred pairs, track available stocks, and coordinate seller &amp; buyer handoffs.</p>
+        <p id="deskSubtitleText">Publish available breeding pairs, inspect total pair pricing, and coordinate shop &amp; wholesale order handoffs.</p>
         <div class="session-stack">
           <div class="identity-chip" id="sessionIdentityBar">
             Active Session: <strong id="sessionUserDisplay">Guest</strong>
@@ -1884,6 +1991,28 @@
         </div>
       </div>
     </section>
+
+    <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
+      <div class="payment-notice-icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </div>
+      <div class="payment-notice-content">
+        <span class="payment-notice-title">Direct Payment Notice</span>
+        <p class="payment-notice-text">
+          Payments must be made <strong>directly between buyer and breeder</strong> using the contact details provided after accepting an order. <strong>This website never asks for or processes any payment transactions.</strong>
+        </p>
+      </div>
+    </aside>
+
+    <div class="orders-filter-bar" role="group" aria-label="Order Views">
+      <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Active Orders</button>
+      <button type="button" class="order-filter-btn" id="buyOrdersBtn">Buy Orders</button>
+      <button type="button" class="order-filter-btn" id="sellOrdersBtn">Sell Orders</button>
+    </div>
 
     <section class="stock-box-wrap" id="stockBoxWrap" aria-label="ADD AVAILABLE STOCKS Form">
       <div class="platinum-box">
@@ -1897,12 +2026,12 @@
         <form id="breederStockForm" class="stock-form">
           <div class="form-grid-2">
             <div class="field">
-              <label for="breederName">Seller Name <span class="locked-tag">Fixed · From Sign Up</span></label>
+              <label for="breederName">Breeder Name <span class="locked-tag">Fixed · From Sign Up</span></label>
               <input type="text" id="breederName" placeholder="Sign up required" readonly required>
             </div>
 
             <div class="field">
-              <label for="breederContact">Seller Contact <span class="optional-tag">(optional)</span></label>
+              <label for="breederContact">Breeder Contact <span class="optional-tag">(optional)</span></label>
               <input type="text" id="breederContact" placeholder="Optional contact number or email">
             </div>
           </div>
@@ -1921,13 +2050,27 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="availableQuantity">Quantity (Pairs)</label>
-              <input type="text" id="availableQuantity" value="100 pairs" placeholder="100 pairs" required>
+              <label for="stockQuantity">Quantity (Pairs)</label>
+              <input type="text" id="stockQuantity" value="100 pairs" placeholder="100 pairs" required>
             </div>
 
             <div class="field">
               <label for="stockPrice">Price per Pair</label>
               <input type="text" id="stockPrice" placeholder="e.g. ₹450 / pair" required>
+            </div>
+          </div>
+
+          <div class="photo-upload-grid">
+            <div class="field">
+              <label for="orderPhoto1">Picture 1 <span class="optional-tag">(required)</span></label>
+              <input type="file" id="orderPhoto1" class="photo-file-input" accept="image/*" required>
+              <span class="photo-file-meta" id="orderPhoto1Name">No file selected</span>
+            </div>
+
+            <div class="field">
+              <label for="orderPhoto2">Picture 2 <span class="optional-tag">(required)</span></label>
+              <input type="file" id="orderPhoto2" class="photo-file-input" accept="image/*" required>
+              <span class="photo-file-meta" id="orderPhoto2Name">No file selected</span>
             </div>
           </div>
 
@@ -1946,29 +2089,7 @@
       </div>
     </section>
 
-    <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
-      <div class="payment-notice-icon" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
-      </div>
-      <div class="payment-notice-content">
-        <span class="payment-notice-title">Direct Payment Notice</span>
-        <p class="payment-notice-text">
-          Payments must be made <strong>directly between buyers and sellers</strong> using the contact details provided after accepting an order. <strong>This website never asks for or processes any payment transactions.</strong>
-        </p>
-      </div>
-    </aside>
-
-    <div class="orders-filter-bar" role="group" aria-label="Order Views">
-      <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Active Orders</button>
-      <button type="button" class="order-filter-btn" id="sellOrdersBtn">My Sell Orders</button>
-      <button type="button" class="order-filter-btn" id="buyOrdersBtn">My Buy Orders</button>
-    </div>
-
-    <section class="ledger-section" aria-label="Breeder Stock Listings">
+    <section class="ledger-section" aria-label="Available Fish Stock">
       <div class="ledger-header">
         <div class="ledger-title-group">
           <h2 id="ledgerHeading">AVAILABLE STOCKS</h2>
@@ -2015,13 +2136,31 @@
     </section>
   </main>
 
+  <!-- Picture Viewer Modal -->
+  <div class="modal-backdrop" id="orderPhotosModalBackdrop" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="orderPhotosModalTitle">Stock Pictures</h3>
+      <p id="orderPhotosModalSubtitle">Switch between Picture 1 and Picture 2.</p>
+      <div class="photo-tabs">
+        <button type="button" class="photo-tab-btn active" id="photoTab1Btn">Picture 1</button>
+        <button type="button" class="photo-tab-btn" id="photoTab2Btn">Picture 2</button>
+      </div>
+      <div class="photo-preview-stage">
+        <img id="orderPhotosModalImg" src="" alt="Stock picture" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-box" id="closeOrderPhotosModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="fulfillConfirmModalBackdrop">
     <div class="modal-card">
       <h3 id="fulfillConfirmTitle">Confirm Action</h3>
       <p id="fulfillConfirmDesc">Please confirm before recording this action.</p>
       <div class="confirm-summary-box" id="fulfillConfirmSummary"></div>
       <div class="modal-payment-disclaimer">
-        Reminder: Payments must be settled directly between buyer and seller via shared contact details. This website never asks for or processes payment transactions.
+        Reminder: Payments must be settled directly between buyer and breeder via shared contact details. This website never asks for or processes payment transactions.
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-close-box" id="cancelFulfillConfirmBtn">Cancel</button>
@@ -2030,18 +2169,17 @@
     </div>
   </div>
 
-  <!-- Accept Order Confirmation Modal -->
-  <div class="modal-backdrop" id="acceptOrderConfirmModalBackdrop">
+  <div class="modal-backdrop" id="buyConfirmModalBackdrop">
     <div class="modal-card">
-      <h3>Confirm Order</h3>
-      <p>Review the order details below before accepting this order.</p>
-      <div class="confirm-summary-box" id="acceptOrderConfirmSummary"></div>
+      <h3>Confirm Buy Order</h3>
+      <p>Review the stock order details below before accepting this buy order.</p>
+      <div class="confirm-summary-box" id="buyConfirmSummary"></div>
       <div class="modal-payment-disclaimer">
-        Payment Notification: Payments must be made directly between buyer and seller using shared contact details. This website never asks for or processes any payment transactions.
+        Payment Notification: Payments must be made directly between buyer and breeder using shared contact details. This website never asks for or processes any payment transactions.
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn-close-box" id="cancelAcceptOrderConfirmBtn">Cancel</button>
-        <button type="button" class="btn-save-stock" id="confirmAcceptOrderBtn" style="padding: 0.5rem 1.1rem;">Confirm &amp; Accept</button>
+        <button type="button" class="btn-close-box" id="cancelBuyConfirmBtn">Cancel</button>
+        <button type="button" class="btn-save-stock" id="confirmBuyOrderBtn" style="padding: 0.5rem 1.1rem;">Confirm &amp; Buy</button>
       </div>
     </div>
   </div>
@@ -2049,16 +2187,16 @@
   <div class="modal-backdrop" id="editStockModalBackdrop">
     <div class="modal-card">
       <h3>Edit Available Stock</h3>
-      <p>Update your listed stock details. Seller name stays fixed to your sign-up name; contact is optional.</p>
+      <p>Update your available fish stock. Breeder name stays fixed to your sign-up name; contact is optional.</p>
       <div class="modal-error" id="editStockError"></div>
       <form id="editStockForm" class="stock-form">
         <input type="hidden" id="editEntryId">
         <div class="field">
-          <label for="editBreederName">Seller Name <span class="locked-tag">Fixed · From Sign Up</span></label>
+          <label for="editBreederName">Breeder Name <span class="locked-tag">Fixed · From Sign Up</span></label>
           <input type="text" id="editBreederName" readonly required>
         </div>
         <div class="field">
-          <label for="editBreederContact">Seller Contact <span class="optional-tag">(optional)</span></label>
+          <label for="editBreederContact">Breeder Contact <span class="optional-tag">(optional)</span></label>
           <input type="text" id="editBreederContact">
         </div>
         <div class="field">
@@ -2070,8 +2208,8 @@
           <input type="text" id="editFishStrain" required>
         </div>
         <div class="field">
-          <label for="editAvailableQuantity">Quantity (Pairs)</label>
-          <input type="text" id="editAvailableQuantity" placeholder="100 pairs" required>
+          <label for="editStockQuantity">Quantity (Pairs)</label>
+          <input type="text" id="editStockQuantity" placeholder="100 pairs" required>
         </div>
         <div class="field">
           <label for="editStockPrice">Price per Pair</label>
@@ -2111,7 +2249,6 @@
   </div>
 
   <script>
-    // Background image path fallback chain with charcoal & platinum grading
     (function setupBackgroundImageFallback() {
       const bgImg = document.getElementById('breederBgImg');
       if (!bgImg) return;
@@ -2134,10 +2271,7 @@
       const candidates = [
         'breeder.jpg',
         './breeder.jpg',
-        'shop.jpg',
-        './shop.jpg',
         'images/breeder.jpg',
-        'images/shop.jpg',
         svgFallback
       ];
       let idx = 0;
@@ -2158,7 +2292,8 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    const BREEDER_STOCK_TABLE = 'breeder_orders';
+    const PHOTO_BUCKET = 'breeder-orders';
+    const BREEDER_ORDERS_TABLE = 'breeder_orders';
     const BREEDER_STOCK_KEY = 'tropical_ocean_breeder_available_stock';
     const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
     const SESSION_KEY = 'tropical_ocean_active_user';
@@ -2184,6 +2319,19 @@
     const stockSortField = document.getElementById('stockSortField');
     const stockSortDirBtn = document.getElementById('stockSortDirBtn');
 
+    const orderPhoto1Input = document.getElementById('orderPhoto1');
+    const orderPhoto2Input = document.getElementById('orderPhoto2');
+    const orderPhoto1Name = document.getElementById('orderPhoto1Name');
+    const orderPhoto2Name = document.getElementById('orderPhoto2Name');
+
+    const orderPhotosModalBackdrop = document.getElementById('orderPhotosModalBackdrop');
+    const orderPhotosModalTitle = document.getElementById('orderPhotosModalTitle');
+    const orderPhotosModalSubtitle = document.getElementById('orderPhotosModalSubtitle');
+    const orderPhotosModalImg = document.getElementById('orderPhotosModalImg');
+    const photoTab1Btn = document.getElementById('photoTab1Btn');
+    const photoTab2Btn = document.getElementById('photoTab2Btn');
+    const closeOrderPhotosModalBtn = document.getElementById('closeOrderPhotosModalBtn');
+
     const fulfillConfirmModalBackdrop = document.getElementById('fulfillConfirmModalBackdrop');
     const fulfillConfirmTitle = document.getElementById('fulfillConfirmTitle');
     const fulfillConfirmDesc = document.getElementById('fulfillConfirmDesc');
@@ -2195,12 +2343,12 @@
     const breederContactInput = document.getElementById('breederContact');
     const fishCategoryInput = document.getElementById('fishCategory');
     const fishStrainInput = document.getElementById('fishStrain');
-    const availableQuantityInput = document.getElementById('availableQuantity');
+    const stockQuantityInput = document.getElementById('stockQuantity');
     const stockPriceInput = document.getElementById('stockPrice');
     const addPerPairPreview = document.getElementById('addPerPairPreview');
     const addTotalPricePreview = document.getElementById('addTotalPricePreview');
 
-    const editAvailableQuantityInput = document.getElementById('editAvailableQuantity');
+    const editStockQuantityInput = document.getElementById('editStockQuantity');
     const editStockPriceInput = document.getElementById('editStockPrice');
     const editPerPairPreview = document.getElementById('editPerPairPreview');
     const editTotalPricePreview = document.getElementById('editTotalPricePreview');
@@ -2210,10 +2358,10 @@
     const cancelAdminModalBtn = document.getElementById('cancelAdminModalBtn');
     const adminModalError = document.getElementById('adminModalError');
 
-    const acceptOrderConfirmModalBackdrop = document.getElementById('acceptOrderConfirmModalBackdrop');
-    const acceptOrderConfirmSummary = document.getElementById('acceptOrderConfirmSummary');
-    const cancelAcceptOrderConfirmBtn = document.getElementById('cancelAcceptOrderConfirmBtn');
-    const confirmAcceptOrderBtn = document.getElementById('confirmAcceptOrderBtn');
+    const buyConfirmModalBackdrop = document.getElementById('buyConfirmModalBackdrop');
+    const buyConfirmSummary = document.getElementById('buyConfirmSummary');
+    const cancelBuyConfirmBtn = document.getElementById('cancelBuyConfirmBtn');
+    const confirmBuyOrderBtn = document.getElementById('confirmBuyOrderBtn');
 
     const editStockModalBackdrop = document.getElementById('editStockModalBackdrop');
     const editStockForm = document.getElementById('editStockForm');
@@ -2221,8 +2369,8 @@
     const cancelEditStockBtn = document.getElementById('cancelEditStockBtn');
 
     const activeOrdersBtn = document.getElementById('activeOrdersBtn');
-    const sellOrdersBtn = document.getElementById('sellOrdersBtn');
     const buyOrdersBtn = document.getElementById('buyOrdersBtn');
+    const sellOrdersBtn = document.getElementById('sellOrdersBtn');
     const clearFilterBtn = document.getElementById('clearFilterBtn');
     const ledgerHeading = document.getElementById('ledgerHeading');
 
@@ -2235,11 +2383,12 @@
     let sortAsc = true;
     let holdTimer = null;
     let holdTriggered = false;
-    let pendingAcceptOrderId = null;
+    let pendingBuyOrderId = null;
     let pendingFulfillCallback = null;
     let cachedStockList = [];
     let currentAuthUser = null;
     let currentMemberRecord = null;
+    let activeModalPhotos = ['', ''];
     const copyPayloadStore = new Map();
 
     function navigateToTrade() {
@@ -2253,6 +2402,104 @@
         navigateToTrade();
       });
     }
+
+    orderPhoto1Input.addEventListener('change', () => {
+      const f = orderPhoto1Input.files?.[0];
+      orderPhoto1Name.textContent = f ? f.name : 'No file selected';
+      updatePublishButtonState();
+    });
+
+    orderPhoto2Input.addEventListener('change', () => {
+      const f = orderPhoto2Input.files?.[0];
+      orderPhoto2Name.textContent = f ? f.name : 'No file selected';
+      updatePublishButtonState();
+    });
+
+    function compressImageToBlob(file, maxWidth = 960, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(
+              (blob) => (blob ? resolve(blob) : reject(new Error('Image compression failed'))),
+              'image/jpeg',
+              quality
+            );
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadOrderPhoto(file, orderId, slotNum) {
+      const compressedBlob = await compressImageToBlob(file);
+      const path = `${orderId}/photo_${slotNum}_${Date.now()}.jpg`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(PHOTO_BUCKET)
+        .upload(path, compressedBlob, { contentType: 'image/jpeg', upsert: true });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path);
+      return data?.publicUrl || '';
+    }
+
+    function getOrderPhotos(item) {
+      const p = (item && typeof item.payload === 'object' && item.payload !== null) ? item.payload : {};
+      const p1 = item.photo1Url || item.photo_1_url || p.photo1Url || p.photo_1_url || '';
+      const p2 = item.photo2Url || item.photo_2_url || p.photo2Url || p.photo_2_url || '';
+      return [p1, p2];
+    }
+
+    function setActivePhotoTab(index) {
+      const url = activeModalPhotos[index] || activeModalPhotos[0] || activeModalPhotos[1] || '';
+      photoTab1Btn.classList.toggle('active', index === 0);
+      photoTab2Btn.classList.toggle('active', index === 1);
+      photoTab1Btn.disabled = !activeModalPhotos[0];
+      photoTab2Btn.disabled = !activeModalPhotos[1];
+      orderPhotosModalImg.src = url;
+    }
+
+    window.openOrderPicturesModal = function(orderId) {
+      const item = getStockList().find((entry) => String(entry.id) === String(orderId));
+      if (!item) return;
+
+      activeModalPhotos = getOrderPhotos(item);
+      if (!activeModalPhotos[0] && !activeModalPhotos[1]) return;
+
+      const titleText = [item.category, item.strain].filter(Boolean).join(' · ') || 'Stock Pictures';
+      orderPhotosModalTitle.textContent = titleText;
+      orderPhotosModalSubtitle.textContent = `Breeder: ${item.postedByName || item.name || 'Breeder'}`;
+
+      setActivePhotoTab(activeModalPhotos[0] ? 0 : 1);
+      orderPhotosModalBackdrop.classList.add('open');
+      orderPhotosModalBackdrop.setAttribute('aria-hidden', 'false');
+    };
+
+    photoTab1Btn.addEventListener('click', () => setActivePhotoTab(0));
+    photoTab2Btn.addEventListener('click', () => setActivePhotoTab(1));
+
+    function closeOrderPhotosModal() {
+      orderPhotosModalBackdrop.classList.remove('open');
+      orderPhotosModalBackdrop.setAttribute('aria-hidden', 'true');
+      orderPhotosModalImg.src = '';
+    }
+
+    closeOrderPhotosModalBtn.addEventListener('click', closeOrderPhotosModal);
+    orderPhotosModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === orderPhotosModalBackdrop) closeOrderPhotosModal();
+    });
 
     function parseNumericValue(rawStr) {
       if (!rawStr) return null;
@@ -2316,20 +2563,20 @@
     }
 
     function syncAddPricePreview() {
-      const info = computePriceBreakdown(availableQuantityInput.value, stockPriceInput.value);
+      const info = computePriceBreakdown(stockQuantityInput.value, stockPriceInput.value);
       addPerPairPreview.textContent = `${info.pairsDisplay} · ${info.perPairText}`;
       addTotalPricePreview.textContent = info.totalAmountText;
     }
 
     function syncEditPricePreview() {
-      const info = computePriceBreakdown(editAvailableQuantityInput.value, editStockPriceInput.value);
+      const info = computePriceBreakdown(editStockQuantityInput.value, editStockPriceInput.value);
       editPerPairPreview.textContent = `${info.pairsDisplay} · ${info.perPairText}`;
       editTotalPricePreview.textContent = info.totalAmountText;
     }
 
-    availableQuantityInput.addEventListener('input', syncAddPricePreview);
+    stockQuantityInput.addEventListener('input', syncAddPricePreview);
     stockPriceInput.addEventListener('input', syncAddPricePreview);
-    editAvailableQuantityInput.addEventListener('input', syncEditPricePreview);
+    editStockQuantityInput.addEventListener('input', syncEditPricePreview);
     editStockPriceInput.addEventListener('input', syncEditPricePreview);
 
     stockSearchInput.addEventListener('input', (e) => {
@@ -2350,14 +2597,14 @@
 
     function extractPincode(item) {
       const seller = item.sellerDetails || {};
-      const acc = item.acceptorDetails || {};
+      const buyer = item.buyerDetails || {};
       const candidates = [
         item.pincode,
         item.pin,
         seller.pin,
         seller.address,
-        acc.pin,
-        acc.address
+        buyer.pin,
+        buyer.address
       ];
       for (const val of candidates) {
         if (!val) continue;
@@ -2602,16 +2849,18 @@
       const sellerDetails = (row.seller_details && typeof row.seller_details === 'object')
         ? row.seller_details
         : (payload.sellerDetails || null);
-      const acceptorDetails = (row.acceptor_details && typeof row.acceptor_details === 'object')
-        ? row.acceptor_details
-        : (payload.acceptorDetails || null);
+      const buyerDetails = (row.buyer_details && typeof row.buyer_details === 'object')
+        ? row.buyer_details
+        : (payload.buyerDetails || null);
 
-      const name = row.seller_name || row.posted_by_name || payload.postedByName || payload.name || '';
-      const postedByName = row.posted_by_name || row.seller_name || payload.postedByName || name;
+      const name = row.breeder_name || row.posted_by_name || payload.postedByName || payload.name || '';
+      const postedByName = row.posted_by_name || row.breeder_name || payload.postedByName || name;
       const category = row.fish_category || row.category || payload.category || '';
       const strain = row.strain || payload.strain || '';
       const quantity = row.quantity || payload.quantity || '100 pairs';
       const price = row.price || payload.price || '';
+      const photo1Url = row.photo_1_url || payload.photo1Url || payload.photo_1_url || '';
+      const photo2Url = row.photo_2_url || payload.photo2Url || payload.photo_2_url || '';
 
       return {
         ...payload,
@@ -2627,14 +2876,16 @@
         quantity,
         price,
         totalPrice: row.total_price || payload.totalPrice || '',
-        contact: row.seller_contact || row.contact || payload.contact || '',
+        contact: row.breeder_contact || row.contact || payload.contact || '',
         pincode: row.pincode || payload.pincode || '',
+        photo1Url,
+        photo2Url,
         status: row.status || payload.status || 'available',
         acceptedBy: row.accepted_by || payload.acceptedBy || null,
         acceptedById: row.accepted_by_id || payload.acceptedById || '',
         acceptedByMobile: row.accepted_by_mobile || payload.acceptedByMobile || '',
         acceptedByEmail: row.accepted_by_email || payload.acceptedByEmail || '',
-        acceptorDetails,
+        buyerDetails,
         sentAt: row.sent_at || payload.sentAt || null,
         receivedAt: row.received_at || payload.receivedAt || null,
         hiddenForBuyer: Boolean(row.hidden_for_buyer ?? payload.hiddenForBuyer),
@@ -2651,24 +2902,26 @@
       const record = {
         id: entry.id,
         owner_id: entry.ownerId || (currentAuthUser && currentAuthUser.id) || null,
-        seller_name: entry.postedByName || entry.name || '',
+        breeder_name: entry.postedByName || entry.name || '',
         posted_by_name: entry.postedByName || entry.name || '',
         owner_mobile: entry.ownerMobile || '',
         owner_email: entry.ownerEmail || '',
-        seller_contact: entry.contact || '',
+        breeder_contact: entry.contact || '',
         fish_category: entry.category || '',
         strain: entry.strain || '',
         quantity: entry.quantity || '100 pairs',
         price: entry.price || '',
         total_price: entry.totalPrice || '',
         pincode: extractPincode(entry) || '',
+        photo_1_url: entry.photo1Url || '',
+        photo_2_url: entry.photo2Url || '',
         status: entry.status || 'available',
         accepted_by: entry.acceptedBy || null,
         accepted_by_id: entry.acceptedById || null,
         accepted_by_mobile: entry.acceptedByMobile || null,
         accepted_by_email: entry.acceptedByEmail || null,
         seller_details: entry.sellerDetails || null,
-        acceptor_details: entry.acceptorDetails || null,
+        buyer_details: entry.buyerDetails || null,
         sent_at: entry.sentAt || null,
         received_at: entry.receivedAt || null,
         hidden_for_buyer: Boolean(entry.hiddenForBuyer),
@@ -2703,7 +2956,7 @@
       const localList = readLocalStockList();
       try {
         const { data, error } = await supabase
-          .from(BREEDER_STOCK_TABLE)
+          .from(BREEDER_ORDERS_TABLE)
           .select('*')
           .order('created_at', { ascending: false });
 
@@ -2724,7 +2977,7 @@
       try {
         const dbRecord = buildDbRecordFromEntry(entry);
         const { error } = await supabase
-          .from(BREEDER_STOCK_TABLE)
+          .from(BREEDER_ORDERS_TABLE)
           .upsert(dbRecord, { onConflict: 'id' });
         if (error) throw error;
       } catch (_) {}
@@ -2733,7 +2986,7 @@
     async function deleteOrderFromSupabase(id) {
       try {
         const { error } = await supabase
-          .from(BREEDER_STOCK_TABLE)
+          .from(BREEDER_ORDERS_TABLE)
           .delete()
           .eq('id', id);
         if (error) throw error;
@@ -2748,55 +3001,56 @@
       const rawRole = String(user.role || (member && member.role) || '').trim().toLowerCase();
 
       if (!rawRole) return 'general';
-      if (rawRole.includes('breeder')) return 'breeder';
+      if (rawRole.includes('breeder')) {
+        return 'breeder';
+      }
       if (
         rawRole.includes('shop') ||
-        rawRole.includes('wholesale') ||
-        rawRole.includes('wholesaler') ||
         rawRole.includes('retail') ||
-        rawRole.includes('buyer')
+        rawRole.includes('wholesale') ||
+        rawRole.includes('wholesaler')
       ) {
         return 'buyer';
       }
       return 'general';
     }
 
-    function canUseBreederSellControls() {
+    function canUseBreederControls() {
       const roleGroup = getUserRoleGroup();
       return roleGroup === 'breeder' || roleGroup === 'general';
     }
 
-    function canUseBuyerOrders() {
+    function canUseBuyerControls() {
       const roleGroup = getUserRoleGroup();
       return roleGroup === 'buyer' || roleGroup === 'general';
     }
 
     function enforceRoleVisibility() {
       const roleGroup = getUserRoleGroup();
-      const allowSellControls = canUseBreederSellControls();
-      const allowBuyOrders = canUseBuyerOrders();
+      const allowBreeder = canUseBreederControls();
+      const allowBuyer = canUseBuyerControls();
 
-      openStockBoxBtn.classList.toggle('role-hidden', !allowSellControls);
-      sellOrdersBtn.classList.toggle('role-hidden', !allowSellControls);
-      buyOrdersBtn.classList.toggle('role-hidden', !allowBuyOrders);
+      openStockBoxBtn.classList.toggle('role-hidden', !allowBreeder);
+      sellOrdersBtn.classList.toggle('role-hidden', !allowBreeder);
+      buyOrdersBtn.classList.toggle('role-hidden', !allowBuyer);
 
-      if (!allowSellControls) {
+      if (!allowBreeder) {
         stockBoxWrap.classList.remove('open');
         if (currentFilter === 'sell') {
           currentFilter = 'active';
         }
       }
 
-      if (!allowBuyOrders && currentFilter === 'buy') {
+      if (!allowBuyer && currentFilter === 'buy') {
         currentFilter = 'active';
       }
 
       if (roleGroup === 'breeder') {
-        deskSubtitleText.textContent = 'Publish ready captive-bred pairs, track available stocks, and manage your sell orders.';
+        deskSubtitleText.textContent = 'Publish available breeding pairs, inspect total pair pricing, and manage your sell orders.';
       } else if (roleGroup === 'buyer') {
-        deskSubtitleText.textContent = 'Browse ready captive-bred pairs, accept orders, and track your buy orders.';
+        deskSubtitleText.textContent = 'Browse available breeding pairs, accept buy orders, and track your active & completed purchases.';
       } else {
-        deskSubtitleText.textContent = 'Publish ready captive-bred pairs, track available stocks, and coordinate seller & buyer handoffs.';
+        deskSubtitleText.textContent = 'Publish available breeding pairs, inspect total pair pricing, and coordinate shop & wholesale order handoffs.';
       }
 
       syncFilterButtons();
@@ -2812,7 +3066,7 @@
       return '';
     }
 
-    function getSellerProfileDetails(item) {
+    function getBreederProfileDetails(item) {
       const stored = item.sellerDetails || {};
       const matchedMember = lookupGuildMemberDetails({
         id: item.ownerId || stored.id || '',
@@ -2821,7 +3075,7 @@
         name: item.postedByName || item.name || ''
       });
 
-      const sellerName = item.postedByName || item.name || stored.name || (matchedMember && matchedMember.name) || 'Seller';
+      const breederName = item.postedByName || item.name || stored.name || (matchedMember && matchedMember.name) || 'Breeder';
       const role = stored.role || (matchedMember && matchedMember.role) || 'Breeder';
       const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
       const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
@@ -2834,7 +3088,7 @@
       }
 
       return {
-        name: sellerName,
+        name: breederName,
         role,
         mobile,
         email,
@@ -2843,17 +3097,22 @@
       };
     }
 
-    function closeAcceptOrderConfirmModal() {
-      pendingAcceptOrderId = null;
-      acceptOrderConfirmModalBackdrop.classList.remove('open');
+    function closeBuyConfirmModal() {
+      pendingBuyOrderId = null;
+      buyConfirmModalBackdrop.classList.remove('open');
     }
 
-    cancelAcceptOrderConfirmBtn.addEventListener('click', closeAcceptOrderConfirmModal);
+    cancelBuyConfirmBtn.addEventListener('click', closeBuyConfirmModal);
 
-    confirmAcceptOrderBtn.addEventListener('click', async () => {
-      const id = pendingAcceptOrderId;
-      closeAcceptOrderConfirmModal();
+    confirmBuyOrderBtn.addEventListener('click', async () => {
+      const id = pendingBuyOrderId;
+      closeBuyConfirmModal();
       if (!id) return;
+
+      if (!canUseBuyerControls()) {
+        alert('Only shop owners and wholesale dealers can place buy orders.');
+        return;
+      }
 
       const target = getStockList().find(item => item.id === id);
       if (!target || target.status === 'accepted' || isPostedByCurrentUser(target)) return;
@@ -2865,10 +3124,10 @@
       const pin = (user && user.pin) || (matchedMember && matchedMember.pin) || '';
       const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
       const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
-      const role = (user && user.role) || (matchedMember && matchedMember.role) || 'Shop Owner';
+      const role = (user && user.role) || (matchedMember && matchedMember.role) || 'Member';
 
       const acceptedStamp = formatTimestamp(new Date());
-      const sellerProfile = getSellerProfileDetails(target);
+      const sellerProfile = getBreederProfileDetails(target);
       let updatedItem = null;
 
       const updated = getStockList().map(item => {
@@ -2889,7 +3148,7 @@
           acceptedById: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
           acceptedByMobile: mobile,
           acceptedByEmail: email,
-          acceptorDetails: {
+          buyerDetails: {
             id: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
             name: buyerName,
             role: role,
@@ -2937,7 +3196,7 @@
     }
 
     function updatePublishButtonState() {
-      if (!canUseBreederSellControls()) {
+      if (!canUseBreederControls()) {
         publishStockBtn.disabled = true;
         return;
       }
@@ -2945,9 +3204,19 @@
       const hasFixedName = Boolean(user && user.name && breederNameInput.value.trim());
       const hasCategory = Boolean(fishCategoryInput.value.trim());
       const hasStrain = Boolean(fishStrainInput.value.trim());
-      const hasQuantity = Boolean(availableQuantityInput.value.trim());
+      const hasQuantity = Boolean(stockQuantityInput.value.trim());
       const hasPrice = Boolean(stockPriceInput.value.trim());
-      publishStockBtn.disabled = !(hasFixedName && hasCategory && hasStrain && hasQuantity && hasPrice);
+      const hasPhoto1 = Boolean(orderPhoto1Input.files?.[0]);
+      const hasPhoto2 = Boolean(orderPhoto2Input.files?.[0]);
+      publishStockBtn.disabled = !(
+        hasFixedName &&
+        hasCategory &&
+        hasStrain &&
+        hasQuantity &&
+        hasPrice &&
+        hasPhoto1 &&
+        hasPhoto2
+      );
     }
 
     function syncLockedSignUpFields() {
@@ -2967,7 +3236,7 @@
       updatePublishButtonState();
     }
 
-    [fishCategoryInput, fishStrainInput, availableQuantityInput, stockPriceInput].forEach(inp => {
+    [fishCategoryInput, fishStrainInput, stockQuantityInput, stockPriceInput].forEach(inp => {
       inp.addEventListener('input', updatePublishButtonState);
     });
 
@@ -2980,7 +3249,7 @@
         const rolePart = roleLabel ? ` · ${roleLabel}` : '';
         sessionUserDisplay.textContent = `${user.name} (${loginId})${rolePart}`;
       } else {
-        sessionUserDisplay.textContent = 'Guest (Sign up / Log in on Home to post stock)';
+        sessionUserDisplay.textContent = 'Guest (Sign up / Log in on Home to post stocks)';
       }
       syncLockedSignUpFields();
       enforceRoleVisibility();
@@ -3026,13 +3295,13 @@
       const ownerId = (item.ownerId || '').toString().trim();
       const ownerMobile = (item.ownerMobile || '').toString().trim();
       const ownerEmail = (item.ownerEmail || '').toString().trim().toLowerCase();
-      const sellerName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
+      const breederName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
 
       if (authId && ownerId && ownerId === authId) return true;
       if (ownerId && userId && ownerId === userId) return true;
       if (ownerMobile && userMobile && ownerMobile === userMobile) return true;
       if (ownerEmail && userEmail && ownerEmail === userEmail) return true;
-      if (sellerName && userName && sellerName === userName) return true;
+      if (breederName && userName && breederName === userName) return true;
 
       return false;
     }
@@ -3047,17 +3316,17 @@
       const userEmail = (user.email || '').toString().trim().toLowerCase();
       const userName = (user.name || '').toString().trim().toLowerCase();
 
-      const acc = item.acceptorDetails || {};
-      const accId = (item.acceptedById || acc.id || '').toString().trim();
-      const accMobile = (item.acceptedByMobile || acc.mobile || '').toString().trim();
-      const accEmail = (item.acceptedByEmail || acc.email || '').toString().trim().toLowerCase();
-      const accName = (item.acceptedBy || acc.name || '').toString().trim().toLowerCase();
+      const buy = item.buyerDetails || {};
+      const buyId = (item.acceptedById || buy.id || '').toString().trim();
+      const buyMobile = (item.acceptedByMobile || buy.mobile || '').toString().trim();
+      const buyEmail = (item.acceptedByEmail || buy.email || '').toString().trim().toLowerCase();
+      const buyName = (item.acceptedBy || buy.name || '').toString().trim().toLowerCase();
 
-      if (authId && accId && accId === authId) return true;
-      if (accId && userId && accId === userId) return true;
-      if (accMobile && userMobile && accMobile !== 'not listed' && accMobile === userMobile) return true;
-      if (accEmail && userEmail && accEmail !== 'not listed' && accEmail === userEmail) return true;
-      if (accName && userName && accName === userName) return true;
+      if (authId && buyId && buyId === authId) return true;
+      if (buyId && userId && buyId === userId) return true;
+      if (buyMobile && userMobile && buyMobile !== 'not listed' && buyMobile === userMobile) return true;
+      if (buyEmail && userEmail && buyEmail !== 'not listed' && buyEmail === userEmail) return true;
+      if (buyName && userName && buyName === userName) return true;
 
       return false;
     }
@@ -3078,16 +3347,16 @@
     }
 
     function setOrderFilter(mode) {
-      if (mode === 'sell' && !canUseBreederSellControls()) {
-        alert('My Sell Orders are only available for breeders.');
+      if (mode === 'sell' && !canUseBreederControls()) {
+        alert('Sell Orders are only available for breeders.');
         return;
       }
-      if (mode === 'buy' && !canUseBuyerOrders()) {
-        alert('My Buy Orders are only available for shop owners and wholesale buyers.');
+      if (mode === 'buy' && !canUseBuyerControls()) {
+        alert('Buy Orders are only available for shop owners and wholesale dealers.');
         return;
       }
-      if ((mode === 'sell' || mode === 'buy') && !getActiveUser()) {
-        alert('Please sign up or log in on the home page first to view My Sell Orders and My Buy Orders.');
+      if ((mode === 'buy' || mode === 'sell') && !getActiveUser()) {
+        alert('Please sign up or log in on the home page first to view Buy Orders and Sell Orders.');
         return;
       }
       currentFilter = mode;
@@ -3096,23 +3365,23 @@
     }
 
     function syncFilterButtons() {
-      if (currentFilter === 'sell' && !canUseBreederSellControls()) {
+      if (currentFilter === 'sell' && !canUseBreederControls()) {
         currentFilter = 'active';
       }
-      if (currentFilter === 'buy' && !canUseBuyerOrders()) {
+      if (currentFilter === 'buy' && !canUseBuyerControls()) {
         currentFilter = 'active';
       }
 
       activeOrdersBtn.classList.toggle('active', currentFilter === 'active');
-      sellOrdersBtn.classList.toggle('active', currentFilter === 'sell');
       buyOrdersBtn.classList.toggle('active', currentFilter === 'buy');
+      sellOrdersBtn.classList.toggle('active', currentFilter === 'sell');
       clearFilterBtn.classList.toggle('show', currentFilter !== 'active');
 
-      if (currentFilter === 'sell') {
-        ledgerHeading.textContent = 'MY SELL ORDERS';
+      if (currentFilter === 'buy') {
+        ledgerHeading.textContent = 'BUY ORDERS';
         orderColorLegend.classList.add('show');
-      } else if (currentFilter === 'buy') {
-        ledgerHeading.textContent = 'MY BUY ORDERS';
+      } else if (currentFilter === 'sell') {
+        ledgerHeading.textContent = 'SELL ORDERS';
         orderColorLegend.classList.add('show');
       } else {
         ledgerHeading.textContent = 'AVAILABLE STOCKS';
@@ -3121,19 +3390,19 @@
     }
 
     activeOrdersBtn.addEventListener('click', () => setOrderFilter('active'));
-    sellOrdersBtn.addEventListener('click', () => setOrderFilter('sell'));
     buyOrdersBtn.addEventListener('click', () => setOrderFilter('buy'));
+    sellOrdersBtn.addEventListener('click', () => setOrderFilter('sell'));
     clearFilterBtn.addEventListener('click', () => setOrderFilter('active'));
 
     function toggleStockBox(forceOpen = null) {
-      if (!canUseBreederSellControls()) {
+      if (!canUseBreederControls()) {
         stockBoxWrap.classList.remove('open');
         return;
       }
       const shouldOpen = forceOpen !== null ? forceOpen : !stockBoxWrap.classList.contains('open');
       if (shouldOpen) {
-        if (!availableQuantityInput.value.trim()) {
-          availableQuantityInput.value = '100 pairs';
+        if (!stockQuantityInput.value.trim()) {
+          stockQuantityInput.value = '100 pairs';
         }
         syncLockedSignUpFields();
         syncAddPricePreview();
@@ -3185,11 +3454,11 @@
       const target = getStockList().find(item => item.id === id);
       if (!target || !canClearCompletedOrder(target)) return;
 
-      const isBuyerDelete = currentFilter === 'buy' && isAcceptedByCurrentUser(target);
       const isSellerDelete = currentFilter === 'sell' && isPostedByCurrentUser(target);
+      const isBuyerDelete = currentFilter === 'buy' && isAcceptedByCurrentUser(target);
       const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
-      const sellerLabel = target.postedByName || target.name || 'Seller';
-      const buyerLabel = target.acceptedBy || (target.acceptorDetails && target.acceptorDetails.name) || 'Buyer';
+      const breederLabel = target.postedByName || target.name || 'Breeder';
+      const buyerLabel = target.acceptedBy || (target.buyerDetails && target.buyerDetails.name) || 'Buyer';
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
 
       openFulfillConfirmation({
@@ -3197,8 +3466,8 @@
         desc: 'Data will be permanently deleted. Are you sure?',
         confirmLabel: 'Delete Permanently',
         summaryHtml: `
-          <div><strong>Order:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Seller &rarr; Buyer:</strong> ${escapeHtml(sellerLabel)} &rarr; ${escapeHtml(buyerLabel)}</div>
+          <div><strong>Stock:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Breeder &rarr; Buyer:</strong> ${escapeHtml(breederLabel)} &rarr; ${escapeHtml(buyerLabel)}</div>
           <div><strong>Pairs &amp; Price:</strong> ${escapeHtml(priceInfo.pairsDisplay)} &middot; ${escapeHtml(priceInfo.perPairText)}</div>
           <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
           <div><strong>Completed:</strong> Sent (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
@@ -3211,17 +3480,17 @@
               if (item.id !== id) return item;
               const nextItem = {
                 ...item,
-                hiddenForBuyer: isBuyerDelete ? true : Boolean(item.hiddenForBuyer),
-                hiddenForSeller: isSellerDelete ? true : Boolean(item.hiddenForSeller)
+                hiddenForSeller: isSellerDelete ? true : Boolean(item.hiddenForSeller),
+                hiddenForBuyer: isBuyerDelete ? true : Boolean(item.hiddenForBuyer)
               };
-              if (nextItem.hiddenForBuyer && nextItem.hiddenForSeller) {
+              if (nextItem.hiddenForSeller && nextItem.hiddenForBuyer) {
                 permanentlyRemovedItem = nextItem;
               } else {
                 updatedClearedItem = nextItem;
               }
               return nextItem;
             })
-            .filter(item => !(item.hiddenForBuyer && item.hiddenForSeller));
+            .filter(item => !(item.hiddenForSeller && item.hiddenForBuyer));
 
           saveStockList(updated);
           if (permanentlyRemovedItem) {
@@ -3237,26 +3506,50 @@
     breederStockForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      if (!canUseBreederSellControls()) {
-        stockStatusMsg.textContent = 'Only breeders can publish available stock.';
+      if (!canUseBreederControls()) {
+        stockStatusMsg.textContent = 'Only breeders can add available stock.';
         stockStatusMsg.classList.add('show');
         return;
       }
 
       const activeUser = getActiveUser();
       if (!activeUser || !activeUser.name) {
-        stockStatusMsg.textContent = 'Please sign up or log in on the home page first so your fixed seller name is loaded.';
+        stockStatusMsg.textContent = 'Please sign up or log in on the home page first so your fixed breeder name is loaded.';
         stockStatusMsg.classList.add('show');
         return;
       }
 
       const categoryVal = fishCategoryInput.value.trim();
       const strainVal = fishStrainInput.value.trim();
-      const quantityVal = availableQuantityInput.value.trim() || '100 pairs';
+      const quantityVal = stockQuantityInput.value.trim() || '100 pairs';
       const priceVal = stockPriceInput.value.trim();
+      const file1 = orderPhoto1Input.files?.[0];
+      const file2 = orderPhoto2Input.files?.[0];
 
-      if (!categoryVal || !strainVal || !quantityVal || !priceVal) {
-        stockStatusMsg.textContent = 'Please fill Fish Name / Category, Strain, Quantity (Pairs), and Price per Pair before publishing.';
+      if (!categoryVal || !strainVal || !quantityVal || !priceVal || !file1 || !file2) {
+        stockStatusMsg.textContent = 'Please fill all stock fields and attach both Picture 1 and Picture 2 before publishing.';
+        stockStatusMsg.classList.add('show');
+        return;
+      }
+
+      publishStockBtn.disabled = true;
+      publishStockBtn.textContent = 'Uploading Pictures...';
+      stockStatusMsg.textContent = 'Compressing and uploading Picture 1 and Picture 2...';
+      stockStatusMsg.classList.add('show');
+
+      const entryId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      let photo1Url = '';
+      let photo2Url = '';
+
+      try {
+        [photo1Url, photo2Url] = await Promise.all([
+          uploadOrderPhoto(file1, entryId, 1),
+          uploadOrderPhoto(file2, entryId, 2)
+        ]);
+      } catch (uploadErr) {
+        publishStockBtn.textContent = 'Publish Stock';
+        updatePublishButtonState();
+        stockStatusMsg.textContent = `Picture upload failed: ${uploadErr?.message || 'Check storage bucket permissions.'}`;
         stockStatusMsg.classList.add('show');
         return;
       }
@@ -3273,7 +3566,7 @@
       const priceInfo = computePriceBreakdown(quantityVal, priceVal);
 
       const entry = {
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        id: entryId,
         name: lockedName,
         postedByName: lockedName,
         ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
@@ -3294,12 +3587,14 @@
         price: priceVal,
         totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
         contact: optionalContact,
+        photo1Url,
+        photo2Url,
         status: 'available',
         acceptedBy: null,
         acceptedById: '',
         acceptedByMobile: '',
         acceptedByEmail: '',
-        acceptorDetails: null,
+        buyerDetails: null,
         sentAt: null,
         receivedAt: null,
         hiddenForBuyer: false,
@@ -3315,9 +3610,14 @@
 
       fishCategoryInput.value = '';
       fishStrainInput.value = '';
-      availableQuantityInput.value = '100 pairs';
+      stockQuantityInput.value = '100 pairs';
       stockPriceInput.value = '';
       breederContactInput.value = getSignUpContact(activeUser);
+      orderPhoto1Input.value = '';
+      orderPhoto2Input.value = '';
+      orderPhoto1Name.textContent = 'No file selected';
+      orderPhoto2Name.textContent = 'No file selected';
+      publishStockBtn.textContent = 'Publish Stock';
       stockStatusMsg.classList.remove('show');
       syncLockedSignUpFields();
       syncAddPricePreview();
@@ -3326,39 +3626,44 @@
       renderStockCards();
     });
 
-    window.acceptStockOrder = function(id) {
+    window.acceptBuyOrder = function(id) {
+      if (!canUseBuyerControls()) {
+        alert('Only shop owners and wholesale dealers can place buy orders.');
+        return;
+      }
+
       const target = getStockList().find(item => item.id === id);
       if (!target || target.status === 'accepted') return;
       if (isPostedByCurrentUser(target)) return;
 
-      const sellerProfile = getSellerProfileDetails(target);
+      const sellerProfile = getBreederProfileDetails(target);
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
       const pinValue = extractPincode(target);
 
-      pendingAcceptOrderId = id;
-      acceptOrderConfirmSummary.innerHTML = `
-        <div><strong>Seller:</strong> ${escapeHtml(sellerProfile.name)}</div>
+      pendingBuyOrderId = id;
+      buyConfirmSummary.innerHTML = `
+        <div><strong>Breeder:</strong> ${escapeHtml(sellerProfile.name)}</div>
         <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category || '—')} &middot; ${escapeHtml(target.strain || '—')}</div>
         <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
         <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
         <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-        <div><strong>Seller Contact:</strong> ${escapeHtml(target.contact || sellerProfile.mobile || 'Not listed')}</div>
+        <div><strong>Breeder Contact:</strong> ${escapeHtml(target.contact || sellerProfile.mobile || 'Not listed')}</div>
         <div><strong>Pincode:</strong> ${escapeHtml(pinValue || 'Not listed')}</div>
       `;
-      acceptOrderConfirmModalBackdrop.classList.add('open');
-      setTimeout(() => confirmAcceptOrderBtn.focus(), 80);
+      buyConfirmModalBackdrop.classList.add('open');
+      setTimeout(() => confirmBuyOrderBtn.focus(), 80);
     };
 
     window.markOrderSent = function(id) {
       const target = getStockList().find(item => item.id === id);
       if (!target || target.status !== 'accepted' || target.sentAt) return;
       if (!isPostedByCurrentUser(target)) {
-        alert('Only the seller can mark this order as Sent.');
+        alert('Only the breeder who posted this stock can mark it as Sent.');
         return;
       }
 
       const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
-      const buyerLabel = target.acceptedBy || (target.acceptorDetails && target.acceptorDetails.name) || 'Buyer';
+      const buyerLabel = target.acceptedBy || (target.buyerDetails && target.buyerDetails.name) || 'Buyer';
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
 
       openFulfillConfirmation({
@@ -3396,7 +3701,7 @@
       const target = getStockList().find(item => item.id === id);
       if (!target || target.status !== 'accepted' || target.receivedAt) return;
       if (!target.sentAt) {
-        alert('Confirm Received unlocks after the seller marks the order as Sent.');
+        alert('Confirm Received unlocks after the breeder marks the order as Sent.');
         return;
       }
       if (!isAcceptedByCurrentUser(target)) {
@@ -3405,7 +3710,7 @@
       }
 
       const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
-      const sellerLabel = target.postedByName || target.name || 'Seller';
+      const breederLabel = target.postedByName || target.name || 'Breeder';
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
 
       openFulfillConfirmation({
@@ -3417,7 +3722,7 @@
           <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
           <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
           <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Seller:</strong> ${escapeHtml(sellerLabel)}</div>
+          <div><strong>Breeder:</strong> ${escapeHtml(breederLabel)}</div>
           <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
         `,
         onConfirm: async () => {
@@ -3443,7 +3748,7 @@
     window.removeStockEntry = function(id) {
       const target = getStockList().find(item => item.id === id);
       if (!target || !canRemoveEntry(target)) {
-        alert('Accepted orders cannot be removed, and only the seller who posted an available stock can remove it.');
+        alert('Accepted orders cannot be removed, and only the breeder who posted it can remove it.');
         return;
       }
 
@@ -3478,7 +3783,7 @@
       document.getElementById('editBreederContact').value = target.contact || '';
       document.getElementById('editFishCategory').value = target.category || '';
       document.getElementById('editFishStrain').value = target.strain || '';
-      document.getElementById('editAvailableQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
+      document.getElementById('editStockQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
       document.getElementById('editStockPrice').value = target.price || '';
       syncEditPricePreview();
       editStockError.classList.remove('show');
@@ -3488,7 +3793,7 @@
     window.openEditStockModal = function(id) {
       const target = getStockList().find(item => item.id === id);
       if (!target || !canEditEntry(target)) {
-        alert('Accepted orders cannot be edited, and only the seller who posted this stock can edit it.');
+        alert('Accepted orders cannot be edited, and only the breeder who posted it can edit it.');
         return;
       }
 
@@ -3522,14 +3827,14 @@
       const target = list.find(item => item.id === entryId);
 
       if (!target || !canEditEntry(target)) {
-        editStockError.textContent = 'Accepted orders cannot be edited, and only the seller who posted this stock can save edits.';
+        editStockError.textContent = 'Accepted orders cannot be edited, and only the breeder who posted it can save edits.';
         editStockError.classList.add('show');
         return;
       }
 
       const cat = document.getElementById('editFishCategory').value.trim();
       const strn = document.getElementById('editFishStrain').value.trim();
-      const qty = document.getElementById('editAvailableQuantity').value.trim() || '100 pairs';
+      const qty = document.getElementById('editStockQuantity').value.trim() || '100 pairs';
       const prc = document.getElementById('editStockPrice').value.trim();
 
       if (!cat || !strn || !qty || !prc) {
@@ -3570,15 +3875,15 @@
     });
 
     function renderFulfillmentPanel(item) {
-      const isSeller = isPostedByCurrentUser(item);
+      const isBreeder = isPostedByCurrentUser(item);
       const isBuyer = isAcceptedByCurrentUser(item);
       const isAccepted = item.status === 'accepted';
-      const isBuyView = currentFilter === 'buy' && isAccepted;
+      const isSellOrderView = currentFilter === 'sell' && isAccepted;
       const sentDone = Boolean(item.sentAt);
       const receivedDone = Boolean(item.receivedAt);
       const safeId = sanitizeIdAttr(item.id);
 
-      if (currentFilter === 'sell' && isSeller && !isAccepted) {
+      if (currentFilter === 'sell' && isBreeder && !isAccepted) {
         return `
           <div class="fulfillment-panel">
             <div class="fulfillment-slot">
@@ -3597,7 +3902,30 @@
         return '';
       }
 
-      if (isBuyView || (isBuyer && !isSeller)) {
+      if (isSellOrderView || (isBreeder && !isBuyer)) {
+        return `
+          <div class="fulfillment-panel">
+            <div class="fulfillment-slot">
+              <button
+                type="button"
+                class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
+                ${sentDone ? 'disabled' : `onclick="markOrderSent('${safeId}')"`}
+              >
+                ${sentDone ? '✓ Sent · Done' : 'Send Order'}
+              </button>
+              <div class="fulfill-time-caption">
+                ${receivedDone
+                  ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · <strong>Completed</strong>`
+                  : sentDone
+                    ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Awaiting buyer receipt`
+                    : 'Press Send once stock is dispatched'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (isBuyer) {
         let buyerBtnHtml = '';
         let buyerCaptionHtml = '';
 
@@ -3614,7 +3942,7 @@
               Received (Awaiting Send)
             </button>
           `;
-          buyerCaptionHtml = 'Waiting for seller to press Send';
+          buyerCaptionHtml = 'Waiting for breeder to press Send';
         } else {
           buyerBtnHtml = `
             <button type="button" class="btn-fulfill-received" onclick="markOrderReceived('${safeId}')">
@@ -3636,45 +3964,6 @@
         `;
       }
 
-      if (isSeller) {
-        let sellerBtnHtml = '';
-        let sellerCaptionHtml = '';
-
-        if (receivedDone) {
-          sellerBtnHtml = `
-            <button type="button" class="btn-fulfill-send btn-fulfill-done" disabled>
-              ✓ Completed
-            </button>
-          `;
-          sellerCaptionHtml = `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · <strong>Received:</strong> ${escapeHtml(item.receivedAt)}`;
-        } else if (!sentDone) {
-          sellerBtnHtml = `
-            <button type="button" class="btn-fulfill-send" onclick="markOrderSent('${safeId}')">
-              Send Order
-            </button>
-          `;
-          sellerCaptionHtml = 'Accepted by buyer · Press Send once dispatched';
-        } else {
-          sellerBtnHtml = `
-            <button type="button" class="btn-fulfill-send btn-fulfill-done" disabled>
-              ✓ Sent · Done
-            </button>
-          `;
-          sellerCaptionHtml = `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Awaiting buyer receipt`;
-        }
-
-        return `
-          <div class="fulfillment-panel">
-            <div class="fulfillment-slot">
-              ${sellerBtnHtml}
-              <div class="fulfill-time-caption">
-                ${sellerCaptionHtml}
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
       return '';
     }
 
@@ -3686,10 +3975,10 @@
       let filteredList = allList;
       if (currentFilter === 'active') {
         filteredList = allList.filter(item => item.status !== 'accepted');
-      } else if (currentFilter === 'sell') {
-        filteredList = allList.filter(item => isPostedByCurrentUser(item) && !isHiddenForCurrentParty(item));
       } else if (currentFilter === 'buy') {
         filteredList = allList.filter(item => isAcceptedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item));
+      } else if (currentFilter === 'sell') {
+        filteredList = allList.filter(item => isPostedByCurrentUser(item) && !isHiddenForCurrentParty(item));
       }
 
       if (searchQuery) {
@@ -3698,7 +3987,7 @@
           const strain = String(item.strain || '').toLowerCase();
           const pin = extractPincode(item).toLowerCase();
           const sellerAddr = String((item.sellerDetails && item.sellerDetails.address) || '').toLowerCase();
-          const buyerAddr = String((item.acceptorDetails && item.acceptorDetails.address) || '').toLowerCase();
+          const buyerAddr = String((item.buyerDetails && item.buyerDetails.address) || '').toLowerCase();
           return (
             fish.includes(searchQuery) ||
             strain.includes(searchQuery) ||
@@ -3728,7 +4017,7 @@
           if (valA && !valB) return -1;
           return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' }) * factor;
         });
-      } else if (currentFilter === 'sell' || currentFilter === 'buy') {
+      } else if (currentFilter === 'buy' || currentFilter === 'sell') {
         filteredList = [...filteredList].sort((a, b) => {
           const rank = item => {
             if (item.status !== 'accepted') return 0;
@@ -3745,11 +4034,11 @@
 
       if (filteredList.length === 0) {
         const emptyText = searchQuery
-          ? `No matching stocks found for "<strong>${escapeHtml(searchQuery)}</strong>".`
-          : currentFilter === 'sell'
-            ? 'No sell orders posted by you yet.'
-            : currentFilter === 'buy'
-              ? 'No buy orders accepted by you yet.'
+          ? `No matching fish stocks found for "<strong>${escapeHtml(searchQuery)}</strong>".`
+          : currentFilter === 'buy'
+            ? 'No buy orders placed by you yet.'
+            : currentFilter === 'sell'
+              ? 'No stocks or sell orders posted by you yet.'
               : 'No available stocks listed right now.';
 
         stockCardsContainer.innerHTML = `
@@ -3763,8 +4052,8 @@
       stockCardsContainer.innerHTML = filteredList.map(item => {
         const safeId = sanitizeIdAttr(item.id);
         const isAccepted = item.status === 'accepted';
-        const isSellerOfCard = isPostedByCurrentUser(item);
-        const isBuyView = currentFilter === 'buy' && isAccepted;
+        const isBreederOfCard = isPostedByCurrentUser(item);
+        const isSellOrderView = currentFilter === 'sell' && isAccepted;
         const sentDone = Boolean(item.sentAt);
         const completed = isAccepted && isOrderCompleted(item);
 
@@ -3775,7 +4064,7 @@
           if (completed) {
             cardStateClass = 'is-accepted-completed';
             statusLabel = 'Completed';
-          } else if (isBuyView) {
+          } else if (isSellOrderView) {
             cardStateClass = 'is-accepted-active';
             statusLabel = sentDone ? 'Sent' : 'Currently Activated';
           } else {
@@ -3784,8 +4073,8 @@
           }
         }
 
-        const sellerProfile = getSellerProfileDetails(item);
-        const sellerName = sellerProfile.name;
+        const sellerProfile = getBreederProfileDetails(item);
+        const breederName = sellerProfile.name;
         const fishUpper = (item.category || '').toUpperCase();
         const strainUpper = (item.strain || '').toUpperCase();
         const pinValue = extractPincode(item);
@@ -3793,66 +4082,39 @@
         const allowEdit = canEditEntry(item);
         const allowDelete = canRemoveEntry(item);
         const showCompletedDeleteBtn = canClearCompletedOrder(item);
-        const showAcceptOrderBtn = !isAccepted && !isSellerOfCard && canUseBuyerOrders();
+        const showBuyOrderBtn = !isAccepted && !isBreederOfCard && canUseBuyerControls();
         const postedTimeText = item.postedTime || item.createdAt || 'Recorded';
         const acceptedTimeText = item.acceptedTime || item.acceptedAt || '';
-        const acc = item.acceptorDetails || {
+        const buy = item.buyerDetails || {
           name: item.acceptedBy || 'Buyer',
-          role: 'Shop Owner',
+          role: 'Member',
           mobile: 'Not listed',
           email: 'Not listed',
           address: 'Not listed'
         };
-        const buyerName = item.acceptedBy || acc.name;
+        const buyerName = item.acceptedBy || buy.name;
 
-        const topPartyLineHtml = isBuyView
-          ? `<div class="seller-line">Buyer: <strong>${escapeHtml(buyerName)}</strong></div>`
-          : `<div class="seller-line">Seller: <strong>${escapeHtml(sellerName)}</strong></div>`;
+        const [p1, p2] = getOrderPhotos(item);
+        const photoCount = (p1 ? 1 : 0) + (p2 ? 1 : 0);
+        const showAvailablePicturesBtn = !isAccepted && photoCount > 0;
+        const picturesBtnHtml = showAvailablePicturesBtn
+          ? `<button type="button" class="btn-card-pictures" onclick="openOrderPicturesModal('${safeId}')">Pictures (${photoCount})</button>`
+          : '';
+
+        const topPartyLineHtml = isSellOrderView
+          ? `<div class="seller-line">Breeder: <strong>${escapeHtml(breederName)}</strong></div>`
+          : `<div class="seller-line">Breeder: <strong>${escapeHtml(breederName)}</strong></div>`;
 
         let dossierBoxHtml = '';
-        if (isBuyView) {
-          const sellerCopyKey = `seller_${safeId}`;
-          copyPayloadStore.set(sellerCopyKey, [
-            `Seller: ${sellerName}`,
-            `Role: ${sellerProfile.role}`,
-            `Mobile: ${sellerProfile.mobile}`,
-            `Email: ${sellerProfile.email}`,
-            `Address: ${sellerProfile.address}`
-          ].join(' | '));
-
-          dossierBoxHtml = `
-            <div class="accepted-dossier">
-              <div class="accepted-dossier-header">
-                <div class="accepted-dossier-headline">Seller Contact: <strong>${escapeHtml(sellerName)}</strong></div>
-                <button
-                  type="button"
-                  class="btn-copy-contact"
-                  data-label="Copy Contact"
-                  data-copy-key="${escapeHtml(sellerCopyKey)}"
-                >Copy Contact</button>
-              </div>
-              <div class="accepted-dossier-meta">
-                <div><strong>Role:</strong> ${escapeHtml(sellerProfile.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sellerProfile.mobile)}</div>
-                <div><strong>Email:</strong> ${escapeHtml(sellerProfile.email)}</div>
-                <div><strong>Seller Address:</strong> ${escapeHtml(sellerProfile.address)}</div>
-              </div>
-              <div class="dossier-direct-pay-note">
-                Direct Payment: Coordinate payment directly using the contact above. This site never handles payments.
-              </div>
-            </div>
-          `;
-        } else if (isAccepted) {
-          const showDetailedBuyer = currentFilter === 'sell' || isSellerOfCard;
+        if (isSellOrderView) {
           const buyerCopyKey = `buyer_${safeId}`;
-          copyPayloadStore.set(buyerCopyKey, showDetailedBuyer
-            ? [
-                `Buyer: ${buyerName}`,
-                `Role: ${acc.role}`,
-                `Mobile: ${acc.mobile}`,
-                `Email: ${acc.email}`,
-                `Address: ${acc.address}`
-              ].join(' | ')
-            : `Buyer: ${buyerName}`);
+          copyPayloadStore.set(buyerCopyKey, [
+            `Buyer: ${buyerName}`,
+            `Role: ${buy.role}`,
+            `Mobile: ${buy.mobile}`,
+            `Email: ${buy.email}`,
+            `Address: ${buy.address}`
+          ].join(' | '));
 
           dossierBoxHtml = `
             <div class="accepted-dossier">
@@ -3866,22 +4128,56 @@
                 >Copy Contact</button>
               </div>
               <div class="accepted-dossier-meta">
-                ${showDetailedBuyer ? `
-                  <div><strong>Role:</strong> ${escapeHtml(acc.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(acc.mobile)}</div>
-                  <div><strong>Email:</strong> ${escapeHtml(acc.email)}</div>
-                  <div><strong>Address:</strong> ${escapeHtml(acc.address)}</div>
+                <div><strong>Role:</strong> ${escapeHtml(buy.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(buy.mobile)}</div>
+                <div><strong>Email:</strong> ${escapeHtml(buy.email)}</div>
+                <div><strong>Delivery Address:</strong> ${escapeHtml(buy.address)}</div>
+              </div>
+              <div class="dossier-direct-pay-note">
+                Direct Payment: Coordinate payment directly using the contact above. This site never handles payments.
+              </div>
+            </div>
+          `;
+        } else if (isAccepted) {
+          const showDetailedSeller = currentFilter === 'buy' || isBreederOfCard;
+          const sellerCopyKey = `seller_${safeId}`;
+          copyPayloadStore.set(sellerCopyKey, showDetailedSeller
+            ? [
+                `Breeder: ${breederName}`,
+                `Role: ${sellerProfile.role}`,
+                `Mobile: ${sellerProfile.mobile}`,
+                `Email: ${sellerProfile.email}`,
+                `Address: ${sellerProfile.address}`
+              ].join(' | ')
+            : `Breeder: ${breederName}`);
+
+          dossierBoxHtml = `
+            <div class="accepted-dossier">
+              <div class="accepted-dossier-header">
+                <div class="accepted-dossier-headline">Breeder Contact: <strong>${escapeHtml(breederName)}</strong></div>
+                <button
+                  type="button"
+                  class="btn-copy-contact"
+                  data-label="Copy Contact"
+                  data-copy-key="${escapeHtml(sellerCopyKey)}"
+                >Copy Contact</button>
+              </div>
+              <div class="accepted-dossier-meta">
+                ${showDetailedSeller ? `
+                  <div><strong>Role:</strong> ${escapeHtml(sellerProfile.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sellerProfile.mobile)}</div>
+                  <div><strong>Email:</strong> ${escapeHtml(sellerProfile.email)}</div>
+                  <div><strong>Address:</strong> ${escapeHtml(sellerProfile.address)}</div>
                 ` : `
                   <div><strong>Status:</strong> Accepted &amp; assigned to buyer</div>
-                  <div><strong>Role:</strong> ${escapeHtml(acc.role)}</div>
+                  <div><strong>Role:</strong> ${escapeHtml(sellerProfile.role)}</div>
                   <div><strong>Contact:</strong> Available on accept</div>
                 `}
               </div>
               <div class="dossier-direct-pay-note">
-                Direct Payment: Payments must be made directly between buyer and seller. This site never processes payments.
+                Direct Payment: Payments must be made directly between buyer and breeder. This site never processes payments.
               </div>
             </div>
           `;
-        } else if (currentFilter === 'sell' && isSellerOfCard) {
+        } else if (currentFilter === 'sell' && isBreederOfCard) {
           dossierBoxHtml = `
             <div class="accepted-dossier">
               <div class="accepted-dossier-header">
@@ -3891,16 +4187,16 @@
               <div class="accepted-dossier-meta">
                 <div><strong>Status:</strong> Open stock awaiting buyer</div>
                 <div><strong>Contact:</strong> Appears after acceptance</div>
-                <div><strong>Settlement:</strong> Direct between buyer &amp; seller</div>
+                <div><strong>Settlement:</strong> Direct between buyer &amp; breeder</div>
               </div>
               <div class="dossier-direct-pay-note">
-                Direct Payment: Payments must be made directly between buyer and seller. This site never processes payments.
+                Direct Payment: Payments must be made directly between buyer and breeder. This site never processes payments.
               </div>
             </div>
           `;
         }
 
-        const thirdSpecHtml = isBuyView
+        const thirdSpecHtml = isSellOrderView
           ? `
             <div class="stock-spec-item">
               <span>Buyer</span>
@@ -3913,7 +4209,7 @@
           `
           : `
             <div class="stock-spec-item">
-              <span>Seller Contact</span>
+              <span>Breeder Contact</span>
               <div class="stock-spec-value">${item.contact ? escapeHtml(item.contact) : 'Optional / Not listed'}</div>
             </div>
             <div class="stock-spec-item">
@@ -3922,7 +4218,7 @@
             </div>
           `;
 
-        const showFulfillmentSection = isAccepted || (currentFilter === 'sell' && isSellerOfCard);
+        const showFulfillmentSection = isAccepted || (currentFilter === 'sell' && isBreederOfCard);
 
         const completedDeleteIconHtml = showCompletedDeleteBtn ? `
           <button
@@ -3954,6 +4250,7 @@
                   ${topPartyLineHtml}
                 </div>
                 <div class="badge-row">
+                  ${picturesBtnHtml}
                   <span class="status-pill">${statusLabel}</span>
                   ${completedDeleteIconHtml}
                 </div>
@@ -3989,8 +4286,8 @@
                 ${isAccepted && acceptedTimeText ? `<span><strong>Accepted:</strong> ${escapeHtml(acceptedTimeText)}</span>` : ''}
               </div>
               <div class="card-btn-group">
-                ${showAcceptOrderBtn ? `
-                  <button type="button" class="btn-accept-order" onclick="acceptStockOrder('${safeId}')">Accept Order</button>
+                ${showBuyOrderBtn ? `
+                  <button type="button" class="btn-accept-order" onclick="acceptBuyOrder('${safeId}')">Buy Order</button>
                 ` : ''}
                 ${allowEdit ? `
                   <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${safeId}')">Edit</button>
