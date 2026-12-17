@@ -1582,6 +1582,18 @@
         font-size: 0.72rem;
         min-height: 40px;
       }
+      .minimal-card-main {
+        overflow: hidden;
+      }
+      .minimal-place {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .order-filter-btn {
+        padding: 0.56rem 0.35rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.25px;
+      }
       .stock-specs {
         grid-template-columns: 1fr;
       }
@@ -2961,6 +2973,12 @@
       }
     });
 
+    function getOrderPriority(item) {
+      if (item.status !== 'accepted') return 0;      // Available first
+      if (!isOrderCompleted(item)) return 1;         // Active / In-Progress second
+      return 2;                                      // Completed last
+    }
+
     function renderStockCards() {
       const allList = getStockList();
       const availableTotal = allList.filter(i => i.status !== 'accepted').length;
@@ -2978,13 +2996,17 @@
       }
 
       const factor = sortAsc ? 1 : -1;
-      if (sortField !== 'default') {
-        filtered = [...filtered].sort((a, b) => {
+      filtered = [...filtered].sort((a, b) => {
+        const prioDiff = getOrderPriority(a) - getOrderPriority(b);
+        if (prioDiff !== 0) return prioDiff;
+
+        if (sortField !== 'default') {
           const valA = sortField === 'pincode' ? extractPincode(a) : sortField === 'fish' ? (a.category || '') : (a.strain || '');
           const valB = sortField === 'pincode' ? extractPincode(b) : sortField === 'fish' ? (b.category || '') : (b.strain || '');
           return String(valA).localeCompare(String(valB), undefined, { numeric: true, sensitivity: 'base' }) * factor;
-        });
-      }
+        }
+        return 0;
+      });
 
       stockCountBadge.textContent = currentFilter === 'active'
         ? `${filtered.length} Shown · ${availableTotal} Available`
