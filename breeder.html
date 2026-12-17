@@ -971,6 +971,7 @@
       box-shadow: 0 0 7px rgba(184, 199, 219, 0.4);
     }
 
+    /* Minimal compact cards across all devices */
     .stock-cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1202,6 +1203,7 @@
       transform: translateY(-1px);
     }
 
+    /* Full detail modal styles */
     .detail-modal-card {
       width: 100%;
       max-width: 560px;
@@ -1905,17 +1907,10 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="stockLocation">Location (City &amp; State)</label>
-              <input type="text" id="stockLocation" placeholder="e.g. Kochi, Kerala" required>
-            </div>
-
-            <div class="field">
               <label for="stockQuantity">Quantity (Pairs)</label>
               <input type="text" id="stockQuantity" value="100 pairs" placeholder="100 pairs" required>
             </div>
-          </div>
 
-          <div class="form-grid-2">
             <div class="field">
               <label for="stockPrice">Price per Pair</label>
               <input type="text" id="stockPrice" placeholder="e.g. ₹450 / pair" required>
@@ -2058,10 +2053,6 @@
           <input type="text" id="editFishStrain" required>
         </div>
         <div class="field">
-          <label for="editStockLocation">Location (City &amp; State)</label>
-          <input type="text" id="editStockLocation" placeholder="e.g. Kochi, Kerala" required>
-        </div>
-        <div class="field">
           <label for="editStockQuantity">Quantity (Pairs)</label>
           <input type="text" id="editStockQuantity" placeholder="100 pairs" required>
         </div>
@@ -2193,13 +2184,11 @@
     const breederContactInput = document.getElementById('breederContact');
     const fishCategoryInput = document.getElementById('fishCategory');
     const fishStrainInput = document.getElementById('fishStrain');
-    const stockLocationInput = document.getElementById('stockLocation');
     const stockQuantityInput = document.getElementById('stockQuantity');
     const stockPriceInput = document.getElementById('stockPrice');
     const addPerPairPreview = document.getElementById('addPerPairPreview');
     const addTotalPricePreview = document.getElementById('addTotalPricePreview');
 
-    const editStockLocationInput = document.getElementById('editStockLocation');
     const editStockQuantityInput = document.getElementById('editStockQuantity');
     const editStockPriceInput = document.getElementById('editStockPrice');
     const editPerPairPreview = document.getElementById('editPerPairPreview');
@@ -2466,7 +2455,6 @@
         name: item.postedByName || item.name || ''
       });
       const rawLoc =
-        item.cityState ||
         item.location ||
         seller.cityState ||
         seller.address ||
@@ -2717,7 +2705,6 @@
       const postedByName = row.posted_by_name || row.breeder_name || payload.postedByName || name;
       const category = row.fish_category || row.category || payload.category || '';
       const strain = row.strain || payload.strain || '';
-      const cityState = payload.cityState || payload.location || (sellerDetails && sellerDetails.cityState) || '';
       const quantity = row.quantity || payload.quantity || '100 pairs';
       const price = row.price || payload.price || '';
       const photo1Url = row.photo_1_url || payload.photo1Url || payload.photo_1_url || '';
@@ -2731,8 +2718,6 @@
         ownerId: row.owner_id || row.user_id || payload.ownerId || '',
         ownerMobile: row.owner_mobile || payload.ownerMobile || '',
         ownerEmail: row.owner_email || payload.ownerEmail || '',
-        cityState,
-        location: cityState,
         sellerDetails,
         category,
         strain,
@@ -3032,7 +3017,6 @@
 
       const acceptedStamp = formatTimestamp(new Date());
       const sellerProfile = getBreederProfileDetails(target);
-      const sellerCityState = getLocationCityState(target);
       let updatedItem = null;
 
       const updated = getStockList().map(item => {
@@ -3040,8 +3024,6 @@
         updatedItem = {
           ...item,
           status: 'accepted',
-          cityState: sellerCityState,
-          location: sellerCityState,
           sellerDetails: {
             id: item.ownerId || '',
             name: sellerProfile.name,
@@ -3049,7 +3031,6 @@
             mobile: sellerProfile.mobile,
             email: sellerProfile.email,
             address: sellerProfile.address,
-            cityState: sellerCityState,
             pin: sellerProfile.pin || ''
           },
           acceptedBy: buyerName,
@@ -3122,7 +3103,6 @@
       const hasFixedName = Boolean(user && user.name && breederNameInput.value.trim());
       const hasCategory = Boolean(fishCategoryInput.value.trim());
       const hasStrain = Boolean(fishStrainInput.value.trim());
-      const hasLocation = Boolean(stockLocationInput.value.trim());
       const hasQuantity = Boolean(stockQuantityInput.value.trim());
       const hasPrice = Boolean(stockPriceInput.value.trim());
       const hasPhoto1 = Boolean(orderPhoto1Input.files?.[0]);
@@ -3131,7 +3111,6 @@
         hasFixedName &&
         hasCategory &&
         hasStrain &&
-        hasLocation &&
         hasQuantity &&
         hasPrice &&
         hasPhoto1 &&
@@ -3141,17 +3120,10 @@
 
     function syncLockedSignUpFields() {
       const user = getActiveUser();
-      const member = lookupGuildMemberDetails(user);
       if (user) {
         breederNameInput.value = user.name || '';
         if (!breederContactInput.value.trim()) {
           breederContactInput.value = getSignUpContact(user);
-        }
-        if (!stockLocationInput.value.trim()) {
-          const defaultLoc = extractCityState((user && user.address) || (member && member.address) || '');
-          if (defaultLoc) {
-            stockLocationInput.value = defaultLoc;
-          }
         }
         breederNameInput.placeholder = 'Fixed sign-up name';
         breederContactInput.placeholder = 'Optional contact';
@@ -3163,7 +3135,7 @@
       updatePublishButtonState();
     }
 
-    [fishCategoryInput, fishStrainInput, stockLocationInput, stockQuantityInput, stockPriceInput].forEach(inp => {
+    [fishCategoryInput, fishStrainInput, stockQuantityInput, stockPriceInput].forEach(inp => {
       inp.addEventListener('input', updatePublishButtonState);
     });
 
@@ -3172,10 +3144,11 @@
       const member = lookupGuildMemberDetails(user);
       const roleLabel = (user && user.role) || (member && member.role) || '';
       if (user) {
+        const loginId = user.mobile || user.email || user.id || 'Verified';
         const rolePart = roleLabel ? ` · ${roleLabel}` : '';
-        sessionUserDisplay.textContent = `${user.name}${rolePart}`;
+        sessionUserDisplay.textContent = `${user.name} (${loginId})${rolePart}`;
       } else {
-        sessionUserDisplay.textContent = 'Guest';
+        sessionUserDisplay.textContent = 'Guest (Sign up / Log in on Home to post stocks)';
       }
       syncLockedSignUpFields();
       enforceRoleVisibility();
@@ -3464,13 +3437,12 @@
 
       const categoryVal = fishCategoryInput.value.trim();
       const strainVal = fishStrainInput.value.trim();
-      const rawLocationVal = stockLocationInput.value.trim();
       const quantityVal = stockQuantityInput.value.trim() || '100 pairs';
       const priceVal = stockPriceInput.value.trim();
       const file1 = orderPhoto1Input.files?.[0];
       const file2 = orderPhoto2Input.files?.[0];
 
-      if (!categoryVal || !strainVal || !rawLocationVal || !quantityVal || !priceVal || !file1 || !file2) {
+      if (!categoryVal || !strainVal || !quantityVal || !priceVal || !file1 || !file2) {
         showStatusBanner('Please fill all stock fields and attach both Picture 1 and Picture 2 before publishing.', true);
         return;
       }
@@ -3503,7 +3475,7 @@
       const sellerRole = activeUser.role || (matchedSellerMember && matchedSellerMember.role) || 'Breeder';
       const sellerAddress = activeUser.address || (matchedSellerMember && matchedSellerMember.address) || '';
       const sellerPin = activeUser.pin || (matchedSellerMember && matchedSellerMember.pin) || '';
-      const cityStateVal = extractCityState(rawLocationVal) || rawLocationVal;
+      const cityStateVal = extractCityState(sellerAddress) || 'Not listed';
       const nowStamp = formatTimestamp(new Date());
       const priceInfo = computePriceBreakdown(quantityVal, priceVal);
 
@@ -3514,7 +3486,6 @@
         ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
         ownerMobile: sellerMobile,
         ownerEmail: sellerEmail,
-        cityState: cityStateVal,
         location: cityStateVal,
         sellerDetails: {
           id: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
@@ -3772,7 +3743,6 @@
       document.getElementById('editBreederContact').value = target.contact || '';
       document.getElementById('editFishCategory').value = target.category || '';
       document.getElementById('editFishStrain').value = target.strain || '';
-      document.getElementById('editStockLocation').value = getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target);
       document.getElementById('editStockQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
       document.getElementById('editStockPrice').value = target.price || '';
       syncEditPricePreview();
@@ -3825,12 +3795,11 @@
 
       const cat = document.getElementById('editFishCategory').value.trim();
       const strn = document.getElementById('editFishStrain').value.trim();
-      const locRaw = document.getElementById('editStockLocation').value.trim();
       const qty = document.getElementById('editStockQuantity').value.trim() || '100 pairs';
       const prc = document.getElementById('editStockPrice').value.trim();
 
-      if (!cat || !strn || !locRaw || !qty || !prc) {
-        editStockError.textContent = 'Fish Name / Category, Strain, Location (City & State), Quantity (Pairs), and Price per Pair are required.';
+      if (!cat || !strn || !qty || !prc) {
+        editStockError.textContent = 'Fish Name / Category, Strain, Quantity (Pairs), and Price per Pair are required.';
         editStockError.classList.add('show');
         return;
       }
@@ -3838,7 +3807,6 @@
       const activeUser = getActiveUser();
       const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
       const optionalContact = document.getElementById('editBreederContact').value.trim();
-      const cityStateVal = extractCityState(locRaw) || locRaw;
       const priceInfo = computePriceBreakdown(qty, prc);
       let updatedItem = null;
 
@@ -3849,11 +3817,6 @@
           name: lockedName,
           postedByName: lockedName,
           contact: optionalContact,
-          cityState: cityStateVal,
-          location: cityStateVal,
-          sellerDetails: item.sellerDetails
-            ? { ...item.sellerDetails, cityState: cityStateVal }
-            : item.sellerDetails,
           category: cat.toUpperCase(),
           strain: strn.toUpperCase(),
           quantity: priceInfo.pairsDisplay,
@@ -4123,18 +4086,11 @@
     function renderStockCards() {
       copyPayloadStore.clear();
       const allList = getStockList();
-      const isBreederViewer = getUserRoleGroup() === 'breeder' && !isAdminUnlocked();
-
-      const visibleActivePool = allList.filter(item => {
-        if (item.status === 'accepted') return false;
-        if (isBreederViewer && !isPostedByCurrentUser(item)) return false;
-        return true;
-      });
-      const availableTotal = visibleActivePool.length;
+      const availableTotal = allList.filter(i => i.status !== 'accepted').length;
 
       let filteredList = allList;
       if (currentFilter === 'active') {
-        filteredList = visibleActivePool;
+        filteredList = allList.filter(item => item.status !== 'accepted');
       } else if (currentFilter === 'buy') {
         filteredList = allList.filter(item => isAcceptedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item));
       } else if (currentFilter === 'sell') {
