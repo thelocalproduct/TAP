@@ -10,24 +10,23 @@
   <style>
     :root {
       --charcoal-void: #0B0D10;
-      --charcoal-abyss: #12151A;
-      --charcoal-slate: #1A1F26;
-      --charcoal-steel: #252C36;
-      --charcoal-iron: #343D4B;
-      --platinum-bright: #F5F7FA;
+      --charcoal-base: #14181F;
+      --charcoal-elevated: #1A1F26;
+      --charcoal-surface: #252C36;
+      --platinum-bright: #F3F6FA;
       --platinum-silver: #D7DEE7;
       --platinum-mist: #ABB5C2;
-      --platinum-muted: #7F8A99;
+      --platinum-muted: #8490A1;
       --glass-charcoal: rgba(14, 17, 22, 0.78);
       --topbar-height: 76px;
-      --hairline-border: rgba(215, 222, 231, 0.22);
-      --hairline-strong: rgba(245, 247, 250, 0.46);
+      --hairline-border: rgba(215, 222, 231, 0.24);
+      --hairline-strong: rgba(243, 246, 250, 0.46);
       --ok-accent: #7EC8A9;
       --ok-text: #C4F0DD;
-      --ok-border: rgba(126, 200, 169, 0.42);
+      --ok-border: rgba(126, 200, 169, 0.44);
       --info-accent: #B8C7DB;
-      --info-text: #E2EAF4;
-      --info-border: rgba(184, 199, 219, 0.38);
+      --info-text: #DCE6F2;
+      --info-border: rgba(184, 199, 219, 0.42);
     }
 
     * {
@@ -44,6 +43,7 @@
     body {
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--platinum-bright);
       background-color: var(--charcoal-void);
@@ -52,7 +52,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Full-Bleed Background Image Layer with Charcoal & Platinum Grading */
     .bg-photo-layer {
       position: fixed;
       inset: 0;
@@ -67,8 +66,8 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      opacity: 0.78;
-      filter: grayscale(35%) contrast(1.05);
+      opacity: 0.72;
+      filter: grayscale(42%) contrast(1.06) brightness(0.84);
     }
 
     .bg-photo-scrim {
@@ -78,13 +77,13 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(11, 13, 16, 0.62) 0%,
-        rgba(22, 26, 33, 0.56) 50%,
-        rgba(11, 13, 16, 0.78) 100%
+        rgba(11, 13, 16, 0.56) 0%,
+        rgba(20, 24, 31, 0.48) 50%,
+        rgba(11, 13, 16, 0.74) 100%
       );
     }
 
-    /* Fixed Top Bar — Same Text Navigation Size Across Links/Controls */
+    /* Fixed Top Bar — Matched to breeder.html */
     .fixed-topbar {
       position: fixed;
       top: 0;
@@ -97,7 +96,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.75rem;
       background: var(--glass-charcoal);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -107,61 +106,55 @@
 
     .brand {
       font-family: 'Cinzel', serif;
-      font-size: clamp(0.92rem, 1.9vw, 1.2rem);
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
       font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: clamp(1.4px, 0.35vw, 3px);
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
       text-transform: uppercase;
       color: var(--platinum-bright);
-      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
       cursor: pointer;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-shrink: 0;
-    }
-
-    .nav-top-item {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--platinum-bright);
-      text-decoration: none;
-      border: 1px solid var(--hairline-strong);
-      padding: 0.62rem 1.2rem;
-      background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
-      transition: all 0.24s ease;
-      cursor: pointer;
-      white-space: nowrap;
+      min-width: 0;
       touch-action: manipulation;
     }
 
-    .nav-top-item:hover {
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      border-color: var(--platinum-bright);
-      color: var(--charcoal-void);
-      transform: translateY(-1px);
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
     }
 
     .btn-admin-mode {
       display: none;
+      padding: 0.52rem 0.88rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
     }
 
     .btn-admin-mode.revealed {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-admin-mode.unlocked {
@@ -170,29 +163,58 @@
       color: var(--ok-text);
     }
 
-    /* Main Stage */
+    .btn-arctic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      padding: 0.62rem 1.45rem;
+      background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-arctic:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
+    }
+
+    /* Main Stage — Matched to breeder.html */
     .stage {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1240px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: calc(var(--topbar-height) + clamp(1.2rem, 3.2vw, 1.9rem))
-        clamp(1rem, 4vw, 2.4rem)
-        calc(clamp(2.5rem, 5vw, 3.5rem) + env(safe-area-inset-bottom));
-      padding-left: max(clamp(1rem, 4vw, 2.4rem), env(safe-area-inset-left));
-      padding-right: max(clamp(1rem, 4vw, 2.4rem), env(safe-area-inset-right));
+      padding: calc(var(--topbar-height) + clamp(1.15rem, 3vw, 1.85rem))
+        clamp(0.95rem, 3.5vw, 2rem)
+        calc(clamp(2.5rem, 4.5vw, 3.25rem) + env(safe-area-inset-bottom));
+      padding-left: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-left));
+      padding-right: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-right));
     }
 
-    /* Header Card */
+    /* Header Card — Matched to breeder.html */
     .desk-header-card {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.15rem 1.5rem;
-      padding: clamp(1.15rem, 3vw, 2rem);
-      margin-bottom: 1.25rem;
+      gap: 0.85rem;
+      padding: clamp(1.05rem, 2.5vw, 1.75rem);
+      margin-bottom: 1.1rem;
       background: linear-gradient(
         145deg,
         rgba(215, 222, 231, 0.12),
@@ -203,55 +225,60 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--hairline-border);
       border-left: 3px solid var(--platinum-silver);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 246, 250, 0.12);
     }
 
     .desk-header-main {
-      max-width: 780px;
+      width: 100%;
+      max-width: 760px;
       min-width: 0;
-      flex: 1 1 320px;
     }
 
     .desk-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
       color: var(--platinum-mist);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.35rem;
     }
 
     .desk-header-card h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 4vw, 2.85rem);
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
       font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: 0.5px;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
       color: var(--platinum-bright);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.45rem;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     .desk-header-card p {
-      font-size: clamp(0.84rem, 1.4vw, 0.92rem);
-      line-height: 1.55;
+      font-size: clamp(0.82rem, 1.3vw, 0.9rem);
+      line-height: 1.5;
       color: var(--platinum-silver);
     }
 
-    .session-controls-row {
+    .session-stack {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      margin-top: 1rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+      width: 100%;
+      min-width: 0;
     }
 
     .identity-chip {
-      padding: 0.46rem 0.85rem;
+      padding: 0.45rem 0.75rem;
       background: rgba(11, 13, 16, 0.82);
       border: 1px solid var(--hairline-border);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      line-height: 1.35;
       color: var(--platinum-silver);
       max-width: 100%;
+      min-width: 0;
       overflow-wrap: anywhere;
     }
 
@@ -262,8 +289,8 @@
     .role-badge-pill {
       display: inline-block;
       margin-left: 0.35rem;
-      padding: 0.14rem 0.5rem;
-      font-size: 0.65rem;
+      padding: 0.14rem 0.48rem;
+      font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.7px;
       text-transform: uppercase;
@@ -278,40 +305,18 @@
       border-color: var(--hairline-border);
     }
 
-    .filter-pill-btn {
-      padding: 0.48rem 0.86rem;
-      background: rgba(26, 31, 38, 0.78);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-silver);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .filter-pill-btn:hover,
-    .filter-pill-btn.active {
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border-color: var(--platinum-bright);
-    }
-
     .btn-add-agent {
-      padding: 0.84rem 1.45rem;
+      padding: 0.72rem 1.25rem;
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       color: var(--charcoal-void);
       border: 1px solid var(--platinum-bright);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.95px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.24s ease;
+      transition: all 0.25s ease;
       white-space: nowrap;
       flex-shrink: 0;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
@@ -327,98 +332,57 @@
       transform: translateY(-1px);
     }
 
-    /* Top Search Bar (Reachable by Pincode & Places) */
-    .top-search-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) auto;
-      gap: 0.75rem;
-      padding: clamp(0.9rem, 2.2vw, 1.15rem);
-      margin-bottom: 1.35rem;
-      background: linear-gradient(
-        145deg,
-        rgba(215, 222, 231, 0.11),
-        rgba(26, 31, 38, 0.86) 60%,
-        rgba(11, 13, 16, 0.94) 100%
-      );
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline-strong);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
-
-    .search-field-wrap {
+    /* Filter Bar — Matched to breeder.html orders-filter-bar */
+    .filter-bar {
       display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      width: 100%;
       min-width: 0;
     }
 
-    .search-field-wrap label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      color: var(--platinum-mist);
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 0.72rem 0.88rem;
-      background: rgba(11, 13, 16, 0.86);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.86rem, 16px);
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--platinum-bright);
-      background: rgba(37, 44, 54, 0.9);
-    }
-
-    .search-input::placeholder {
-      color: rgba(171, 181, 194, 0.62);
-    }
-
-    .search-actions-col {
-      display: flex;
-      align-items: flex-end;
-      gap: 0.5rem;
-    }
-
-    .btn-clear-search {
-      padding: 0.72rem 1rem;
-      background: rgba(26, 31, 38, 0.82);
+    .filter-pill-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.56rem 0.75rem;
+      background: rgba(26, 31, 38, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--hairline-border);
       color: var(--platinum-silver);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
+      font-size: clamp(0.62rem, 1.15vw, 0.7rem);
       font-weight: 600;
-      letter-spacing: 0.85px;
+      letter-spacing: clamp(0.3px, 0.08vw, 0.8px);
       text-transform: uppercase;
-      cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
       touch-action: manipulation;
     }
 
-    .btn-clear-search:hover {
-      background: rgba(215, 222, 231, 0.18);
-      color: var(--platinum-bright);
-      border-color: var(--hairline-strong);
+    .filter-pill-btn:hover,
+    .filter-pill-btn.active {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
     /* Collapsible Add Shipping Agent Box */
     .agent-box-wrap {
       display: none;
-      margin-bottom: 1.65rem;
+      margin-bottom: 1.35rem;
     }
 
     .agent-box-wrap.open {
       display: block;
-      animation: fadeSlideIn 0.25s ease;
+      animation: fadeSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes fadeSlideIn {
@@ -442,8 +406,8 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--hairline-strong);
-      padding: clamp(1.15rem, 3vw, 1.95rem);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+      padding: clamp(1rem, 2.4vw, 1.65rem);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(243, 246, 250, 0.12);
     }
 
     .box-top {
@@ -451,17 +415,17 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-bottom: 0.95rem;
-      margin-bottom: 1.25rem;
+      gap: 0.65rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.05rem;
       border-bottom: 1px solid var(--hairline-border);
     }
 
     .box-top h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
       font-weight: 600;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--platinum-bright);
     }
@@ -470,9 +434,9 @@
       background: rgba(26, 31, 38, 0.8);
       border: 1px solid var(--hairline-border);
       color: var(--platinum-silver);
-      padding: 0.46rem 0.88rem;
+      padding: 0.4rem 0.78rem;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.85px;
       text-transform: uppercase;
@@ -490,31 +454,31 @@
     .agent-form {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .form-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .form-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.35rem;
       min-width: 0;
     }
 
     .field label {
-      font-size: 0.69rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 500;
       letter-spacing: 0.95px;
       text-transform: uppercase;
       color: var(--platinum-silver);
@@ -522,14 +486,14 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .optional-tag {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-style: italic;
       text-transform: lowercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       color: var(--platinum-muted);
     }
 
@@ -537,14 +501,14 @@
     .field select {
       width: 100%;
       min-width: 0;
-      padding: 0.74rem 0.88rem;
+      padding: 0.68rem 0.82rem;
       background: rgba(11, 13, 16, 0.88);
       border: 1px solid var(--hairline-border);
       color: var(--platinum-bright);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.86rem, 16px);
+      font-size: max(0.85rem, 16px);
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.24s ease, background 0.24s ease;
     }
 
     .field input:focus,
@@ -559,13 +523,14 @@
 
     .status-msg {
       display: none;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      font-size: 0.8rem;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.78rem;
       background: rgba(37, 44, 54, 0.85);
       border: 1px solid var(--hairline-strong);
-      border-left: 3px solid var(--platinum-bright);
+      border-left: 3px solid var(--ok-accent);
       color: var(--platinum-bright);
+      overflow-wrap: anywhere;
     }
 
     .status-msg.show {
@@ -577,22 +542,22 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
     }
 
     .btn-save-agent {
-      padding: 0.8rem 1.7rem;
+      padding: 0.72rem 1.5rem;
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       color: var(--charcoal-void);
       border: 1px solid var(--platinum-bright);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.95px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.24s ease;
       touch-action: manipulation;
     }
 
@@ -601,7 +566,7 @@
       transform: translateY(-1px);
     }
 
-    /* Directory Section */
+    /* Directory Section — Matched to breeder.html ledger-section */
     .directory-section {
       background: linear-gradient(
         155deg,
@@ -612,7 +577,7 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--hairline-border);
-      padding: clamp(1.15rem, 3vw, 1.95rem);
+      padding: clamp(1rem, 2.4vw, 1.65rem);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
@@ -621,53 +586,121 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem 1rem;
-      padding-bottom: 1rem;
-      margin-bottom: 1.25rem;
+      gap: 0.75rem 0.9rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
       border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .directory-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 0.85rem;
+      flex: 1 1 460px;
+      min-width: 0;
     }
 
     .directory-header h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.75px;
       text-transform: uppercase;
       color: var(--platinum-bright);
     }
 
-    .directory-count {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 1px;
+    .ledger-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .ledger-search-input {
+      flex: 1 1 140px;
+      min-width: 120px;
+      padding: 0.44rem 0.68rem;
+      background: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.78rem, 16px);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ledger-search-input:focus {
+      border-color: var(--platinum-bright);
+      background: rgba(37, 44, 54, 0.9);
+    }
+
+    .ledger-search-input::placeholder {
+      color: rgba(171, 181, 194, 0.62);
+    }
+
+    .btn-clear-search {
+      padding: 0.44rem 0.7rem;
+      background: rgba(26, 31, 38, 0.78);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.75px;
       text-transform: uppercase;
-      padding: 0.4rem 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-clear-search:hover {
+      background: rgba(215, 222, 231, 0.18);
+      color: var(--platinum-bright);
+      border-color: var(--hairline-strong);
+    }
+
+    .directory-count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 0.34rem 0.68rem;
       color: var(--platinum-silver);
       background: rgba(11, 13, 16, 0.82);
       border: 1px solid var(--hairline-border);
       white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .agent-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem;
+      gap: 0.95rem;
+      align-items: stretch;
     }
 
     .agent-card {
+      height: 100%;
       background: linear-gradient(
         155deg,
         rgba(215, 222, 231, 0.1),
         rgba(26, 31, 38, 0.86) 55%,
         rgba(11, 13, 16, 0.94) 100%
       );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--hairline-border);
       border-left: 3px solid var(--platinum-silver);
-      padding: clamp(1rem, 2.4vw, 1.4rem);
+      padding: clamp(0.88rem, 1.9vw, 1.15rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.78rem;
       min-width: 0;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
@@ -676,31 +709,34 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.65rem;
-      flex-wrap: wrap;
+      gap: 0.5rem 0.65rem;
+      min-width: 0;
     }
 
     .agent-card-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1rem, 1.7vw, 1.16rem);
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
       font-weight: 700;
+      line-height: 1.25;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--platinum-bright);
       overflow-wrap: anywhere;
+      min-width: 0;
     }
 
     .service-area-pill {
       display: inline-block;
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.95px;
       text-transform: uppercase;
-      padding: 0.26rem 0.62rem;
+      padding: 0.24rem 0.56rem;
       color: var(--ok-text);
       background: rgba(126, 200, 169, 0.14);
       border: 1px solid var(--ok-border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .service-area-pill.kerala {
@@ -710,66 +746,88 @@
     }
 
     .agent-specs {
+      margin-top: 0.68rem;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem 0.9rem;
-      margin-top: 0.75rem;
-      font-size: 0.8rem;
+      gap: 0.52rem 0.75rem;
+      font-size: 0.75rem;
       color: var(--platinum-silver);
+      align-items: stretch;
     }
 
     .agent-spec-item {
       min-width: 0;
+      padding: 0.42rem 0.56rem;
+      min-height: 48px;
+      background: rgba(11, 13, 16, 0.62);
+      border: 1px solid var(--hairline-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.1rem;
       overflow-wrap: anywhere;
-    }
-
-    .agent-spec-item.full-width {
-      grid-column: 1 / -1;
     }
 
     .agent-spec-item span {
       display: block;
-      font-size: 0.63rem;
+      font-size: 0.58rem;
       font-weight: 600;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.85px;
       text-transform: uppercase;
       color: var(--platinum-muted);
-      margin-bottom: 0.14rem;
+      line-height: 1.2;
+    }
+
+    .agent-spec-value {
+      color: var(--platinum-bright);
+      font-size: 0.75rem;
+      line-height: 1.3;
     }
 
     .agent-card-footer {
-      padding-top: 0.78rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+      min-height: 48px;
       border-top: 1px solid var(--hairline-border);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      font-size: 0.72rem;
+      gap: 0.55rem;
+      font-size: 0.67rem;
       color: var(--platinum-muted);
+      min-width: 0;
+    }
+
+    .agent-card-footer > span {
+      overflow-wrap: anywhere;
+      min-width: 0;
     }
 
     .agent-card-actions {
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
+      flex-shrink: 0;
     }
 
     .btn-copy-info,
     .btn-delete-agent {
-      padding: 0.42rem 0.78rem;
+      padding: 0.38rem 0.66rem;
+      min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.75px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
       touch-action: manipulation;
+      white-space: nowrap;
     }
 
     .btn-copy-info {
-      background: rgba(37, 44, 54, 0.82);
+      background: rgba(37, 44, 54, 0.85);
       border: 1px solid var(--hairline-strong);
       color: var(--platinum-bright);
     }
@@ -794,12 +852,13 @@
     }
 
     .empty-directory {
-      padding: 2.2rem 1.25rem;
+      padding: 1.85rem 1.1rem;
       text-align: center;
       border: 1px dashed var(--hairline-strong);
       background: rgba(11, 13, 16, 0.78);
       color: var(--platinum-silver);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
     }
 
     /* Admin Passcode Modal */
@@ -814,6 +873,8 @@
       align-items: center;
       justify-content: center;
       padding: clamp(0.75rem, 3vw, 1.25rem);
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
 
     .modal-backdrop.open {
@@ -822,36 +883,41 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
       border: 1px solid var(--hairline-strong);
-      padding: clamp(1.2rem, 3.5vw, 1.65rem);
+      padding: clamp(1.05rem, 3vw, 1.5rem);
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
     }
 
     .modal-card h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-size: clamp(1.35rem, 2.8vw, 1.6rem);
       font-weight: 600;
       color: var(--platinum-bright);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .modal-card p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--platinum-silver);
-      margin-bottom: 1rem;
-      line-height: 1.45;
+      margin-bottom: 0.85rem;
+      line-height: 1.42;
     }
 
     .modal-error {
       display: none;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #f2a2a2;
-      margin-bottom: 0.75rem;
-      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.65rem;
+      padding: 0.45rem 0.6rem;
       background: rgba(242, 162, 162, 0.1);
       border: 1px solid rgba(242, 162, 162, 0.35);
+      overflow-wrap: anywhere;
     }
 
     .modal-error.show {
@@ -861,20 +927,19 @@
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.55rem;
       justify-content: flex-end;
-      margin-top: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .agent-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.88rem;
+      }
     }
 
     @media (max-width: 860px) {
-      .top-search-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .search-actions-col {
-        justify-content: flex-end;
-      }
-
       .form-grid-3 {
         grid-template-columns: 1fr;
       }
@@ -886,99 +951,136 @@
         grid-template-columns: 1fr;
       }
 
-      .desk-header-card {
-        flex-direction: column;
-        align-items: stretch;
+      .agent-card {
+        height: auto;
       }
 
       .btn-add-agent {
         width: 100%;
+        min-height: 44px;
       }
     }
 
     @media (max-width: 540px) {
       .fixed-topbar {
+        height: var(--topbar-height);
         padding: 0 4.5%;
         padding-left: max(4.5%, env(safe-area-inset-left));
         padding-right: max(4.5%, env(safe-area-inset-right));
       }
 
-      .nav-top-item {
-        padding: 0.56rem 0.9rem;
+      .brand {
+        font-size: 0.88rem;
+        letter-spacing: 1.4px;
+      }
+
+      .topbar-actions {
+        gap: 0.45rem;
+      }
+
+      .btn-arctic {
+        padding: 0.55rem 0.88rem;
+        font-size: 0.72rem;
+        min-height: 40px;
+      }
+
+      .btn-admin-mode,
+      .filter-pill-btn,
+      .btn-close-box,
+      .btn-save-agent,
+      .btn-copy-info,
+      .btn-delete-agent,
+      .btn-clear-search {
+        min-height: 40px;
+      }
+
+      .btn-admin-mode {
+        padding: 0.48rem 0.72rem;
+        font-size: 0.66rem;
+      }
+
+      .filter-bar {
+        gap: 0.32rem;
+      }
+
+      .filter-pill-btn {
+        padding: 0.46rem 0.35rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.2px;
+      }
+
+      .ledger-search-bar,
+      .ledger-search-input {
+        flex: 1 1 100%;
+      }
+
+      .btn-clear-search {
+        flex: 1 1 100%;
       }
 
       .agent-specs {
         grid-template-columns: 1fr;
+      }
+
+      .agent-card-top {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .agent-card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .agent-card-actions {
+        flex-wrap: wrap;
+      }
+
+      .agent-card-actions,
+      .agent-card-actions button,
+      .modal-actions button {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Layer with shipping.jpg & Safe Fallbacks -->
   <div class="bg-photo-layer" aria-hidden="true">
     <img id="shippingBgImg" class="bg-photo-img" src="shipping.jpg" alt="" />
   </div>
   <div class="bg-photo-scrim" aria-hidden="true"></div>
 
-  <!-- Fixed Top Bar (Consistent Text Navigation Sizing) -->
   <header class="fixed-topbar">
-    <a href="trade.html" class="brand" id="holdTitleTrigger" title="Click to go to Trade · Hold 5s for Admin Lock">The Tropical Ocean</a>
-    <nav class="topbar-nav" aria-label="Primary navigation">
-      <button type="button" class="nav-top-item btn-admin-mode" id="adminAuthBtn">Admin Lock</button>
-      <a href="trade.html" class="nav-top-item" id="backToTradeBtn">Back</a>
-    </nav>
+    <button type="button" class="brand" id="holdTitleTrigger" title="Tap for Trade · Hold 5s for Admin Lock">The Tropical Ocean</button>
+    <div class="topbar-actions">
+      <button type="button" class="btn-admin-mode" id="adminAuthBtn">Admin Lock</button>
+      <a href="trade.html" class="btn-arctic" id="backToTradeBtn" aria-label="Back">Back</a>
+    </div>
   </header>
 
   <main class="stage">
-    <!-- Page Header -->
     <section class="desk-header-card" aria-label="Shipping Services Directory">
       <div class="desk-header-main">
         <div class="desk-eyebrow">Logistics &amp; Live Transit &middot; Shipping Services</div>
         <h1>Shipping Services</h1>
         <p>Find verified shipping agents and shops by pincode or place. Only shipping persons and administrators can add shipping agent details.</p>
-        <div class="session-controls-row">
+        <div class="session-stack">
           <div class="identity-chip" id="sessionIdentityBar">
-            Session: <strong id="sessionUserDisplay">Guest</strong>
+            Active Session: <strong id="sessionUserDisplay">Guest</strong>
             <span class="role-badge-pill restricted" id="sessionRoleBadge">Role: Guest</span>
           </div>
-          <button type="button" class="filter-pill-btn active" data-area-filter="all">All Areas</button>
-          <button type="button" class="filter-pill-btn" data-area-filter="All India">All India</button>
-          <button type="button" class="filter-pill-btn" data-area-filter="All Kerala">All Kerala</button>
+          <button type="button" class="btn-add-agent role-hidden" id="openAddAgentBtn">+ Add Shipping Agent</button>
         </div>
       </div>
-      <button type="button" class="btn-add-agent role-hidden" id="openAddAgentBtn">+ Add Shipping Agent</button>
     </section>
 
-    <!-- Top Search Bar Reachable by Pincode & Places -->
-    <section class="top-search-panel" aria-label="Search shipping services by pincode or place">
-      <div class="search-field-wrap">
-        <label for="searchPlaceInput">Search by Places (State, District, City, Local Place / Post Office)</label>
-        <input
-          type="search"
-          id="searchPlaceInput"
-          class="search-input"
-          placeholder="e.g. Kochi, Ernakulam, Thrissur, Post Office, Kerala..."
-        />
-      </div>
+    <div class="filter-bar" role="group" aria-label="Service Area Filters">
+      <button type="button" class="filter-pill-btn active" data-area-filter="all">All Areas</button>
+      <button type="button" class="filter-pill-btn" data-area-filter="All India">All India</button>
+      <button type="button" class="filter-pill-btn" data-area-filter="All Kerala">All Kerala</button>
+    </div>
 
-      <div class="search-field-wrap">
-        <label for="searchPincodeInput">Search by Pin Code</label>
-        <input
-          type="search"
-          id="searchPincodeInput"
-          class="search-input"
-          inputmode="numeric"
-          placeholder="e.g. 682001, 680001..."
-        />
-      </div>
-
-      <div class="search-actions-col">
-        <button type="button" class="btn-clear-search" id="clearSearchBtn">Reset</button>
-      </div>
-    </section>
-
-    <!-- Add Shipping Agent Form (Shipping Person & Admin Only) -->
     <section class="agent-box-wrap" id="addAgentBoxWrap" aria-label="Add Shipping Agent Details">
       <div class="platinum-box">
         <div class="box-top">
@@ -1052,17 +1154,35 @@
       </div>
     </section>
 
-    <!-- Shipping Agents Directory -->
     <section class="directory-section" aria-label="Available Shipping Agents">
       <div class="directory-header">
-        <h2>Shipping Agents Directory</h2>
+        <div class="directory-title-group">
+          <h2>Shipping Agents Directory</h2>
+          <div class="ledger-search-bar" role="search" aria-label="Search shipping services by place or pincode">
+            <input
+              type="search"
+              id="searchPlaceInput"
+              class="ledger-search-input"
+              placeholder="Search place, city, district..."
+              aria-label="Search by place"
+            />
+            <input
+              type="search"
+              id="searchPincodeInput"
+              class="ledger-search-input"
+              inputmode="numeric"
+              placeholder="Pin code..."
+              aria-label="Search by pin code"
+            />
+            <button type="button" class="btn-clear-search" id="clearSearchBtn">Reset</button>
+          </div>
+        </div>
         <span class="directory-count" id="agentCountBadge">0 Agents</span>
       </div>
       <div class="agent-cards" id="agentCardsContainer"></div>
     </section>
   </main>
 
-  <!-- Admin Passcode Modal -->
   <div class="modal-backdrop" id="adminModalBackdrop">
     <div class="modal-card">
       <h3>Admin Passcode</h3>
@@ -1075,14 +1195,13 @@
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-close-box" id="cancelAdminModalBtn">Cancel</button>
-          <button type="submit" class="btn-save-agent" style="padding: 0.55rem 1.2rem;">Unlock</button>
+          <button type="submit" class="btn-save-agent" style="padding: 0.5rem 1.05rem;">Unlock</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    // Background image fallback chain for shipping.jpg
     (function setupShippingBgFallback() {
       const bgImg = document.getElementById('shippingBgImg');
       if (!bgImg) return;
@@ -1217,7 +1336,7 @@
       }
     }
 
-    // Only shipping person or admin can add/manage shipping agent details
+    // Both shipping persons and unlocked Admins can add/manage shipping details
     function isShippingPerson(user = getActiveUser()) {
       if (!user) return false;
       const member = lookupGuildMember(user);
@@ -1277,7 +1396,6 @@
       }
     }
 
-    // Hold brand title for 5s to reveal Admin Lock button
     function startHold() {
       holdTriggered = false;
       clearTimeout(holdTimer);
@@ -1291,6 +1409,7 @@
       clearTimeout(holdTimer);
     }
 
+    holdTitleTrigger.addEventListener('contextmenu', (e) => e.preventDefault());
     holdTitleTrigger.addEventListener('mousedown', startHold);
     holdTitleTrigger.addEventListener('touchstart', startHold, { passive: true });
     holdTitleTrigger.addEventListener('mouseup', cancelHold);
@@ -1299,7 +1418,10 @@
     holdTitleTrigger.addEventListener('touchcancel', cancelHold);
     holdTitleTrigger.addEventListener('click', (e) => {
       e.preventDefault();
-      if (holdTriggered) holdTriggered = false;
+      if (holdTriggered) {
+        holdTriggered = false;
+        return;
+      }
       navigateToTrade();
     });
 
@@ -1344,7 +1466,6 @@
       addAgentBoxWrap.classList.remove('open');
     });
 
-    // Search & filter listeners
     searchPlaceInput.addEventListener('input', (e) => {
       placeQuery = e.target.value.trim().toLowerCase();
       renderAgentCards();
@@ -1494,7 +1615,7 @@
         document.body.removeChild(ta);
       }
 
-      const prevLabel = btn.getAttribute('data-label') || 'Copy Details';
+      const prevLabel = btn.getAttribute('data-label') || 'Copy';
       btn.textContent = ok ? '✓ Copied' : 'Copy Failed';
       btn.classList.toggle('copied', ok);
       setTimeout(() => {
@@ -1568,27 +1689,27 @@
               <div class="agent-specs">
                 <div class="agent-spec-item">
                   <span>Contact</span>
-                  ${escapeHtml(item.contact)}
+                  <div class="agent-spec-value">${escapeHtml(item.contact)}</div>
                 </div>
                 <div class="agent-spec-item">
                   <span>Pin Code</span>
-                  ${escapeHtml(item.pincode)}
+                  <div class="agent-spec-value">${escapeHtml(item.pincode)}</div>
                 </div>
                 <div class="agent-spec-item">
                   <span>Local Place [Post Office]</span>
-                  ${escapeHtml(item.localPlace)}
+                  <div class="agent-spec-value">${escapeHtml(item.localPlace)}</div>
                 </div>
                 <div class="agent-spec-item">
                   <span>City &amp; District</span>
-                  ${escapeHtml(item.city)}, ${escapeHtml(item.district)}
+                  <div class="agent-spec-value">${escapeHtml(item.city)}, ${escapeHtml(item.district)}</div>
                 </div>
                 <div class="agent-spec-item">
                   <span>State</span>
-                  ${escapeHtml(item.state)}
+                  <div class="agent-spec-value">${escapeHtml(item.state)}</div>
                 </div>
                 <div class="agent-spec-item">
                   <span>Email</span>
-                  ${item.email ? escapeHtml(item.email) : 'Optional / Not provided'}
+                  <div class="agent-spec-value">${item.email ? escapeHtml(item.email) : 'Optional / Not provided'}</div>
                 </div>
               </div>
             </div>
