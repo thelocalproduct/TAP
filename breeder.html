@@ -271,6 +271,14 @@
       min-width: 0;
     }
 
+    .session-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 100%;
+    }
+
     .identity-chip {
       padding: 0.45rem 0.75rem;
       background: rgba(11, 13, 16, 0.82);
@@ -285,6 +293,29 @@
 
     .identity-chip strong {
       color: var(--platinum-bright);
+    }
+
+    .login-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.82rem;
+      background: rgba(215, 222, 231, 0.14);
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-bright);
+      text-decoration: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .login-link-pill:hover {
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border-color: var(--platinum-bright);
     }
 
     .orders-filter-bar {
@@ -1039,10 +1070,10 @@
     }
 
     .minimal-place {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.45px;
-      color: var(--platinum-muted);
+      color: var(--platinum-silver);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1583,11 +1614,21 @@
         min-height: 40px;
       }
       .minimal-card-main {
-        overflow: hidden;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: visible;
       }
       .minimal-place {
+        display: block;
+        width: 100%;
+        min-height: 1.1em;
         white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
         overflow-wrap: anywhere;
+        color: var(--platinum-silver);
+        font-size: 0.74rem;
+        line-height: 1.35;
       }
       .order-filter-btn {
         padding: 0.56rem 0.35rem;
@@ -1628,8 +1669,11 @@
         <h1>Breeder Stock Sanctuary</h1>
         <p id="deskSubtitleText">Select any card to inspect full pricing, pictures, and contact details.</p>
         <div class="session-stack">
-          <div class="identity-chip" id="sessionIdentityBar">
-            Active Session: <strong id="sessionUserDisplay">Guest</strong>
+          <div class="session-row">
+            <div class="identity-chip" id="sessionIdentityBar">
+              Active Session: <strong id="sessionUserDisplay">Guest</strong>
+            </div>
+            <a href="index.html" class="login-link-pill" id="loginPageLink">Log In / Sign Up</a>
           </div>
           <button type="button" class="btn-add-stock" id="openStockBoxBtn">+ Add Available Stock</button>
         </div>
@@ -1924,6 +1968,7 @@
 
     const holdTitleTrigger = document.getElementById('holdTitleTrigger');
     const backToTradeBtn = document.getElementById('backToTradeBtn');
+    const loginPageLink = document.getElementById('loginPageLink');
     const openStockBoxBtn = document.getElementById('openStockBoxBtn');
     const closeStockBoxBtn = document.getElementById('closeStockBoxBtn');
     const stockBoxWrap = document.getElementById('stockBoxWrap');
@@ -2035,6 +2080,13 @@
       });
     }
 
+    if (loginPageLink) {
+      loginPageLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'index.html';
+      });
+    }
+
     /* Mobile-safe 5-second hold trigger for Admin Lock */
     function startTitleHold() {
       holdTriggered = false;
@@ -2096,22 +2148,36 @@
       return 'Location not listed';
     }
 
+    function getPortalUrl() {
+      try {
+        const origin = window.location.origin;
+        const dir = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+        return origin && origin !== 'null' ? `${origin}${dir}index.html` : 'index.html';
+      } catch (_) {
+        return 'index.html';
+      }
+    }
+
     function buildWhatsAppShareUrl(item) {
       const priceInfo = computePriceBreakdown(item.quantity, item.price);
       const place = extractDistrictAndState(item);
       const sellerProfile = getBreederProfileDetails(item);
       const statusText = item.status === 'accepted'
-        ? (isOrderCompleted(item) ? 'Completed' : 'Accepted / In Progress')
-        : 'Available Stock';
+        ? (isOrderCompleted(item) ? 'COMPLETED ORDER' : 'ACCEPTED · IN PROGRESS')
+        : 'AVAILABLE STOCK';
+      const portalUrl = getPortalUrl();
 
       const msg = [
-        `*THE TROPICAL OCEAN — ${statusText.toUpperCase()}*`,
-        `Fish: ${item.category || '—'}`,
-        `Strain: ${item.strain || '—'}`,
-        `Quantity: ${priceInfo.pairsDisplay}`,
-        `Price: ${priceInfo.perPairText}${priceInfo.totalAmountText !== '—' ? ` (Total: ${priceInfo.totalAmountText})` : ''}`,
-        `Place: ${place}`,
-        `Breeder: ${sellerProfile.name}`
+        `*THE TROPICAL OCEAN*`,
+        `_Breeder Stock Sanctuary · ${statusText}_`,
+        `────────────────────────`,
+        `*Fish & Strain:* ${item.category || '—'} — ${item.strain || '—'}`,
+        `*Available Quantity:* ${priceInfo.pairsDisplay}`,
+        `*Price:* ${priceInfo.perPairText}${priceInfo.totalAmountText !== '—' ? ` (Total: ${priceInfo.totalAmountText})` : ''}`,
+        `*Location:* ${place}`,
+        `*Breeder:* ${sellerProfile.name}`,
+        `────────────────────────`,
+        `Log In / View Stock: ${portalUrl}`
       ].join('\n');
 
       return `https://wa.me/?text=${encodeURIComponent(msg)}`;
@@ -2606,7 +2672,7 @@
 
     function hydrateSessionUI() {
       const user = getActiveUser();
-      sessionUserDisplay.textContent = user ? `${user.name} (${user.mobile || user.email || 'Active'})` : 'Guest (Log in on Home to post)';
+      sessionUserDisplay.textContent = user ? `${user.name} (${user.mobile || user.email || 'Active'})` : 'Guest (Log in to post)';
       breederNameInput.value = user?.name || '';
       if (user && !breederContactInput.value.trim()) breederContactInput.value = getSignUpContact(user);
       openStockBoxBtn.classList.toggle('role-hidden', !canUseBreederControls());
@@ -2627,7 +2693,7 @@
 
     function setOrderFilter(mode) {
       if ((mode === 'buy' || mode === 'sell') && !getActiveUser()) {
-        alert('Please sign up or log in on the home page first.');
+        alert('Please sign up or log in first.');
         return;
       }
       currentFilter = mode;
@@ -2648,7 +2714,7 @@
     breederStockForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const activeUser = getActiveUser();
-      if (!activeUser?.name) { showStatusBanner('Please log in on the home page first.', true); return; }
+      if (!activeUser?.name) { showStatusBanner('Please log in first.', true); return; }
       const file1 = orderPhoto1Input.files?.[0];
       const file2 = orderPhoto2Input.files?.[0];
       if (!file1 || !file2) { showStatusBanner('Please attach both Picture 1 and Picture 2.', true); return; }
