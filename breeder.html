@@ -2055,19 +2055,32 @@
 
     function extractDistrictAndState(item) {
       const seller = item.sellerDetails || {};
-      const district = item.district || seller.district || '';
-      const state = item.state || seller.state || '';
+      const member = lookupGuildMemberDetails({
+        id: item.ownerId,
+        mobile: item.ownerMobile,
+        email: item.ownerEmail,
+        name: item.postedByName || item.name
+      }) || {};
+
+      const district = String(member.district || item.district || seller.district || '').trim();
+      const state = String(member.state || item.state || seller.state || '').trim();
+
       if (district || state) {
         return [district, state].filter(Boolean).join(', ');
       }
-      const rawAddr = String(seller.address || item.address || '').replace(/\b\d{6}\b/g, '').trim();
+
+      const rawAddr = String(member.address || seller.address || item.address || '')
+        .replace(/\b\d{6}\b/g, '')
+        .trim();
+
       if (rawAddr && rawAddr.toLowerCase() !== 'not listed') {
         const parts = rawAddr.split(',').map(p => p.trim()).filter(Boolean);
         if (parts.length >= 2) {
           return `${parts[parts.length - 2]}, ${parts[parts.length - 1]}`;
         }
-        return parts[0] || '';
+        return parts[0] || 'Location not listed';
       }
+
       return 'Location not listed';
     }
 
@@ -2714,6 +2727,10 @@
       const allowEdit = !isAccepted && isBreeder;
       const allowDelete = !isAccepted && (isBreeder || isAdminUnlocked());
       const showBuy = !isAccepted && !isBreeder && canUseBuyerControls();
+
+      // Only reveal full contact & address after accepting (or to poster/admin)
+      const canViewFullContact = isAccepted && (isBreeder || isBuyer || isAdminUnlocked());
+
       const seller = getBreederProfileDetails(item);
       const priceInfo = computePriceBreakdown(item.quantity, item.price);
       const place = extractDistrictAndState(item);
@@ -2748,15 +2765,25 @@
           </div>
         </div>
 
-        <div class="accepted-dossier">
-          <div class="accepted-dossier-header">
-            <strong>Breeder: ${escapeHtml(seller.name)}</strong>
-            <button type="button" class="btn-copy-contact" data-copy-key="${escapeHtml(copyKey)}">Copy Contact</button>
+        ${canViewFullContact ? `
+          <div class="accepted-dossier">
+            <div class="accepted-dossier-header">
+              <strong>Breeder: ${escapeHtml(seller.name)}</strong>
+              <button type="button" class="btn-copy-contact" data-copy-key="${escapeHtml(copyKey)}">Copy Contact</button>
+            </div>
+            <div><strong>Mobile:</strong> ${escapeHtml(seller.mobile)} &middot; <strong>Email:</strong> ${escapeHtml(seller.email)}</div>
+            <div><strong>Address:</strong> ${escapeHtml(seller.address)}</div>
+            <div class="dossier-direct-pay-note">Direct Payment: Coordinate payment directly between buyer and breeder.</div>
           </div>
-          <div><strong>Mobile:</strong> ${escapeHtml(seller.mobile)} &middot; <strong>Email:</strong> ${escapeHtml(seller.email)}</div>
-          <div><strong>Address:</strong> ${escapeHtml(seller.address)}</div>
-          <div class="dossier-direct-pay-note">Direct Payment: Coordinate payment directly between buyer and breeder.</div>
-        </div>
+        ` : `
+          <div class="accepted-dossier" style="border-left-color: var(--info-accent);">
+            <div class="accepted-dossier-header">
+              <strong>Breeder: ${escapeHtml(seller.name)}</strong>
+            </div>
+            <div><strong>Location:</strong> ${escapeHtml(place)}</div>
+            <div class="dossier-direct-pay-note">Full address and contact details will be revealed after accepting this order.</div>
+          </div>
+        `}
 
         ${isAccepted ? `
           <div class="fulfillment-panel">
@@ -2813,7 +2840,26 @@
       let updatedItem = null;
       saveStockList(getStockList().map(i => {
         if (i.id !== id) return i;
-        updatedItem = { ...i, status: 'accepted', acceptedBy: user?.name || 'Buyer', acceptedById: currentAuthUser?.id || user?.id || '', acceptedByMobile: user?.mobile || '', acceptedTime: formatTimestamp(new Date()) };
+        updatedItem = {
+          ...i,
+          status: 'accepted',
+          acceptedBy: user?.name || 'Buyer',
+          acceptedById: currentAuthUser?.id || user?.id || '',
+          acceptedByMobile: user?.mobile || '',
+          acceptedByEmail: user?.email || '',
+          buyerDetails: {
+            id: currentAuthUser?.id || user?.id || '',
+            name: user?.name || 'Buyer',
+            role: user?.role || 'Buyer',
+            mobile: user?.mobile || 'Not listed',
+            email: user?.email || 'Not listed',
+            address: user?.address || 'Not listed',
+            pin: user?.pin || '',
+            district: user?.district || '',
+            state: user?.state || ''
+          },
+          acceptedTime: formatTimestamp(new Date())
+        };
         return updatedItem;
       }));
       renderStockCards();
