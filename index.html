@@ -803,19 +803,6 @@
       overflow-wrap: anywhere;
     }
 
-    .repeat-flag {
-      display: inline-block;
-      margin-left: 0.4rem;
-      padding: 0.14rem 0.45rem;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: #fba28b;
-      background: rgba(246, 135, 107, 0.18);
-      border: 1px solid rgba(246, 135, 107, 0.45);
-    }
-
     /* Premium Top Bar with 4 Guild Category Buttons */
     .guild-top-bar {
       display: grid;
@@ -1097,6 +1084,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .member-card:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(229, 228, 226, 0.32);
+      transform: translateY(-1px);
     }
 
     /* Role-Specific Left Accent Borders */
@@ -1126,6 +1121,15 @@
       color: rgba(255, 255, 255, 0.76);
       line-height: 1.6;
       overflow-wrap: anywhere;
+    }
+
+    .member-inspect-hint {
+      margin-top: 0.35rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #84d6cb;
     }
 
     .detail-grid {
@@ -1270,13 +1274,118 @@
       color: #ffffff;
     }
 
+    /* Full Member Detail Modal for Admin */
+    .member-detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 9, 13, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 230;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .member-detail-overlay.open {
+      display: flex;
+    }
+
+    .member-detail-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #082029;
+      border: 1px solid rgba(229, 228, 226, 0.36);
+      border-top: 3px solid #6bc4b8;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .member-detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .member-detail-top h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .member-detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .member-detail-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .member-detail-cell {
+      padding: 0.65rem 0.78rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-width: 0;
+    }
+
+    .member-detail-cell.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .member-detail-cell span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 0.22rem;
+    }
+
+    .member-detail-cell strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .member-detail-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
     /* Action Confirmation Modal */
     .confirm-overlay {
       position: fixed;
       inset: 0;
       background: rgba(2, 9, 13, 0.85);
       backdrop-filter: blur(6px);
-      z-index: 220;
+      z-index: 240;
       display: none;
       align-items: center;
       justify-content: center;
@@ -1425,7 +1534,8 @@
         padding: 1.35rem 1.15rem;
       }
 
-      .field-row {
+      .field-row,
+      .member-detail-rows {
         grid-template-columns: 1fr;
       }
 
@@ -1569,7 +1679,19 @@
 
           <div class="field">
             <label for="tradeAddress">Sanctuary / Facility Address</label>
-            <input type="text" id="tradeAddress" placeholder="Street, Harbor District, City" required>
+            <input type="text" id="tradeAddress" placeholder="Street, Harbor District" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cityInput">City</label>
+              <input type="text" id="cityInput" placeholder="e.g. Kochi" required>
+            </div>
+
+            <div class="field">
+              <label for="stateInput">State</label>
+              <input type="text" id="stateInput" placeholder="e.g. Kerala" required>
+            </div>
           </div>
 
           <div class="field-row">
@@ -1716,7 +1838,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="vaultSearchInput" placeholder="Search by name or mobile number...">
+            <input type="text" id="vaultSearchInput" placeholder="Search by name, mobile, city, or state...">
           </div>
 
           <div class="view-mode-group">
@@ -1728,6 +1850,11 @@
         <div class="member-list" id="memberList"></div>
       </div>
     </div>
+  </div>
+
+  <!-- Full Member Detail Modal for Admin -->
+  <div class="member-detail-overlay" id="memberDetailOverlay" role="dialog" aria-modal="true" aria-labelledby="memberDetailName">
+    <div class="member-detail-box" id="memberDetailBox"></div>
   </div>
 
   <!-- Confirmation Modal for Remove / Revoke / Delete / Decline -->
@@ -1773,6 +1900,16 @@
     const dropdownLabel = document.getElementById('dropdownLabel');
     const tradeRoleInput = document.getElementById('tradeRole');
     const dropdownOptions = document.querySelectorAll('.platinum-option');
+
+    const memberDetailOverlay = document.getElementById('memberDetailOverlay');
+    const memberDetailBox = document.getElementById('memberDetailBox');
+    let activeDetailMemberId = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
     dropdownTrigger.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1831,7 +1968,10 @@
 
       const clickedInsidePanel = authPanel.contains(e.target);
       const clickedToggleBtn = headerJoinBtn.contains(e.target) || heroExploreBtn.contains(e.target);
-      const clickedOverlay = adminOverlay.contains(e.target) || confirmOverlay.contains(e.target);
+      const clickedOverlay =
+        adminOverlay.contains(e.target) ||
+        confirmOverlay.contains(e.target) ||
+        memberDetailOverlay.contains(e.target);
 
       if (!clickedInsidePanel && !clickedToggleBtn && !clickedOverlay && authPanel.classList.contains('open')) {
         closeAuthPanel();
@@ -1873,11 +2013,27 @@
 
     // Supabase Member Helpers
     function normalizeMemberRow(row) {
+      const extra = (row && typeof row.payload === 'object' && row.payload !== null) ? row.payload : {};
+      const city = row.city || extra.city || '';
+      const state = row.state || extra.state || '';
+      const address = row.address || extra.address || '';
+      const pin = row.pin || row.pincode || extra.pin || '';
+      const email = row.email || extra.email || '';
+      const cityState = city && state
+        ? `${city}, ${state}`
+        : (city || state || extra.cityState || '');
+
       return {
         id: row.id,
         userId: row.user_id,
         name: row.name || '',
+        email,
         role: (row.role || 'BREEDER').toUpperCase(),
+        address,
+        city,
+        state,
+        cityState,
+        pin,
         mobile: row.mobile || '',
         status: (row.status || 'pending').toLowerCase(),
         statusReason: row.status_reason || '',
@@ -1888,12 +2044,31 @@
       };
     }
 
-    export async function signUpMember(email, password, name, mobile = '', role = 'BREEDER') {
+    export async function signUpMember(email, password, name, profileExtra = {}) {
+      const mobile = profileExtra.mobile || '';
+      const role = (profileExtra.role || 'BREEDER').toUpperCase();
+      const address = profileExtra.address || '';
+      const city = profileExtra.city || '';
+      const state = profileExtra.state || '';
+      const pin = profileExtra.pin || '';
+      const cityState = city && state ? `${city}, ${state}` : (city || state || '');
+
+      const metadataPayload = {
+        name,
+        mobile,
+        role,
+        address,
+        city,
+        state,
+        cityState,
+        pin
+      };
+
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          data: { name, mobile, role }
+          data: metadataPayload
         }
       });
       if (error) throw error;
@@ -1905,6 +2080,20 @@
         return { memberRow: null, needsEmailConfirmation: true };
       }
 
+      const recordBody = {
+        name,
+        mobile,
+        role,
+        payload: {
+          email,
+          address,
+          city,
+          state,
+          cityState,
+          pin
+        }
+      };
+
       const { data: existingRow } = await supabase
         .from('members')
         .select('*')
@@ -1912,9 +2101,13 @@
         .maybeSingle();
 
       if (existingRow) {
+        const mergedPayload = {
+          ...(typeof existingRow.payload === 'object' && existingRow.payload !== null ? existingRow.payload : {}),
+          ...recordBody.payload
+        };
         const { data: updatedRow, error: updateErr } = await supabase
           .from('members')
-          .update({ name, mobile, role })
+          .update({ ...recordBody, payload: mergedPayload })
           .eq('user_id', user.id)
           .select()
           .maybeSingle();
@@ -1927,9 +2120,7 @@
         .from('members')
         .insert({
           user_id: user.id,
-          name,
-          mobile,
-          role,
+          ...recordBody,
           status: 'pending'
         })
         .select()
@@ -1951,7 +2142,21 @@
         .maybeSingle();
 
       if (error) throw error;
-      return data ? normalizeMemberRow(data) : null;
+      if (!data) return null;
+      const meta = user.user_metadata || {};
+      return normalizeMemberRow({
+        ...data,
+        email: data.email || user.email || meta.email || '',
+        payload: {
+          ...(typeof data.payload === 'object' && data.payload !== null ? data.payload : {}),
+          email: user.email || meta.email || '',
+          address: meta.address || '',
+          city: meta.city || '',
+          state: meta.state || '',
+          cityState: meta.cityState || '',
+          pin: meta.pin || ''
+        }
+      });
     }
 
     async function fetchAllMembers() {
@@ -2035,7 +2240,7 @@
         statusResultCard.classList.add('state-declined');
         const reasonText = String(memberMatch.statusReason || '').trim();
         const reasonHtml = reasonText
-          ? `<div class="status-result-reason"><strong>Reason:</strong> ${reasonText}</div>`
+          ? `<div class="status-result-reason"><strong>Reason:</strong> ${escapeHtml(reasonText)}</div>`
           : '';
         statusResultCard.innerHTML = `
           <div class="status-result-heading">DECLINED</div>
@@ -2048,7 +2253,7 @@
         statusResultCard.classList.add('state-revoked');
         const reasonText = String(memberMatch.statusReason || '').trim();
         const reasonHtml = reasonText
-          ? `<div class="status-result-reason"><strong>Reason:</strong> ${reasonText}</div>`
+          ? `<div class="status-result-reason"><strong>Reason:</strong> ${escapeHtml(reasonText)}</div>`
           : '';
         statusResultCard.innerHTML = `
           <div class="status-result-heading">TEMPORARILY REVOKED</div>
@@ -2151,6 +2356,10 @@
 
       const nameVal = document.getElementById('fullName').value.trim();
       const roleVal = tradeRoleInput.value;
+      const addressVal = document.getElementById('tradeAddress').value.trim();
+      const cityVal = document.getElementById('cityInput').value.trim();
+      const stateVal = document.getElementById('stateInput').value.trim();
+      const pinVal = document.getElementById('pinCode').value.trim();
       const mobile = document.getElementById('mobileNumber').value.trim();
       const email = document.getElementById('signupEmail').value.trim();
       const passcodeVal = document.getElementById('signupPass').value;
@@ -2159,7 +2368,14 @@
       signupSubmitBtn.textContent = 'Submitting...';
 
       try {
-        const result = await signUpMember(email, passcodeVal, nameVal, mobile, roleVal);
+        const result = await signUpMember(email, passcodeVal, nameVal, {
+          mobile,
+          role: roleVal,
+          address: addressVal,
+          city: cityVal,
+          state: stateVal,
+          pin: pinVal
+        });
         signupForm.reset();
         tradeRoleInput.value = '';
         dropdownLabel.textContent = 'SELECT YOUR SPECIALIZATION';
@@ -2206,14 +2422,23 @@
 
         const profile = await getMyMemberProfile();
         if (!profile && data.user) {
+          const meta = data.user.user_metadata || {};
           const { data: insertedRow, error: insertErr } = await supabase
             .from('members')
             .insert({
               user_id: data.user.id,
-              name: data.user.user_metadata?.name || email.split('@')[0],
-              mobile: data.user.user_metadata?.mobile || '',
-              role: data.user.user_metadata?.role || 'BREEDER',
-              status: 'pending'
+              name: meta.name || email.split('@')[0],
+              mobile: meta.mobile || '',
+              role: meta.role || 'BREEDER',
+              status: 'pending',
+              payload: {
+                email,
+                address: meta.address || '',
+                city: meta.city || '',
+                state: meta.state || '',
+                cityState: meta.cityState || '',
+                pin: meta.pin || ''
+              }
             })
             .select()
             .single();
@@ -2293,6 +2518,114 @@
     let brandClicks = 0;
     let brandClickTimer = null;
 
+    function closeMemberDetailModal() {
+      activeDetailMemberId = null;
+      memberDetailOverlay.classList.remove('open');
+      memberDetailBox.innerHTML = '';
+    }
+
+    window.closeMemberDetailModal = closeMemberDetailModal;
+
+    memberDetailOverlay.addEventListener('click', (e) => {
+      if (e.target === memberDetailOverlay) {
+        closeMemberDetailModal();
+      }
+    });
+
+    window.openMemberDetailModal = function(memberId) {
+      const member = cachedMembers.find(m => String(m.id) === String(memberId));
+      if (!member) return;
+
+      activeDetailMemberId = member.id;
+      const roleClass = getRoleClass(member.role);
+      const locationDisplay = member.cityState || [member.city, member.state].filter(Boolean).join(', ') || 'Not provided';
+      const fullAddressDisplay = member.address
+        ? (member.pin && !member.address.includes(member.pin) ? `${member.address} - ${member.pin}` : member.address)
+        : (member.pin ? `Pin: ${member.pin}` : 'Not provided');
+
+      let actionButtons = '';
+      if (member.status === 'pending') {
+        actionButtons = `
+          <button type="button" class="btn-approve" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'approved')">Approve</button>
+          <button type="button" class="btn-decline" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'declined')">Decline</button>
+        `;
+      } else if (member.status === 'approved') {
+        actionButtons = `
+          <button type="button" class="btn-revoke" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'revoked')">Revoke (Temp)</button>
+          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${escapeHtml(member.id)}')">Delete (Perm)</button>
+        `;
+      } else if (member.status === 'revoked') {
+        actionButtons = `
+          <button type="button" class="btn-approve" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'approved')">Re-Approve</button>
+          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${escapeHtml(member.id)}')">Delete (Perm)</button>
+        `;
+      } else {
+        actionButtons = `
+          <button type="button" class="btn-approve" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'approved')">Approve</button>
+          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${escapeHtml(member.id)}')">Delete (Perm)</button>
+        `;
+      }
+
+      memberDetailBox.innerHTML = `
+        <div class="member-detail-top">
+          <div>
+            <h3 id="memberDetailName">${escapeHtml(member.name || 'Unnamed Member')}</h3>
+            <div class="member-detail-badges">
+              <span class="badge-role ${roleClass}">${escapeHtml(member.role)}</span>
+              <span class="badge-status ${escapeHtml(member.status)}">${escapeHtml(member.status)}</span>
+            </div>
+          </div>
+          <button type="button" class="admin-close" onclick="closeMemberDetailModal()">Close</button>
+        </div>
+
+        <div class="member-detail-rows">
+          <div class="member-detail-cell">
+            <span>Mobile Number</span>
+            <strong>${escapeHtml(member.mobile || 'Not provided')}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>Email Address</span>
+            <strong>${escapeHtml(member.email || 'Not provided')}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>City &amp; State</span>
+            <strong>${escapeHtml(locationDisplay)}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>Pin Code</span>
+            <strong>${escapeHtml(member.pin || 'Not provided')}</strong>
+          </div>
+          <div class="member-detail-cell full-span">
+            <span>Sanctuary / Facility Address</span>
+            <strong>${escapeHtml(fullAddressDisplay)}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>Registered Date</span>
+            <strong>${escapeHtml(member.createdAt || 'Recorded')}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>Notification Cleared</span>
+            <strong>${member.notifCleared ? 'Yes' : 'No'}</strong>
+          </div>
+          ${member.statusReason ? `
+            <div class="member-detail-cell full-span">
+              <span>Status Reason</span>
+              <strong>${escapeHtml(member.statusReason)}</strong>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="member-detail-footer">
+          <div class="member-actions">
+            ${actionButtons}
+          </div>
+          <button type="button" class="btn-clear-notif" onclick="closeMemberDetailModal()">Done</button>
+        </div>
+      `;
+
+      memberDetailOverlay.classList.add('open');
+    };
+
     function openAdminModal() {
       adminOverlay.classList.add('open');
       adminAuthForm.style.display = 'flex';
@@ -2322,6 +2655,8 @@
       } else if (e.key === 'Escape') {
         if (confirmOverlay.classList.contains('open')) {
           closeConfirmation();
+        } else if (memberDetailOverlay.classList.contains('open')) {
+          closeMemberDetailModal();
         } else if (adminOverlay.classList.contains('open')) {
           adminOverlay.classList.remove('open');
         } else if (authPanel.classList.contains('open')) {
@@ -2331,6 +2666,7 @@
     });
 
     closeAdminBtn.addEventListener('click', () => {
+      closeMemberDetailModal();
       adminOverlay.classList.remove('open');
     });
 
@@ -2447,11 +2783,12 @@
       const deletedContacts = getDeletedContacts();
       const query = sideListSearchInput.value.trim().toLowerCase();
 
-      const matchesSearch = (name, mobile) => {
+      const matchesSearch = (name, mobile, loc) => {
         if (!query) return true;
         return (
           (name || '').toLowerCase().includes(query) ||
-          (mobile || '').toLowerCase().includes(query)
+          (mobile || '').toLowerCase().includes(query) ||
+          (loc || '').toLowerCase().includes(query)
         );
       };
 
@@ -2459,35 +2796,35 @@
 
       if (activeSideTab === 'members') {
         rows = allMembers
-          .filter(m => m.status === 'approved' && matchesSearch(m.name, m.mobile))
+          .filter(m => m.status === 'approved' && matchesSearch(m.name, m.mobile, m.cityState))
           .map(m => ({
             title: m.name,
             badge: m.role,
-            sub: `Mobile: ${m.mobile || 'N/A'} • Role: ${m.role}`
+            sub: `Mobile: ${m.mobile || 'N/A'} • Location: ${m.cityState || 'N/A'} • Role: ${m.role}`
           }));
       } else if (activeSideTab === 'pending') {
         rows = allMembers
-          .filter(m => m.status === 'pending' && matchesSearch(m.name, m.mobile))
+          .filter(m => m.status === 'pending' && matchesSearch(m.name, m.mobile, m.cityState))
           .map(m => ({
             title: m.name,
             badge: 'PENDING',
-            sub: `Mobile: ${m.mobile || 'N/A'} • Role: ${m.role} • Applied: ${m.createdAt}`
+            sub: `Mobile: ${m.mobile || 'N/A'} • Location: ${m.cityState || 'N/A'} • Role: ${m.role} • Applied: ${m.createdAt}`
           }));
       } else if (activeSideTab === 'revoked') {
         rows = allMembers
-          .filter(m => m.status === 'revoked' && matchesSearch(m.name, m.mobile))
+          .filter(m => m.status === 'revoked' && matchesSearch(m.name, m.mobile, m.cityState))
           .map(m => ({
             title: m.name,
             badge: 'REVOKED',
-            sub: `Mobile: ${m.mobile || 'N/A'} • Role: ${m.role}${m.statusReason ? ` • Reason: ${m.statusReason}` : ''}`
+            sub: `Mobile: ${m.mobile || 'N/A'} • Location: ${m.cityState || 'N/A'} • Role: ${m.role}${m.statusReason ? ` • Reason: ${m.statusReason}` : ''}`
           }));
       } else if (activeSideTab === 'deleted') {
         rows = deletedContacts
-          .filter(c => matchesSearch(c.name, c.mobile))
+          .filter(c => matchesSearch(c.name, c.mobile, c.cityState))
           .map(c => ({
             title: c.name || 'Unnamed Contact',
             badge: 'DELETED CONTACT',
-            sub: `Number: ${c.mobile || 'N/A'} • Role: ${c.role || 'N/A'} • Deleted: ${c.deletedAt || 'Recorded'}${c.reason ? ` • Reason: ${c.reason}` : ''}`
+            sub: `Number: ${c.mobile || 'N/A'} • Location: ${c.cityState || 'N/A'} • Role: ${c.role || 'N/A'} • Deleted: ${c.deletedAt || 'Recorded'}${c.reason ? ` • Reason: ${c.reason}` : ''}`
           }));
       }
 
@@ -2500,10 +2837,10 @@
         <div class="side-item-row">
           <div>
             <div class="side-item-main">
-              <strong>${r.title}</strong>
-              <span class="badge-status ${activeSideTab === 'revoked' ? 'revoked' : activeSideTab === 'pending' ? 'pending' : 'approved'}">${r.badge}</span>
+              <strong>${escapeHtml(r.title)}</strong>
+              <span class="badge-status ${activeSideTab === 'revoked' ? 'revoked' : activeSideTab === 'pending' ? 'pending' : 'approved'}">${escapeHtml(r.badge)}</span>
             </div>
-            <div class="side-item-sub">${r.sub}</div>
+            <div class="side-item-sub">${escapeHtml(r.sub)}</div>
           </div>
         </div>
       `).join('');
@@ -2515,8 +2852,16 @@
       try {
         cachedMembers = await fetchAllMembers();
         renderVault();
+        if (activeDetailMemberId) {
+          const stillExists = cachedMembers.some(m => String(m.id) === String(activeDetailMemberId));
+          if (stillExists) {
+            openMemberDetailModal(activeDetailMemberId);
+          } else {
+            closeMemberDetailModal();
+          }
+        }
       } catch (err) {
-        listContainer.innerHTML = `<p style="font-size:0.85rem; color:#f2a2a2;">${err.message || 'Unable to load members. Check RLS policies or sign-in session.'}</p>`;
+        listContainer.innerHTML = `<p style="font-size:0.85rem; color:#f2a2a2;">${escapeHtml(err.message || 'Unable to load members. Check RLS policies or sign-in session.')}</p>`;
       }
     }
 
@@ -2545,7 +2890,10 @@
         const matchesQuery =
           !query ||
           m.name.toLowerCase().includes(query) ||
-          (m.mobile || '').toLowerCase().includes(query);
+          (m.mobile || '').toLowerCase().includes(query) ||
+          (m.cityState || '').toLowerCase().includes(query) ||
+          (m.city || '').toLowerCase().includes(query) ||
+          (m.state || '').toLowerCase().includes(query);
 
         const matchesRole = !selectedRole || (m.role || '').toUpperCase() === selectedRole;
 
@@ -2572,55 +2920,59 @@
 
       listContainer.innerHTML = list.map(m => {
         const roleClass = getRoleClass(m.role);
+        const safeId = escapeHtml(m.id);
         let actionButtons = '';
 
         if (m.status === 'pending') {
           actionButtons = `
-            <button class="btn-approve" onclick="updateMemberStatus('${m.id}', 'approved')">Approve</button>
-            <button class="btn-decline" onclick="updateMemberStatus('${m.id}', 'declined')">Decline</button>
+            <button type="button" class="btn-approve" onclick="event.stopPropagation(); updateMemberStatus('${safeId}', 'approved')">Approve</button>
+            <button type="button" class="btn-decline" onclick="event.stopPropagation(); updateMemberStatus('${safeId}', 'declined')">Decline</button>
           `;
         } else if (m.status === 'approved') {
           actionButtons = `
-            <button class="btn-revoke" onclick="updateMemberStatus('${m.id}', 'revoked')">Revoke (Temp)</button>
-            <button class="btn-delete" onclick="deleteMemberPermanent('${m.id}')">Delete (Perm)</button>
+            <button type="button" class="btn-revoke" onclick="event.stopPropagation(); updateMemberStatus('${safeId}', 'revoked')">Revoke (Temp)</button>
+            <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteMemberPermanent('${safeId}')">Delete (Perm)</button>
           `;
         } else if (m.status === 'revoked') {
           actionButtons = `
-            <button class="btn-approve" onclick="updateMemberStatus('${m.id}', 'approved')">Re-Approve</button>
-            <button class="btn-delete" onclick="deleteMemberPermanent('${m.id}')">Delete (Perm)</button>
+            <button type="button" class="btn-approve" onclick="event.stopPropagation(); updateMemberStatus('${safeId}', 'approved')">Re-Approve</button>
+            <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteMemberPermanent('${safeId}')">Delete (Perm)</button>
           `;
         } else {
           actionButtons = `
-            <button class="btn-approve" onclick="updateMemberStatus('${m.id}', 'approved')">Approve</button>
-            <button class="btn-delete" onclick="deleteMemberPermanent('${m.id}')">Delete (Perm)</button>
+            <button type="button" class="btn-approve" onclick="event.stopPropagation(); updateMemberStatus('${safeId}', 'approved')">Approve</button>
+            <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteMemberPermanent('${safeId}')">Delete (Perm)</button>
           `;
         }
 
         if (!m.notifCleared && viewMode !== 'approved') {
-          actionButtons += `<button class="btn-clear-notif" onclick="clearNotification('${m.id}')" title="Remove notification only">Remove</button>`;
+          actionButtons += `<button type="button" class="btn-clear-notif" onclick="event.stopPropagation(); clearNotification('${safeId}')" title="Remove notification only">Remove</button>`;
         }
 
+        const locationText = m.cityState || [m.city, m.state].filter(Boolean).join(', ') || 'Not provided';
         const reasonDetail = m.statusReason
-          ? `<div class="detail-item"><strong>Reason:</strong>${m.statusReason}</div>`
+          ? `<div class="detail-item"><strong>Reason:</strong>${escapeHtml(m.statusReason)}</div>`
           : '';
 
         return `
-          <div class="member-card ${roleClass}">
+          <div class="member-card ${roleClass}" onclick="openMemberDetailModal('${safeId}')">
             <div class="member-info">
               <h4>
-                <span>${m.name}</span>
-                <span class="badge-role ${roleClass}">${m.role}</span>
-                <span class="badge-status ${m.status}">${m.status}</span>
+                <span>${escapeHtml(m.name)}</span>
+                <span class="badge-role ${roleClass}">${escapeHtml(m.role)}</span>
+                <span class="badge-status ${escapeHtml(m.status)}">${escapeHtml(m.status)}</span>
               </h4>
               <div class="member-meta">
                 <div class="detail-grid">
-                  <div class="detail-item"><strong>Mobile:</strong>${m.mobile || 'Not provided'}</div>
-                  <div class="detail-item"><strong>Registered:</strong>${m.createdAt || 'Recorded'}</div>
+                  <div class="detail-item"><strong>Mobile:</strong>${escapeHtml(m.mobile || 'Not provided')}</div>
+                  <div class="detail-item"><strong>Location:</strong>${escapeHtml(locationText)}</div>
+                  <div class="detail-item"><strong>Registered:</strong>${escapeHtml(m.createdAt || 'Recorded')}</div>
                   ${reasonDetail}
                 </div>
               </div>
+              <div class="member-inspect-hint">Tap card for full member details</div>
             </div>
-            <div class="member-actions">
+            <div class="member-actions" onclick="event.stopPropagation()">
               ${actionButtons}
             </div>
           </div>
@@ -2727,6 +3079,7 @@
             name: target.name,
             mobile: target.mobile,
             role: target.role,
+            cityState: target.cityState || '',
             reason: reasonText || '',
             deletedAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
           });
