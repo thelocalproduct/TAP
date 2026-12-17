@@ -1235,12 +1235,6 @@
       line-height: 1.15;
     }
 
-    .detail-modal-sub {
-      font-size: 0.72rem;
-      color: var(--platinum-mist);
-      margin-top: 0.2rem;
-    }
-
     .detail-status-pill {
       font-size: 0.6rem;
       font-weight: 700;
@@ -1501,10 +1495,9 @@
 
     .detail-footer-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.55rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.65rem;
       padding-top: 0.7rem;
       border-top: 1px solid var(--hairline-border);
     }
@@ -1524,21 +1517,29 @@
 
     .card-btn-group {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-wrap: nowrap;
+      align-items: stretch;
       gap: 0.4rem;
+      width: 100%;
+    }
+
+    .card-btn-group button {
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+      text-align: center;
     }
 
     .btn-accept-order {
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       border: 1px solid var(--platinum-bright);
       color: var(--charcoal-void);
-      padding: 0.38rem 0.72rem;
+      padding: 0.38rem 0.62rem;
       min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.75px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1553,12 +1554,12 @@
       background: rgba(37, 44, 54, 0.85);
       border: 1px solid var(--hairline-strong);
       color: var(--platinum-bright);
-      padding: 0.38rem 0.66rem;
+      padding: 0.38rem 0.62rem;
       min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.64rem;
       font-weight: 600;
-      letter-spacing: 0.75px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1574,12 +1575,12 @@
       background: transparent;
       border: 1px solid var(--hairline-border);
       color: var(--platinum-mist);
-      padding: 0.38rem 0.66rem;
+      padding: 0.38rem 0.62rem;
       min-height: 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.64rem;
       font-weight: 600;
-      letter-spacing: 0.75px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1814,9 +1815,21 @@
         flex: 1 1 auto;
       }
 
-      .modal-actions button,
-      .card-btn-group button {
+      .modal-actions button {
         width: 100%;
+      }
+
+      .card-btn-group {
+        flex-wrap: nowrap;
+        gap: 0.32rem;
+      }
+
+      .card-btn-group button {
+        width: auto;
+        flex: 1 1 0;
+        padding: 0.38rem 0.36rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.35px;
       }
     }
   </style>
@@ -3385,15 +3398,15 @@
       return false;
     }
 
-    function closeStockDetailModal() {
+    window.closeStockDetailModal = function() {
       activeDetailOrderId = null;
       stockDetailModalBackdrop.classList.remove('open');
       stockDetailModalBackdrop.setAttribute('aria-hidden', 'true');
       stockDetailModalCard.innerHTML = '';
-    }
+    };
 
     stockDetailModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === stockDetailModalBackdrop) closeStockDetailModal();
+      if (e.target === stockDetailModalBackdrop) window.closeStockDetailModal();
     });
 
     window.deleteCompletedOrder = function(id, event) {
@@ -3442,7 +3455,7 @@
           saveStockList(updated);
           renderStockCards();
           if (activeDetailOrderId === id) {
-            closeStockDetailModal();
+            window.closeStockDetailModal();
           }
           try {
             if (permanentlyRemovedItem) {
@@ -3758,7 +3771,7 @@
           saveStockList(updated);
           renderStockCards();
           if (activeDetailOrderId === id) {
-            closeStockDetailModal();
+            window.closeStockDetailModal();
           }
           try {
             await deleteOrderFromSupabase(id);
@@ -3962,7 +3975,7 @@
     function renderDetailModalContent(orderId) {
       const item = getStockList().find(entry => String(entry.id) === String(orderId));
       if (!item) {
-        closeStockDetailModal();
+        window.closeStockDetailModal();
         return;
       }
 
@@ -4068,7 +4081,6 @@
         <div class="detail-modal-header">
           <div>
             <h3>${escapeHtml((item.category || 'STOCK').toUpperCase())} &middot; ${escapeHtml((item.strain || '').toUpperCase())}</h3>
-            <div class="detail-modal-sub">Breeder: <strong>${escapeHtml(sellerProfile.name)}</strong> &middot; City &amp; State: <strong>${escapeHtml(cityState)}</strong></div>
           </div>
           <span class="detail-status-pill ${completed ? 'is-completed' : ''}">${escapeHtml(statusLabel)}</span>
         </div>
@@ -4114,7 +4126,7 @@
             ${showBuyOrderBtn ? `<button type="button" class="btn-accept-order" onclick="acceptBuyOrder('${safeId}', event)">Buy Order</button>` : ''}
             ${allowEdit ? `<button type="button" class="btn-edit-stock" onclick="openEditStockModal('${safeId}', event)">Edit</button>` : ''}
             ${allowDelete ? `<button type="button" class="btn-delete-stock" onclick="removeStockEntry('${safeId}', event)">Remove</button>` : ''}
-            <button type="button" class="btn-close-box" onclick="closeStockDetailModal()">Close</button>
+            <button type="button" class="btn-close-box" onclick="window.closeStockDetailModal()">Close</button>
           </div>
         </div>
       `;
