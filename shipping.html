@@ -193,7 +193,7 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
     }
 
-    /* Main Stage — Matched to breeder.html */
+    /* Main Stage */
     .stage {
       position: relative;
       z-index: 2;
@@ -207,7 +207,7 @@
       padding-right: max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-right));
     }
 
-    /* Header Card — Matched to breeder.html */
+    /* Header Card */
     .desk-header-card {
       display: flex;
       flex-direction: column;
@@ -332,7 +332,7 @@
       transform: translateY(-1px);
     }
 
-    /* Filter Bar — Matched to breeder.html orders-filter-bar */
+    /* Filter Bar */
     .filter-bar {
       display: flex;
       flex-wrap: nowrap;
@@ -566,7 +566,7 @@
       transform: translateY(-1px);
     }
 
-    /* Directory Section — Matched to breeder.html ledger-section */
+    /* Directory Section */
     .directory-section {
       background: linear-gradient(
         155deg,
@@ -588,7 +588,7 @@
       justify-content: space-between;
       gap: 0.75rem 0.9rem;
       padding-bottom: 0.85rem;
-      margin-bottom: 0.95rem;
+      margin-bottom: 1.05rem;
       border-bottom: 1px solid var(--hairline-border);
     }
 
@@ -677,6 +677,7 @@
       text-overflow: ellipsis;
     }
 
+    /* MINIMAL & PREMIUM CLICKABLE CARDS */
     .agent-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -685,58 +686,227 @@
     }
 
     .agent-card {
-      height: 100%;
+      position: relative;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      color: inherit;
       background: linear-gradient(
-        155deg,
-        rgba(215, 222, 231, 0.1),
-        rgba(26, 31, 38, 0.86) 55%,
-        rgba(11, 13, 16, 0.94) 100%
+        145deg,
+        rgba(243, 246, 250, 0.085) 0%,
+        rgba(26, 31, 38, 0.88) 48%,
+        rgba(11, 13, 16, 0.96) 100%
       );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--hairline-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(215, 222, 231, 0.2);
       border-left: 3px solid var(--platinum-silver);
-      padding: clamp(0.88rem, 1.9vw, 1.15rem);
+      padding: clamp(1.15rem, 2.4vw, 1.45rem) clamp(1.15rem, 2.6vw, 1.55rem);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.78rem;
+      gap: 1rem;
       min-width: 0;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(243, 246, 250, 0.1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease, background 0.26s ease;
+      touch-action: manipulation;
     }
 
-    .agent-card-top {
+    .agent-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--hairline-strong);
+      border-left-color: var(--platinum-bright);
+      background: linear-gradient(
+        145deg,
+        rgba(243, 246, 250, 0.13) 0%,
+        rgba(32, 38, 47, 0.92) 52%,
+        rgba(14, 17, 22, 0.98) 100%
+      );
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(243, 246, 250, 0.18);
+    }
+
+    .agent-card:focus-visible {
+      outline: 2px solid var(--platinum-bright);
+      outline-offset: 2px;
+    }
+
+    .agent-card-minimal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .agent-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.28rem, 2.2vw, 1.52rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.45px;
+      color: var(--platinum-bright);
+      overflow-wrap: anywhere;
+    }
+
+    .agent-card-location {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      min-width: 0;
+    }
+
+    .agent-card-city-dist {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.35px;
+      color: var(--platinum-silver);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .agent-card-state {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 1.45px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+    }
+
+    .agent-card-chevron {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline-border);
+      background: rgba(11, 13, 16, 0.56);
+      color: var(--platinum-silver);
+      transition: all 0.24s ease;
+    }
+
+    .agent-card:hover .agent-card-chevron {
+      background: var(--platinum-bright);
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
+      transform: translateX(2px);
+    }
+
+    .empty-directory {
+      padding: 1.85rem 1.1rem;
+      text-align: center;
+      border: 1px dashed var(--hairline-strong);
+      background: rgba(11, 13, 16, 0.78);
+      color: var(--platinum-silver);
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* PREMIUM DETAIL POPUP MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 12, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.85rem, 3vw, 1.4rem);
+      padding-top: max(0.85rem, env(safe-area-inset-top));
+      padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: modalFadeIn 0.22s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(155deg, rgba(34, 41, 51, 0.96), rgba(11, 13, 16, 0.99));
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(1.15rem, 3.2vw, 1.65rem);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(243, 246, 250, 0.16);
+      animation: modalRise 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalRise {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .detail-modal-card {
+      max-width: 520px;
+      border-top: 2px solid var(--platinum-bright);
+    }
+
+    .detail-modal-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.5rem 0.65rem;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .detail-modal-title-wrap {
       min-width: 0;
     }
 
-    .agent-card-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: 0.8px;
+    .detail-eyebrow {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
+      color: var(--platinum-mist);
+      margin-bottom: 0.28rem;
+    }
+
+    .detail-modal-title-wrap h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.55rem, 3vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.12;
       color: var(--platinum-bright);
       overflow-wrap: anywhere;
-      min-width: 0;
+      margin-bottom: 0.45rem;
     }
 
     .service-area-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       font-size: 0.6rem;
       font-weight: 700;
-      letter-spacing: 0.95px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      padding: 0.24rem 0.56rem;
+      padding: 0.24rem 0.6rem;
       color: var(--ok-text);
       background: rgba(126, 200, 169, 0.14);
       border: 1px solid var(--ok-border);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .service-area-pill.kerala {
@@ -745,80 +915,154 @@
       border-color: var(--info-border);
     }
 
-    .agent-specs {
-      margin-top: 0.68rem;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.52rem 0.75rem;
-      font-size: 0.75rem;
-      color: var(--platinum-silver);
-      align-items: stretch;
-    }
-
-    .agent-spec-item {
-      min-width: 0;
-      padding: 0.42rem 0.56rem;
-      min-height: 48px;
-      background: rgba(11, 13, 16, 0.62);
-      border: 1px solid var(--hairline-border);
-      display: flex;
-      flex-direction: column;
+    .btn-icon-close {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 0.1rem;
-      overflow-wrap: anywhere;
+      background: rgba(11, 13, 16, 0.7);
+      border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
     }
 
-    .agent-spec-item span {
-      display: block;
-      font-size: 0.58rem;
-      font-weight: 600;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
-      color: var(--platinum-muted);
-      line-height: 1.2;
-    }
-
-    .agent-spec-value {
+    .btn-icon-close:hover {
+      background: rgba(243, 246, 250, 0.16);
+      border-color: var(--hairline-strong);
       color: var(--platinum-bright);
-      font-size: 0.75rem;
-      line-height: 1.3;
     }
 
-    .agent-card-footer {
-      margin-top: auto;
-      padding-top: 0.65rem;
-      min-height: 48px;
-      border-top: 1px solid var(--hairline-border);
+    /* Highlighted Contact Row with Call Button */
+    .detail-contact-highlight {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.55rem;
-      font-size: 0.67rem;
-      color: var(--platinum-muted);
-      min-width: 0;
+      gap: 0.75rem;
+      padding: 0.88rem 1rem;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(135deg, rgba(126, 200, 169, 0.13), rgba(11, 13, 16, 0.9));
+      border: 1px solid var(--ok-border);
+      border-left: 3px solid var(--ok-accent);
     }
 
-    .agent-card-footer > span {
-      overflow-wrap: anywhere;
-      min-width: 0;
-    }
-
-    .agent-card-actions {
+    .detail-contact-meta {
       display: flex;
-      flex-wrap: nowrap;
+      flex-direction: column;
+      gap: 0.16rem;
+      min-width: 0;
+    }
+
+    .detail-contact-meta span {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 1.25px;
+      text-transform: uppercase;
+      color: var(--ok-text);
+    }
+
+    .detail-contact-number {
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--platinum-bright);
+      overflow-wrap: anywhere;
+    }
+
+    .btn-call-now {
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.4rem;
+      padding: 0.58rem 1rem;
+      min-height: 40px;
+      background: linear-gradient(145deg, var(--ok-text), var(--ok-accent));
+      border: 1px solid var(--ok-text);
+      color: #09130f;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.22s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-call-now:hover {
+      background: #e4fff3;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(126, 200, 169, 0.28);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .detail-item {
+      padding: 0.62rem 0.78rem;
+      background: rgba(11, 13, 16, 0.68);
+      border: 1px solid var(--hairline-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-item span {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+    }
+
+    .detail-item strong {
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--platinum-bright);
+    }
+
+    .detail-modal-meta-foot {
+      margin-top: 0.9rem;
+      font-size: 0.68rem;
+      color: var(--platinum-muted);
+      letter-spacing: 0.25px;
+    }
+
+    .detail-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1.05rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--hairline-border);
     }
 
     .btn-copy-info,
     .btn-delete-agent {
-      padding: 0.38rem 0.66rem;
-      min-height: 34px;
+      padding: 0.48rem 0.88rem;
+      min-height: 38px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.75px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -827,7 +1071,7 @@
     }
 
     .btn-copy-info {
-      background: rgba(37, 44, 54, 0.85);
+      background: rgba(37, 44, 54, 0.88);
       border: 1px solid var(--hairline-strong);
       color: var(--platinum-bright);
     }
@@ -851,50 +1095,7 @@
       color: #ffd4d4;
     }
 
-    .empty-directory {
-      padding: 1.85rem 1.1rem;
-      text-align: center;
-      border: 1px dashed var(--hairline-strong);
-      background: rgba(11, 13, 16, 0.78);
-      color: var(--platinum-silver);
-      font-size: 0.84rem;
-      overflow-wrap: anywhere;
-    }
-
-    /* Admin Passcode Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 13, 16, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(0.75rem, 3vw, 1.25rem);
-      padding-top: max(0.75rem, env(safe-area-inset-top));
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      max-height: 90dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
-      border: 1px solid var(--hairline-strong);
-      padding: clamp(1.05rem, 3vw, 1.5rem);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
-    }
-
-    .modal-card h3 {
+    .modal-card > h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(1.35rem, 2.8vw, 1.6rem);
       font-weight: 600;
@@ -902,7 +1103,7 @@
       margin-bottom: 0.3rem;
     }
 
-    .modal-card p {
+    .modal-card > p {
       font-size: 0.78rem;
       color: var(--platinum-silver);
       margin-bottom: 0.85rem;
@@ -949,10 +1150,6 @@
       .form-grid-2,
       .agent-cards {
         grid-template-columns: 1fr;
-      }
-
-      .agent-card {
-        height: auto;
       }
 
       .btn-add-agent {
@@ -1010,34 +1207,24 @@
       }
 
       .ledger-search-bar,
-      .ledger-search-input {
-        flex: 1 1 100%;
-      }
-
+      .ledger-search-input,
       .btn-clear-search {
         flex: 1 1 100%;
       }
 
-      .agent-specs {
+      .detail-grid {
         grid-template-columns: 1fr;
       }
 
-      .agent-card-top {
-        flex-wrap: wrap;
-        gap: 0.45rem;
-      }
-
-      .agent-card-footer {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .agent-card-actions {
+      .detail-contact-highlight {
         flex-wrap: wrap;
       }
 
-      .agent-card-actions,
-      .agent-card-actions button,
+      .btn-call-now {
+        width: 100%;
+      }
+
+      .detail-modal-actions button,
       .modal-actions button {
         width: 100%;
       }
@@ -1064,7 +1251,7 @@
       <div class="desk-header-main">
         <div class="desk-eyebrow">Logistics &amp; Live Transit &middot; Shipping Services</div>
         <h1>Shipping Services</h1>
-        <p>Find verified shipping agents and shops by pincode or place. Only shipping persons and administrators can add shipping agent details.</p>
+        <p>Find verified shipping agents and shops by pincode or place. Select any card to view full details and call directly.</p>
         <div class="session-stack">
           <div class="identity-chip" id="sessionIdentityBar">
             Active Session: <strong id="sessionUserDisplay">Guest</strong>
@@ -1183,6 +1370,70 @@
     </section>
   </main>
 
+  <!-- Premium Agent Detail Popup Modal -->
+  <div class="modal-backdrop" id="agentDetailModalBackdrop" aria-hidden="true">
+    <div class="modal-card detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="detailAgentName">
+      <div class="detail-modal-head">
+        <div class="detail-modal-title-wrap">
+          <div class="detail-eyebrow">Verified Shipping Partner</div>
+          <h3 id="detailAgentName">Agent Name</h3>
+          <span class="service-area-pill" id="detailServiceArea">All Kerala</span>
+        </div>
+        <button type="button" class="btn-icon-close" id="closeDetailModalBtn" aria-label="Close details">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-contact-highlight">
+        <div class="detail-contact-meta">
+          <span>Mobile / Contact</span>
+          <div class="detail-contact-number" id="detailContactNumber">—</div>
+        </div>
+        <a href="#" class="btn-call-now" id="detailCallBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Call Now
+        </a>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span>City &amp; District</span>
+          <strong id="detailCityDistrict">—</strong>
+        </div>
+        <div class="detail-item">
+          <span>State</span>
+          <strong id="detailState">—</strong>
+        </div>
+        <div class="detail-item">
+          <span>Local Place [Post Office]</span>
+          <strong id="detailLocalPlace">—</strong>
+        </div>
+        <div class="detail-item">
+          <span>Pin Code</span>
+          <strong id="detailPincode">—</strong>
+        </div>
+        <div class="detail-item full">
+          <span>Email</span>
+          <strong id="detailEmail">—</strong>
+        </div>
+      </div>
+
+      <div class="detail-modal-meta-foot" id="detailAddedMeta"></div>
+
+      <div class="detail-modal-actions">
+        <button type="button" class="btn-copy-info" id="detailCopyBtn">Copy Details</button>
+        <button type="button" class="btn-delete-agent" id="detailDeleteBtn" style="display: none;">Remove</button>
+        <button type="button" class="btn-close-box" id="detailDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Passcode Modal -->
   <div class="modal-backdrop" id="adminModalBackdrop">
     <div class="modal-card">
       <h3>Admin Passcode</h3>
@@ -1268,6 +1519,22 @@
     const cancelAdminModalBtn = document.getElementById('cancelAdminModalBtn');
     const adminModalError = document.getElementById('adminModalError');
 
+    const agentDetailModalBackdrop = document.getElementById('agentDetailModalBackdrop');
+    const detailAgentName = document.getElementById('detailAgentName');
+    const detailServiceArea = document.getElementById('detailServiceArea');
+    const detailContactNumber = document.getElementById('detailContactNumber');
+    const detailCallBtn = document.getElementById('detailCallBtn');
+    const detailCityDistrict = document.getElementById('detailCityDistrict');
+    const detailState = document.getElementById('detailState');
+    const detailLocalPlace = document.getElementById('detailLocalPlace');
+    const detailPincode = document.getElementById('detailPincode');
+    const detailEmail = document.getElementById('detailEmail');
+    const detailAddedMeta = document.getElementById('detailAddedMeta');
+    const detailCopyBtn = document.getElementById('detailCopyBtn');
+    const detailDeleteBtn = document.getElementById('detailDeleteBtn');
+    const closeDetailModalBtn = document.getElementById('closeDetailModalBtn');
+    const detailDoneBtn = document.getElementById('detailDoneBtn');
+
     const agentShopNameInput = document.getElementById('agentShopName');
     const agentContactInput = document.getElementById('agentContact');
     const agentStateInput = document.getElementById('agentState');
@@ -1283,7 +1550,8 @@
     let serviceAreaFilter = 'all';
     let holdTimer = null;
     let holdTriggered = false;
-    const copyStore = new Map();
+    let activeDetailAgentId = null;
+    let activeDetailCopyText = '';
 
     function navigateToTrade() {
       window.location.href = 'trade.html';
@@ -1336,7 +1604,6 @@
       }
     }
 
-    // Both shipping persons and unlocked Admins can add/manage shipping details
     function isShippingPerson(user = getActiveUser()) {
       if (!user) return false;
       const member = lookupGuildMember(user);
@@ -1517,6 +1784,11 @@
       }[s]));
     }
 
+    function sanitizeTelHref(phoneStr) {
+      const cleaned = String(phoneStr || '').replace(/[^\d+]/g, '');
+      return cleaned ? `tel:${cleaned}` : '';
+    }
+
     function formatStamp(dateObj = new Date()) {
       const d = dateObj.toLocaleDateString('en-GB', {
         day: '2-digit', month: 'short', year: 'numeric'
@@ -1526,6 +1798,99 @@
       });
       return `${d}, ${t}`;
     }
+
+    function openAgentDetailModal(id) {
+      const item = getAgents().find(a => String(a.id) === String(id));
+      if (!item) return;
+
+      activeDetailAgentId = item.id;
+      const copyLines = [
+        `Shipping Agent / Shop: ${item.shopName}`,
+        `Contact: ${item.contact}`,
+        `Place: ${item.localPlace}, ${item.city}, ${item.district}, ${item.state} - ${item.pincode}`,
+        `Service Area: ${item.serviceArea}`
+      ];
+      if (item.email) copyLines.push(`Email: ${item.email}`);
+      activeDetailCopyText = copyLines.join(' | ');
+
+      detailAgentName.textContent = item.shopName || 'Shipping Agent';
+      detailServiceArea.textContent = item.serviceArea || 'All Kerala';
+      detailServiceArea.className = item.serviceArea === 'All Kerala' ? 'service-area-pill kerala' : 'service-area-pill';
+
+      detailContactNumber.textContent = item.contact || 'Not listed';
+      const telHref = sanitizeTelHref(item.contact);
+      if (telHref) {
+        detailCallBtn.href = telHref;
+        detailCallBtn.style.display = 'inline-flex';
+      } else {
+        detailCallBtn.href = '#';
+        detailCallBtn.style.display = 'none';
+      }
+
+      detailCityDistrict.textContent = [item.city, item.district].filter(Boolean).join(', ') || '—';
+      detailState.textContent = item.state || '—';
+      detailLocalPlace.textContent = item.localPlace || '—';
+      detailPincode.textContent = item.pincode || '—';
+      detailEmail.textContent = item.email || 'Optional / Not provided';
+      detailAddedMeta.textContent = `Added: ${item.createdAt || 'Recorded'} · By ${item.addedBy || 'Shipping'}`;
+
+      detailCopyBtn.textContent = 'Copy Details';
+      detailCopyBtn.classList.remove('copied');
+      detailDeleteBtn.style.display = canManageShippingAgents() ? 'inline-flex' : 'none';
+
+      agentDetailModalBackdrop.classList.add('open');
+      agentDetailModalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAgentDetailModal() {
+      activeDetailAgentId = null;
+      agentDetailModalBackdrop.classList.remove('open');
+      agentDetailModalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    closeDetailModalBtn.addEventListener('click', closeAgentDetailModal);
+    detailDoneBtn.addEventListener('click', closeAgentDetailModal);
+    agentDetailModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === agentDetailModalBackdrop) closeAgentDetailModal();
+    });
+
+    detailCopyBtn.addEventListener('click', async () => {
+      if (!activeDetailCopyText) return;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(activeDetailCopyText);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = activeDetailCopyText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      detailCopyBtn.textContent = ok ? '✓ Copied' : 'Copy Failed';
+      detailCopyBtn.classList.toggle('copied', ok);
+      setTimeout(() => {
+        detailCopyBtn.textContent = 'Copy Details';
+        detailCopyBtn.classList.remove('copied');
+      }, 1800);
+    });
+
+    detailDeleteBtn.addEventListener('click', () => {
+      if (!activeDetailAgentId || !canManageShippingAgents()) return;
+      if (!confirm('Remove this shipping agent entry?')) return;
+      const updated = getAgents().filter(item => String(item.id) !== String(activeDetailAgentId));
+      saveAgents(updated);
+      closeAgentDetailModal();
+      renderAgentCards();
+    });
 
     shippingAgentForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1578,55 +1943,16 @@
       renderAgentCards();
     });
 
-    window.deleteShippingAgent = function(id) {
-      if (!canManageShippingAgents()) {
-        alert('Only shipping persons and administrators can remove shipping agent details.');
-        return;
+    agentCardsContainer.addEventListener('click', (e) => {
+      const card = e.target.closest('.agent-card');
+      if (!card) return;
+      const agentId = card.getAttribute('data-agent-id');
+      if (agentId) {
+        openAgentDetailModal(agentId);
       }
-      if (!confirm('Remove this shipping agent entry?')) return;
-      const updated = getAgents().filter(item => item.id !== id);
-      saveAgents(updated);
-      renderAgentCards();
-    };
-
-    agentCardsContainer.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.btn-copy-info');
-      if (!btn) return;
-      const key = btn.getAttribute('data-copy-key');
-      const text = key ? copyStore.get(key) : '';
-      if (!text) return;
-
-      let ok = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        }
-      } catch (_) {}
-
-      if (!ok) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { ok = document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-      }
-
-      const prevLabel = btn.getAttribute('data-label') || 'Copy';
-      btn.textContent = ok ? '✓ Copied' : 'Copy Failed';
-      btn.classList.toggle('copied', ok);
-      setTimeout(() => {
-        btn.textContent = prevLabel;
-        btn.classList.remove('copied');
-      }, 1800);
     });
 
     function renderAgentCards() {
-      copyStore.clear();
-      const canManage = canManageShippingAgents();
       const allAgents = getAgents();
 
       const filtered = allAgents.filter(item => {
@@ -1665,73 +1991,29 @@
         return;
       }
 
-      agentCardsContainer.innerHTML = filtered.map(item => {
-        const copyKey = `agent_${item.id}`;
-        const copyLines = [
-          `Shipping Agent / Shop: ${item.shopName}`,
-          `Contact: ${item.contact}`,
-          `Place: ${item.localPlace}, ${item.city}, ${item.district}, ${item.state} - ${item.pincode}`,
-          `Service Area: ${item.serviceArea}`
-        ];
-        if (item.email) copyLines.push(`Email: ${item.email}`);
-        copyStore.set(copyKey, copyLines.join(' | '));
-
-        const areaClass = item.serviceArea === 'All Kerala' ? 'service-area-pill kerala' : 'service-area-pill';
-
-        return `
-          <article class="agent-card">
-            <div>
-              <div class="agent-card-top">
-                <h3 class="agent-card-title">${escapeHtml(item.shopName)}</h3>
-                <span class="${areaClass}">${escapeHtml(item.serviceArea)}</span>
-              </div>
-
-              <div class="agent-specs">
-                <div class="agent-spec-item">
-                  <span>Contact</span>
-                  <div class="agent-spec-value">${escapeHtml(item.contact)}</div>
-                </div>
-                <div class="agent-spec-item">
-                  <span>Pin Code</span>
-                  <div class="agent-spec-value">${escapeHtml(item.pincode)}</div>
-                </div>
-                <div class="agent-spec-item">
-                  <span>Local Place [Post Office]</span>
-                  <div class="agent-spec-value">${escapeHtml(item.localPlace)}</div>
-                </div>
-                <div class="agent-spec-item">
-                  <span>City &amp; District</span>
-                  <div class="agent-spec-value">${escapeHtml(item.city)}, ${escapeHtml(item.district)}</div>
-                </div>
-                <div class="agent-spec-item">
-                  <span>State</span>
-                  <div class="agent-spec-value">${escapeHtml(item.state)}</div>
-                </div>
-                <div class="agent-spec-item">
-                  <span>Email</span>
-                  <div class="agent-spec-value">${item.email ? escapeHtml(item.email) : 'Optional / Not provided'}</div>
-                </div>
-              </div>
+      agentCardsContainer.innerHTML = filtered.map(item => `
+        <button type="button" class="agent-card" data-agent-id="${escapeHtml(item.id)}" aria-label="View details for ${escapeHtml(item.shopName)}">
+          <div class="agent-card-minimal-body">
+            <div class="agent-card-name">${escapeHtml(item.shopName)}</div>
+            <div class="agent-card-location">
+              <div class="agent-card-city-dist">${escapeHtml(item.city)}, ${escapeHtml(item.district)}</div>
+              <div class="agent-card-state">${escapeHtml(item.state)}</div>
             </div>
-
-            <div class="agent-card-footer">
-              <span>Added: ${escapeHtml(item.createdAt || 'Recorded')} &middot; By ${escapeHtml(item.addedBy || 'Shipping')}</span>
-              <div class="agent-card-actions">
-                <button
-                  type="button"
-                  class="btn-copy-info"
-                  data-label="Copy"
-                  data-copy-key="${escapeHtml(copyKey)}"
-                >Copy</button>
-                ${canManage ? `
-                  <button type="button" class="btn-delete-agent" onclick="deleteShippingAgent('${item.id}')">Remove</button>
-                ` : ''}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+          </div>
+          <span class="agent-card-chevron" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </button>
+      `).join('');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && agentDetailModalBackdrop.classList.contains('open')) {
+        closeAgentDetailModal();
+      }
+    });
 
     hydrateSessionUI();
     renderAgentCards();
