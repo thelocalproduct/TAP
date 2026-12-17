@@ -26,7 +26,6 @@
       overflow-x: hidden;
     }
 
-    /* Fullscreen Hero Section */
     .hero {
       position: relative;
       width: 100%;
@@ -40,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* Moody editorial ocean gradient overlay */
     .hero::before {
       content: '';
       position: absolute;
@@ -60,7 +58,6 @@
       pointer-events: none;
     }
 
-    /* Minimal Top Editorial Navbar */
     header {
       position: relative;
       z-index: 10;
@@ -92,7 +89,6 @@
       gap: 1rem;
     }
 
-    /* Unified Premium Editorial Button Style */
     .btn-premium {
       display: inline-flex;
       align-items: center;
@@ -121,7 +117,6 @@
       transform: translateY(-1px);
     }
 
-    /* Main Split Area: Left Editorial Title + Right Minimal Login/Signup */
     .hero-main {
       position: relative;
       z-index: 10;
@@ -163,13 +158,11 @@
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
     }
 
-    /* Hero Log In button matching Join the Trade */
     .hero-login-btn {
       padding: 0.78rem 2.1rem;
       font-size: 0.86rem;
     }
 
-    /* Minimal Editorial Auth Panel with Premium Transition */
     .auth-panel {
       width: 100%;
       max-width: 455px;
@@ -277,6 +270,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.35rem;
     }
 
     .field label span.optional-tag {
@@ -379,7 +373,6 @@
       letter-spacing: normal;
     }
 
-    /* Custom Platinum Dropdown */
     .platinum-select {
       position: relative;
       width: 100%;
@@ -530,7 +523,6 @@
       cursor: not-allowed;
     }
 
-    /* Status Banners */
     .status-banner {
       display: none;
       padding: 0.75rem 0.9rem;
@@ -576,7 +568,6 @@
       display: block;
     }
 
-    /* Hidden Admin Modal Overlay */
     .admin-overlay {
       position: fixed;
       inset: 0;
@@ -681,7 +672,6 @@
       color: #06181f;
     }
 
-    /* Click-to-Open Side List Drawer inside Vault */
     .side-list-drawer {
       display: none;
       margin-bottom: 1.25rem;
@@ -803,7 +793,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* Premium Top Bar with 4 Guild Category Buttons */
     .guild-top-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -879,14 +868,8 @@
       flex-shrink: 0;
     }
 
-    /* 4 Distinct Premium Category Button Themes */
-    .guild-top-btn[data-role="BREEDER"] {
-      border-bottom: 2px solid #4fd1c5;
-    }
-    .guild-top-btn[data-role="BREEDER"] .top-dot {
-      background: #4fd1c5;
-      box-shadow: 0 0 8px rgba(79, 209, 197, 0.6);
-    }
+    .guild-top-btn[data-role="BREEDER"] { border-bottom: 2px solid #4fd1c5; }
+    .guild-top-btn[data-role="BREEDER"] .top-dot { background: #4fd1c5; box-shadow: 0 0 8px rgba(79, 209, 197, 0.6); }
     .guild-top-btn[data-role="BREEDER"].active,
     .guild-top-btn[data-role="BREEDER"]:hover {
       background: linear-gradient(145deg, rgba(79, 209, 197, 0.2), rgba(7, 28, 36, 0.92));
@@ -894,13 +877,8 @@
       color: #63e6d8;
     }
 
-    .guild-top-btn[data-role="SHOP OWNER"] {
-      border-bottom: 2px solid #e5b869;
-    }
-    .guild-top-btn[data-role="SHOP OWNER"] .top-dot {
-      background: #e5b869;
-      box-shadow: 0 0 8px rgba(229, 184, 105, 0.6);
-    }
+    .guild-top-btn[data-role="SHOP OWNER"] { border-bottom: 2px solid #e5b869; }
+    .guild-top-btn[data-role="SHOP OWNER"] .top-dot { background: #e5b869; box-shadow: 0 0 8px rgba(229, 184, 105, 0.6); }
     .guild-top-btn[data-role="SHOP OWNER"].active,
     .guild-top-btn[data-role="SHOP OWNER"]:hover {
       background: linear-gradient(145deg, rgba(229, 184, 105, 0.2), rgba(7, 28, 36, 0.92));
@@ -908,13 +886,8 @@
       color: #f2cb80;
     }
 
-    .guild-top-btn[data-role="WHOLESALE"] {
-      border-bottom: 2px solid #b794f4;
-    }
-    .guild-top-btn[data-role="WHOLESALE"] .top-dot {
-      background: #b794f4;
-      box-shadow: 0 0 8px rgba(183, 148, 244, 0.6);
-    }
+    .guild-top-btn[data-role="WHOLESALE"] { border-bottom: 2px solid #b794f4; }
+    .guild-top-btn[data-role="WHOLESALE"] .top-dot { background: #b794f4; box-shadow: 0 0 8px rgba(183, 148, 244, 0.6); }
     .guild-top-btn[data-role="WHOLESALE"].active,
     .guild-top-btn[data-role="WHOLESALE"]:hover {
       background: linear-gradient(145deg, rgba(183, 148, 244, 0.22), rgba(7, 28, 36, 0.92));
@@ -922,13 +895,8 @@
       color: #cbb0fa;
     }
 
-    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"] {
-      border-bottom: 2px solid #f6876b;
-    }
-    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"] .top-dot {
-      background: #f6876b;
-      box-shadow: 0 0 8px rgba(246, 135, 107, 0.6);
-    }
+    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"] { border-bottom: 2px solid #f6876b; }
+    .guild-top-btn[data-role="SHIPPING AND LOGISTIC"] .top-dot { background: #f6876b; box-shadow: 0 0 8px rgba(246, 135, 107, 0.6); }
     .guild-top-btn[data-role="SHIPPING AND LOGISTIC"].active,
     .guild-top-btn[data-role="SHIPPING AND LOGISTIC"]:hover {
       background: linear-gradient(145deg, rgba(246, 135, 107, 0.2), rgba(7, 28, 36, 0.92));
@@ -936,7 +904,6 @@
       color: #fba28b;
     }
 
-    /* Active Category Dossier Banner */
     .category-dossier-header {
       display: none;
       align-items: center;
@@ -993,7 +960,6 @@
       gap: 1rem;
     }
 
-    /* Search & View Mode Toolbar */
     .vault-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1094,7 +1060,6 @@
       transform: translateY(-1px);
     }
 
-    /* Role-Specific Left Accent Borders */
     .member-card.role-breeder { border-left-color: #4fd1c5; }
     .member-card.role-shop-owner { border-left-color: #e5b869; }
     .member-card.role-wholesale { border-left-color: #b794f4; }
@@ -1148,7 +1113,6 @@
       margin-right: 0.3rem;
     }
 
-    /* Distinct Role Badges in Verification Vault */
     .badge-role {
       display: inline-block;
       font-size: 0.65rem;
@@ -1274,7 +1238,6 @@
       color: #ffffff;
     }
 
-    /* Full Member Detail Modal for Admin */
     .member-detail-overlay {
       position: fixed;
       inset: 0;
@@ -1379,7 +1342,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* Action Confirmation Modal */
     .confirm-overlay {
       position: fixed;
       inset: 0;
@@ -1465,7 +1427,6 @@
       gap: 0.65rem;
     }
 
-    /* Responsive */
     @media (max-width: 920px) {
       .hero-main {
         flex-direction: column;
@@ -1601,7 +1562,6 @@
 <body>
 
   <section class="hero">
-    <!-- Top Editorial Navigation -->
     <header>
       <span class="brand" id="secretAdminTrigger" title="The Tropical Ocean">The Tropical Ocean</span>
 
@@ -1611,7 +1571,6 @@
       </div>
     </header>
 
-    <!-- Hero Center Content -->
     <div class="hero-main">
       <div class="editorial-copy">
         <h1>Into the<br>Tropical Ocean</h1>
@@ -1619,7 +1578,6 @@
         <button type="button" class="btn-premium hero-login-btn" id="heroExploreBtn">Log In</button>
       </div>
 
-      <!-- Minimal Log In / Sign Up / Check Status Card -->
       <div class="auth-panel" id="authPanel">
         <div class="auth-tabs">
           <button type="button" class="tab-btn active" data-tab="loginForm">Log In</button>
@@ -1627,13 +1585,12 @@
           <button type="button" class="tab-btn" data-tab="statusForm">Check Status</button>
         </div>
 
-        <!-- Log In Form -->
         <form id="loginForm" class="auth-form active">
           <div class="status-banner" id="loginStatus"></div>
 
           <div class="field">
-            <label for="loginIdentifier">Registered Email</label>
-            <input type="email" id="loginIdentifier" placeholder="concierge@domain.com" required>
+            <label for="loginIdentifier">Email or Phone Number</label>
+            <input type="text" id="loginIdentifier" placeholder="concierge@domain.com or +91 98765 43210" required>
           </div>
 
           <div class="field">
@@ -1649,7 +1606,6 @@
           <button type="submit" class="btn-submit" id="loginSubmitBtn">Enter Trade Sanctuary</button>
         </form>
 
-        <!-- Sign Up Form -->
         <form id="signupForm" class="auth-form">
           <div class="status-banner" id="signupStatus"></div>
 
@@ -1689,39 +1645,43 @@
             </div>
 
             <div class="field">
-              <label for="stateInput">State</label>
-              <input type="text" id="stateInput" placeholder="e.g. Kerala" required>
+              <label for="districtInput">District</label>
+              <input type="text" id="districtInput" placeholder="e.g. Ernakulam" required>
             </div>
           </div>
 
           <div class="field-row">
+            <div class="field">
+              <label for="stateInput">State</label>
+              <input type="text" id="stateInput" placeholder="e.g. Kerala" required>
+            </div>
+
             <div class="field">
               <label for="pinCode">Postal / Pin Code</label>
               <input type="text" id="pinCode" placeholder="e.g. 682001" required>
             </div>
-
-            <div class="field">
-              <label for="mobileNumber">Direct Mobile</label>
-              <input type="tel" id="mobileNumber" placeholder="+91 98765 43210" required>
-            </div>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="signupEmail">Dispatch Email</label>
-              <input type="email" id="signupEmail" placeholder="concierge@domain.com" required>
+              <label for="mobileNumber">Direct Mobile</label>
+              <input type="tel" id="mobileNumber" placeholder="+91 98765 43210" required>
             </div>
 
             <div class="field">
-              <label for="signupPass">Create Passcode</label>
-              <input type="password" id="signupPass" placeholder="••••••••" minlength="6" required>
+              <label for="signupEmail">Dispatch Email <span class="optional-tag">(optional)</span></label>
+              <input type="email" id="signupEmail" placeholder="concierge@domain.com">
             </div>
+          </div>
+
+          <div class="field">
+            <label for="signupPass">Create Passcode</label>
+            <input type="password" id="signupPass" placeholder="••••••••" minlength="6" required>
           </div>
 
           <button type="submit" class="btn-submit" id="signupSubmitBtn">Submit for Guild Verification</button>
         </form>
 
-        <!-- Check Status Tab View (Mobile Number Only) -->
         <form id="statusForm" class="auth-form" novalidate>
           <div class="field">
             <label for="statusLookupInput">Registered Mobile Number</label>
@@ -1747,7 +1707,8 @@
         </div>
       </div>
 
-      <!-- Admin Password Prompt -->
+      <div class="status-banner error" id="vaultActionError" style="margin-bottom: 1rem;"></div>
+
       <form id="adminAuthForm" class="admin-lock-box">
         <div class="status-banner error" id="adminErrorBanner"></div>
         <div class="field">
@@ -1757,12 +1718,9 @@
         <button type="submit" class="btn-submit">Unlock Vault</button>
       </form>
 
-      <!-- Admin Vault Dashboard -->
       <div id="adminDashboard" style="display: none;">
-        <!-- Repeat Request Alert from Permanently Deleted Numbers -->
         <div class="reapply-alert-banner" id="repeatDeletedAlert"></div>
 
-        <!-- Click-to-Open Side List Drawer -->
         <aside class="side-list-drawer" id="sideListDrawer" aria-label="Guild Side List">
           <div class="side-drawer-top">
             <div class="side-drawer-title">Guild Side List</div>
@@ -1787,7 +1745,6 @@
           <div class="side-list-items" id="sideListItems"></div>
         </aside>
 
-        <!-- Premium Top Bar with 4 Guild Category Buttons -->
         <div class="guild-top-bar" id="guildTopBar">
           <button type="button" class="guild-top-btn" data-role="BREEDER">
             <div class="top-row">
@@ -1822,7 +1779,6 @@
           </button>
         </div>
 
-        <!-- Active Category Dossier Header -->
         <div class="category-dossier-header" id="categoryDossierHeader">
           <div>
             <div class="dossier-title" id="dossierTitle">Category Dossier</div>
@@ -1831,14 +1787,13 @@
           <button type="button" class="btn-reset-category" id="resetCategoryBtn">Show All Categories</button>
         </div>
 
-        <!-- Search & View Mode Toolbar -->
         <div class="vault-toolbar">
           <div class="vault-search">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e5e4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="vaultSearchInput" placeholder="Search by name, mobile, city, or state...">
+            <input type="text" id="vaultSearchInput" placeholder="Search by name, mobile, city, district, or state...">
           </div>
 
           <div class="view-mode-group">
@@ -1852,12 +1807,10 @@
     </div>
   </div>
 
-  <!-- Full Member Detail Modal for Admin -->
   <div class="member-detail-overlay" id="memberDetailOverlay" role="dialog" aria-modal="true" aria-labelledby="memberDetailName">
     <div class="member-detail-box" id="memberDetailBox"></div>
   </div>
 
-  <!-- Confirmation Modal for Remove / Revoke / Delete / Decline -->
   <div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="confirm-box">
       <h3 id="confirmTitle">Confirm Action</h3>
@@ -1879,13 +1832,13 @@
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
     const SUPABASE_URL = 'https://tap-supabase-proxy.anoopspatteri.workers.dev';
-    // Replace with your full publishable key (sb_publishable_...) from API Keys — never use a secret key here
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
 
     export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const DELETED_CONTACTS_KEY = 'tropical_ocean_deleted_contacts';
     const SESSION_KEY = 'tropical_ocean_active_user';
+    const PHONE_AUTH_DOMAIN = 'phone.tropicalocean.local';
     const ADMIN_PASS = '126542';
 
     const tabBtns = document.querySelectorAll('.tab-btn');
@@ -1894,7 +1847,6 @@
     const headerJoinBtn = document.getElementById('headerJoinBtn');
     const heroExploreBtn = document.getElementById('heroExploreBtn');
 
-    // Platinum Custom Dropdown Logic
     const platinumDropdown = document.getElementById('platinumDropdown');
     const dropdownTrigger = document.getElementById('dropdownTrigger');
     const dropdownLabel = document.getElementById('dropdownLabel');
@@ -1905,10 +1857,70 @@
     const memberDetailBox = document.getElementById('memberDetailBox');
     let activeDetailMemberId = null;
 
+    const adminOverlay = document.getElementById('adminOverlay');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const adminAuthForm = document.getElementById('adminAuthForm');
+    const adminDashboard = document.getElementById('adminDashboard');
+    const adminErrorBanner = document.getElementById('adminErrorBanner');
+    const vaultActionError = document.getElementById('vaultActionError');
+    const secretAdminTrigger = document.getElementById('secretAdminTrigger');
+    const vaultSearchInput = document.getElementById('vaultSearchInput');
+    const guildTopBtns = document.querySelectorAll('.guild-top-btn');
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    const viewApprovedBtn = document.getElementById('viewApprovedBtn');
+    const categoryDossierHeader = document.getElementById('categoryDossierHeader');
+    const dossierTitle = document.getElementById('dossierTitle');
+    const dossierMeta = document.getElementById('dossierMeta');
+    const resetCategoryBtn = document.getElementById('resetCategoryBtn');
+
+    const toggleSideListBtn = document.getElementById('toggleSideListBtn');
+    const closeSideListBtn = document.getElementById('closeSideListBtn');
+    const sideListDrawer = document.getElementById('sideListDrawer');
+    const sideListSearchInput = document.getElementById('sideListSearchInput');
+    const sideListItems = document.getElementById('sideListItems');
+    const sideTabBtns = document.querySelectorAll('.side-tab-btn');
+    const repeatDeletedAlert = document.getElementById('repeatDeletedAlert');
+
+    const confirmOverlay = document.getElementById('confirmOverlay');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmMessage = document.getElementById('confirmMessage');
+    const confirmReasonWrap = document.getElementById('confirmReasonWrap');
+    const confirmReasonInput = document.getElementById('confirmReasonInput');
+    const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+    const proceedConfirmBtn = document.getElementById('proceedConfirmBtn');
+
+    let pendingConfirmCallback = null;
+    let cachedMembers = [];
+    let selectedRole = null;
+    let viewMode = 'notifications';
+    let activeSideTab = 'members';
+    let brandClicks = 0;
+    let brandClickTimer = null;
+
+    function showVaultError(msg) {
+      if (!vaultActionError) return;
+      if (!msg) {
+        vaultActionError.textContent = '';
+        vaultActionError.classList.remove('show');
+        return;
+      }
+      vaultActionError.textContent = msg;
+      vaultActionError.classList.add('show');
+    }
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function normalizePhone(num) {
+      return String(num || '').replace(/\D+/g, '');
+    }
+
+    function phoneToAuthEmail(mobile) {
+      const digits = normalizePhone(mobile);
+      return digits ? `m${digits}@${PHONE_AUTH_DOMAIN}` : '';
     }
 
     dropdownTrigger.addEventListener('click', (e) => {
@@ -1935,7 +1947,6 @@
       statusCard.innerHTML = '';
     }
 
-    // Reset & Refresh Auth Box whenever closed
     function resetAuthBox() {
       document.getElementById('loginForm').reset();
       document.getElementById('signupForm').reset();
@@ -1962,7 +1973,6 @@
       resetAuthBox();
     }
 
-    // Close auth box when clicking outside of it
     document.addEventListener('click', (e) => {
       platinumDropdown.classList.remove('open');
 
@@ -1978,7 +1988,6 @@
       }
     });
 
-    // Auth Panel Toggle (One click show, one click hide + refresh)
     function setActiveTab(targetId) {
       tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === targetId));
       authForms.forEach(f => f.classList.toggle('active', f.id === targetId));
@@ -2011,26 +2020,28 @@
     headerJoinBtn.addEventListener('click', () => toggleAuth('signupForm', 'fullName'));
     heroExploreBtn.addEventListener('click', () => toggleAuth('loginForm', 'loginIdentifier'));
 
-    // Supabase Member Helpers
     function normalizeMemberRow(row) {
       const extra = (row && typeof row.payload === 'object' && row.payload !== null) ? row.payload : {};
       const city = row.city || extra.city || '';
+      const district = row.district || extra.district || '';
       const state = row.state || extra.state || '';
       const address = row.address || extra.address || '';
       const pin = row.pin || row.pincode || extra.pin || '';
-      const email = row.email || extra.email || '';
-      const cityState = city && state
-        ? `${city}, ${state}`
-        : (city || state || extra.cityState || '');
+      const rawEmail = row.email || extra.email || '';
+      const email = rawEmail.endsWith(`@${PHONE_AUTH_DOMAIN}`) ? '' : rawEmail;
+      const locationParts = [city, district, state].filter(Boolean);
+      const cityState = locationParts.join(', ') || extra.cityState || '';
 
       return {
         id: row.id,
         userId: row.user_id,
         name: row.name || '',
         email,
+        authEmail: rawEmail || phoneToAuthEmail(row.mobile),
         role: (row.role || 'BREEDER').toUpperCase(),
         address,
         city,
+        district,
         state,
         cityState,
         pin,
@@ -2049,9 +2060,16 @@
       const role = (profileExtra.role || 'BREEDER').toUpperCase();
       const address = profileExtra.address || '';
       const city = profileExtra.city || '';
+      const district = profileExtra.district || '';
       const state = profileExtra.state || '';
       const pin = profileExtra.pin || '';
-      const cityState = city && state ? `${city}, ${state}` : (city || state || '');
+      const cityState = [city, district, state].filter(Boolean).join(', ');
+
+      const cleanedEmail = (email || '').trim();
+      const authEmail = cleanedEmail || phoneToAuthEmail(mobile);
+      if (!authEmail) {
+        throw new Error('Provide a valid email address or mobile number.');
+      }
 
       const metadataPayload = {
         name,
@@ -2059,13 +2077,15 @@
         role,
         address,
         city,
+        district,
         state,
         cityState,
-        pin
+        pin,
+        contactEmail: cleanedEmail
       };
 
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: authEmail,
         password,
         options: {
           data: metadataPayload
@@ -2085,9 +2105,11 @@
         mobile,
         role,
         payload: {
-          email,
+          email: cleanedEmail,
+          authEmail,
           address,
           city,
+          district,
           state,
           cityState,
           pin
@@ -2144,14 +2166,16 @@
       if (error) throw error;
       if (!data) return null;
       const meta = user.user_metadata || {};
+      const resolvedEmail = meta.contactEmail || (user.email && !user.email.endsWith(`@${PHONE_AUTH_DOMAIN}`) ? user.email : '');
       return normalizeMemberRow({
         ...data,
-        email: data.email || user.email || meta.email || '',
+        email: data.email || resolvedEmail,
         payload: {
           ...(typeof data.payload === 'object' && data.payload !== null ? data.payload : {}),
-          email: user.email || meta.email || '',
+          email: resolvedEmail,
           address: meta.address || '',
           city: meta.city || '',
+          district: meta.district || '',
           state: meta.state || '',
           cityState: meta.cityState || '',
           pin: meta.pin || ''
@@ -2170,8 +2194,6 @@
       return rows;
     }
 
-    let cachedMembers = [];
-
     function getDeletedContacts() {
       try {
         const raw = localStorage.getItem(DELETED_CONTACTS_KEY);
@@ -2184,10 +2206,6 @@
 
     function saveDeletedContacts(contacts) {
       localStorage.setItem(DELETED_CONTACTS_KEY, JSON.stringify(contacts));
-    }
-
-    function normalizePhone(num) {
-      return String(num || '').replace(/\D+/g, '');
     }
 
     function matchesMobileNumber(query, recordMobile) {
@@ -2212,7 +2230,6 @@
       return '';
     }
 
-    // Status Tab Lookup Logic
     const statusForm = document.getElementById('statusForm');
     const statusLookupInput = document.getElementById('statusLookupInput');
     const statusResultCard = document.getElementById('statusResultCard');
@@ -2298,16 +2315,6 @@
       runStatusCheck();
     });
 
-    // Confirmation Dialog Helper (with Reason text box)
-    const confirmOverlay = document.getElementById('confirmOverlay');
-    const confirmTitle = document.getElementById('confirmTitle');
-    const confirmMessage = document.getElementById('confirmMessage');
-    const confirmReasonWrap = document.getElementById('confirmReasonWrap');
-    const confirmReasonInput = document.getElementById('confirmReasonInput');
-    const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
-    const proceedConfirmBtn = document.getElementById('proceedConfirmBtn');
-    let pendingConfirmCallback = null;
-
     function askConfirmation({ title, message, confirmText = 'Confirm', requireReason = false, onConfirm }) {
       confirmTitle.textContent = title;
       confirmMessage.textContent = message;
@@ -2339,7 +2346,6 @@
       if (e.target === confirmOverlay) closeConfirmation();
     });
 
-    // Sign Up Submission via Supabase Auth + public.members
     const signupForm = document.getElementById('signupForm');
     const signupStatus = document.getElementById('signupStatus');
     const signupSubmitBtn = document.getElementById('signupSubmitBtn');
@@ -2358,11 +2364,18 @@
       const roleVal = tradeRoleInput.value;
       const addressVal = document.getElementById('tradeAddress').value.trim();
       const cityVal = document.getElementById('cityInput').value.trim();
+      const districtVal = document.getElementById('districtInput').value.trim();
       const stateVal = document.getElementById('stateInput').value.trim();
       const pinVal = document.getElementById('pinCode').value.trim();
       const mobile = document.getElementById('mobileNumber').value.trim();
       const email = document.getElementById('signupEmail').value.trim();
       const passcodeVal = document.getElementById('signupPass').value;
+
+      if (!email && normalizePhone(mobile).length < 5) {
+        signupStatus.textContent = 'Provide a valid mobile number or optional email address.';
+        signupStatus.classList.add('show', 'error');
+        return;
+      }
 
       signupSubmitBtn.disabled = true;
       signupSubmitBtn.textContent = 'Submitting...';
@@ -2373,6 +2386,7 @@
           role: roleVal,
           address: addressVal,
           city: cityVal,
+          district: districtVal,
           state: stateVal,
           pin: pinVal
         });
@@ -2397,17 +2411,47 @@
       }
     });
 
-    // Log In Verification via Supabase Auth + public.members
     const loginForm = document.getElementById('loginForm');
     const loginStatus = document.getElementById('loginStatus');
     const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    async function resolveLoginEmail(identifier) {
+      const trimmed = identifier.trim();
+      if (trimmed.includes('@')) {
+        return trimmed;
+      }
+
+      const digits = normalizePhone(trimmed);
+      if (digits.length < 3) {
+        return '';
+      }
+
+      try {
+        const rows = await fetchAllMembers();
+        cachedMembers = rows;
+        const matched = rows.find(m => matchesMobileNumber(digits, m.mobile));
+        if (matched) {
+          if (matched.email) return matched.email;
+          if (matched.authEmail) return matched.authEmail;
+        }
+      } catch (_) {}
+
+      return phoneToAuthEmail(digits);
+    }
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       loginStatus.className = 'status-banner';
 
-      const email = document.getElementById('loginIdentifier').value.trim();
+      const rawIdentifier = document.getElementById('loginIdentifier').value.trim();
       const password = document.getElementById('loginPass').value;
+
+      const email = await resolveLoginEmail(rawIdentifier);
+      if (!email) {
+        loginStatus.textContent = 'Enter a valid email address or mobile number.';
+        loginStatus.classList.add('show', 'error');
+        return;
+      }
 
       loginSubmitBtn.disabled = true;
       loginSubmitBtn.textContent = 'Signing In...';
@@ -2423,18 +2467,21 @@
         const profile = await getMyMemberProfile();
         if (!profile && data.user) {
           const meta = data.user.user_metadata || {};
+          const fallbackName = rawIdentifier.includes('@') ? rawIdentifier.split('@')[0] : rawIdentifier;
           const { data: insertedRow, error: insertErr } = await supabase
             .from('members')
             .insert({
               user_id: data.user.id,
-              name: meta.name || email.split('@')[0],
-              mobile: meta.mobile || '',
+              name: meta.name || fallbackName,
+              mobile: meta.mobile || (!rawIdentifier.includes('@') ? rawIdentifier : ''),
               role: meta.role || 'BREEDER',
               status: 'pending',
               payload: {
-                email,
+                email: meta.contactEmail || (email.endsWith(`@${PHONE_AUTH_DOMAIN}`) ? '' : email),
+                authEmail: email,
                 address: meta.address || '',
                 city: meta.city || '',
+                district: meta.district || '',
                 state: meta.state || '',
                 cityState: meta.cityState || '',
                 pin: meta.pin || ''
@@ -2487,37 +2534,6 @@
       }
     });
 
-    // Hidden Admin Panel Access (5 quick clicks on "The Tropical Ocean" or press Alt + A)
-    const adminOverlay = document.getElementById('adminOverlay');
-    const closeAdminBtn = document.getElementById('closeAdminBtn');
-    const adminAuthForm = document.getElementById('adminAuthForm');
-    const adminDashboard = document.getElementById('adminDashboard');
-    const adminErrorBanner = document.getElementById('adminErrorBanner');
-    const secretAdminTrigger = document.getElementById('secretAdminTrigger');
-    const vaultSearchInput = document.getElementById('vaultSearchInput');
-    const guildTopBtns = document.querySelectorAll('.guild-top-btn');
-    const viewAllBtn = document.getElementById('viewAllBtn');
-    const viewApprovedBtn = document.getElementById('viewApprovedBtn');
-    const categoryDossierHeader = document.getElementById('categoryDossierHeader');
-    const dossierTitle = document.getElementById('dossierTitle');
-    const dossierMeta = document.getElementById('dossierMeta');
-    const resetCategoryBtn = document.getElementById('resetCategoryBtn');
-
-    // Side List Drawer Controls (Only opens by click)
-    const toggleSideListBtn = document.getElementById('toggleSideListBtn');
-    const closeSideListBtn = document.getElementById('closeSideListBtn');
-    const sideListDrawer = document.getElementById('sideListDrawer');
-    const sideListSearchInput = document.getElementById('sideListSearchInput');
-    const sideListItems = document.getElementById('sideListItems');
-    const sideTabBtns = document.querySelectorAll('.side-tab-btn');
-    const repeatDeletedAlert = document.getElementById('repeatDeletedAlert');
-
-    let selectedRole = null;
-    let viewMode = 'notifications';
-    let activeSideTab = 'members';
-    let brandClicks = 0;
-    let brandClickTimer = null;
-
     function closeMemberDetailModal() {
       activeDetailMemberId = null;
       memberDetailOverlay.classList.remove('open');
@@ -2538,7 +2554,8 @@
 
       activeDetailMemberId = member.id;
       const roleClass = getRoleClass(member.role);
-      const locationDisplay = member.cityState || [member.city, member.state].filter(Boolean).join(', ') || 'Not provided';
+      const safeId = escapeHtml(member.id);
+      const locationDisplay = member.cityState || [member.city, member.district, member.state].filter(Boolean).join(', ') || 'Not provided';
       const fullAddressDisplay = member.address
         ? (member.pin && !member.address.includes(member.pin) ? `${member.address} - ${member.pin}` : member.address)
         : (member.pin ? `Pin: ${member.pin}` : 'Not provided');
@@ -2546,23 +2563,23 @@
       let actionButtons = '';
       if (member.status === 'pending') {
         actionButtons = `
-          <button type="button" class="btn-approve" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'approved')">Approve</button>
-          <button type="button" class="btn-decline" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'declined')">Decline</button>
+          <button type="button" class="btn-approve" onclick="updateMemberStatus('${safeId}', 'approved')">Approve</button>
+          <button type="button" class="btn-decline" onclick="updateMemberStatus('${safeId}', 'declined')">Decline</button>
         `;
       } else if (member.status === 'approved') {
         actionButtons = `
-          <button type="button" class="btn-revoke" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'revoked')">Revoke (Temp)</button>
-          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${escapeHtml(member.id)}')">Delete (Perm)</button>
+          <button type="button" class="btn-revoke" onclick="updateMemberStatus('${safeId}', 'revoked')">Revoke (Temp)</button>
+          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${safeId}')">Delete (Perm)</button>
         `;
       } else if (member.status === 'revoked') {
         actionButtons = `
-          <button type="button" class="btn-approve" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'approved')">Re-Approve</button>
-          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${escapeHtml(member.id)}')">Delete (Perm)</button>
+          <button type="button" class="btn-approve" onclick="updateMemberStatus('${safeId}', 'approved')">Re-Approve</button>
+          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${safeId}')">Delete (Perm)</button>
         `;
       } else {
         actionButtons = `
-          <button type="button" class="btn-approve" onclick="updateMemberStatus('${escapeHtml(member.id)}', 'approved')">Approve</button>
-          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${escapeHtml(member.id)}')">Delete (Perm)</button>
+          <button type="button" class="btn-approve" onclick="updateMemberStatus('${safeId}', 'approved')">Approve</button>
+          <button type="button" class="btn-delete" onclick="deleteMemberPermanent('${safeId}')">Delete (Perm)</button>
         `;
       }
 
@@ -2588,12 +2605,24 @@
             <strong>${escapeHtml(member.email || 'Not provided')}</strong>
           </div>
           <div class="member-detail-cell">
-            <span>City &amp; State</span>
-            <strong>${escapeHtml(locationDisplay)}</strong>
+            <span>City</span>
+            <strong>${escapeHtml(member.city || 'Not provided')}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>District</span>
+            <strong>${escapeHtml(member.district || 'Not provided')}</strong>
+          </div>
+          <div class="member-detail-cell">
+            <span>State</span>
+            <strong>${escapeHtml(member.state || 'Not provided')}</strong>
           </div>
           <div class="member-detail-cell">
             <span>Pin Code</span>
             <strong>${escapeHtml(member.pin || 'Not provided')}</strong>
+          </div>
+          <div class="member-detail-cell full-span">
+            <span>City, District &amp; State</span>
+            <strong>${escapeHtml(locationDisplay)}</strong>
           </div>
           <div class="member-detail-cell full-span">
             <span>Sanctuary / Facility Address</span>
@@ -2627,6 +2656,7 @@
     };
 
     function openAdminModal() {
+      showVaultError('');
       adminOverlay.classList.add('open');
       adminAuthForm.style.display = 'flex';
       adminDashboard.style.display = 'none';
@@ -2699,6 +2729,7 @@
 
     adminAuthForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      showVaultError('');
       const entered = document.getElementById('adminPassInput').value;
       if (entered === ADMIN_PASS) {
         adminAuthForm.style.display = 'none';
@@ -2848,6 +2879,7 @@
 
     async function refreshAndRenderVault() {
       const listContainer = document.getElementById('memberList');
+      showVaultError('');
       listContainer.innerHTML = `<p style="font-size:0.85rem; color:rgba(255,255,255,0.6);">Loading records from Supabase...</p>`;
       try {
         cachedMembers = await fetchAllMembers();
@@ -2893,6 +2925,7 @@
           (m.mobile || '').toLowerCase().includes(query) ||
           (m.cityState || '').toLowerCase().includes(query) ||
           (m.city || '').toLowerCase().includes(query) ||
+          (m.district || '').toLowerCase().includes(query) ||
           (m.state || '').toLowerCase().includes(query);
 
         const matchesRole = !selectedRole || (m.role || '').toUpperCase() === selectedRole;
@@ -2949,7 +2982,7 @@
           actionButtons += `<button type="button" class="btn-clear-notif" onclick="event.stopPropagation(); clearNotification('${safeId}')" title="Remove notification only">Remove</button>`;
         }
 
-        const locationText = m.cityState || [m.city, m.state].filter(Boolean).join(', ') || 'Not provided';
+        const locationText = m.cityState || [m.city, m.district, m.state].filter(Boolean).join(', ') || 'Not provided';
         const reasonDetail = m.statusReason
           ? `<div class="detail-item"><strong>Reason:</strong>${escapeHtml(m.statusReason)}</div>`
           : '';
@@ -2981,8 +3014,9 @@
     }
 
     window.updateMemberStatus = function(id, status) {
-      const target = cachedMembers.find(m => m.id === id);
+      const target = cachedMembers.find(m => String(m.id) === String(id));
       if (!target) return;
+      showVaultError('');
 
       const applyStatus = async (reasonText = '') => {
         const nextReason = status === 'approved' ? '' : (reasonText || target.statusReason || '');
@@ -2996,7 +3030,7 @@
           .eq('id', id);
 
         if (error) {
-          alert(error.message || 'Could not update member status.');
+          showVaultError(error.message || 'Could not update member status.');
           return;
         }
         await refreshAndRenderVault();
@@ -3028,8 +3062,9 @@
     };
 
     window.clearNotification = function(id) {
-      const target = cachedMembers.find(m => m.id === id);
+      const target = cachedMembers.find(m => String(m.id) === String(id));
       if (!target) return;
+      showVaultError('');
 
       askConfirmation({
         title: 'Confirm Remove Notification',
@@ -3046,7 +3081,7 @@
             .eq('id', id);
 
           if (error) {
-            alert(error.message || 'Could not clear notification.');
+            showVaultError(error.message || 'Could not clear notification.');
             return;
           }
           await refreshAndRenderVault();
@@ -3055,8 +3090,9 @@
     };
 
     window.deleteMemberPermanent = function(id) {
-      const target = cachedMembers.find(m => m.id === id);
+      const target = cachedMembers.find(m => String(m.id) === String(id));
       if (!target) return;
+      showVaultError('');
 
       askConfirmation({
         title: 'Confirm Permanent Deletion',
@@ -3070,7 +3106,7 @@
             .eq('id', id);
 
           if (error) {
-            alert(error.message || 'Could not delete member.');
+            showVaultError(error.message || 'Could not delete member.');
             return;
           }
 
