@@ -1907,8 +1907,8 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="stockLocation">Location (District &amp; State) <span class="locked-tag">Fixed · From Sign Up</span></label>
-              <input type="text" id="stockLocation" placeholder="Loaded from sign-up details" readonly>
+              <label for="stockLocation">City &amp; State <span class="locked-tag">Fixed · From Sign Up</span></label>
+              <input type="text" id="stockLocation" placeholder="City & State from sign-up details" readonly>
             </div>
 
             <div class="field">
@@ -1962,12 +1962,12 @@
               type="search"
               id="stockSearchInput"
               class="ledger-search-input"
-              placeholder="Search pincode, fish, strain..."
-              aria-label="Search by pincode, name of fish, or strain"
+              placeholder="Search city, state, fish, strain..."
+              aria-label="Search by city, state, name of fish, or strain"
             >
             <select id="stockSortField" class="ledger-sort-select" aria-label="Sort by field">
               <option value="default">Sort: Default</option>
-              <option value="pincode">Pincode</option>
+              <option value="location">City &amp; State</option>
               <option value="fish">Name of Fish</option>
               <option value="strain">Strain</option>
             </select>
@@ -2039,7 +2039,7 @@
   <div class="modal-backdrop" id="editStockModalBackdrop">
     <div class="modal-card">
       <h3>Edit Available Stock</h3>
-      <p>Update your available fish stock. Breeder name and location stay fixed to your sign-up details; contact is optional.</p>
+      <p>Update your available fish stock. Breeder name and city &amp; state stay fixed to your sign-up details; contact is optional.</p>
       <div class="modal-error" id="editStockError"></div>
       <form id="editStockForm" class="stock-form">
         <input type="hidden" id="editEntryId">
@@ -2060,8 +2060,8 @@
           <input type="text" id="editFishStrain" required>
         </div>
         <div class="field">
-          <label for="editStockLocation">Location (District &amp; State) <span class="locked-tag">Fixed · From Sign Up</span></label>
-          <input type="text" id="editStockLocation" placeholder="Loaded from sign-up details" readonly>
+          <label for="editStockLocation">City &amp; State <span class="locked-tag">Fixed · From Sign Up</span></label>
+          <input type="text" id="editStockLocation" placeholder="City & State from sign-up details" readonly>
         </div>
         <div class="field">
           <label for="editStockQuantity">Quantity (Pairs)</label>
@@ -2424,29 +2424,9 @@
       renderStockCards();
     });
 
-    function extractPincode(item) {
-      const seller = item.sellerDetails || {};
-      const buyer = item.buyerDetails || {};
-      const candidates = [
-        item.pincode,
-        item.pin,
-        seller.pin,
-        seller.address,
-        buyer.pin,
-        buyer.address
-      ];
-      for (const val of candidates) {
-        if (!val) continue;
-        const str = String(val);
-        const match = str.match(/\b[1-9][0-9]{5}\b/) || str.match(/\b[0-9]{4,8}\b/);
-        if (match) return match[0];
-      }
-      return '';
-    }
-
-    function extractDistrictState(rawAddressOrDistrictState) {
-      if (!rawAddressOrDistrictState) return '';
-      const str = String(rawAddressOrDistrictState).trim();
+    function extractCityState(rawLocation) {
+      if (!rawLocation) return '';
+      const str = String(rawLocation).trim();
       if (!str || str.toLowerCase() === 'not listed') return '';
       const cleanedPin = str.replace(/\s*-\s*\b[1-9][0-9]{5}\b/g, '').replace(/\b[1-9][0-9]{5}\b/g, '').trim();
       const parts = cleanedPin
@@ -2459,19 +2439,19 @@
       return parts[0] || '';
     }
 
-    function getSignUpDistrictState(user) {
+    function getSignUpCityState(user) {
       if (!user) return '';
       const member = lookupGuildMemberDetails(user);
       const raw =
-        (user && (user.districtState || user.cityState)) ||
-        (member && (member.districtState || member.cityState)) ||
+        (user && (user.cityState || user.districtState || user.city)) ||
+        (member && (member.cityState || member.districtState || member.city)) ||
         (user && user.address) ||
         (member && member.address) ||
         '';
-      return extractDistrictState(raw) || '';
+      return extractCityState(raw) || '';
     }
 
-    function getLocationDistrictState(item) {
+    function getLocationCityState(item) {
       const seller = item.sellerDetails || {};
       const matchedMember = lookupGuildMemberDetails({
         id: item.ownerId || seller.id || '',
@@ -2480,15 +2460,15 @@
         name: item.postedByName || item.name || ''
       });
       const rawLoc =
-        item.districtState ||
         item.cityState ||
+        item.districtState ||
         item.location ||
-        seller.districtState ||
         seller.cityState ||
+        seller.districtState ||
         seller.address ||
-        (matchedMember && (matchedMember.districtState || matchedMember.cityState || matchedMember.address)) ||
+        (matchedMember && (matchedMember.cityState || matchedMember.districtState || matchedMember.address)) ||
         '';
-      return extractDistrictState(rawLoc) || 'Not listed';
+      return extractCityState(rawLoc) || 'Not listed';
     }
 
     function formatTimestamp(dateObj = new Date()) {
@@ -2703,6 +2683,7 @@
           email: currentAuthUser.email || mem.email || (localUser && localUser.email) || '',
           mobile: mem.mobile || meta.mobile || (localUser && localUser.mobile) || '',
           role: mem.role || meta.role || (localUser && localUser.role) || '',
+          cityState: mem.city_state || mem.cityState || meta.cityState || meta.city_state || (localUser && (localUser.cityState || localUser.city)) || '',
           address: mem.address || meta.address || (localUser && localUser.address) || '',
           pin: mem.pin || meta.pin || (localUser && localUser.pin) || ''
         };
@@ -2743,7 +2724,13 @@
       const postedByName = row.posted_by_name || row.breeder_name || payload.postedByName || name;
       const category = row.fish_category || row.category || payload.category || '';
       const strain = row.strain || payload.strain || '';
-      const districtState = payload.districtState || payload.cityState || payload.location || (sellerDetails && (sellerDetails.districtState || sellerDetails.cityState)) || '';
+      const cityState = extractCityState(
+        payload.cityState ||
+        payload.districtState ||
+        payload.location ||
+        (sellerDetails && (sellerDetails.cityState || sellerDetails.districtState || sellerDetails.address)) ||
+        ''
+      );
       const quantity = row.quantity || payload.quantity || '100 pairs';
       const price = row.price || payload.price || '';
       const photo1Url = row.photo_1_url || payload.photo1Url || payload.photo_1_url || '';
@@ -2757,9 +2744,9 @@
         ownerId: row.owner_id || row.user_id || payload.ownerId || '',
         ownerMobile: row.owner_mobile || payload.ownerMobile || '',
         ownerEmail: row.owner_email || payload.ownerEmail || '',
-        districtState,
-        cityState: districtState,
-        location: districtState,
+        cityState,
+        districtState: cityState,
+        location: cityState,
         sellerDetails,
         category,
         strain,
@@ -2767,7 +2754,6 @@
         price,
         totalPrice: row.total_price || payload.totalPrice || '',
         contact: row.breeder_contact || row.contact || payload.contact || '',
-        pincode: row.pincode || payload.pincode || '',
         photo1Url,
         photo2Url,
         status: row.status || payload.status || 'available',
@@ -2802,7 +2788,6 @@
         quantity: entry.quantity || '100 pairs',
         price: entry.price || '',
         total_price: entry.totalPrice || '',
-        pincode: extractPincode(entry) || '',
         photo_1_url: entry.photo1Url || '',
         photo_2_url: entry.photo2Url || '',
         status: entry.status || 'available',
@@ -2974,20 +2959,23 @@
       const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
       const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
 
-      let rawAddress = stored.address || (matchedMember && matchedMember.address) || '';
-      const rawPin = stored.pin || (matchedMember && matchedMember.pin) || '';
-      let formattedAddress = 'Not listed';
-      if (rawAddress && rawAddress !== 'Not listed') {
-        formattedAddress = (rawPin && !rawAddress.includes(rawPin)) ? `${rawAddress} - ${rawPin}` : rawAddress;
-      }
+      const rawLoc =
+        item.cityState ||
+        item.districtState ||
+        item.location ||
+        stored.cityState ||
+        stored.districtState ||
+        stored.address ||
+        (matchedMember && (matchedMember.cityState || matchedMember.districtState || matchedMember.address)) ||
+        '';
+      const formattedCityState = extractCityState(rawLoc) || 'Not listed';
 
       return {
         name: breederName,
         role,
         mobile,
         email,
-        address: formattedAddress,
-        pin: rawPin
+        cityState: formattedCityState
       };
     }
 
@@ -2998,7 +2986,7 @@
     function buildOfficialWhatsAppMessage(entry) {
       const priceInfo = computePriceBreakdown(entry.quantity, entry.price);
       const seller = getBreederProfileDetails(entry);
-      const districtState = getLocationDistrictState(entry);
+      const cityState = getLocationCityState(entry);
       const [p1, p2] = getOrderPhotos(entry);
 
       return [
@@ -3009,7 +2997,7 @@
         `*Fish:* ${entry.category || '—'}`,
         `*Strain:* ${entry.strain || '—'}`,
         `*Breeder:* ${seller.name}`,
-        `*Location:* ${districtState}`,
+        `*City & State:* ${cityState}`,
         `*Quantity:* ${priceInfo.pairsDisplay}`,
         `*Price / Pair:* ${priceInfo.perPairText}`,
         `*Total Price:* ${priceInfo.totalAmountText}`,
@@ -3051,15 +3039,14 @@
       const user = getActiveUser();
       const matchedMember = lookupGuildMemberDetails(user);
       const buyerName = (user && user.name) ? user.name : 'Buyer';
-      let address = (user && user.address) || (matchedMember && matchedMember.address) || '';
-      const pin = (user && user.pin) || (matchedMember && matchedMember.pin) || '';
+      const buyerCityState = getSignUpCityState(user) || 'Not listed';
       const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
       const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
       const role = (user && user.role) || (matchedMember && matchedMember.role) || 'Member';
 
       const acceptedStamp = formatTimestamp(new Date());
       const sellerProfile = getBreederProfileDetails(target);
-      const sellerDistrictState = getLocationDistrictState(target);
+      const sellerCityState = getLocationCityState(target);
       let updatedItem = null;
 
       const updated = getStockList().map(item => {
@@ -3067,19 +3054,17 @@
         updatedItem = {
           ...item,
           status: 'accepted',
-          districtState: sellerDistrictState,
-          cityState: sellerDistrictState,
-          location: sellerDistrictState,
+          cityState: sellerCityState,
+          districtState: sellerCityState,
+          location: sellerCityState,
           sellerDetails: {
             id: item.ownerId || '',
             name: sellerProfile.name,
             role: sellerProfile.role,
             mobile: sellerProfile.mobile,
             email: sellerProfile.email,
-            address: sellerProfile.address,
-            districtState: sellerDistrictState,
-            cityState: sellerDistrictState,
-            pin: sellerProfile.pin || ''
+            cityState: sellerCityState,
+            districtState: sellerCityState
           },
           acceptedBy: buyerName,
           acceptedById: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
@@ -3091,8 +3076,8 @@
             role: role,
             mobile: mobile || 'Not listed',
             email: email || 'Not listed',
-            address: address ? (pin ? `${address} - ${pin}` : address) : 'Not listed',
-            pin: pin || ''
+            cityState: buyerCityState,
+            districtState: buyerCityState
           },
           acceptedTime: acceptedStamp,
           acceptedAt: acceptedStamp
@@ -3173,9 +3158,9 @@
         if (!breederContactInput.value.trim()) {
           breederContactInput.value = getSignUpContact(user);
         }
-        stockLocationInput.value = getSignUpDistrictState(user);
+        stockLocationInput.value = getSignUpCityState(user);
         breederNameInput.placeholder = 'Fixed sign-up name';
-        stockLocationInput.placeholder = 'Not listed in sign-up details';
+        stockLocationInput.placeholder = 'City & State not in sign-up details';
         breederContactInput.placeholder = 'Optional contact';
       } else {
         breederNameInput.value = '';
@@ -3524,9 +3509,7 @@
       const sellerMobile = optionalContact || activeUser.mobile || (matchedSellerMember && matchedSellerMember.mobile) || '';
       const sellerEmail = activeUser.email || (matchedSellerMember && matchedSellerMember.email) || '';
       const sellerRole = activeUser.role || (matchedSellerMember && matchedSellerMember.role) || 'Breeder';
-      const sellerAddress = activeUser.address || (matchedSellerMember && matchedSellerMember.address) || '';
-      const sellerPin = activeUser.pin || (matchedSellerMember && matchedSellerMember.pin) || '';
-      const districtStateVal = getSignUpDistrictState(activeUser) || 'Not listed';
+      const cityStateVal = getSignUpCityState(activeUser) || 'Not listed';
       const nowStamp = formatTimestamp(new Date());
       const priceInfo = computePriceBreakdown(quantityVal, priceVal);
 
@@ -3537,19 +3520,17 @@
         ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
         ownerMobile: sellerMobile,
         ownerEmail: sellerEmail,
-        districtState: districtStateVal,
-        cityState: districtStateVal,
-        location: districtStateVal,
+        cityState: cityStateVal,
+        districtState: cityStateVal,
+        location: cityStateVal,
         sellerDetails: {
           id: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
           name: lockedName,
           role: sellerRole,
           mobile: sellerMobile || 'Not listed',
           email: sellerEmail || 'Not listed',
-          address: sellerAddress ? (sellerPin ? `${sellerAddress} - ${sellerPin}` : sellerAddress) : 'Not listed',
-          districtState: districtStateVal,
-          cityState: districtStateVal,
-          pin: sellerPin || ''
+          cityState: cityStateVal,
+          districtState: cityStateVal
         },
         category: categoryVal.toUpperCase(),
         strain: strainVal.toUpperCase(),
@@ -3629,13 +3610,13 @@
 
       const sellerProfile = getBreederProfileDetails(target);
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
-      const districtState = getLocationDistrictState(target);
+      const cityState = getLocationCityState(target);
 
       pendingBuyOrderId = id;
       buyConfirmSummary.innerHTML = `
         <div><strong>Breeder:</strong> ${escapeHtml(sellerProfile.name)}</div>
         <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category || '—')} &middot; ${escapeHtml(target.strain || '—')}</div>
-        <div><strong>Location:</strong> ${escapeHtml(districtState)}</div>
+        <div><strong>City &amp; State:</strong> ${escapeHtml(cityState)}</div>
         <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
         <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
         <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
@@ -3791,7 +3772,7 @@
     function performOpenEditModal(target) {
       const activeUser = getActiveUser();
       const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
-      const lockedLocation = getSignUpDistrictState(activeUser) || (getLocationDistrictState(target) === 'Not listed' ? '' : getLocationDistrictState(target));
+      const lockedLocation = getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target));
 
       document.getElementById('editEntryId').value = target.id;
       document.getElementById('editBreederName').value = lockedName;
@@ -3863,7 +3844,7 @@
       const activeUser = getActiveUser();
       const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
       const optionalContact = document.getElementById('editBreederContact').value.trim();
-      const districtStateVal = getSignUpDistrictState(activeUser) || getLocationDistrictState(target) || 'Not listed';
+      const cityStateVal = getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed';
       const priceInfo = computePriceBreakdown(qty, prc);
       let updatedItem = null;
 
@@ -3874,11 +3855,11 @@
           name: lockedName,
           postedByName: lockedName,
           contact: optionalContact,
-          districtState: districtStateVal,
-          cityState: districtStateVal,
-          location: districtStateVal,
+          cityState: cityStateVal,
+          districtState: cityStateVal,
+          location: cityStateVal,
           sellerDetails: item.sellerDetails
-            ? { ...item.sellerDetails, districtState: districtStateVal, cityState: districtStateVal }
+            ? { ...item.sellerDetails, cityState: cityStateVal, districtState: cityStateVal }
             : item.sellerDetails,
           category: cat.toUpperCase(),
           strain: strn.toUpperCase(),
@@ -4000,7 +3981,7 @@
       }
 
       const sellerProfile = getBreederProfileDetails(item);
-      const districtState = getLocationDistrictState(item);
+      const cityState = getLocationCityState(item);
       const priceInfo = computePriceBreakdown(item.quantity, item.price);
       const [p1, p2] = getOrderPhotos(item);
       const allowEdit = canEditEntry(item);
@@ -4014,10 +3995,10 @@
         role: 'Member',
         mobile: 'Not listed',
         email: 'Not listed',
-        address: 'Not listed'
+        cityState: 'Not listed'
       };
       const buyerName = item.acceptedBy || buy.name;
-      const buyerDistrictState = extractDistrictState(buy.address) || 'Not listed';
+      const buyerCityState = extractCityState(buy.cityState || buy.districtState || buy.address) || 'Not listed';
 
       const canSeePrivateContact = isAccepted && (isAcceptedByCurrentUser(item) || isPostedByCurrentUser(item) || isAdminUnlocked());
 
@@ -4025,7 +4006,7 @@
       if (!isAccepted) {
         contactSectionHtml = `
           <div class="detail-locked-note">
-            Contact &amp; address details are revealed only after accepting an order. Shown location: <strong>${escapeHtml(districtState)}</strong>.
+            Contact details are revealed only after accepting an order. City &amp; State: <strong>${escapeHtml(cityState)}</strong>.
           </div>
         `;
       } else if (canSeePrivateContact) {
@@ -4036,14 +4017,14 @@
               `Role: ${buy.role}`,
               `Mobile: ${buy.mobile}`,
               `Email: ${buy.email}`,
-              `Address: ${buy.address}`
+              `City & State: ${buyerCityState}`
             ]
           : [
               `Breeder: ${sellerProfile.name}`,
               `Role: ${sellerProfile.role}`,
               `Mobile: ${sellerProfile.mobile}`,
               `Email: ${sellerProfile.email}`,
-              `Address: ${sellerProfile.address}`
+              `City & State: ${sellerProfile.cityState}`
             ];
         copyPayloadStore.set(copyKey, copyLines.join(' | '));
 
@@ -4055,7 +4036,7 @@
             </div>
             <div>Role: <strong>${escapeHtml(buy.role)}</strong> &middot; Mobile: <strong>${escapeHtml(buy.mobile)}</strong></div>
             <div>Email: <strong>${escapeHtml(buy.email)}</strong></div>
-            <div>Delivery Address: <strong>${escapeHtml(buy.address)}</strong></div>
+            <div>City &amp; State: <strong>${escapeHtml(buyerCityState)}</strong></div>
           </div>
         ` : `
           <div class="detail-contact-box">
@@ -4065,13 +4046,13 @@
             </div>
             <div>Role: <strong>${escapeHtml(sellerProfile.role)}</strong> &middot; Mobile: <strong>${escapeHtml(sellerProfile.mobile)}</strong></div>
             <div>Email: <strong>${escapeHtml(sellerProfile.email)}</strong></div>
-            <div>Address: <strong>${escapeHtml(sellerProfile.address)}</strong></div>
+            <div>City &amp; State: <strong>${escapeHtml(sellerProfile.cityState)}</strong></div>
           </div>
         `;
       } else {
         contactSectionHtml = `
           <div class="detail-locked-note">
-            Accepted by <strong>${escapeHtml(buyerName)}</strong> (${escapeHtml(buyerDistrictState)}). Full contact &amp; address remain private to buyer &amp; breeder.
+            Accepted by <strong>${escapeHtml(buyerName)}</strong> (${escapeHtml(buyerCityState)}). Full contact details remain private to buyer &amp; breeder.
           </div>
         `;
       }
@@ -4087,7 +4068,7 @@
         <div class="detail-modal-header">
           <div>
             <h3>${escapeHtml((item.category || 'STOCK').toUpperCase())} &middot; ${escapeHtml((item.strain || '').toUpperCase())}</h3>
-            <div class="detail-modal-sub">Breeder: <strong>${escapeHtml(sellerProfile.name)}</strong> &middot; Location: <strong>${escapeHtml(districtState)}</strong></div>
+            <div class="detail-modal-sub">Breeder: <strong>${escapeHtml(sellerProfile.name)}</strong> &middot; City &amp; State: <strong>${escapeHtml(cityState)}</strong></div>
           </div>
           <span class="detail-status-pill ${completed ? 'is-completed' : ''}">${escapeHtml(statusLabel)}</span>
         </div>
@@ -4100,8 +4081,8 @@
             <div class="stock-spec-value">${escapeHtml((item.category || '—').toUpperCase())} &middot; ${escapeHtml((item.strain || '—').toUpperCase())}</div>
           </div>
           <div class="stock-spec-item">
-            <span>Breeder &amp; Location</span>
-            <div class="stock-spec-value">${escapeHtml(sellerProfile.name)} (${escapeHtml(districtState)})</div>
+            <span>Breeder &amp; City, State</span>
+            <div class="stock-spec-value">${escapeHtml(sellerProfile.name)} (${escapeHtml(cityState)})</div>
           </div>
           <div class="stock-spec-item">
             <span>Quantity (Pairs)</span>
@@ -4171,12 +4152,10 @@
         filteredList = filteredList.filter(item => {
           const fish = String(item.category || '').toLowerCase();
           const strain = String(item.strain || '').toLowerCase();
-          const pin = extractPincode(item).toLowerCase();
-          const loc = getLocationDistrictState(item).toLowerCase();
+          const loc = getLocationCityState(item).toLowerCase();
           return (
             fish.includes(searchQuery) ||
             strain.includes(searchQuery) ||
-            pin.includes(searchQuery) ||
             loc.includes(searchQuery)
           );
         });
@@ -4187,9 +4166,9 @@
         filteredList = [...filteredList].sort((a, b) => {
           let valA = '';
           let valB = '';
-          if (sortField === 'pincode') {
-            valA = extractPincode(a);
-            valB = extractPincode(b);
+          if (sortField === 'location') {
+            valA = getLocationCityState(a);
+            valB = getLocationCityState(b);
           } else if (sortField === 'fish') {
             valA = String(a.category || '');
             valB = String(b.category || '');
@@ -4246,7 +4225,7 @@
         const sellerProfile = getBreederProfileDetails(item);
         const fishUpper = (item.category || '').toUpperCase();
         const strainUpper = (item.strain || '').toUpperCase();
-        const districtState = getLocationDistrictState(item);
+        const cityState = getLocationCityState(item);
         const showWhatsApp = canForwardWhatsApp(item);
         const showCompletedDeleteBtn = canClearCompletedOrder(item);
 
@@ -4297,8 +4276,8 @@
                   <span class="minimal-meta-val">${escapeHtml(sellerProfile.name)}</span>
                 </div>
                 <div class="minimal-meta-row">
-                  <span class="minimal-meta-label">Location</span>
-                  <span class="minimal-meta-val">${escapeHtml(districtState)}</span>
+                  <span class="minimal-meta-label">City &amp; State</span>
+                  <span class="minimal-meta-val">${escapeHtml(cityState)}</span>
                 </div>
               </div>
             </div>
