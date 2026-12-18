@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Wholesale Bulk Requests — The Tropical Ocean</title>
+  <title>Wholesale Bulk Sanctuary — The Tropical Ocean</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,12 +21,12 @@
       --topbar-height: 76px;
       --hairline-border: rgba(215, 222, 231, 0.24);
       --hairline-strong: rgba(243, 246, 250, 0.46);
-      --avail-accent: #7EC8A9;
-      --avail-text: #C4F0DD;
-      --avail-border: rgba(126, 200, 169, 0.44);
-      --done-acc-accent: #B8C7DB;
-      --done-acc-text: #DCE6F2;
-      --done-acc-border: rgba(184, 199, 219, 0.42);
+      --ok-accent: #7EC8A9;
+      --ok-text: #C4F0DD;
+      --ok-border: rgba(126, 200, 169, 0.44);
+      --info-accent: #B8C7DB;
+      --info-text: #DCE6F2;
+      --info-border: rgba(184, 199, 219, 0.42);
       --warn-accent: #F2A2A2;
       --warn-text: #FFD4D4;
       --warn-border: rgba(242, 162, 162, 0.45);
@@ -38,6 +38,7 @@
     body {
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--platinum-bright);
       background-color: var(--charcoal-void);
@@ -46,390 +47,406 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    .bg-photo-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .bg-photo-img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
-      opacity: 0.72; filter: grayscale(42%) contrast(1.06) brightness(0.84);
-    }
-    .bg-photo-scrim {
-      position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, rgba(11,13,16,0.56) 0%, rgba(20,24,31,0.48) 50%, rgba(11,13,16,0.74) 100%);
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(215, 222, 231, 0.06), transparent 34%),
+        radial-gradient(circle at 18% 82%, rgba(126, 200, 169, 0.05), transparent 36%),
+        linear-gradient(180deg, rgba(11, 13, 16, 0.88) 0%, rgba(20, 24, 31, 0.92) 55%, rgba(11, 13, 16, 0.98) 100%);
     }
 
     .fixed-topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-height);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-height);
       padding: 0 max(6%, env(safe-area-inset-right)) 0 max(6%, env(safe-area-inset-left));
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      background: var(--glass-charcoal); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--hairline-border); z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--glass-charcoal);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline-border);
+      z-index: 100;
     }
 
     .brand {
-      font-family: 'Cinzel', serif; font-size: clamp(0.9rem, 2vw, 1.25rem); font-weight: 600;
-      letter-spacing: clamp(1.4px, 0.4vw, 3.5px); text-transform: uppercase; color: var(--platinum-bright);
-      text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      user-select: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75); cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+      cursor: pointer;
+      min-width: 0;
     }
 
     .topbar-actions { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
 
     .btn-admin-mode {
-      display: none; padding: 0.56rem 0.95rem;
+      display: none;
+      padding: 0.52rem 0.88rem;
       background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
-      border: 1px solid var(--hairline-strong); color: var(--platinum-silver);
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
-      white-space: nowrap; touch-action: manipulation;
+      border: 1px solid var(--hairline-strong);
+      color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
     }
     .btn-admin-mode.revealed { display: inline-flex; align-items: center; justify-content: center; }
-    .btn-admin-mode.unlocked { background: rgba(126, 200, 169, 0.2); border-color: var(--avail-accent); color: var(--avail-text); }
+    .btn-admin-mode.unlocked { background: rgba(126, 200, 169, 0.2); border-color: var(--ok-accent); color: var(--ok-text); }
 
     .btn-arctic {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 1px; text-transform: uppercase; color: var(--platinum-bright); text-decoration: none;
-      border: 1px solid var(--hairline-strong); padding: 0.62rem 1.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--platinum-bright);
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      padding: 0.62rem 1.45rem;
       background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; white-space: nowrap; touch-action: manipulation;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
     }
     .btn-arctic:hover {
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      border-color: var(--platinum-bright); color: var(--charcoal-void); transform: translateY(-1px);
+      border-color: var(--platinum-bright);
+      color: var(--charcoal-void);
     }
 
     .stage {
-      position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto;
-      padding: calc(var(--topbar-height) + clamp(1.25rem, 3.5vw, 2rem))
-               max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right))
-               calc(clamp(2.75rem, 5vw, 3.75rem) + env(safe-area-inset-bottom))
-               max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left));
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(var(--topbar-height) + clamp(1.15rem, 3vw, 1.85rem))
+               max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-right))
+               calc(clamp(2.5rem, 4.5vw, 3.25rem) + env(safe-area-inset-bottom))
+               max(clamp(0.95rem, 3.5vw, 2rem), env(safe-area-inset-left));
     }
 
     .desk-header-card {
-      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
-      gap: 1.15rem 1.5rem; padding: clamp(1.15rem, 3vw, 2.15rem); margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: clamp(1.05rem, 2.5vw, 1.75rem);
+      margin-bottom: 1.1rem;
       background: linear-gradient(145deg, rgba(215,222,231,0.12), rgba(26,31,38,0.84) 52%, rgba(11,13,16,0.92) 100%);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline-border); border-left: 3px solid var(--platinum-silver);
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 246, 250, 0.12);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border);
+      border-left: 3px solid var(--platinum-silver);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
+    .desk-header-main { width: 100%; max-width: 780px; min-width: 0; }
+    .desk-eyebrow { font-size: 0.68rem; font-weight: 600; letter-spacing: 1.7px; text-transform: uppercase; color: var(--platinum-mist); margin-bottom: 0.35rem; }
+    .desk-header-card h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.65rem, 3.5vw, 2.5rem); font-weight: 600; line-height: 1.1; color: var(--platinum-bright); margin-bottom: 0.45rem; }
+    .desk-header-card p { font-size: clamp(0.82rem, 1.3vw, 0.9rem); line-height: 1.5; color: var(--platinum-silver); }
 
-    .desk-header-main { max-width: 760px; min-width: 0; flex: 1 1 320px; }
-    .desk-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--platinum-mist); margin-bottom: 0.45rem; }
-    .desk-header-card h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 4vw, 2.9rem); font-weight: 600; line-height: 1.08; color: var(--platinum-bright); margin-bottom: 0.55rem; }
-    .desk-header-card p { font-size: clamp(0.84rem, 1.4vw, 0.92rem); line-height: 1.55; color: var(--platinum-silver); }
-
-    .session-controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 1rem; }
-    .identity-chip { padding: 0.45rem 0.82rem; background: rgba(11, 13, 16, 0.82); border: 1px solid var(--hairline-border); font-size: 0.74rem; color: var(--platinum-silver); max-width: 100%; overflow-wrap: anywhere; }
+    .session-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 0.65rem; margin-top: 0.85rem; width: 100%; min-width: 0; }
+    .identity-chip { padding: 0.45rem 0.75rem; background: rgba(11, 13, 16, 0.82); border: 1px solid var(--hairline-border); font-size: 0.72rem; color: var(--platinum-silver); max-width: 100%; overflow-wrap: anywhere; }
     .identity-chip strong { color: var(--platinum-bright); }
+    .role-badge-pill { display: inline-block; margin-left: 0.35rem; padding: 0.1rem 0.46rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--ok-text); background: rgba(126, 200, 169, 0.16); border: 1px solid var(--ok-border); }
 
-    .role-badge-pill {
-      display: inline-block; margin-left: 0.35rem; padding: 0.12rem 0.48rem;
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
-      color: var(--avail-text); background: rgba(126, 200, 169, 0.16); border: 1px solid var(--avail-border);
+    .btn-add-stock {
+      padding: 0.72rem 1.25rem;
+      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void);
+      border: 1px solid var(--platinum-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.95px; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap; touch-action: manipulation;
     }
+    .btn-add-stock.role-hidden { display: none; }
+    .btn-add-stock:hover { background: #ffffff; transform: translateY(-1px); }
 
+    .payment-notice-banner {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: clamp(0.75rem, 1.8vw, 0.95rem) clamp(0.85rem, 2vw, 1.1rem);
+      margin-bottom: 1.05rem;
+      background: linear-gradient(135deg, rgba(184,199,219,0.14), rgba(26,31,38,0.84) 65%, rgba(11,13,16,0.92) 100%);
+      border: 1px solid var(--info-border); border-left: 4px solid var(--info-accent);
+    }
+    .payment-notice-icon { flex-shrink: 0; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; background: rgba(184, 199, 219, 0.16); border: 1px solid var(--info-border); color: var(--info-text); }
+    .payment-notice-content { display: flex; flex-direction: column; gap: 0.16rem; min-width: 0; }
+    .payment-notice-title { font-size: 0.66rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--info-text); }
+    .payment-notice-text { font-size: 0.76rem; line-height: 1.44; color: var(--platinum-silver); }
+    .payment-notice-text strong { color: var(--platinum-bright); }
+
+    .mobile-status-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.85rem;
+      padding: 0.72rem 0.95rem; margin-bottom: 0.95rem;
+      background: rgba(11, 13, 16, 0.86); border: 1px solid var(--hairline-border);
+    }
+    .mobile-status-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; flex: 1 1 280px; }
+    .mobile-status-input { flex: 1 1 180px; min-width: 150px; padding: 0.48rem 0.72rem; background: rgba(20, 24, 31, 0.92); border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-size: max(0.8rem, 16px); outline: none; }
+    .mobile-status-input:focus { border-color: var(--platinum-bright); }
+    .btn-status-lookup { padding: 0.5rem 0.88rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
+    .mobile-status-output { display: none; width: 100%; padding: 0.62rem 0.8rem; font-size: 0.74rem; line-height: 1.45; background: rgba(26, 31, 38, 0.88); border-left: 3px solid var(--ok-accent); color: var(--platinum-bright); }
+    .mobile-status-output.show { display: block; }
+    .mobile-status-output.warn { border-left-color: var(--warn-accent); color: var(--warn-text); }
+
+    .orders-filter-bar { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.5rem; margin-bottom: 0.85rem; width: 100%; min-width: 0; }
     .order-filter-btn {
-      padding: 0.48rem 0.88rem; background: rgba(26, 31, 38, 0.78); border: 1px solid var(--hairline-border);
-      color: var(--platinum-silver); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.85px; text-transform: uppercase; cursor: pointer; transition: all 0.22s ease; touch-action: manipulation;
+      flex: 1 1 0; min-width: 0; padding: 0.56rem 0.75rem;
+      background: rgba(26, 31, 38, 0.84); border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.62rem, 1.15vw, 0.7rem); font-weight: 600; letter-spacing: 0.5px;
+      text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-align: center; cursor: pointer; transition: all 0.22s ease; touch-action: manipulation;
     }
-    .order-filter-btn.role-hidden { display: none !important; }
+    .order-filter-btn.role-hidden { display: none; }
     .order-filter-btn:hover, .order-filter-btn.active {
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       color: var(--charcoal-void); border-color: var(--platinum-bright);
     }
 
-    .btn-add-stock {
-      padding: 0.82rem 1.45rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
-      transition: all 0.25s ease; white-space: nowrap; flex-shrink: 0; touch-action: manipulation;
-    }
-    .btn-add-stock.role-hidden { display: none !important; }
-    .btn-add-stock:hover { background: #ffffff; transform: translateY(-1px); }
-
-    .payment-notice-banner {
-      display: flex; align-items: flex-start; gap: 0.85rem; padding: clamp(0.85rem, 2.2vw, 1.15rem); margin-bottom: 1.25rem;
-      background: linear-gradient(135deg, rgba(184,199,219,0.14), rgba(26,31,38,0.84) 65%, rgba(11,13,16,0.92) 100%);
-      backdrop-filter: blur(12px); border: 1px solid var(--done-acc-border); border-left: 4px solid var(--done-acc-accent);
-    }
-    .payment-notice-icon {
-      flex-shrink: 0; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(184, 199, 219, 0.16); border: 1px solid var(--done-acc-border); color: var(--done-acc-text);
-    }
-    .payment-notice-content { display: flex; flex-direction: column; gap: 0.22rem; min-width: 0; }
-    .payment-notice-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; color: var(--done-acc-text); }
-    .payment-notice-text { font-size: 0.8rem; line-height: 1.48; color: var(--platinum-silver); }
-    .payment-notice-text strong { color: var(--platinum-bright); }
-
-    .mobile-status-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem 1rem;
-      padding: 0.85rem 1.05rem; margin-bottom: 1.35rem; background: rgba(11, 13, 16, 0.84); border: 1px solid var(--hairline-border);
-    }
-    .mobile-status-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; flex: 1 1 280px; }
-    .mobile-status-input {
-      flex: 1 1 180px; min-width: 150px; padding: 0.52rem 0.78rem; background: rgba(20, 24, 31, 0.9);
-      border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.82rem, 16px); outline: none;
-    }
-    .mobile-status-input:focus { border-color: var(--platinum-bright); }
-    .btn-status-lookup {
-      padding: 0.54rem 0.95rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
-    }
-    .mobile-status-output {
-      display: none; width: 100%; padding: 0.7rem 0.85rem; font-size: 0.78rem; line-height: 1.48;
-      background: rgba(26, 31, 38, 0.88); border-left: 3px solid var(--avail-accent); color: var(--platinum-bright);
-    }
-    .mobile-status-output.show { display: block; }
-    .mobile-status-output.warn { border-left-color: var(--warn-accent); color: var(--warn-text); }
-
-    .stock-box-wrap { display: none; margin-bottom: 1.75rem; }
-    .stock-box-wrap.open { display: block; animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .stock-box-wrap { display: none; margin-bottom: 1.35rem; }
+    .stock-box-wrap.open { display: block; animation: fadeSlideIn 0.25s ease; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
     .platinum-box {
       background: linear-gradient(155deg, rgba(215,222,231,0.13), rgba(26,31,38,0.88) 55%, rgba(11,13,16,0.95) 100%);
-      backdrop-filter: blur(14px); border: 1px solid var(--hairline-strong); padding: clamp(1.1rem, 3vw, 2rem);
+      backdrop-filter: blur(14px); border: 1px solid var(--hairline-strong); padding: clamp(1rem, 2.4vw, 1.65rem);
     }
-
-    .box-top {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
-      padding-bottom: 1rem; margin-bottom: 1.3rem; border-bottom: 1px solid var(--hairline-border);
-    }
-    .box-top h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 600; text-transform: uppercase; color: var(--platinum-bright); }
+    .box-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem; padding-bottom: 0.85rem; margin-bottom: 1.05rem; border-bottom: 1px solid var(--hairline-border); }
+    .box-top h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; text-transform: uppercase; color: var(--platinum-bright); }
 
     .btn-close-box {
       background: rgba(26, 31, 38, 0.8); border: 1px solid var(--hairline-border); color: var(--platinum-silver);
-      padding: 0.45rem 0.85rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
+      padding: 0.4rem 0.78rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.85px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
     }
     .btn-close-box:hover { background: rgba(215, 222, 231, 0.2); color: var(--platinum-bright); border-color: var(--hairline-strong); }
 
-    .stock-form { display: flex; flex-direction: column; gap: 1rem; }
-    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .field { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
-    .field label {
-      font-size: 0.7rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
-      color: var(--platinum-silver); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem;
-    }
-    .optional-tag { font-size: 0.64rem; font-style: italic; text-transform: lowercase; color: var(--platinum-muted); }
-    .locked-tag { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--platinum-silver); background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-border); padding: 0.12rem 0.42rem; }
+    .stock-form { display: flex; flex-direction: column; gap: 0.85rem; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .field label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.95px; text-transform: uppercase; color: var(--platinum-silver); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem; }
+    .optional-tag { font-size: 0.62rem; font-style: italic; text-transform: lowercase; color: var(--platinum-muted); }
+    .locked-tag { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.55px; text-transform: uppercase; color: var(--platinum-silver); background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-border); padding: 0.1rem 0.38rem; }
 
     .field input, .field textarea {
-      width: 100%; min-width: 0; padding: 0.76rem 0.9rem; background: rgba(11, 13, 16, 0.88);
+      width: 100%; min-width: 0; padding: 0.68rem 0.82rem; background: rgba(11, 13, 16, 0.88);
       border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.88rem, 16px); outline: none;
+      font-size: max(0.85rem, 16px); outline: none;
     }
-    .field textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
+    .field textarea { min-height: 72px; resize: vertical; line-height: 1.42; }
     .field input:read-only { background: rgba(26, 31, 38, 0.82); color: var(--platinum-mist); cursor: not-allowed; }
     .field input:not(:read-only):focus, .field textarea:focus { border-color: var(--platinum-bright); background: rgba(37, 44, 54, 0.92); }
 
     .form-total-box {
-      padding: 0.95rem 1.15rem; background: linear-gradient(135deg, rgba(126,200,169,0.14), rgba(26,31,38,0.86) 65%, rgba(11,13,16,0.94) 100%);
-      border: 1px solid var(--avail-border); border-left: 4px solid var(--avail-accent);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      background: linear-gradient(135deg, rgba(126,200,169,0.14), rgba(26,31,38,0.86) 65%, rgba(11,13,16,0.94) 100%);
+      border: 1px solid var(--ok-border); border-left: 4px solid var(--ok-accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
     }
-    .form-total-meta { display: flex; flex-direction: column; gap: 0.22rem; }
-    .form-total-eyebrow { font-size: 0.66rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--avail-text); }
-    .form-total-formula { font-size: 0.78rem; color: var(--platinum-silver); }
-    .form-total-amount { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.5vw, 1.75rem); font-weight: 700; color: var(--platinum-bright); }
+    .form-total-meta { display: flex; flex-direction: column; gap: 0.16rem; min-width: 0; }
+    .form-total-eyebrow { font-size: 0.62rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ok-text); }
+    .form-total-formula { font-size: 0.74rem; color: var(--platinum-silver); }
+    .form-total-amount { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.2vw, 1.55rem); font-weight: 700; color: var(--platinum-bright); }
 
     .card-total-price-box {
-      grid-column: 1 / -1; margin-top: 0.25rem; padding: 0.78rem 0.95rem;
+      grid-column: 1 / -1; padding: 0.52rem 0.68rem; min-height: 46px;
       background: linear-gradient(135deg, rgba(126,200,169,0.14), rgba(26,31,38,0.84) 70%);
-      border: 1px solid var(--avail-border); border-left: 4px solid var(--avail-accent);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem;
+      border: 1px solid var(--ok-border); border-left: 3px solid var(--ok-accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45rem 0.6rem; min-width: 0;
     }
-    .stock-card.is-accepted-completed .card-total-price-box {
+    .detail-modal-card.is-completed .card-total-price-box {
       background: linear-gradient(135deg, rgba(184,199,219,0.15), rgba(26,31,38,0.84) 70%);
-      border-color: var(--done-acc-border); border-left-color: var(--done-acc-accent);
+      border-color: var(--info-border); border-left-color: var(--info-accent);
     }
-    .card-total-label-group { display: flex; flex-direction: column; gap: 0.14rem; }
-    .card-total-label { font-size: 0.64rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--avail-text); }
-    .stock-card.is-accepted-completed .card-total-label { color: var(--done-acc-text); }
-    .card-total-sub { font-size: 0.7rem; color: var(--platinum-silver); }
-    .card-total-value { font-size: clamp(1rem, 1.6vw, 1.12rem); font-weight: 700; color: var(--platinum-bright); white-space: nowrap; }
+    .card-total-label-group { display: flex; flex-direction: column; gap: 0.08rem; min-width: 0; flex: 1 1 auto; }
+    .card-total-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.05px; text-transform: uppercase; color: var(--ok-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .detail-modal-card.is-completed .card-total-label { color: var(--info-text); }
+    .card-total-sub { font-size: 0.64rem; color: var(--platinum-silver); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-total-value { font-size: clamp(0.86rem, 1.25vw, 0.96rem); font-weight: 700; color: var(--platinum-bright); white-space: nowrap; }
 
-    .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 0.35rem; }
-
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.65rem; margin-top: 0.25rem; }
     .btn-save-stock {
-      padding: 0.82rem 1.75rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      padding: 0.72rem 1.5rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
       color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.95px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
     }
     .btn-save-stock:hover:not(:disabled) { background: #ffffff; transform: translateY(-1px); }
     .btn-save-stock:disabled { background: rgba(26, 31, 38, 0.55); color: var(--platinum-muted); border-color: var(--hairline-border); cursor: not-allowed; opacity: 0.65; }
 
     .status-msg {
-      display: none; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.8rem;
-      background: rgba(37, 44, 54, 0.85); border: 1px solid var(--hairline-strong); border-left: 3px solid var(--platinum-bright); color: var(--platinum-bright);
+      display: none; padding: 0.65rem 0.9rem; margin-bottom: 0.85rem; font-size: 0.78rem;
+      background: rgba(37, 44, 54, 0.85); border: 1px solid var(--hairline-strong); border-left: 3px solid var(--ok-accent); color: var(--platinum-bright);
     }
     .status-msg.show { display: block; }
     .status-msg.error { border-left-color: var(--warn-accent); color: var(--warn-text); }
 
     .ledger-section {
       background: linear-gradient(155deg, rgba(215,222,231,0.11), rgba(26,31,38,0.86) 55%, rgba(11,13,16,0.94) 100%);
-      backdrop-filter: blur(14px); border: 1px solid var(--hairline-border); padding: clamp(1.1rem, 3vw, 2rem);
+      backdrop-filter: blur(14px); border: 1px solid var(--hairline-border); padding: clamp(1rem, 2.4vw, 1.65rem);
     }
-    .ledger-header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 0.85rem 1rem; padding-bottom: 1rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--hairline-border);
-    }
-    .ledger-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 0.95rem; flex: 1 1 480px; min-width: 0; }
-    .ledger-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 600; text-transform: uppercase; color: var(--platinum-bright); }
+    .ledger-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 0.9rem; padding-bottom: 0.85rem; margin-bottom: 0.95rem; border-bottom: 1px solid var(--hairline-border); }
+    .ledger-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 0.85rem; flex: 1 1 460px; min-width: 0; }
+    .ledger-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; text-transform: uppercase; color: var(--platinum-bright); }
 
-    .ledger-search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; flex: 1 1 280px; min-width: 0; }
-    .ledger-search-input { flex: 1 1 170px; min-width: 140px; padding: 0.5rem 0.75rem; background: rgba(11,13,16,0.86); border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-size: max(0.8rem, 16px); outline: none; }
-    .ledger-sort-select, .btn-sort-dir { padding: 0.5rem 0.68rem; background: rgba(11,13,16,0.88); border: 1px solid var(--hairline-border); color: var(--platinum-silver); font-size: 0.74rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+    .ledger-search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; flex: 1 1 260px; min-width: 0; }
+    .ledger-search-input { flex: 1 1 155px; min-width: 130px; padding: 0.44rem 0.68rem; background: rgba(11,13,16,0.86); border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-size: max(0.78rem, 16px); outline: none; }
+    .ledger-search-input:focus { border-color: var(--platinum-bright); }
+    .ledger-sort-select, .btn-sort-dir { padding: 0.44rem 0.6rem; background: rgba(11,13,16,0.88); border: 1px solid var(--hairline-border); color: var(--platinum-silver); font-size: 0.72rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 
-    .ledger-right-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
-    .btn-clear-filter { display: none; padding: 0.38rem 0.72rem; background: transparent; border: 1px solid var(--hairline-strong); color: var(--platinum-bright); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .ledger-right-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .btn-clear-filter { display: none; padding: 0.34rem 0.65rem; background: transparent; border: 1px solid var(--hairline-strong); color: var(--platinum-bright); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.75px; text-transform: uppercase; cursor: pointer; }
     .btn-clear-filter.show { display: inline-block; }
-    .ledger-count { font-size: 0.74rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 0.38rem 0.75rem; color: var(--platinum-silver); background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); white-space: nowrap; }
+    .ledger-count { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase; padding: 0.34rem 0.68rem; color: var(--platinum-silver); background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); white-space: nowrap; }
 
-    .color-legend { display: none; flex-wrap: wrap; align-items: center; gap: 0.65rem 1rem; margin-bottom: 1.25rem; padding: 0.65rem 0.9rem; background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); font-size: 0.72rem; color: var(--platinum-silver); }
+    .color-legend { display: none; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.9rem; margin-bottom: 1rem; padding: 0.52rem 0.78rem; background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); font-size: 0.68rem; color: var(--platinum-silver); }
     .color-legend.show { display: flex; }
-    .legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
-    .legend-swatch { width: 11px; height: 11px; display: inline-block; }
-    .legend-swatch.swatch-active-acc { background: var(--avail-accent); }
-    .legend-swatch.swatch-completed { background: var(--done-acc-accent); }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .legend-swatch { width: 10px; height: 10px; display: inline-block; }
+    .legend-swatch.swatch-active-acc { background: var(--ok-accent); }
+    .legend-swatch.swatch-completed { background: var(--info-accent); }
 
-    .stock-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .stock-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; align-items: stretch; }
 
     .stock-card {
-      padding: clamp(1rem, 2.4vw, 1.4rem); display: flex; flex-direction: column; justify-content: space-between;
-      gap: 1rem; min-width: 0; backdrop-filter: blur(12px);
+      height: 100%; padding: clamp(0.68rem, 1.3vw, 0.86rem);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem;
+      min-width: 0; cursor: pointer; backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .stock-card:hover { transform: translateY(-2px); }
     .stock-card.is-available, .stock-card.is-accepted-active {
       background: linear-gradient(155deg, rgba(126,200,169,0.11), rgba(26,31,38,0.86) 55%, rgba(11,13,16,0.94) 100%);
-      border: 1px solid var(--avail-border); border-left: 3px solid var(--avail-accent);
+      border: 1px solid var(--ok-border); border-left: 3px solid var(--ok-accent);
     }
     .stock-card.is-accepted-completed {
       background: linear-gradient(158deg, rgba(184,199,219,0.12), rgba(26,31,38,0.86) 54%, rgba(11,13,16,0.94) 100%);
-      border: 1px solid var(--done-acc-border); border-left: 3px solid var(--done-acc-accent);
+      border: 1px solid var(--info-border); border-left: 3px solid var(--info-accent);
     }
 
-    .stock-card-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem 0.75rem; }
-    .stock-card-heading { min-width: 0; flex: 1 1 200px; }
-    .fish-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.55rem; }
-    .fish-name-highlight { font-size: clamp(1rem, 1.7vw, 1.18rem); font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--platinum-bright); overflow-wrap: anywhere; }
+    .minimal-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.45rem; min-width: 0; }
+    .minimal-fish-heading { min-width: 0; flex: 1 1 auto; }
+    .fish-name-highlight { font-size: clamp(0.88rem, 1.2vw, 0.98rem); font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--platinum-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .minimal-strain-line { margin-top: 0.22rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stock-card.is-available .minimal-strain-line, .stock-card.is-accepted-active .minimal-strain-line { color: var(--ok-text); }
+    .stock-card.is-accepted-completed .minimal-strain-line { color: var(--info-text); }
 
-    .strain-pill-btn, .status-pill {
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.64rem; font-weight: 700;
-      letter-spacing: 1px; text-transform: uppercase; padding: 0.24rem 0.62rem; white-space: nowrap;
-    }
-    .stock-card.is-available .strain-pill-btn, .stock-card.is-accepted-active .strain-pill-btn,
-    .stock-card.is-available .status-pill, .stock-card.is-accepted-active .status-pill {
-      color: var(--avail-text); background: rgba(126,200,169,0.14); border: 1px solid var(--avail-border);
-    }
-    .stock-card.is-accepted-completed .strain-pill-btn, .stock-card.is-accepted-completed .status-pill {
-      color: var(--done-acc-text); background: rgba(184,199,219,0.14); border: 1px solid var(--done-acc-border);
-    }
+    .minimal-meta-stack { display: flex; flex-direction: column; gap: 0.26rem; margin-top: 0.5rem; padding: 0.46rem 0.56rem; background: rgba(11, 13, 16, 0.72); border: 1px solid var(--hairline-border); font-size: 0.72rem; }
+    .minimal-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; min-width: 0; }
+    .minimal-meta-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--platinum-muted); flex-shrink: 0; }
+    .minimal-meta-val { font-size: 0.72rem; font-weight: 600; color: var(--platinum-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
 
-    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-    .seller-line { margin-top: 0.44rem; font-size: 0.77rem; color: var(--platinum-silver); overflow-wrap: anywhere; }
-    .seller-line strong { color: var(--platinum-bright); }
+    .minimal-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding-top: 0.45rem; border-top: 1px solid var(--hairline-border); }
+    .minimal-open-hint { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--platinum-mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .btn-delete-completed {
-      display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
-      background: rgba(184,199,219,0.12); border: 1px solid var(--done-acc-border); color: var(--done-acc-text); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+      background: rgba(184,199,219,0.12); border: 1px solid var(--info-border); color: var(--info-text); cursor: pointer; flex-shrink: 0;
     }
     .btn-delete-completed:hover { background: rgba(242,162,162,0.18); border-color: rgba(242,162,162,0.65); color: #ffd4d4; }
 
-    .accepted-dossier {
-      margin-top: 0.8rem; padding: 0.78rem 0.92rem; font-size: 0.78rem; color: var(--platinum-bright);
-      background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); display: flex; flex-direction: column; gap: 0.35rem;
-    }
-    .accepted-dossier-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-    .accepted-dossier-headline { font-weight: 600; flex: 1 1 160px; overflow-wrap: anywhere; }
-    .accepted-dossier-meta { font-size: 0.73rem; color: var(--platinum-silver); line-height: 1.48; overflow-wrap: anywhere; }
-    .dossier-direct-pay-note { margin-top: 0.15rem; padding-top: 0.35rem; border-top: 1px dashed var(--hairline-border); font-size: 0.69rem; color: var(--done-acc-text); }
-    .waiting-buyer-badge { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: var(--avail-text); background: rgba(126,200,169,0.14); border: 1px solid var(--avail-border); padding: 0.22rem 0.52rem; width: fit-content; }
-
-    .btn-copy-contact {
-      display: inline-flex; align-items: center; justify-content: center; padding: 0.34rem 0.68rem; min-height: 32px;
-      background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-strong); color: var(--platinum-bright);
-      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
-    }
-    .btn-copy-contact.copied { background: rgba(126,200,169,0.2); border-color: var(--avail-accent); color: var(--avail-text); }
-
-    .stock-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.9rem; font-size: 0.8rem; color: var(--platinum-silver); margin-top: 0.85rem; }
-    .stock-spec-item { min-width: 0; overflow-wrap: anywhere; }
-    .stock-spec-item span { display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase; color: var(--platinum-muted); margin-bottom: 0.12rem; }
-
-    .fulfillment-panel { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--hairline-border); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; }
-    .fulfillment-slot { background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); padding: 0.68rem 0.78rem; display: flex; flex-direction: column; gap: 0.45rem; }
-
-    .btn-fulfill-send, .btn-fulfill-received, .btn-fulfill-waiting {
-      width: 100%; padding: 0.56rem 0.82rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .btn-fulfill-send { background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); color: var(--charcoal-void); border: 1px solid var(--platinum-bright); }
-    .btn-fulfill-received { background: rgba(126,200,169,0.22); color: var(--avail-text); border: 1px solid var(--avail-accent); }
-    .btn-fulfill-waiting { background: rgba(126,200,169,0.14); color: var(--avail-text); border: 1px solid var(--avail-border); cursor: not-allowed; }
-    .btn-fulfill-locked { background: rgba(26,31,38,0.6) !important; color: var(--platinum-muted) !important; border: 1px solid var(--hairline-border) !important; opacity: 0.62; cursor: not-allowed !important; }
-    .btn-fulfill-done { background: rgba(184,199,219,0.14) !important; color: var(--done-acc-text) !important; border: 1px solid var(--done-acc-border) !important; cursor: not-allowed !important; }
-
-    .fulfill-time-caption { font-size: 0.67rem; color: var(--platinum-muted); line-height: 1.38; }
-    .timestamps-row { display: flex; flex-direction: column; gap: 0.18rem; font-size: 0.71rem; color: var(--platinum-muted); }
-    .timestamps-row span strong { color: var(--platinum-silver); font-weight: 500; }
-
-    .stock-card-footer { padding-top: 0.78rem; border-top: 1px solid var(--hairline-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
-    .card-btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-
-    .btn-accept-order { background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); border: 1px solid var(--platinum-bright); color: var(--charcoal-void); padding: 0.42rem 0.82rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
-    .btn-edit-stock { background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-strong); color: var(--platinum-bright); padding: 0.42rem 0.76rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
-    .btn-delete-stock { background: transparent; border: 1px solid var(--hairline-border); color: var(--platinum-mist); padding: 0.42rem 0.76rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
-    .btn-delete-stock:hover { background: rgba(242,162,162,0.14); color: #ffd4d4; border-color: rgba(242,162,162,0.55); }
-
-    .empty-ledger { padding: 2.2rem 1.25rem; text-align: center; border: 1px dashed var(--hairline-strong); background: rgba(11,13,16,0.78); color: var(--platinum-silver); font-size: 0.88rem; }
-
     .modal-backdrop { position: fixed; inset: 0; background: rgba(11,13,16,0.88); backdrop-filter: blur(12px); z-index: 200; display: none; align-items: center; justify-content: center; padding: clamp(0.75rem, 3vw, 1.25rem); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; background: linear-gradient(155deg, rgba(37,44,54,0.96), rgba(11,13,16,0.98)); border: 1px solid var(--hairline-strong); padding: clamp(1.15rem, 3.5vw, 1.65rem); }
-    .modal-card h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 3vw, 1.7rem); font-weight: 600; color: var(--platinum-bright); margin-bottom: 0.35rem; }
-    .modal-card p { font-size: 0.8rem; color: var(--platinum-silver); margin-bottom: 1rem; line-height: 1.45; }
 
-    .confirm-summary-box { padding: 0.75rem 0.9rem; margin-bottom: 0.9rem; background: rgba(11,13,16,0.86); border: 1px solid var(--hairline-border); border-left: 2px solid var(--avail-accent); font-size: 0.78rem; color: var(--platinum-silver); line-height: 1.5; }
-    .confirm-summary-box strong { color: var(--platinum-bright); }
-    .modal-reason-wrap { display: none; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
-    .modal-reason-wrap.show { display: flex; }
-    .modal-payment-disclaimer { padding: 0.75rem 0.9rem; margin-bottom: 0.9rem; background: rgba(184,199,219,0.12); border: 1px solid var(--done-acc-border); border-left: 3px solid var(--done-acc-accent); font-size: 0.78rem; line-height: 1.5; color: var(--done-acc-text); }
-
-    .manual-copy-box { display: none; margin-top: 0.75rem; padding: 0.65rem 0.75rem; background: rgba(11,13,16,0.92); border: 1px solid var(--hairline-strong); font-size: 0.75rem; color: var(--platinum-bright); }
-    .manual-copy-box.show { display: block; }
-    .manual-copy-box textarea { width: 100%; margin-top: 0.4rem; padding: 0.5rem; background: rgba(26,31,38,0.82); border: 1px solid var(--hairline-border); color: var(--platinum-bright); min-height: 64px; }
-
-    .modal-error { display: none; font-size: 0.76rem; color: #f2a2a2; margin-bottom: 0.75rem; padding: 0.5rem 0.65rem; background: rgba(242,162,162,0.1); border: 1px solid rgba(242,162,162,0.35); }
-    .modal-error.show { display: block; }
-    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: flex-end; margin-top: 1.15rem; }
-
-    @media (max-width: 780px) {
-      .form-grid-2, .stock-cards { grid-template-columns: 1fr; }
-      .desk-header-card { flex-direction: column; align-items: stretch; }
-      .btn-add-stock { width: 100%; }
+    .detail-modal-card {
+      width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto;
+      background: linear-gradient(155deg, rgba(37,44,54,0.97), rgba(11,13,16,0.99));
+      border: 1px solid var(--hairline-strong); padding: clamp(1.05rem, 3vw, 1.5rem);
     }
+    .detail-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.65rem; padding-bottom: 0.75rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--hairline-border); }
+    .detail-modal-header h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 600; color: var(--platinum-bright); line-height: 1.15; }
+    .detail-status-pill { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; padding: 0.24rem 0.56rem; color: var(--ok-text); background: rgba(126,200,169,0.14); border: 1px solid var(--ok-border); white-space: nowrap; }
+    .detail-status-pill.is-completed { color: var(--info-text); background: rgba(184,199,219,0.14); border-color: var(--info-border); }
 
+    .detail-specs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 0.65rem; margin-bottom: 0.75rem; }
+    .stock-spec-item { min-width: 0; padding: 0.42rem 0.56rem; min-height: 46px; background: rgba(11,13,16,0.72); border: 1px solid var(--hairline-border); display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; }
+    .stock-spec-item span { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.85px; text-transform: uppercase; color: var(--platinum-muted); }
+    .stock-spec-value { color: var(--platinum-bright); font-size: 0.75rem; overflow-wrap: anywhere; }
+
+    .detail-contact-box { padding: 0.62rem 0.74rem; margin-bottom: 0.75rem; background: rgba(11,13,16,0.85); border: 1px solid var(--hairline-border); border-left: 2px solid var(--ok-accent); font-size: 0.72rem; color: var(--platinum-silver); display: flex; flex-direction: column; gap: 0.25rem; }
+    .detail-contact-header { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; }
+    .detail-contact-header strong { color: var(--platinum-bright); }
+    .detail-locked-note { padding: 0.56rem 0.72rem; margin-bottom: 0.75rem; background: rgba(26,31,38,0.75); border: 1px solid var(--hairline-border); border-left: 2px solid var(--info-accent); font-size: 0.7rem; color: var(--info-text); line-height: 1.38; }
+
+    .btn-copy-contact { display: inline-flex; align-items: center; justify-content: center; padding: 0.26rem 0.54rem; min-height: 28px; background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-strong); color: var(--platinum-bright); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer; }
+    .btn-copy-contact.copied { background: rgba(126,200,169,0.2); border-color: var(--ok-accent); color: var(--ok-text); }
+
+    .detail-fulfill-wrap { margin-bottom: 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.55rem; }
+    .fulfillment-slot { background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); padding: 0.54rem 0.64rem; display: flex; flex-direction: column; gap: 0.32rem; }
+    .btn-fulfill-send, .btn-fulfill-received, .btn-fulfill-waiting { width: 100%; min-height: 36px; padding: 0.44rem 0.65rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-fulfill-send { background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); color: var(--charcoal-void); border: 1px solid var(--platinum-bright); }
+    .btn-fulfill-received { background: rgba(126,200,169,0.22); color: var(--ok-text); border: 1px solid var(--ok-accent); }
+    .btn-fulfill-waiting { background: rgba(126,200,169,0.14); color: var(--ok-text); border: 1px solid var(--ok-border); cursor: not-allowed; }
+    .btn-fulfill-locked { background: rgba(26,31,38,0.6) !important; color: var(--platinum-muted) !important; border: 1px solid var(--hairline-border) !important; opacity: 0.62 !important; cursor: not-allowed !important; }
+    .btn-fulfill-done { background: rgba(184,199,219,0.14) !important; color: var(--info-text) !important; border: 1px solid var(--info-border) !important; cursor: not-allowed !important; }
+    .fulfill-time-caption { font-size: 0.64rem; color: var(--platinum-muted); line-height: 1.3; }
+
+    .detail-footer-bar { display: flex; flex-direction: column; gap: 0.65rem; padding-top: 0.7rem; border-top: 1px solid var(--hairline-border); }
+    .timestamps-row { display: flex; flex-direction: column; gap: 0.14rem; font-size: 0.67rem; color: var(--platinum-muted); }
+    .timestamps-row span strong { color: var(--platinum-silver); font-weight: 500; }
+
+    .card-btn-group { display: flex; flex-wrap: wrap; gap: 0.4rem; width: 100%; }
+    .card-btn-group button { flex: 1 1 90px; min-height: 34px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer; }
+    .btn-accept-order { background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); border: 1px solid var(--platinum-bright); color: var(--charcoal-void); }
+    .btn-edit-stock { background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-strong); color: var(--platinum-bright); }
+    .btn-delete-stock { background: transparent; border: 1px solid var(--hairline-border); color: var(--platinum-mist); }
+    .btn-delete-stock:hover { background: rgba(242,162,162,0.14); color: #ffd4d4; border-color: rgba(242,162,162,0.55); }
+
+    .modal-card { width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; background: linear-gradient(155deg, rgba(37,44,54,0.96), rgba(11,13,16,0.98)); border: 1px solid var(--hairline-strong); padding: clamp(1.05rem, 3vw, 1.5rem); }
+    .modal-card h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.8vw, 1.6rem); font-weight: 600; color: var(--platinum-bright); margin-bottom: 0.3rem; }
+    .modal-card p { font-size: 0.78rem; color: var(--platinum-silver); margin-bottom: 0.85rem; line-height: 1.42; }
+    .confirm-summary-box { padding: 0.68rem 0.82rem; margin-bottom: 0.8rem; background: rgba(11,13,16,0.86); border: 1px solid var(--hairline-border); border-left: 2px solid var(--ok-accent); font-size: 0.74rem; color: var(--platinum-silver); line-height: 1.45; }
+    .confirm-summary-box strong { color: var(--platinum-bright); }
+    .modal-reason-wrap { display: none; flex-direction: column; gap: 0.35rem; margin-bottom: 0.8rem; }
+    .modal-reason-wrap.show { display: flex; }
+    .modal-payment-disclaimer { padding: 0.68rem 0.82rem; margin-bottom: 0.8rem; background: rgba(184,199,219,0.12); border: 1px solid var(--info-border); border-left: 3px solid var(--info-accent); font-size: 0.73rem; line-height: 1.44; color: var(--info-text); }
+    .modal-error { display: none; font-size: 0.74rem; color: #f2a2a2; margin-bottom: 0.65rem; padding: 0.45rem 0.6rem; background: rgba(242,162,162,0.1); border: 1px solid rgba(242,162,162,0.35); }
+    .modal-error.show { display: block; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: flex-end; margin-top: 1rem; }
+
+    .manual-copy-box { display: none; margin-top: 0.7rem; padding: 0.6rem 0.7rem; background: rgba(11,13,16,0.92); border: 1px solid var(--hairline-strong); font-size: 0.72rem; }
+    .manual-copy-box.show { display: block; }
+    .manual-copy-box textarea { width: 100%; margin-top: 0.35rem; padding: 0.45rem; background: rgba(26,31,38,0.82); border: 1px solid var(--hairline-border); color: var(--platinum-bright); min-height: 60px; }
+
+    .empty-ledger { padding: 1.85rem 1.1rem; text-align: center; border: 1px dashed var(--hairline-strong); background: rgba(11,13,16,0.78); color: var(--platinum-silver); font-size: 0.84rem; }
+
+    @media (max-width: 1024px) { .stock-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 780px) {
+      .form-grid-2, .stock-cards, .detail-specs-grid { grid-template-columns: 1fr; }
+      .stock-card { height: auto; }
+      .btn-add-stock { width: 100%; min-height: 44px; }
+    }
     @media (max-width: 540px) {
-      .stock-specs { grid-template-columns: 1fr; }
-      .accepted-dossier-header .btn-copy-contact { width: 100%; }
-      .stock-card-footer { flex-direction: column; align-items: stretch; }
-      .card-btn-group, .card-btn-group button, .modal-actions button { width: 100%; }
+      .orders-filter-bar { gap: 0.32rem; }
+      .order-filter-btn { padding: 0.46rem 0.35rem; font-size: 0.58rem; }
+      .modal-actions button { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-photo-layer" aria-hidden="true">
-    <img id="wholesaleBgImg" class="bg-photo-img" src="wholesale.jpg" alt="" />
-  </div>
-  <div class="bg-photo-scrim" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
 
   <header class="fixed-topbar">
-    <a href="trade.html" class="brand" id="holdTitleTrigger" title="Click to go to Trade · Hold 5s for Admin Lock">The Tropical Ocean</a>
+    <span class="brand" id="holdTitleTrigger" role="button" tabindex="0" title="Go to Trade · Hold 5s for Admin Lock">The Tropical Ocean</span>
     <div class="topbar-actions">
       <button type="button" class="btn-admin-mode" id="adminAuthBtn">Admin Lock</button>
       <a href="trade.html" class="btn-arctic" id="backToTradeBtn" aria-label="Back">Back</a>
@@ -437,27 +454,24 @@
   </header>
 
   <main class="stage">
-    <section class="desk-header-card" aria-label="Wholesale Bulk Order Requests">
+    <section class="desk-header-card" aria-label="Wholesale Bulk Sanctuary">
       <div class="desk-header-main">
-        <div class="desk-eyebrow">Wholesale Bulk Desk &middot; Dealer Requests &amp; Supply</div>
+        <div class="desk-eyebrow">Wholesale Bulk Sanctuary &middot; Dealer Requests &amp; Supply</div>
         <h1>Wholesale Bulk Order Requests</h1>
-        <p>Wholesale dealers request bulk orders here; breeders and shop owners accept orders and supply stock.</p>
-        <div class="session-controls-row">
+        <p id="deskSubtitleText">Request bulk breeding pairs, inspect estimated wholesale values, and coordinate breeder &amp; shop supply handoffs.</p>
+        <div class="session-stack">
           <div class="identity-chip" id="sessionIdentityBar">
             Active Session: <strong id="sessionUserDisplay">Guest</strong>
             <span class="role-badge-pill" id="sessionRoleBadge">Role: Guest</span>
           </div>
-          <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Open Requests</button>
-          <button type="button" class="order-filter-btn role-hidden" id="myRequestsBtn">My Requests</button>
-          <button type="button" class="order-filter-btn role-hidden" id="supplyOrdersBtn">Supply Orders</button>
+          <button type="button" class="btn-add-stock role-hidden" id="openStockBoxBtn">+ Request Bulk Order</button>
         </div>
       </div>
-      <button type="button" class="btn-add-stock role-hidden" id="openStockBoxBtn">+ Request Bulk Order</button>
     </section>
 
     <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
       <div class="payment-notice-icon" aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -479,14 +493,18 @@
       <div class="mobile-status-output" id="mobileStatusOutput"></div>
     </section>
 
+    <div class="orders-filter-bar" role="group" aria-label="Order Views">
+      <button type="button" class="order-filter-btn active" id="activeOrdersBtn">Open Requests</button>
+      <button type="button" class="order-filter-btn role-hidden" id="myRequestsBtn">My Requests</button>
+      <button type="button" class="order-filter-btn role-hidden" id="supplyOrdersBtn">Supply Orders</button>
+    </div>
+
     <section class="stock-box-wrap" id="stockBoxWrap" aria-label="REQUEST BULK ORDER Form">
       <div class="platinum-box">
         <div class="box-top">
           <h2>REQUEST BULK ORDER</h2>
           <button type="button" class="btn-close-box" id="closeStockBoxBtn">Close</button>
         </div>
-
-        <div class="status-msg" id="stockStatusMsg" role="status" aria-live="polite"></div>
 
         <form id="wholesaleRequestForm" class="stock-form">
           <div class="form-grid-2">
@@ -524,7 +542,7 @@
 
           <div class="form-total-box" id="addStockPricePreview">
             <div class="form-total-meta">
-              <span class="form-total-eyebrow">Estimated Bulk Value (Pairs &times; Price per Pair)</span>
+              <span class="form-total-eyebrow">Total Price Box (Pairs &times; Price per Pair)</span>
               <span class="form-total-formula" id="addPerPairPreview">100 pairs · Per Pair: —</span>
             </div>
             <div class="form-total-amount" id="addTotalPricePreview">—</div>
@@ -558,6 +576,8 @@
         </div>
       </div>
 
+      <div class="status-msg" id="stockStatusMsg" role="status" aria-live="polite"></div>
+
       <div class="color-legend" id="orderColorLegend">
         <span class="legend-item"><span class="legend-swatch swatch-active-acc"></span><span>Supply Active (In Progress)</span></span>
         <span class="legend-item"><span class="legend-swatch swatch-completed"></span><span>Completed (Supplied &amp; Received)</span></span>
@@ -572,7 +592,10 @@
     </section>
   </main>
 
-  <!-- Modals -->
+  <div class="modal-backdrop" id="stockDetailModalBackdrop" aria-hidden="true">
+    <div class="detail-modal-card" id="stockDetailModalCard"></div>
+  </div>
+
   <div class="modal-backdrop" id="fulfillConfirmModalBackdrop">
     <div class="modal-card">
       <h3 id="fulfillConfirmTitle">Confirm Action</h3>
@@ -587,7 +610,7 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-close-box" id="cancelFulfillConfirmBtn">Cancel</button>
-        <button type="button" class="btn-save-stock" id="confirmFulfillActionBtn" style="padding: 0.55rem 1.2rem;">Confirm</button>
+        <button type="button" class="btn-save-stock" id="confirmFulfillActionBtn" style="padding:0.5rem 1.1rem;">Confirm</button>
       </div>
     </div>
   </div>
@@ -602,7 +625,7 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-close-box" id="cancelAcceptOrderConfirmBtn">Cancel</button>
-        <button type="button" class="btn-save-stock" id="confirmAcceptOrderBtn" style="padding: 0.55rem 1.2rem;">Accept &amp; Supply</button>
+        <button type="button" class="btn-save-stock" id="confirmAcceptOrderBtn" style="padding:0.5rem 1.1rem;">Accept &amp; Supply</button>
       </div>
     </div>
   </div>
@@ -640,14 +663,14 @@
         </div>
         <div class="form-total-box" id="editStockPricePreview">
           <div class="form-total-meta">
-            <span class="form-total-eyebrow">Estimated Bulk Value</span>
+            <span class="form-total-eyebrow">Total Price Box</span>
             <span class="form-total-formula" id="editPerPairPreview">Per Pair: —</span>
           </div>
           <div class="form-total-amount" id="editTotalPricePreview">—</div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-close-box" id="cancelEditStockBtn">Cancel</button>
-          <button type="submit" class="btn-save-stock" id="saveEditStockBtn" style="padding: 0.55rem 1.2rem;">Save Changes</button>
+          <button type="submit" class="btn-save-stock" id="saveEditStockBtn" style="padding:0.5rem 1.1rem;">Save Changes</button>
         </div>
       </form>
     </div>
@@ -665,7 +688,7 @@
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-close-box" id="cancelAdminModalBtn">Cancel</button>
-          <button type="submit" class="btn-save-stock" style="padding: 0.55rem 1.15rem;">Unlock</button>
+          <button type="submit" class="btn-save-stock" style="padding:0.5rem 1.05rem;">Unlock</button>
         </div>
       </form>
     </div>
@@ -686,7 +709,6 @@
 
     const $ = (id) => document.getElementById(id);
 
-    const bgImg = $('wholesaleBgImg');
     const holdTitleTrigger = $('holdTitleTrigger');
     const backToTradeBtn = $('backToTradeBtn');
     const openStockBoxBtn = $('openStockBoxBtn');
@@ -701,6 +723,7 @@
     const sessionRoleBadge = $('sessionRoleBadge');
     const adminAuthBtn = $('adminAuthBtn');
     const orderColorLegend = $('orderColorLegend');
+    const deskSubtitleText = $('deskSubtitleText');
 
     const mobileStatusLookupInput = $('mobileStatusLookupInput');
     const mobileStatusLookupBtn = $('mobileStatusLookupBtn');
@@ -709,6 +732,9 @@
     const stockSearchInput = $('stockSearchInput');
     const stockSortField = $('stockSortField');
     const stockSortDirBtn = $('stockSortDirBtn');
+
+    const stockDetailModalBackdrop = $('stockDetailModalBackdrop');
+    const stockDetailModalCard = $('stockDetailModalCard');
 
     const fulfillConfirmModalBackdrop = $('fulfillConfirmModalBackdrop');
     const fulfillConfirmTitle = $('fulfillConfirmTitle');
@@ -767,36 +793,40 @@
     let pendingAcceptRequestId = null;
     let pendingFulfillCallback = null;
     let cachedRequests = [];
+    let activeDetailRequestId = null;
     const copyPayloadStore = new Map();
 
-    // Backdrop click-to-close for modals
+    const navigateToTrade = () => { window.location.href = 'trade.html'; };
+    backToTradeBtn.addEventListener('click', (e) => { e.preventDefault(); navigateToTrade(); });
+
+    function closeDetailModal() {
+      activeDetailRequestId = null;
+      stockDetailModalBackdrop.classList.remove('open');
+      stockDetailModalBackdrop.setAttribute('aria-hidden', 'true');
+      stockDetailModalCard.innerHTML = '';
+    }
+
+    function closeAcceptOrderConfirmModal() {
+      pendingAcceptRequestId = null;
+      acceptOrderConfirmModalBackdrop.classList.remove('open');
+    }
+
+    function closeFulfillConfirmation() {
+      pendingFulfillCallback = null;
+      fulfillReasonWrap.classList.remove('show');
+      fulfillReasonInput.value = '';
+      fulfillConfirmModalBackdrop.classList.remove('open');
+    }
+
     [
+      [stockDetailModalBackdrop, closeDetailModal],
       [fulfillConfirmModalBackdrop, closeFulfillConfirmation],
       [acceptOrderConfirmModalBackdrop, closeAcceptOrderConfirmModal],
       [editStockModalBackdrop, () => editStockModalBackdrop.classList.remove('open')],
       [adminModalBackdrop, () => adminModalBackdrop.classList.remove('open')]
     ].forEach(([backdrop, closeFn]) => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) closeFn();
-      });
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeFn(); });
     });
-
-    // Background image fallback
-    (() => {
-      if (!bgImg) return;
-      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#252C36"/><stop offset="100%" stop-color="#0B0D10"/></linearGradient></defs><rect width="1600" height="900" fill="url(#cg)"/></svg>'
-      );
-      const candidates = ['wholesale.jpg', './wholesale.jpg', 'images/wholesale.jpg', 'assets/wholesale.jpg', svgFallback];
-      let idx = 0;
-      bgImg.addEventListener('error', () => {
-        idx += 1;
-        if (idx < candidates.length) bgImg.src = candidates[idx];
-      });
-    })();
-
-    const navigateToTrade = () => { window.location.href = 'trade.html'; };
-    backToTradeBtn.addEventListener('click', (e) => { e.preventDefault(); navigateToTrade(); });
 
     function setBannerMessage(msg, isError = false) {
       stockStatusMsg.textContent = msg;
@@ -809,13 +839,13 @@
       stockStatusMsg.textContent = '';
     }
 
+    const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
     function getActiveUser() {
       try {
         const parsed = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
         return parsed && parsed.name ? parsed : null;
-      } catch {
-        return null;
-      }
+      } catch { return null; }
     }
 
     function lookupGuildMemberDetails(nameOrUser) {
@@ -832,9 +862,7 @@
         }
         const target = String(nameOrUser || '').trim().toLowerCase();
         return target ? members.find((m) => m.name && m.name.toLowerCase() === target) || null : null;
-      } catch {
-        return null;
-      }
+      } catch { return null; }
     }
 
     function getUserRoleType(user = getActiveUser()) {
@@ -874,6 +902,11 @@
       if ((currentFilter === 'dealer' && !isDealer) || (currentFilter === 'supply' && !isSupplier)) {
         currentFilter = 'open';
       }
+      deskSubtitleText.textContent = isDealer
+        ? 'Request bulk breeding pairs, inspect estimated wholesale values, and track your incoming supply orders.'
+        : isSupplier
+          ? 'Browse open wholesale requests, accept supply orders, and manage dispatch timestamps.'
+          : 'Request bulk breeding pairs, inspect estimated wholesale values, and coordinate breeder & shop supply handoffs.';
       syncFilterButtons();
     }
 
@@ -954,7 +987,7 @@
       mobileStatusOutput.innerHTML = matches.map((item) => {
         const statusText = item.status === 'declined' ? 'Declined' : (item.status === 'accepted' ? (isOrderCompleted(item) ? 'Completed' : 'Supply Active') : 'Open Request');
         const reasonLine = item.statusReason ? `<div><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>` : '';
-        return `<div style="padding:0.25rem 0;"><strong>${escapeHtml(item.category || 'BULK ORDER')} (${escapeHtml(item.strain || '—')})</strong> &mdash; Status: <strong>${escapeHtml(statusText)}</strong> (${escapeHtml(formatPairsLabel(item.quantity))})${reasonLine}</div>`;
+        return `<div style="padding:0.2rem 0;"><strong>${escapeHtml(item.category || 'BULK ORDER')} (${escapeHtml(item.strain || '—')})</strong> &mdash; Status: <strong>${escapeHtml(statusText)}</strong> (${escapeHtml(formatPairsLabel(item.quantity))})${reasonLine}</div>`;
       }).join('');
     }
 
@@ -986,13 +1019,6 @@
       setTimeout(() => (requireReason ? fulfillReasonInput : confirmFulfillActionBtn).focus(), 80);
     }
 
-    function closeFulfillConfirmation() {
-      pendingFulfillCallback = null;
-      fulfillReasonWrap.classList.remove('show');
-      fulfillReasonInput.value = '';
-      fulfillConfirmModalBackdrop.classList.remove('open');
-    }
-
     cancelFulfillConfirmBtn.addEventListener('click', closeFulfillConfirmation);
     confirmFulfillActionBtn.addEventListener('click', () => {
       const reason = fulfillReasonInput.value.trim();
@@ -1015,12 +1041,18 @@
       return ok;
     }
 
-    // Admin hold trigger
+    // Admin 5s hold trigger (same as shop.html)
     const startTitleHold = () => { holdTriggered = false; clearTimeout(holdTimer); holdTimer = setTimeout(() => { holdTriggered = true; adminAuthBtn.classList.add('revealed'); }, 5000); };
     const cancelTitleHold = () => clearTimeout(holdTimer);
+    holdTitleTrigger.addEventListener('contextmenu', (e) => e.preventDefault());
     ['mousedown', 'touchstart'].forEach((ev) => holdTitleTrigger.addEventListener(ev, startTitleHold, { passive: true }));
     ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((ev) => holdTitleTrigger.addEventListener(ev, cancelTitleHold));
-    holdTitleTrigger.addEventListener('click', (e) => { e.preventDefault(); holdTriggered = false; navigateToTrade(); });
+    holdTitleTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (holdTriggered) { holdTriggered = false; return; }
+      navigateToTrade();
+    });
+    holdTitleTrigger.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateToTrade(); } });
 
     function getSignUpContact(user) {
       if (!user) return '';
@@ -1078,7 +1110,6 @@
         if (error) { cachedRequests = localList; return; }
         if (Array.isArray(data) && data.length > 0) {
           const remoteMap = new Map(data.map((row) => { const r = mapDbRowToRequest(row); return [r.id, r]; }));
-          // Keep any local-only items not yet in remote list (e.g. offline drafts)
           for (const local of localList) {
             if (!remoteMap.has(local.id) && local._offlineOnly) remoteMap.set(local.id, local);
           }
@@ -1112,9 +1143,7 @@
           posted_time: entry.postedTime || '',
           payload: entry
         }, { onConflict: 'id' });
-        if (error) {
-          setBannerMessage('Saved locally; cloud sync will retry shortly.', true);
-        }
+        if (error) setBannerMessage('Saved locally; cloud sync will retry shortly.', true);
       } catch {
         setBannerMessage('Saved locally; cloud sync unavailable.', true);
       }
@@ -1129,9 +1158,7 @@
       }
     }
 
-    function closeAcceptOrderConfirmModal() { pendingAcceptRequestId = null; acceptOrderConfirmModalBackdrop.classList.remove('open'); }
     cancelAcceptOrderConfirmBtn.addEventListener('click', closeAcceptOrderConfirmModal);
-
     confirmAcceptOrderBtn.addEventListener('click', async () => {
       const id = pendingAcceptRequestId;
       closeAcceptOrderConfirmModal();
@@ -1169,6 +1196,7 @@
       saveRequestList(updated);
       if (updatedItem) await upsertRequestToDatabase(updatedItem);
       renderRequestCards();
+      if (activeDetailRequestId === id) renderDetailModalContent(id);
     });
 
     const isAdminUnlocked = () => sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
@@ -1177,6 +1205,7 @@
       else sessionStorage.removeItem(ADMIN_SESSION_KEY);
       syncAdminButton();
       renderRequestCards();
+      if (activeDetailRequestId) renderDetailModalContent(activeDetailRequestId);
     }
     function syncAdminButton() {
       const unlocked = isAdminUnlocked();
@@ -1293,8 +1322,6 @@
     openStockBoxBtn.addEventListener('click', () => toggleStockBox());
     closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
 
-    const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
     const canEditEntry = (i) => getUserRoleType() === 'dealer' && i.status !== 'accepted' && isRequestedByCurrentUser(i);
     const canRemoveEntry = (i) => isAdminUnlocked() || (getUserRoleType() === 'dealer' && i.status !== 'accepted' && isRequestedByCurrentUser(i));
     const canDeclineEntry = (i) => isAdminUnlocked() && i.status !== 'accepted';
@@ -1343,6 +1370,7 @@
       syncAddPricePreview();
       toggleStockBox(false);
       renderRequestCards();
+      setBannerMessage(`Published ${entry.category} (${entry.strain}) bulk request.`, false);
     });
 
     cancelEditStockBtn.addEventListener('click', () => editStockModalBackdrop.classList.remove('open'));
@@ -1378,37 +1406,12 @@
       if (updatedItem) await upsertRequestToDatabase(updatedItem);
       editStockModalBackdrop.classList.remove('open');
       renderRequestCards();
+      if (activeDetailRequestId === entryId) renderDetailModalContent(entryId);
     });
 
-    // Event delegation for card actions (safer than inline onclick)
-    stockCardsContainer.addEventListener('click', async (e) => {
-      const copyBtn = e.target.closest('.btn-copy-contact');
-      if (copyBtn) {
-        const text = copyPayloadStore.get(copyBtn.dataset.copyKey || '') || '';
-        if (!text) return;
-        const ok = await performClipboardCopy(text);
-        if (ok) {
-          manualCopyFallbackBox.classList.remove('show');
-          copyBtn.textContent = '✓ Copied';
-        } else {
-          manualCopyTextarea.value = text;
-          manualCopyFallbackBox.classList.add('show');
-          manualCopyTextarea.focus();
-          manualCopyTextarea.select();
-          copyBtn.textContent = 'Select Below';
-        }
-        copyBtn.classList.add('copied');
-        setTimeout(() => { copyBtn.textContent = copyBtn.dataset.label || 'Copy Contact'; copyBtn.classList.remove('copied'); }, 2200);
-        return;
-      }
-
-      const actionBtn = e.target.closest('[data-action]');
-      if (!actionBtn) return;
-      const action = actionBtn.dataset.action;
-      const id = actionBtn.dataset.id;
+    async function handleAction(action, id) {
       const target = cachedRequests.find((i) => i.id === id);
       if (!target) return;
-
       const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
 
@@ -1422,7 +1425,6 @@
           <div><strong>Required Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
           <div><strong>Offered Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
           <div><strong>Estimated Bulk Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Dealer Contact:</strong> ${escapeHtml(target.contact || dp.mobile)}</div>
           <div><strong>Pincode:</strong> ${escapeHtml(extractPincode(target) || 'Not listed')}</div>
         `;
         acceptOrderConfirmModalBackdrop.classList.add('open');
@@ -1440,6 +1442,7 @@
             saveRequestList(cachedRequests.map((i) => (i.id === id && !i.sentAt ? (updatedItem = { ...i, sentAt: stamp }) : i)));
             if (updatedItem) await upsertRequestToDatabase(updatedItem);
             renderRequestCards();
+            if (activeDetailRequestId === id) renderDetailModalContent(id);
           }
         });
       } else if (action === 'received') {
@@ -1455,6 +1458,7 @@
             saveRequestList(cachedRequests.map((i) => (i.id === id && !i.receivedAt ? (updatedItem = { ...i, receivedAt: stamp }) : i)));
             if (updatedItem) await upsertRequestToDatabase(updatedItem);
             renderRequestCards();
+            if (activeDetailRequestId === id) renderDetailModalContent(id);
           }
         });
       } else if (action === 'edit') {
@@ -1491,6 +1495,7 @@
             saveRequestList(cachedRequests.map((i) => (i.id === id ? (updatedItem = { ...i, status: 'declined', statusReason: reasonText || 'Declined by admin', declinedTime: formatTimestamp() }) : i)));
             if (updatedItem) await upsertRequestToDatabase(updatedItem);
             renderRequestCards();
+            if (activeDetailRequestId === id) closeDetailModal();
           }
         });
       } else if (action === 'remove') {
@@ -1505,6 +1510,7 @@
             saveRequestList(cachedRequests.filter((i) => i.id !== id));
             await deleteRequestFromDatabase(id);
             renderRequestCards();
+            if (activeDetailRequestId === id) closeDetailModal();
           }
         });
       } else if (action === 'clear-completed') {
@@ -1531,12 +1537,50 @@
             if (remaining) await upsertRequestToDatabase(remaining);
             else await deleteRequestFromDatabase(id);
             renderRequestCards();
+            if (activeDetailRequestId === id) closeDetailModal();
           }
         });
       }
+    }
+
+    async function handleCopyButton(copyBtn) {
+      const text = copyPayloadStore.get(copyBtn.dataset.copyKey || '') || '';
+      if (!text) return;
+      const ok = await performClipboardCopy(text);
+      if (ok) {
+        manualCopyFallbackBox.classList.remove('show');
+        copyBtn.textContent = '✓ Copied';
+      } else {
+        manualCopyTextarea.value = text;
+        manualCopyFallbackBox.classList.add('show');
+        manualCopyTextarea.focus();
+        manualCopyTextarea.select();
+        copyBtn.textContent = 'Select Below';
+      }
+      copyBtn.classList.add('copied');
+      setTimeout(() => { copyBtn.textContent = copyBtn.dataset.label || 'Copy Contact'; copyBtn.classList.remove('copied'); }, 2200);
+    }
+
+    stockCardsContainer.addEventListener('click', (e) => {
+      const clearBtn = e.target.closest('.btn-delete-completed');
+      if (clearBtn) { e.stopPropagation(); handleAction('clear-completed', clearBtn.dataset.id); return; }
+      const card = e.target.closest('.stock-card[data-id]');
+      if (!card) return;
+      activeDetailRequestId = card.dataset.id;
+      renderDetailModalContent(activeDetailRequestId);
+      stockDetailModalBackdrop.classList.add('open');
+      stockDetailModalBackdrop.setAttribute('aria-hidden', 'false');
     });
 
-    function renderFulfillmentPanel(item) {
+    stockDetailModalCard.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.btn-copy-contact');
+      if (copyBtn) { handleCopyButton(copyBtn); return; }
+      if (e.target.closest('[data-close-detail]')) { closeDetailModal(); return; }
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) handleAction(actionBtn.dataset.action, actionBtn.dataset.id);
+    });
+
+    function renderDetailFulfillmentSection(item) {
       const roleType = getUserRoleType();
       const isDealer = roleType === 'dealer' && isRequestedByCurrentUser(item);
       const isSupplier = roleType === 'supplier' && isSuppliedByCurrentUser(item);
@@ -1544,29 +1588,102 @@
       const receivedDone = Boolean(item.receivedAt);
 
       if (currentFilter === 'dealer' && isDealer && item.status !== 'accepted') {
-        return `<div class="fulfillment-panel"><div class="fulfillment-slot"><button type="button" class="btn-fulfill-waiting" disabled>Waiting for Supplier</button><div class="fulfill-time-caption">Open until a breeder or shop owner accepts to supply</div></div></div>`;
+        return `<div class="detail-fulfill-wrap"><div class="fulfillment-slot"><button type="button" class="btn-fulfill-waiting" disabled>Waiting for Supplier</button><div class="fulfill-time-caption">Open until a breeder or shop owner accepts</div></div></div>`;
       }
       if (!isDealer && !isSupplier && !sentDone && !receivedDone) return '';
 
       const sendSlot = isSupplier ? `
         <div class="fulfillment-slot">
-          <button type="button" class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}" ${sentDone ? 'disabled' : `data-action="send" data-id="${escapeHtml(item.id)}"`}>${sentDone ? '✓ Sent · Done' : 'Send'}</button>
+          <button type="button" class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}" ${sentDone ? 'disabled' : `data-action="send" data-id="${escapeHtml(item.id)}"`}>${sentDone ? '✓ Sent · Done' : 'Send Order'}</button>
           <div class="fulfill-time-caption">${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}` : 'Supplier dispatch confirmation'}</div>
         </div>` : '';
 
       const canReceive = sentDone && !receivedDone;
       const receivedSlot = isDealer ? `
         <div class="fulfillment-slot">
-          <button type="button" class="btn-fulfill-received ${receivedDone ? 'btn-fulfill-done' : (!sentDone ? 'btn-fulfill-locked' : '')}" ${canReceive ? `data-action="received" data-id="${escapeHtml(item.id)}"` : 'disabled'}>${receivedDone ? '✓ Received · Done' : 'Received'}</button>
-          <div class="fulfill-time-caption">${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : (!sentDone ? 'Waiting for supplier to press Send first' : 'Dealer receipt confirmation')}</div>
+          <button type="button" class="btn-fulfill-received ${receivedDone ? 'btn-fulfill-done' : (!sentDone ? 'btn-fulfill-locked' : '')}" ${canReceive ? `data-action="received" data-id="${escapeHtml(item.id)}"` : 'disabled'}>${receivedDone ? '✓ Completed' : 'Received · Confirm'}</button>
+          <div class="fulfill-time-caption">${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : (!sentDone ? 'Waiting for supplier to press Send' : 'Confirm receipt to complete')}</div>
         </div>` : '';
 
-      const summarySlot = (!isDealer && !isSupplier) ? `<div class="fulfillment-slot"><div class="fulfill-time-caption">${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}<br>` : ''}${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : ''}</div></div>` : '';
-      return `<div class="fulfillment-panel">${sendSlot}${receivedSlot}${summarySlot}</div>`;
+      return `<div class="detail-fulfill-wrap">${sendSlot}${receivedSlot}</div>`;
+    }
+
+    function renderDetailModalContent(orderId) {
+      const item = cachedRequests.find((entry) => entry.id === orderId);
+      if (!item) return closeDetailModal();
+
+      const roleType = getUserRoleType();
+      const isAccepted = item.status === 'accepted';
+      const isDeclined = item.status === 'declined';
+      const isDealerOfCard = isRequestedByCurrentUser(item);
+      const isSupplyView = currentFilter === 'supply' && isAccepted;
+      const completed = isAccepted && isOrderCompleted(item);
+
+      const statusLabel = isDeclined ? 'Declined' : isAccepted ? (completed ? 'Completed' : 'Supply Active') : 'Open Request';
+      const dp = getDealerProfileDetails(item);
+      const sup = item.supplierDetails || { name: item.suppliedBy || 'Supplier', role: 'Breeder / Shop Owner', mobile: 'Not listed', email: 'Not listed', address: 'Not listed' };
+      const supplierName = item.suppliedBy || sup.name;
+      const priceInfo = computePriceBreakdown(item.quantity, item.price);
+      const pinValue = extractPincode(item) || 'Not listed';
+
+      const canSeePrivateContact = isAccepted && (isSuppliedByCurrentUser(item) || isDealerOfCard || isAdminUnlocked());
+      let contactHtml = '';
+      if (!isAccepted) {
+        contactHtml = `<div class="detail-locked-note">Contact details are revealed only after accepting a request. Pincode: <strong>${escapeHtml(pinValue)}</strong>.${item.statusReason ? ` <strong>Reason:</strong> ${escapeHtml(item.statusReason)}` : ''}</div>`;
+      } else if (canSeePrivateContact) {
+        const key = `detail_${item.id}`;
+        copyPayloadStore.set(key, isSupplyView
+          ? `Dealer: ${dp.name} | Role: ${dp.role} | Mobile: ${dp.mobile} | Email: ${dp.email} | Address: ${dp.address}`
+          : `Supplier: ${supplierName} | Role: ${sup.role} | Mobile: ${sup.mobile} | Email: ${sup.email} | Address: ${sup.address}`);
+        contactHtml = `
+          <div class="detail-contact-box">
+            <div class="detail-contact-header">
+              <span>${isSupplyView ? 'Dealer Contact' : 'Supplier Contact'}: <strong>${escapeHtml(isSupplyView ? dp.name : supplierName)}</strong></span>
+              <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(key)}">Copy Contact</button>
+            </div>
+            <div>Role: <strong>${escapeHtml(isSupplyView ? dp.role : sup.role)}</strong> &middot; Mobile: <strong>${escapeHtml(isSupplyView ? dp.mobile : sup.mobile)}</strong></div>
+            <div>Email: <strong>${escapeHtml(isSupplyView ? dp.email : sup.email)}</strong></div>
+            <div>Address: <strong>${escapeHtml(isSupplyView ? dp.address : sup.address)}</strong></div>
+          </div>`;
+      } else {
+        contactHtml = `<div class="detail-locked-note">Accepted by <strong>${escapeHtml(supplierName)}</strong>. Full contact details remain private to the dealer, supplier, and unlocked admin.</div>`;
+      }
+
+      detailModalCard.className = `detail-modal-card ${completed ? 'is-completed' : ''}`;
+      detailModalCard.innerHTML = `
+        <div class="detail-modal-header">
+          <h3>${escapeHtml((item.category || 'BULK ORDER').toUpperCase())} &middot; ${escapeHtml((item.strain || '').toUpperCase())}</h3>
+          <span class="detail-status-pill ${completed ? 'is-completed' : ''}">${escapeHtml(statusLabel)}</span>
+        </div>
+        <div class="detail-specs-grid">
+          <div class="stock-spec-item"><span>Wholesale Dealer</span><div class="stock-spec-value">${escapeHtml(dp.name)}</div></div>
+          <div class="stock-spec-item"><span>Pincode</span><div class="stock-spec-value">${escapeHtml(pinValue)}</div></div>
+          <div class="stock-spec-item"><span>Required Quantity</span><div class="stock-spec-value">${escapeHtml(priceInfo.pairsDisplay)}</div></div>
+          <div class="stock-spec-item"><span>Offered Price / Pair</span><div class="stock-spec-value">${escapeHtml(priceInfo.perPairText)}</div></div>
+          <div class="card-total-price-box">
+            <div class="card-total-label-group"><span class="card-total-label">Estimated Bulk Value</span><span class="card-total-sub">${escapeHtml(priceInfo.formulaText)}</span></div>
+            <div class="card-total-value">${escapeHtml(priceInfo.totalAmountText)}</div>
+          </div>
+        </div>
+        ${contactHtml}
+        ${(isAccepted || (currentFilter === 'dealer' && isDealerOfCard)) ? renderDetailFulfillmentSection(item) : ''}
+        <div class="detail-footer-bar">
+          <div class="timestamps-row">
+            <span><strong>Posted:</strong> ${escapeHtml(item.postedTime || item.createdAt || 'Recorded')}</span>
+            ${isAccepted && (item.acceptedTime || item.acceptedAt) ? `<span><strong>Accepted:</strong> ${escapeHtml(item.acceptedTime || item.acceptedAt)}</span>` : ''}
+          </div>
+          <div class="card-btn-group">
+            ${(roleType === 'supplier' && !isAccepted && !isDeclined && !isDealerOfCard) ? `<button type="button" class="btn-accept-order" data-action="accept" data-id="${escapeHtml(item.id)}">Accept Supply</button>` : ''}
+            ${canEditEntry(item) ? `<button type="button" class="btn-edit-stock" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>` : ''}
+            ${canDeclineEntry(item) ? `<button type="button" class="btn-delete-stock" data-action="decline" data-id="${escapeHtml(item.id)}">Decline</button>` : ''}
+            ${canRemoveEntry(item) ? `<button type="button" class="btn-delete-stock" data-action="remove" data-id="${escapeHtml(item.id)}">Remove</button>` : ''}
+            <button type="button" class="btn-close-box" data-close-detail="1">Close</button>
+          </div>
+        </div>
+      `;
     }
 
     function renderRequestCards() {
-      copyPayloadStore.clear();
       const roleType = getUserRoleType();
       const openTotal = cachedRequests.filter((i) => i.status !== 'accepted' && i.status !== 'declined').length;
 
@@ -1598,73 +1715,33 @@
 
       stockCardsContainer.innerHTML = list.map((item) => {
         const isAccepted = item.status === 'accepted';
-        const isDeclined = item.status === 'declined';
-        const isDealerOfCard = roleType === 'dealer' && isRequestedByCurrentUser(item);
-        const isSupplyView = currentFilter === 'supply' && isAccepted;
         const completed = isAccepted && isOrderCompleted(item);
         const cardClass = isAccepted ? (completed ? 'is-accepted-completed' : 'is-accepted-active') : 'is-available';
-        const statusLabel = isDeclined ? 'Declined' : isAccepted ? (completed ? 'Completed' : 'Supply Active') : 'Open Request';
-
         const dp = getDealerProfileDetails(item);
-        const sup = item.supplierDetails || { name: item.suppliedBy || 'Supplier', role: 'Breeder / Shop Owner', mobile: 'Not listed', email: 'Not listed', address: 'Not listed' };
-        const supplierName = item.suppliedBy || sup.name;
         const priceInfo = computePriceBreakdown(item.quantity, item.price);
-        const pinValue = extractPincode(item);
-        const reasonHtml = item.statusReason ? `<div class="dossier-direct-pay-note"><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>` : '';
-
-        let dossierHtml = '';
-        if (isSupplyView) {
-          const key = `d_${item.id}`;
-          copyPayloadStore.set(key, `Dealer: ${dp.name} | Role: ${dp.role} | Mobile: ${dp.mobile} | Email: ${dp.email} | Address: ${dp.address}`);
-          dossierHtml = `<div class="accepted-dossier"><div class="accepted-dossier-header"><div class="accepted-dossier-headline">Dealer Contact: <strong>${escapeHtml(dp.name)}</strong></div><button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(key)}">Copy Contact</button></div><div class="accepted-dossier-meta"><div><strong>Role:</strong> ${escapeHtml(dp.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(dp.mobile)}</div><div><strong>Email:</strong> ${escapeHtml(dp.email)}</div><div><strong>Dealer Address:</strong> ${escapeHtml(dp.address)}</div></div><div class="dossier-direct-pay-note">Direct Payment: Coordinate payment directly with the dealer.</div>${reasonHtml}</div>`;
-        } else if (isAccepted) {
-          const showDetailed = isDealerOfCard || (roleType === 'supplier' && isSuppliedByCurrentUser(item));
-          const key = `s_${item.id}`;
-          copyPayloadStore.set(key, showDetailed ? `Supplier: ${supplierName} | Role: ${sup.role} | Mobile: ${sup.mobile} | Email: ${sup.email} | Address: ${sup.address}` : `Supplier: ${supplierName}`);
-          dossierHtml = `<div class="accepted-dossier"><div class="accepted-dossier-header"><div class="accepted-dossier-headline">Supplier Contact: <strong>${escapeHtml(supplierName)}</strong></div><button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(key)}">Copy Contact</button></div>${showDetailed ? `<div class="accepted-dossier-meta"><div><strong>Role:</strong> ${escapeHtml(sup.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sup.mobile)}</div><div><strong>Email:</strong> ${escapeHtml(sup.email)}</div><div><strong>Address:</strong> ${escapeHtml(sup.address)}</div></div>` : ''}<div class="dossier-direct-pay-note">Direct Payment: Payments must be made directly between dealer and supplier.</div>${reasonHtml}</div>`;
-        } else if ((currentFilter === 'dealer' && isDealerOfCard) || reasonHtml) {
-          dossierHtml = `<div class="accepted-dossier">${!isDeclined ? '<span class="waiting-buyer-badge">Waiting for Supplier</span>' : ''}${reasonHtml || '<div class="accepted-dossier-meta">Supplier contact details will appear once accepted.</div>'}</div>`;
-        }
-
-        const clearBtn = canClearCompletedOrder(item) ? `<button type="button" class="btn-delete-completed" title="Clear completed order" aria-label="Clear completed order" data-action="clear-completed" data-id="${escapeHtml(item.id)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>` : '';
+        const pinValue = extractPincode(item) || 'Not listed';
+        const clearBtn = canClearCompletedOrder(item)
+          ? `<button type="button" class="btn-delete-completed" title="Clear completed order" aria-label="Clear completed order" data-id="${escapeHtml(item.id)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>`
+          : '';
 
         return `
-          <article class="stock-card ${cardClass}">
+          <article class="stock-card ${cardClass}" data-id="${escapeHtml(item.id)}">
             <div>
-              <div class="stock-card-top">
-                <div class="stock-card-heading">
-                  <div class="fish-title-row">
-                    <h3 class="fish-name-highlight">${escapeHtml((item.category || '').toUpperCase())}</h3>
-                    <span class="strain-pill-btn">${escapeHtml((item.strain || '').toUpperCase())}</span>
-                  </div>
-                  <div class="seller-line">${isSupplyView ? 'Supplier' : 'Wholesale Dealer'}: <strong>${escapeHtml(isSupplyView ? supplierName : dp.name)}</strong></div>
+              <div class="minimal-card-top">
+                <div class="minimal-fish-heading">
+                  <h3 class="fish-name-highlight">${escapeHtml((item.category || '').toUpperCase())}</h3>
+                  <div class="minimal-strain-line">${escapeHtml((item.strain || '').toUpperCase())}</div>
                 </div>
-                <div class="badge-row"><span class="status-pill">${statusLabel}</span>${clearBtn}</div>
+                ${clearBtn}
               </div>
-              ${dossierHtml}
-              <div class="stock-specs">
-                <div class="stock-spec-item"><span>Required Quantity</span>${escapeHtml(priceInfo.pairsDisplay)}</div>
-                <div class="stock-spec-item"><span>Offered Price / Pair</span>${escapeHtml(priceInfo.perPairText)}</div>
-                <div class="stock-spec-item"><span>${isSupplyView ? 'Supplier' : 'Dealer Contact'}</span>${escapeHtml(isSupplyView ? supplierName : (item.contact || 'Optional / Not listed'))}</div>
-                <div class="stock-spec-item"><span>Pincode</span>${escapeHtml(pinValue || 'Not listed')}</div>
-                <div class="card-total-price-box">
-                  <div class="card-total-label-group"><span class="card-total-label">Estimated Bulk Value</span><span class="card-total-sub">${escapeHtml(priceInfo.formulaText)}</span></div>
-                  <div class="card-total-value">${escapeHtml(priceInfo.totalAmountText)}</div>
-                </div>
+              <div class="minimal-meta-stack">
+                <div class="minimal-meta-row"><span class="minimal-meta-label">Dealer</span><span class="minimal-meta-val">${escapeHtml(dp.name)}</span></div>
+                <div class="minimal-meta-row"><span class="minimal-meta-label">Bulk Value</span><span class="minimal-meta-val">${escapeHtml(priceInfo.totalAmountText)} (${escapeHtml(priceInfo.pairsDisplay)})</span></div>
+                <div class="minimal-meta-row"><span class="minimal-meta-label">Pincode</span><span class="minimal-meta-val">${escapeHtml(pinValue)}</span></div>
               </div>
-              ${(isAccepted || (currentFilter === 'dealer' && isDealerOfCard)) ? renderFulfillmentPanel(item) : ''}
             </div>
-            <div class="stock-card-footer">
-              <div class="timestamps-row">
-                <span><strong>Posted:</strong> ${escapeHtml(item.postedTime || item.createdAt || 'Recorded')}</span>
-                ${isAccepted && (item.acceptedTime || item.acceptedAt) ? `<span><strong>Accepted:</strong> ${escapeHtml(item.acceptedTime || item.acceptedAt)}</span>` : ''}
-              </div>
-              <div class="card-btn-group">
-                ${(roleType === 'supplier' && !isAccepted && !isDeclined && !isRequestedByCurrentUser(item)) ? `<button type="button" class="btn-accept-order" data-action="accept" data-id="${escapeHtml(item.id)}">Accept Supply</button>` : ''}
-                ${canEditEntry(item) ? `<button type="button" class="btn-edit-stock" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>` : ''}
-                ${canDeclineEntry(item) ? `<button type="button" class="btn-delete-stock" data-action="decline" data-id="${escapeHtml(item.id)}">Decline</button>` : ''}
-                ${canRemoveEntry(item) ? `<button type="button" class="btn-delete-stock" data-action="remove" data-id="${escapeHtml(item.id)}">Remove</button>` : ''}
-              </div>
+            <div class="minimal-card-bottom">
+              <span class="minimal-open-hint">Click for details &amp; fulfillment</span>
             </div>
           </article>
         `;
