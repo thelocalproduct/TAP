@@ -2609,11 +2609,15 @@
         row.request_type ||
         row.requestType ||
         row.order_type ||
+        row.orderType ||
         row.channel ||
+        row.role ||
         payload.requestType ||
         payload.request_type ||
         payload.orderType ||
         payload.channel ||
+        payload.role ||
+        (buyerDetails && buyerDetails.role) ||
         'wholesale'
       ).trim().toLowerCase();
 
@@ -2803,12 +2807,26 @@
         item?.requestType ||
         item?.request_type ||
         item?.orderType ||
+        item?.order_type ||
         item?.channel ||
+        item?.role ||
+        item?.postedByRole ||
+        item?.buyerDetails?.role ||
         item?.payload?.requestType ||
         item?.payload?.request_type ||
+        item?.payload?.orderType ||
         item?.payload?.channel ||
         ''
       ).trim().toLowerCase();
+
+      if (
+        channel.includes('shop') ||
+        channel.includes('retail') ||
+        channel.includes('shop_owner') ||
+        channel.includes('shop owner')
+      ) {
+        return false;
+      }
 
       if (channel) {
         return channel.includes('wholesale');
@@ -3410,7 +3428,7 @@
       const optionalContact = shopContactInput.value.trim();
       const buyerMobile = optionalContact || activeUser.mobile || (matchedBuyerMember && matchedBuyerMember.mobile) || '';
       const buyerEmail = activeUser.email || (matchedBuyerMember && matchedBuyerMember.email) || '';
-      const buyerRole = activeUser.role || (matchedBuyerMember && matchedBuyerMember.role) || 'Shop Owner';
+      const buyerRole = activeUser.role || (matchedBuyerMember && matchedBuyerMember.role) || 'Wholesale';
       const cityStateVal = getSignUpCityState(activeUser) || 'Not listed';
       const nowStamp = formatTimestamp(new Date());
       const priceInfo = computePriceBreakdown(quantityVal, priceVal);
