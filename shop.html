@@ -2036,15 +2036,15 @@
 
   <div class="modal-backdrop" id="supplyConfirmModalBackdrop">
     <div class="modal-card">
-      <h3>Confirm Buy Order</h3>
-      <p>Review the stock order details below before accepting this order.</p>
+      <h3>Confirm Supply Order</h3>
+      <p>Review the stock requirement details below before accepting this supply order.</p>
       <div class="confirm-summary-box" id="supplyConfirmSummary"></div>
       <div class="modal-payment-disclaimer">
         Payment Notification: Payments must be made directly between buyer and breeder using shared contact details. This website never asks for or processes any payment transactions.
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-close-box" id="cancelSupplyConfirmBtn">Cancel</button>
-        <button type="button" class="btn-save-stock" id="confirmSupplyOrderBtn" style="padding: 0.5rem 1.1rem;">Confirm &amp; Accept</button>
+        <button type="button" class="btn-save-stock" id="confirmSupplyOrderBtn" style="padding: 0.5rem 1.1rem;">Confirm &amp; Supply</button>
       </div>
     </div>
   </div>
@@ -2121,6 +2121,7 @@
     (function setupBackgroundImageFallback() {
       const bgImg = document.getElementById('shopBgImg');
       if (!bgImg) return;
+
       const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
           <defs>
@@ -2135,11 +2136,23 @@
           <circle cx="340" cy="680" r="280" fill="#ABB5C2" fill-opacity="0.04"/>
         </svg>
       `);
-      const candidates = ['shop.jpg', './shop.jpg', 'breeder.jpg', './breeder.jpg', 'images/shop.jpg', 'images/breeder.jpg', svgFallback];
+
+      const candidates = [
+        'shop.jpg',
+        './shop.jpg',
+        'breeder.jpg',
+        './breeder.jpg',
+        'images/shop.jpg',
+        'images/breeder.jpg',
+        svgFallback
+      ];
       let idx = 0;
+
       bgImg.addEventListener('error', () => {
         idx += 1;
-        if (idx < candidates.length) bgImg.src = candidates[idx];
+        if (idx < candidates.length) {
+          bgImg.src = candidates[idx];
+        }
       });
     })();
   </script>
@@ -2204,11 +2217,6 @@
     const addPerPairPreview = document.getElementById('addPerPairPreview');
     const addTotalPricePreview = document.getElementById('addTotalPricePreview');
 
-    const editEntryIdInput = document.getElementById('editEntryId');
-    const editShopOwnerNameInput = document.getElementById('editShopOwnerName');
-    const editShopContactInput = document.getElementById('editShopContact');
-    const editFishCategoryInput = document.getElementById('editFishCategory');
-    const editFishStrainInput = document.getElementById('editFishStrain');
     const editStockLocationInput = document.getElementById('editStockLocation');
     const editRequiredQuantityInput = document.getElementById('editRequiredQuantity');
     const editTargetPriceInput = document.getElementById('editTargetPrice');
@@ -2259,14 +2267,6 @@
       </svg>
     `;
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
-
-    function sanitizeIdAttr(id) {
-      return String(id || '').replace(/[^a-zA-Z0-9_-]/g, '');
-    }
-
     function showStatusBanner(msg, isError = false) {
       if (!stockStatusMsg) return;
       stockStatusMsg.textContent = msg;
@@ -2275,10 +2275,16 @@
       stockStatusMsg.classList.add('show');
     }
 
-    function navigateToTrade() { window.location.href = 'trade.html'; }
+    function navigateToTrade() {
+      window.location.href = 'trade.html';
+    }
+
     if (backToTradeBtn) {
       backToTradeBtn.setAttribute('href', 'trade.html');
-      backToTradeBtn.addEventListener('click', (e) => { e.preventDefault(); navigateToTrade(); });
+      backToTradeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToTrade();
+      });
     }
 
     orderPhoto1Input.addEventListener('change', () => {
@@ -2322,10 +2328,13 @@
     async function uploadOrderPhoto(file, orderId, slotNum) {
       const compressedBlob = await compressImageToBlob(file);
       const path = `${orderId}/photo_${slotNum}_${Date.now()}.jpg`;
+
       const { error: uploadError } = await supabase.storage
         .from(PHOTO_BUCKET)
         .upload(path, compressedBlob, { contentType: 'image/jpeg', upsert: true });
+
       if (uploadError) throw uploadError;
+
       const { data } = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path);
       return data?.publicUrl || '';
     }
@@ -2356,13 +2365,17 @@
 
     function extractCurrencyPrefix(rawStr) {
       if (!rawStr) return '₹';
-      const symMatch = String(rawStr).trim().match(/[₹$€£¥]|Rs\.?/i);
+      const str = String(rawStr).trim();
+      const symMatch = str.match(/[₹$€£¥]|Rs\.?/i);
       return symMatch ? symMatch[0] : '₹';
     }
 
     function formatAmount(amount, currencySymbol = '₹') {
       const hasDecimals = Math.abs(amount % 1) > 0.001;
-      const formattedNum = amount.toLocaleString('en-IN', { minimumFractionDigits: hasDecimals ? 2 : 0, maximumFractionDigits: hasDecimals ? 2 : 0 });
+      const formattedNum = amount.toLocaleString('en-IN', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: hasDecimals ? 2 : 0
+      });
       return `${currencySymbol}${formattedNum}`;
     }
 
@@ -2371,10 +2384,27 @@
       const unitNum = parseNumericValue(priceRaw);
       const symbol = extractCurrencyPrefix(priceRaw);
       const pairsDisplay = formatPairsLabel(quantityRaw);
-      const perPairText = unitNum !== null ? `${formatAmount(unitNum, symbol)} / pair` : (String(priceRaw || '').trim() || '—');
-      const totalAmountText = (qtyNum !== null && unitNum !== null) ? formatAmount(qtyNum * unitNum, symbol) : '—';
-      const formulaText = (qtyNum !== null && unitNum !== null) ? `${qtyNum} pairs × ${formatAmount(unitNum, symbol)} / pair` : `Per Pair: ${perPairText}`;
-      return { qtyNum, unitNum, pairsDisplay, perPairText, totalAmountText, formulaText };
+
+      const perPairText = unitNum !== null
+        ? `${formatAmount(unitNum, symbol)} / pair`
+        : (String(priceRaw || '').trim() || '—');
+
+      const totalAmountText = (qtyNum !== null && unitNum !== null)
+        ? formatAmount(qtyNum * unitNum, symbol)
+        : '—';
+
+      const formulaText = (qtyNum !== null && unitNum !== null)
+        ? `${qtyNum} pairs × ${formatAmount(unitNum, symbol)} / pair`
+        : `Per Pair: ${perPairText}`;
+
+      return {
+        qtyNum,
+        unitNum,
+        pairsDisplay,
+        perPairText,
+        totalAmountText,
+        formulaText
+      };
     }
 
     function syncAddPricePreview() {
@@ -2394,37 +2424,76 @@
     editRequiredQuantityInput.addEventListener('input', syncEditPricePreview);
     editTargetPriceInput.addEventListener('input', syncEditPricePreview);
 
-    stockSearchInput.addEventListener('input', (e) => { searchQuery = e.target.value.trim().toLowerCase(); renderStockCards(); });
-    stockSortField.addEventListener('change', (e) => { sortField = e.target.value; renderStockCards(); });
-    stockSortDirBtn.addEventListener('click', () => { sortAsc = !sortAsc; stockSortDirBtn.textContent = sortAsc ? 'ASC' : 'DESC'; renderStockCards(); });
+    stockSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderStockCards();
+    });
+
+    stockSortField.addEventListener('change', (e) => {
+      sortField = e.target.value;
+      renderStockCards();
+    });
+
+    stockSortDirBtn.addEventListener('click', () => {
+      sortAsc = !sortAsc;
+      stockSortDirBtn.textContent = sortAsc ? 'ASC' : 'DESC';
+      renderStockCards();
+    });
 
     function extractCityState(rawLocation) {
       if (!rawLocation) return '';
       const str = String(rawLocation).trim();
       if (!str || str.toLowerCase() === 'not listed') return '';
       const cleanedPin = str.replace(/\s*-\s*\b[1-9][0-9]{5}\b/g, '').replace(/\b[1-9][0-9]{5}\b/g, '').trim();
-      const parts = cleanedPin.split(/[,|\n]+/).map(p => p.trim()).filter(Boolean);
-      if (parts.length >= 2) return `${parts[parts.length - 2]}, ${parts[parts.length - 1]}`;
+      const parts = cleanedPin
+        .split(/[,|\n]+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+      if (parts.length >= 2) {
+        return `${parts[parts.length - 2]}, ${parts[parts.length - 1]}`;
+      }
       return parts[0] || '';
     }
 
     function getSignUpCityState(user) {
       if (!user) return '';
       const member = lookupGuildMemberDetails(user);
-      const raw = (user && (user.cityState || user.districtState || user.city)) || (member && (member.city_state || member.cityState || member.districtState || member.city)) || (user && user.address) || (member && member.address) || '';
+      const raw =
+        (user && (user.cityState || user.districtState || user.city)) ||
+        (member && (member.city_state || member.cityState || member.districtState || member.city)) ||
+        (user && user.address) ||
+        (member && member.address) ||
+        '';
       return extractCityState(raw) || '';
     }
 
     function getLocationCityState(item) {
       const buyer = item.buyerDetails || {};
-      const matchedMember = lookupGuildMemberDetails({ id: item.ownerId || buyer.id || '', mobile: item.ownerMobile || buyer.mobile || '', email: item.ownerEmail || buyer.email || '', name: item.postedByName || item.name || '' });
-      const rawLoc = item.cityState || item.districtState || item.location || buyer.cityState || buyer.districtState || buyer.address || (matchedMember && (matchedMember.city_state || matchedMember.cityState || matchedMember.districtState || matchedMember.address)) || '';
+      const matchedMember = lookupGuildMemberDetails({
+        id: item.ownerId || buyer.id || '',
+        mobile: item.ownerMobile || buyer.mobile || '',
+        email: item.ownerEmail || buyer.email || '',
+        name: item.postedByName || item.name || ''
+      });
+      const rawLoc =
+        item.cityState ||
+        item.districtState ||
+        item.location ||
+        buyer.cityState ||
+        buyer.districtState ||
+        buyer.address ||
+        (matchedMember && (matchedMember.city_state || matchedMember.cityState || matchedMember.districtState || matchedMember.address)) ||
+        '';
       return extractCityState(rawLoc) || 'Not listed';
     }
 
     function formatTimestamp(dateObj = new Date()) {
-      const datePart = dateObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const timePart = dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const datePart = dateObj.toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const timePart = dateObj.toLocaleTimeString('en-US', {
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
       return `${datePart}, ${timePart}`;
     }
 
@@ -2438,20 +2507,38 @@
       setTimeout(() => confirmFulfillActionBtn.focus(), 80);
     }
 
-    function closeFulfillConfirmation() { pendingFulfillCallback = null; fulfillConfirmModalBackdrop.classList.remove('open'); }
+    function closeFulfillConfirmation() {
+      pendingFulfillCallback = null;
+      fulfillConfirmModalBackdrop.classList.remove('open');
+    }
+
     cancelFulfillConfirmBtn.addEventListener('click', closeFulfillConfirmation);
-    confirmFulfillActionBtn.addEventListener('click', () => { const cb = pendingFulfillCallback; closeFulfillConfirmation(); if (typeof cb === 'function') cb(); });
+
+    confirmFulfillActionBtn.addEventListener('click', () => {
+      const cb = pendingFulfillCallback;
+      closeFulfillConfirmation();
+      if (typeof cb === 'function') {
+        cb();
+      }
+    });
 
     function showManualCopyFallback(text) {
       if (!manualCopyFallbackBox || !manualCopyTextarea) return;
-      manualCopyTextarea.value = text; manualCopyFallbackBox.classList.add('show'); manualCopyTextarea.focus(); manualCopyTextarea.select();
-      try { manualCopyTextarea.setSelectionRange(0, text.length); } catch (_) {}
+      manualCopyTextarea.value = text;
+      manualCopyFallbackBox.classList.add('show');
+      manualCopyTextarea.focus();
+      manualCopyTextarea.select();
+      try {
+        manualCopyTextarea.setSelectionRange(0, text.length);
+      } catch (_) {}
     }
 
     function performClipboardCopy(text) {
       return new Promise((resolve) => {
         if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(execCommandCopy(text)));
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(execCommandCopy(text));
+          });
           return;
         }
         resolve(execCommandCopy(text));
@@ -2460,12 +2547,25 @@
 
     function execCommandCopy(text) {
       const ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      try { ta.setSelectionRange(0, text.length); } catch (_) {}
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (_) {}
+
       let succeeded = false;
-      try { succeeded = Boolean(document.execCommand('copy')); } catch (_) { succeeded = false; }
+      try {
+        succeeded = Boolean(document.execCommand('copy'));
+      } catch (_) {
+        succeeded = false;
+      }
       document.body.removeChild(ta);
       return succeeded;
     }
@@ -2476,27 +2576,72 @@
       const key = btn.getAttribute('data-copy-key');
       const contactText = key ? copyPayloadStore.get(key) : '';
       if (!contactText) return;
+
       const originalText = btn.getAttribute('data-label') || 'Copy Contact';
       const copied = await performClipboardCopy(contactText);
-      if (copied) { manualCopyFallbackBox.classList.remove('show'); btn.textContent = '✓ Copied'; btn.classList.add('copied'); }
-      else { showManualCopyFallback(contactText); btn.textContent = 'Select Below'; btn.classList.add('copied'); }
-      setTimeout(() => { btn.textContent = originalText; btn.classList.remove('copied'); }, 2200);
+
+      if (copied) {
+        manualCopyFallbackBox.classList.remove('show');
+        btn.textContent = '✓ Copied';
+        btn.classList.add('copied');
+      } else {
+        showManualCopyFallback(contactText);
+        btn.textContent = 'Select Below';
+        btn.classList.add('copied');
+      }
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove('copied');
+      }, 2200);
     });
 
-    function startTitleHold() { holdTriggered = false; clearTimeout(holdTimer); holdTimer = setTimeout(() => { holdTriggered = true; adminAuthBtn.classList.add('revealed'); }, 5000); }
-    function cancelTitleHold() { clearTimeout(holdTimer); }
-    holdTitleTrigger.addEventListener('contextmenu', (e) => e.preventDefault());
+    function startTitleHold() {
+      holdTriggered = false;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        holdTriggered = true;
+        adminAuthBtn.classList.add('revealed');
+      }, 5000);
+    }
+
+    function cancelTitleHold() {
+      clearTimeout(holdTimer);
+    }
+
+    holdTitleTrigger.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
     holdTitleTrigger.addEventListener('mousedown', startTitleHold);
     holdTitleTrigger.addEventListener('touchstart', startTitleHold, { passive: true });
     holdTitleTrigger.addEventListener('mouseup', cancelTitleHold);
     holdTitleTrigger.addEventListener('mouseleave', cancelTitleHold);
     holdTitleTrigger.addEventListener('touchend', cancelTitleHold);
     holdTitleTrigger.addEventListener('touchcancel', cancelTitleHold);
-    holdTitleTrigger.addEventListener('click', (e) => { e.preventDefault(); if (holdTriggered) { holdTriggered = false; return; } navigateToTrade(); });
-    holdTitleTrigger.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateToTrade(); } });
+
+    holdTitleTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (holdTriggered) {
+        holdTriggered = false;
+        return;
+      }
+      navigateToTrade();
+    });
+
+    holdTitleTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        navigateToTrade();
+      }
+    });
 
     function getLocalFallbackUser() {
-      try { const raw = localStorage.getItem(SESSION_KEY); if (!raw) return null; const parsed = JSON.parse(raw); if (parsed && parsed.name) return parsed; } catch (_) {}
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name) return parsed;
+      } catch (_) {}
       return null;
     }
 
@@ -2504,22 +2649,42 @@
       if (currentMemberRecord) {
         if (!nameOrUser || typeof nameOrUser === 'object') {
           const ref = nameOrUser || currentMemberRecord;
-          if ((ref.userId && currentMemberRecord.user_id === ref.userId) || (ref.user_id && currentMemberRecord.user_id === ref.user_id) || (ref.mobile && currentMemberRecord.mobile === ref.mobile) || (ref.email && currentMemberRecord.email && currentMemberRecord.email.toLowerCase() === String(ref.email).toLowerCase()) || (ref.name && currentMemberRecord.name && currentMemberRecord.name.toLowerCase() === String(ref.name).toLowerCase())) return currentMemberRecord;
+          if (
+            (ref.userId && currentMemberRecord.user_id === ref.userId) ||
+            (ref.user_id && currentMemberRecord.user_id === ref.user_id) ||
+            (ref.mobile && currentMemberRecord.mobile === ref.mobile) ||
+            (ref.email && currentMemberRecord.email && currentMemberRecord.email.toLowerCase() === String(ref.email).toLowerCase()) ||
+            (ref.name && currentMemberRecord.name && currentMemberRecord.name.toLowerCase() === String(ref.name).toLowerCase())
+          ) {
+            return currentMemberRecord;
+          }
         } else {
           const targetName = String(nameOrUser).trim().toLowerCase();
-          if (targetName && currentMemberRecord.name && currentMemberRecord.name.toLowerCase() === targetName) return currentMemberRecord;
+          if (targetName && currentMemberRecord.name && currentMemberRecord.name.toLowerCase() === targetName) {
+            return currentMemberRecord;
+          }
         }
       }
+
       try {
         const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
         if (!Array.isArray(members)) return null;
+
         if (nameOrUser && typeof nameOrUser === 'object') {
-          return members.find(m => (nameOrUser.id && m.id === nameOrUser.id) || (nameOrUser.mobile && m.mobile === nameOrUser.mobile) || (nameOrUser.email && m.email && m.email.toLowerCase() === nameOrUser.email.toLowerCase()) || (nameOrUser.name && m.name && m.name.toLowerCase() === nameOrUser.name.toLowerCase())) || null;
+          return members.find(m =>
+            (nameOrUser.id && m.id === nameOrUser.id) ||
+            (nameOrUser.mobile && m.mobile === nameOrUser.mobile) ||
+            (nameOrUser.email && m.email && m.email.toLowerCase() === nameOrUser.email.toLowerCase()) ||
+            (nameOrUser.name && m.name && m.name.toLowerCase() === nameOrUser.name.toLowerCase())
+          ) || null;
         }
+
         const targetName = String(nameOrUser || '').trim().toLowerCase();
         if (!targetName) return null;
         return members.find(m => m.name && m.name.toLowerCase() === targetName) || null;
-      } catch (_) { return null; }
+      } catch (_) {
+        return null;
+      }
     }
 
     function getActiveUser() {
@@ -2529,7 +2694,8 @@
         const mem = currentMemberRecord || {};
         const name = mem.name || meta.name || meta.full_name || (localUser && localUser.name) || (currentAuthUser.email ? currentAuthUser.email.split('@')[0] : 'Member');
         return {
-          id: currentAuthUser.id, name: String(name).trim(),
+          id: currentAuthUser.id,
+          name: String(name).trim(),
           email: currentAuthUser.email || mem.email || (localUser && localUser.email) || '',
           mobile: mem.mobile || meta.mobile || (localUser && localUser.mobile) || '',
           role: mem.role || meta.role || (localUser && localUser.role) || '',
@@ -2546,37 +2712,66 @@
         const { data: { user } } = await supabase.auth.getUser();
         currentAuthUser = user || null;
         if (currentAuthUser) {
-          const { data: memberRow } = await supabase.from('members').select('*').eq('user_id', currentAuthUser.id).maybeSingle();
+          const { data: memberRow } = await supabase
+            .from('members')
+            .select('*')
+            .eq('user_id', currentAuthUser.id)
+            .maybeSingle();
           currentMemberRecord = memberRow || null;
-        } else { currentMemberRecord = null; }
-      } catch (_) { currentAuthUser = null; currentMemberRecord = null; }
+        } else {
+          currentMemberRecord = null;
+        }
+      } catch (_) {
+        currentAuthUser = null;
+        currentMemberRecord = null;
+      }
     }
 
     function normalizeRequirementRow(row) {
       const payload = (row && typeof row.payload === 'object' && row.payload !== null) ? row.payload : {};
-      const buyerDetails = (row.buyer_details && typeof row.buyer_details === 'object') ? row.buyer_details : (payload.buyerDetails || null);
-      const supplierDetails = (row.supplier_details && typeof row.supplier_details === 'object') ? row.supplier_details : (payload.supplierDetails || null);
+      const buyerDetails = (row.buyer_details && typeof row.buyer_details === 'object')
+        ? row.buyer_details
+        : (payload.buyerDetails || null);
+      const supplierDetails = (row.supplier_details && typeof row.supplier_details === 'object')
+        ? row.supplier_details
+        : (payload.supplierDetails || null);
+
       const name = row.buyer_name || row.posted_by_name || payload.postedByName || payload.name || '';
       const postedByName = row.posted_by_name || row.buyer_name || payload.postedByName || name;
       const category = row.fish_category || row.category || payload.category || '';
       const strain = row.strain || payload.strain || '';
-      const cityState = extractCityState(payload.cityState || payload.districtState || payload.location || (buyerDetails && (buyerDetails.cityState || buyerDetails.districtState || buyerDetails.address)) || '');
+      const cityState = extractCityState(
+        payload.cityState ||
+        payload.districtState ||
+        payload.location ||
+        (buyerDetails && (buyerDetails.cityState || buyerDetails.districtState || buyerDetails.address)) ||
+        ''
+      );
       const quantity = row.quantity || payload.quantity || '100 pairs';
       const price = row.price || payload.price || '';
       const photo1Url = row.photo_1_url || payload.photo1Url || payload.photo_1_url || '';
       const photo2Url = row.photo_2_url || payload.photo2Url || payload.photo_2_url || '';
 
       return {
-        ...payload, id: row.id || payload.id, name, postedByName,
+        ...payload,
+        id: row.id || payload.id,
+        name,
+        postedByName,
         ownerId: row.owner_id || row.user_id || payload.ownerId || '',
         ownerMobile: row.owner_mobile || payload.ownerMobile || '',
         ownerEmail: row.owner_email || payload.ownerEmail || '',
-        cityState, districtState: cityState, location: cityState, buyerDetails,
-        category, strain, quantity, price,
+        cityState,
+        districtState: cityState,
+        location: cityState,
+        buyerDetails,
+        category,
+        strain,
+        quantity,
+        price,
         totalPrice: row.total_price || payload.totalPrice || '',
         contact: row.buyer_contact || row.contact || payload.contact || '',
-        pincode: row.pincode || payload.pincode || '',
-        photo1Url, photo2Url,
+        photo1Url,
+        photo2Url,
         status: row.status || payload.status || 'available',
         acceptedBy: row.accepted_by || payload.acceptedBy || null,
         acceptedById: row.accepted_by_id || payload.acceptedById || '',
@@ -2609,7 +2804,6 @@
         quantity: entry.quantity || '100 pairs',
         price: entry.price || '',
         total_price: entry.totalPrice || '',
-        pincode: entry.pincode || '',
         photo_1_url: entry.photo1Url || '',
         photo_2_url: entry.photo2Url || '',
         status: entry.status || 'available',
@@ -2628,22 +2822,37 @@
         edited_time: entry.editedTime || null,
         payload: entry
       };
-      if (!record.owner_id) delete record.owner_id;
+      if (!record.owner_id) {
+        delete record.owner_id;
+      }
       return record;
     }
 
     function readLocalStockList() {
-      try { const parsed = JSON.parse(localStorage.getItem(SHOP_REQUIREMENTS_KEY) || '[]'); return Array.isArray(parsed) ? parsed : []; } catch (_) { return []; }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SHOP_REQUIREMENTS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
     }
+
     function writeLocalStockList(list) {
-      try { localStorage.setItem(SHOP_REQUIREMENTS_KEY, JSON.stringify(list)); } catch (_) {}
+      try {
+        localStorage.setItem(SHOP_REQUIREMENTS_KEY, JSON.stringify(list));
+      } catch (_) {}
     }
 
     async function loadRequirementsFromSupabase() {
       const localList = readLocalStockList();
       try {
-        const { data, error } = await supabase.from(SHOP_REQUIREMENTS_TABLE).select('*').order('created_at', { ascending: false });
+        const { data, error } = await supabase
+          .from(SHOP_REQUIREMENTS_TABLE)
+          .select('*')
+          .order('created_at', { ascending: false });
+
         if (error) throw error;
+
         if (Array.isArray(data)) {
           const remoteList = data.map(normalizeRequirementRow);
           const remoteIds = new Set(remoteList.map(r => String(r.id)));
@@ -2652,47 +2861,92 @@
           writeLocalStockList(cachedStockList);
           return cachedStockList;
         }
-      } catch (err) { console.warn('Supabase load fallback:', err?.message || err); }
+      } catch (err) {
+        console.warn('Supabase load fallback:', err?.message || err);
+      }
+
       cachedStockList = localList;
       return cachedStockList;
     }
 
     async function upsertRequirementToSupabase(entry) {
-      const { error } = await supabase.from(SHOP_REQUIREMENTS_TABLE).upsert(buildDbRecordFromEntry(entry), { onConflict: 'id' });
-      if (error) throw error;
+      const { error } = await supabase
+        .from(SHOP_REQUIREMENTS_TABLE)
+        .upsert(buildDbRecordFromEntry(entry), { onConflict: 'id' });
+      if (error) {
+        throw error;
+      }
     }
 
     async function deleteRequirementFromSupabase(id) {
-      const { error } = await supabase.from(SHOP_REQUIREMENTS_TABLE).delete().eq('id', id);
-      if (error) throw error;
+      const { error } = await supabase
+        .from(SHOP_REQUIREMENTS_TABLE)
+        .delete()
+        .eq('id', id);
+      if (error) {
+        throw error;
+      }
     }
 
     function getUserRoleGroup() {
       const user = getActiveUser();
       if (!user) return 'general';
+
       const member = lookupGuildMemberDetails(user);
       const rawRole = String(user.role || (member && member.role) || '').trim().toLowerCase();
+
       if (!rawRole) return 'general';
-      if (rawRole.includes('shop') || rawRole.includes('retail')) return 'shop_owner';
-      if (rawRole.includes('breeder') || rawRole.includes('wholesale') || rawRole.includes('wholesaler')) return 'supplier';
+      if (rawRole.includes('shop') || rawRole.includes('retail')) {
+        return 'shop_owner';
+      }
+      if (
+        rawRole.includes('breeder') ||
+        rawRole.includes('wholesale') ||
+        rawRole.includes('wholesaler')
+      ) {
+        return 'supplier';
+      }
       return 'general';
     }
 
-    function canUseShopOwnerControls() { const g = getUserRoleGroup(); return g === 'shop_owner' || g === 'general'; }
-    function canUseSupplierControls() { const g = getUserRoleGroup(); return g === 'supplier' || g === 'general'; }
+    function canUseShopOwnerControls() {
+      const roleGroup = getUserRoleGroup();
+      return roleGroup === 'shop_owner' || roleGroup === 'general';
+    }
+
+    function canUseSupplierControls() {
+      const roleGroup = getUserRoleGroup();
+      return roleGroup === 'supplier' || roleGroup === 'general';
+    }
 
     function enforceRoleVisibility() {
       const roleGroup = getUserRoleGroup();
       const allowShopOwner = canUseShopOwnerControls();
       const allowSupplier = canUseSupplierControls();
+
       openStockBoxBtn.classList.toggle('role-hidden', !allowShopOwner);
       buyOrdersBtn.classList.toggle('role-hidden', !allowShopOwner);
       sellOrdersBtn.classList.toggle('role-hidden', !allowSupplier);
-      if (!allowShopOwner) { stockBoxWrap.classList.remove('open'); if (currentFilter === 'buy') currentFilter = 'active'; }
-      if (!allowSupplier && currentFilter === 'sell') currentFilter = 'active';
-      if (roleGroup === 'shop_owner') deskSubtitleText.textContent = 'Publish required breeding pairs, inspect total pair pricing, and manage your buy orders.';
-      else if (roleGroup === 'supplier') deskSubtitleText.textContent = 'Browse open shop requirements, accept supply orders, and track your active & completed sell orders.';
-      else deskSubtitleText.textContent = 'Publish required breeding pairs, inspect total pair pricing, and coordinate breeder & wholesale order handoffs.';
+
+      if (!allowShopOwner) {
+        stockBoxWrap.classList.remove('open');
+        if (currentFilter === 'buy') {
+          currentFilter = 'active';
+        }
+      }
+
+      if (!allowSupplier && currentFilter === 'sell') {
+        currentFilter = 'active';
+      }
+
+      if (roleGroup === 'shop_owner') {
+        deskSubtitleText.textContent = 'Publish required breeding pairs, inspect total pair pricing, and manage your buy orders.';
+      } else if (roleGroup === 'supplier') {
+        deskSubtitleText.textContent = 'Browse open shop requirements, accept supply orders, and track your active & completed sell orders.';
+      } else {
+        deskSubtitleText.textContent = 'Publish required breeding pairs, inspect total pair pricing, and coordinate breeder & wholesale order handoffs.';
+      }
+
       syncFilterButtons();
     }
 
@@ -2708,27 +2962,53 @@
 
     function getShopBuyerProfileDetails(item) {
       const stored = item.buyerDetails || {};
-      const matchedMember = lookupGuildMemberDetails({ id: item.ownerId || stored.id || '', mobile: item.ownerMobile || stored.mobile || '', email: item.ownerEmail || stored.email || '', name: item.postedByName || item.name || '' });
+      const matchedMember = lookupGuildMemberDetails({
+        id: item.ownerId || stored.id || '',
+        mobile: item.ownerMobile || stored.mobile || '',
+        email: item.ownerEmail || stored.email || '',
+        name: item.postedByName || item.name || ''
+      });
+
       const buyerName = item.postedByName || item.name || stored.name || (matchedMember && matchedMember.name) || 'Shop Buyer';
       const role = stored.role || (matchedMember && matchedMember.role) || 'Shop Owner';
       const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
       const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
-      const rawLoc = item.cityState || item.districtState || item.location || stored.cityState || stored.districtState || stored.address || (matchedMember && (matchedMember.city_state || matchedMember.cityState || matchedMember.districtState || matchedMember.address)) || '';
-      return { name: buyerName, role, mobile, email, cityState: extractCityState(rawLoc) || 'Not listed' };
+
+      const rawLoc =
+        item.cityState ||
+        item.districtState ||
+        item.location ||
+        stored.cityState ||
+        stored.districtState ||
+        stored.address ||
+        (matchedMember && (matchedMember.city_state || matchedMember.cityState || matchedMember.districtState || matchedMember.address)) ||
+        '';
+      const formattedCityState = extractCityState(rawLoc) || 'Not listed';
+
+      return {
+        name: buyerName,
+        role,
+        mobile,
+        email,
+        cityState: formattedCityState
+      };
     }
 
-    function canForwardWhatsApp(item) { return isAdminUnlocked() || isPostedByCurrentUser(item); }
+    function canForwardWhatsApp(item) {
+      return isAdminUnlocked() || isPostedByCurrentUser(item);
+    }
 
     function buildOfficialWhatsAppMessage(entry) {
       const priceInfo = computePriceBreakdown(entry.quantity, entry.price);
       const buyer = getShopBuyerProfileDetails(entry);
       const cityState = getLocationCityState(entry);
       const [p1, p2] = getOrderPhotos(entry);
+
       return [
-        '━━━━━━━━━━━━━━━━━━━━━━',
-        '*THE TROPICAL OCEAN*',
-        '_Shop Requirements Sanctuary · Official Dispatch_',
-        '━━━━━━━━━━━━━━━━━━━━━━',
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `*THE TROPICAL OCEAN*`,
+        `_Shop Requirements Sanctuary · Official Dispatch_`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
         `*Fish:* ${entry.category || '—'}`,
         `*Strain:* ${entry.strain || '—'}`,
         `*Shop Buyer:* ${buyer.name}`,
@@ -2738,7 +3018,7 @@
         `*Total Price:* ${priceInfo.totalAmountText}`,
         p1 ? `*Picture 1:* ${p1}` : null,
         p2 ? `*Picture 2:* ${p2}` : null,
-        '━━━━━━━━━━━━━━━━━━━━━━'
+        `━━━━━━━━━━━━━━━━━━━━━━`
       ].filter(Boolean).join('\n');
     }
 
@@ -2747,17 +3027,27 @@
       const target = getStockList().find(item => String(item.id) === String(orderId));
       if (!target || !canForwardWhatsApp(target)) return;
       const text = encodeURIComponent(buildOfficialWhatsAppMessage(target));
-      window.open(`https://wa.me/${WHATSAPP_TARGET_PHONE}?text=${text}`, '_blank', 'noopener,noreferrer');
+      const url = `https://wa.me/${WHATSAPP_TARGET_PHONE}?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     };
 
-    function closeSupplyConfirmModal() { pendingSupplyOrderId = null; supplyConfirmModalBackdrop.classList.remove('open'); }
+    function closeSupplyConfirmModal() {
+      pendingSupplyOrderId = null;
+      supplyConfirmModalBackdrop.classList.remove('open');
+    }
+
     cancelSupplyConfirmBtn.addEventListener('click', closeSupplyConfirmModal);
 
     confirmSupplyOrderBtn.addEventListener('click', async () => {
       const id = pendingSupplyOrderId;
       closeSupplyConfirmModal();
       if (!id) return;
-      if (!canUseSupplierControls()) { alert('Only breeders and wholesale suppliers can accept supply orders.'); return; }
+
+      if (!canUseSupplierControls()) {
+        alert('Only breeders and wholesale suppliers can accept supply orders.');
+        return;
+      }
+
       const target = getStockList().find(item => item.id === id);
       if (!target || target.status === 'accepted' || isPostedByCurrentUser(target)) return;
 
@@ -2768,6 +3058,7 @@
       const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
       const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
       const role = (user && user.role) || (matchedMember && matchedMember.role) || 'Breeder / Wholesale';
+
       const acceptedStamp = formatTimestamp(new Date());
       const buyerProfile = getShopBuyerProfileDetails(target);
       const buyerCityState = getLocationCityState(target);
@@ -2776,40 +3067,86 @@
       const updated = getStockList().map(item => {
         if (item.id !== id || item.status === 'accepted') return item;
         updatedItem = {
-          ...item, status: 'accepted', cityState: buyerCityState, districtState: buyerCityState, location: buyerCityState,
-          buyerDetails: { id: item.ownerId || '', name: buyerProfile.name, role: buyerProfile.role, mobile: buyerProfile.mobile, email: buyerProfile.email, cityState: buyerCityState, districtState: buyerCityState },
-          acceptedBy: supplierName, acceptedById: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '', acceptedByMobile: mobile, acceptedByEmail: email,
-          supplierDetails: { id: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '', name: supplierName, role, mobile: mobile || 'Not listed', email: email || 'Not listed', cityState: supplierCityState, districtState: supplierCityState },
-          acceptedTime: acceptedStamp, acceptedAt: acceptedStamp
+          ...item,
+          status: 'accepted',
+          cityState: buyerCityState,
+          districtState: buyerCityState,
+          location: buyerCityState,
+          buyerDetails: {
+            id: item.ownerId || '',
+            name: buyerProfile.name,
+            role: buyerProfile.role,
+            mobile: buyerProfile.mobile,
+            email: buyerProfile.email,
+            cityState: buyerCityState,
+            districtState: buyerCityState
+          },
+          acceptedBy: supplierName,
+          acceptedById: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
+          acceptedByMobile: mobile,
+          acceptedByEmail: email,
+          supplierDetails: {
+            id: (currentAuthUser && currentAuthUser.id) || (user && user.id) || '',
+            name: supplierName,
+            role: role,
+            mobile: mobile || 'Not listed',
+            email: email || 'Not listed',
+            cityState: supplierCityState,
+            districtState: supplierCityState
+          },
+          acceptedTime: acceptedStamp,
+          acceptedAt: acceptedStamp
         };
         return updatedItem;
       });
 
       saveStockList(updated);
       renderStockCards();
-      if (activeDetailOrderId === id) renderDetailModalContent(id);
+      if (activeDetailOrderId === id) {
+        renderDetailModalContent(id);
+      }
       if (updatedItem) {
-        try { await upsertRequirementToSupabase(updatedItem); }
-        catch (err) { showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true); }
+        try {
+          await upsertRequirementToSupabase(updatedItem);
+        } catch (err) {
+          showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+        }
       }
     });
 
-    function isAdminUnlocked() { return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true'; }
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
     function setAdminUnlocked(val) {
-      if (val) sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-      else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      if (val) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      } else {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
       syncAdminButton();
       renderStockCards();
-      if (activeDetailOrderId) renderDetailModalContent(activeDetailOrderId);
+      if (activeDetailOrderId) {
+        renderDetailModalContent(activeDetailOrderId);
+      }
     }
 
     function syncAdminButton() {
-      if (isAdminUnlocked()) { adminAuthBtn.classList.add('revealed'); adminAuthBtn.textContent = 'Admin Unlocked'; adminAuthBtn.classList.add('unlocked'); }
-      else { adminAuthBtn.textContent = 'Admin Lock'; adminAuthBtn.classList.remove('unlocked'); }
+      if (isAdminUnlocked()) {
+        adminAuthBtn.classList.add('revealed');
+        adminAuthBtn.textContent = 'Admin Unlocked';
+        adminAuthBtn.classList.add('unlocked');
+      } else {
+        adminAuthBtn.textContent = 'Admin Lock';
+        adminAuthBtn.classList.remove('unlocked');
+      }
     }
 
     function updatePublishButtonState() {
-      if (!canUseShopOwnerControls()) { publishRequirementBtn.disabled = true; return; }
+      if (!canUseShopOwnerControls()) {
+        publishRequirementBtn.disabled = true;
+        return;
+      }
       const user = getActiveUser();
       const hasFixedName = Boolean(user && user.name && shopOwnerNameInput.value.trim());
       const hasCategory = Boolean(fishCategoryInput.value.trim());
@@ -2818,103 +3155,188 @@
       const hasPrice = Boolean(targetPriceInput.value.trim());
       const hasPhoto1 = Boolean(orderPhoto1Input.files?.[0]);
       const hasPhoto2 = Boolean(orderPhoto2Input.files?.[0]);
-      publishRequirementBtn.disabled = !(hasFixedName && hasCategory && hasStrain && hasQuantity && hasPrice && hasPhoto1 && hasPhoto2);
+      publishRequirementBtn.disabled = !(
+        hasFixedName &&
+        hasCategory &&
+        hasStrain &&
+        hasQuantity &&
+        hasPrice &&
+        hasPhoto1 &&
+        hasPhoto2
+      );
     }
 
     function syncLockedSignUpFields() {
       const user = getActiveUser();
       if (user) {
         shopOwnerNameInput.value = user.name || '';
-        if (!shopContactInput.value.trim()) shopContactInput.value = getSignUpContact(user);
+        if (!shopContactInput.value.trim()) {
+          shopContactInput.value = getSignUpContact(user);
+        }
         stockLocationInput.value = getSignUpCityState(user);
         shopOwnerNameInput.placeholder = 'Fixed sign-up name';
         stockLocationInput.placeholder = 'City & State not in sign-up details';
+        shopContactInput.placeholder = 'Optional contact';
       } else {
-        shopOwnerNameInput.value = ''; stockLocationInput.value = '';
+        shopOwnerNameInput.value = '';
+        stockLocationInput.value = '';
         shopOwnerNameInput.placeholder = 'Sign up / Log in on Home required';
         stockLocationInput.placeholder = 'Sign up / Log in on Home required';
+        shopContactInput.placeholder = 'Optional contact';
       }
-      shopContactInput.placeholder = 'Optional contact';
       updatePublishButtonState();
     }
 
-    [fishCategoryInput, fishStrainInput, requiredQuantityInput, targetPriceInput].forEach(inp => inp.addEventListener('input', updatePublishButtonState));
+    [fishCategoryInput, fishStrainInput, requiredQuantityInput, targetPriceInput].forEach(inp => {
+      inp.addEventListener('input', updatePublishButtonState);
+    });
 
     function hydrateSessionUI() {
       const user = getActiveUser();
       const member = lookupGuildMemberDetails(user);
       const roleLabel = (user && user.role) || (member && member.role) || '';
-      sessionUserDisplay.textContent = user ? `${user.name}${roleLabel ? ` · ${roleLabel}` : ''}` : 'Guest';
+      if (user) {
+        const rolePart = roleLabel ? ` · ${roleLabel}` : '';
+        sessionUserDisplay.textContent = `${user.name}${rolePart}`;
+      } else {
+        sessionUserDisplay.textContent = 'Guest';
+      }
       syncLockedSignUpFields();
       enforceRoleVisibility();
       syncAdminButton();
     }
 
     adminAuthBtn.addEventListener('click', () => {
-      if (isAdminUnlocked()) { setAdminUnlocked(false); return; }
+      if (isAdminUnlocked()) {
+        setAdminUnlocked(false);
+        return;
+      }
       adminModalError.classList.remove('show');
       document.getElementById('adminPasscodeField').value = '';
       adminModalBackdrop.classList.add('open');
       setTimeout(() => document.getElementById('adminPasscodeField').focus(), 100);
     });
-    cancelAdminModalBtn.addEventListener('click', () => adminModalBackdrop.classList.remove('open'));
+
+    cancelAdminModalBtn.addEventListener('click', () => {
+      adminModalBackdrop.classList.remove('open');
+    });
+
     adminUnlockForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (document.getElementById('adminPasscodeField').value === ADMIN_PASS) { adminModalBackdrop.classList.remove('open'); setAdminUnlocked(true); }
-      else adminModalError.classList.add('show');
+      const code = document.getElementById('adminPasscodeField').value;
+      if (code === ADMIN_PASS) {
+        adminModalBackdrop.classList.remove('open');
+        setAdminUnlocked(true);
+      } else {
+        adminModalError.classList.add('show');
+      }
     });
 
     function isPostedByCurrentUser(item) {
-      const user = getActiveUser(); if (!user) return false;
-      const authId = (currentAuthUser && currentAuthUser.id ? String(currentAuthUser.id) : '').trim();
-      const userId = String(user.id || '').trim(), userMobile = String(user.mobile || '').trim(), userEmail = String(user.email || '').trim().toLowerCase(), userName = String(user.name || '').trim().toLowerCase();
-      const ownerId = String(item.ownerId || '').trim(), ownerMobile = String(item.ownerMobile || '').trim(), ownerEmail = String(item.ownerEmail || '').trim().toLowerCase(), buyerName = String(item.postedByName || item.name || '').trim().toLowerCase();
-      return Boolean((authId && ownerId && ownerId === authId) || (ownerId && userId && ownerId === userId) || (ownerMobile && userMobile && ownerMobile === userMobile) || (ownerEmail && userEmail && ownerEmail === userEmail) || (buyerName && userName && buyerName === userName));
-    }
+      const user = getActiveUser();
+      if (!user) return false;
 
-    function isAcceptedByCurrentUser(item) {
-      const user = getActiveUser(); if (!user || item.status !== 'accepted') return false;
       const authId = (currentAuthUser && currentAuthUser.id ? String(currentAuthUser.id) : '').trim();
-      const userId = String(user.id || '').trim(), userMobile = String(user.mobile || '').trim(), userEmail = String(user.email || '').trim().toLowerCase(), userName = String(user.name || '').trim().toLowerCase();
-      const sup = item.supplierDetails || {};
-      const supId = String(item.acceptedById || sup.id || '').trim(), supMobile = String(item.acceptedByMobile || sup.mobile || '').trim(), supEmail = String(item.acceptedByEmail || sup.email || '').trim().toLowerCase(), supName = String(item.acceptedBy || sup.name || '').trim().toLowerCase();
-      return Boolean((authId && supId && supId === authId) || (supId && userId && supId === userId) || (supMobile && userMobile && supMobile !== 'not listed' && supMobile === userMobile) || (supEmail && userEmail && supEmail !== 'not listed' && supEmail === userEmail) || (supName && userName && supName === userName));
-    }
+      const userId = (user.id || '').toString().trim();
+      const userMobile = (user.mobile || '').toString().trim();
+      const userEmail = (user.email || '').toString().trim().toLowerCase();
+      const userName = (user.name || '').toString().trim().toLowerCase();
 
-    function isOrderCompleted(item) { return Boolean(item.sentAt && item.receivedAt); }
-    function isHiddenForCurrentParty(item) {
-      if (!isOrderCompleted(item)) return false;
-      if (currentFilter === 'buy' && isPostedByCurrentUser(item)) return Boolean(item.hiddenForBuyer);
-      if (currentFilter === 'sell' && isAcceptedByCurrentUser(item)) return Boolean(item.hiddenForSupplier);
+      const ownerId = (item.ownerId || '').toString().trim();
+      const ownerMobile = (item.ownerMobile || '').toString().trim();
+      const ownerEmail = (item.ownerEmail || '').toString().trim().toLowerCase();
+      const buyerName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
+
+      if (authId && ownerId && ownerId === authId) return true;
+      if (ownerId && userId && ownerId === userId) return true;
+      if (ownerMobile && userMobile && ownerMobile === userMobile) return true;
+      if (ownerEmail && userEmail && ownerEmail === userEmail) return true;
+      if (buyerName && userName && buyerName === userName) return true;
+
       return false;
     }
 
-    function canEditEntry(item) { return item.status !== 'accepted' && isPostedByCurrentUser(item); }
-    function canRemoveEntry(item) { return item.status !== 'accepted' && isPostedByCurrentUser(item); }
-    function canClearCompletedOrder(item) {
-      if (item.status !== 'accepted' || !isOrderCompleted(item)) return false;
-      if (currentFilter === 'buy') return isPostedByCurrentUser(item) && !item.hiddenForBuyer;
-      if (currentFilter === 'sell') return isAcceptedByCurrentUser(item) && !item.hiddenForSupplier;
+    function isAcceptedByCurrentUser(item) {
+      const user = getActiveUser();
+      if (!user || item.status !== 'accepted') return false;
+
+      const authId = (currentAuthUser && currentAuthUser.id ? String(currentAuthUser.id) : '').trim();
+      const userId = (user.id || '').toString().trim();
+      const userMobile = (user.mobile || '').toString().trim();
+      const userEmail = (user.email || '').toString().trim().toLowerCase();
+      const userName = (user.name || '').toString().trim().toLowerCase();
+
+      const sup = item.supplierDetails || {};
+      const supId = (item.acceptedById || sup.id || '').toString().trim();
+      const supMobile = (item.acceptedByMobile || sup.mobile || '').toString().trim();
+      const supEmail = (item.acceptedByEmail || sup.email || '').toString().trim().toLowerCase();
+      const supName = (item.acceptedBy || sup.name || '').toString().trim().toLowerCase();
+
+      if (authId && supId && supId === authId) return true;
+      if (supId && userId && supId === userId) return true;
+      if (supMobile && userMobile && supMobile !== 'not listed' && supMobile === userMobile) return true;
+      if (supEmail && userEmail && supEmail !== 'not listed' && supEmail === userEmail) return true;
+      if (supName && userName && supName === userName) return true;
+
+      return false;
+    }
+
+    function isOrderCompleted(item) {
+      return Boolean(item.sentAt && item.receivedAt);
+    }
+
+    function isHiddenForCurrentParty(item) {
+      if (!isOrderCompleted(item)) return false;
+      if (currentFilter === 'buy' && isPostedByCurrentUser(item)) {
+        return Boolean(item.hiddenForBuyer);
+      }
+      if (currentFilter === 'sell' && isAcceptedByCurrentUser(item)) {
+        return Boolean(item.hiddenForSupplier);
+      }
       return false;
     }
 
     function setOrderFilter(mode) {
-      if (mode === 'buy' && !canUseShopOwnerControls()) { alert('Buy Orders are only available for shop owners.'); return; }
-      if (mode === 'sell' && !canUseSupplierControls()) { alert('Sell Orders are only available for breeders and wholesale suppliers.'); return; }
-      if ((mode === 'buy' || mode === 'sell') && !getActiveUser()) { alert('Please sign up or log in on the home page first to view Buy Orders and Sell Orders.'); return; }
-      currentFilter = mode; syncFilterButtons(); renderStockCards();
+      if (mode === 'buy' && !canUseShopOwnerControls()) {
+        alert('Buy Orders are only available for shop owners.');
+        return;
+      }
+      if (mode === 'sell' && !canUseSupplierControls()) {
+        alert('Sell Orders are only available for breeders and wholesale suppliers.');
+        return;
+      }
+      if ((mode === 'buy' || mode === 'sell') && !getActiveUser()) {
+        alert('Please sign up or log in on the home page first to view Buy Orders and Sell Orders.');
+        return;
+      }
+      currentFilter = mode;
+      syncFilterButtons();
+      renderStockCards();
     }
 
     function syncFilterButtons() {
-      if (currentFilter === 'buy' && !canUseShopOwnerControls()) currentFilter = 'active';
-      if (currentFilter === 'sell' && !canUseSupplierControls()) currentFilter = 'active';
+      if (currentFilter === 'buy' && !canUseShopOwnerControls()) {
+        currentFilter = 'active';
+      }
+      if (currentFilter === 'sell' && !canUseSupplierControls()) {
+        currentFilter = 'active';
+      }
+
       activeOrdersBtn.classList.toggle('active', currentFilter === 'active');
       buyOrdersBtn.classList.toggle('active', currentFilter === 'buy');
       sellOrdersBtn.classList.toggle('active', currentFilter === 'sell');
       clearFilterBtn.classList.toggle('show', currentFilter !== 'active');
-      if (currentFilter === 'buy') { ledgerHeading.textContent = 'BUY ORDERS'; orderColorLegend.classList.add('show'); }
-      else if (currentFilter === 'sell') { ledgerHeading.textContent = 'SELL ORDERS'; orderColorLegend.classList.add('show'); }
-      else { ledgerHeading.textContent = 'REQUIRED STOCKS'; orderColorLegend.classList.remove('show'); }
+
+      if (currentFilter === 'buy') {
+        ledgerHeading.textContent = 'BUY ORDERS';
+        orderColorLegend.classList.add('show');
+      } else if (currentFilter === 'sell') {
+        ledgerHeading.textContent = 'SELL ORDERS';
+        orderColorLegend.classList.add('show');
+      } else {
+        ledgerHeading.textContent = 'REQUIRED STOCKS';
+        orderColorLegend.classList.remove('show');
+      }
     }
 
     activeOrdersBtn.addEventListener('click', () => setOrderFilter('active'));
@@ -2923,43 +3345,155 @@
     clearFilterBtn.addEventListener('click', () => setOrderFilter('active'));
 
     function toggleStockBox(forceOpen = null) {
-      if (!canUseShopOwnerControls()) { stockBoxWrap.classList.remove('open'); return; }
+      if (!canUseShopOwnerControls()) {
+        stockBoxWrap.classList.remove('open');
+        return;
+      }
       const shouldOpen = forceOpen !== null ? forceOpen : !stockBoxWrap.classList.contains('open');
       if (shouldOpen) {
-        if (!requiredQuantityInput.value.trim()) requiredQuantityInput.value = '100 pairs';
+        if (!requiredQuantityInput.value.trim()) {
+          requiredQuantityInput.value = '100 pairs';
+        }
         syncLockedSignUpFields();
         syncAddPricePreview();
       }
       stockBoxWrap.classList.toggle('open', shouldOpen);
-      if (shouldOpen) setTimeout(() => fishCategoryInput.focus(), 120);
+      if (shouldOpen) {
+        setTimeout(() => fishCategoryInput.focus(), 120);
+      }
     }
 
     openStockBoxBtn.addEventListener('click', () => toggleStockBox());
     closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
 
-    function getStockList() { return cachedStockList; }
-    function saveStockList(list) { cachedStockList = Array.isArray(list) ? list : []; writeLocalStockList(cachedStockList); }
+    function getStockList() {
+      return cachedStockList;
+    }
+
+    function saveStockList(list) {
+      cachedStockList = Array.isArray(list) ? list : [];
+      writeLocalStockList(cachedStockList);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function sanitizeIdAttr(id) {
+      return String(id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    }
+
+    function canEditEntry(item) {
+      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+    }
+
+    function canRemoveEntry(item) {
+      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+    }
+
+    function canClearCompletedOrder(item) {
+      if (item.status !== 'accepted' || !isOrderCompleted(item)) return false;
+      if (currentFilter === 'buy') return isPostedByCurrentUser(item) && !item.hiddenForBuyer;
+      if (currentFilter === 'sell') return isAcceptedByCurrentUser(item) && !item.hiddenForSupplier;
+      return false;
+    }
+
+    window.closeStockDetailModal = function() {
+      activeDetailOrderId = null;
+      stockDetailModalBackdrop.classList.remove('open');
+      stockDetailModalBackdrop.setAttribute('aria-hidden', 'true');
+      stockDetailModalCard.innerHTML = '';
+    };
+
+    stockDetailModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === stockDetailModalBackdrop) window.closeStockDetailModal();
+    });
+
+    window.deleteCompletedOrder = function(id, event) {
+      if (event) event.stopPropagation();
+      const target = getStockList().find(item => item.id === id);
+      if (!target || !canClearCompletedOrder(target)) return;
+
+      const isBuyerDelete = currentFilter === 'buy' && isPostedByCurrentUser(target);
+      const isSupplierDelete = currentFilter === 'sell' && isAcceptedByCurrentUser(target);
+      const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
+      const buyerLabel = target.postedByName || target.name || 'Shop Buyer';
+      const supplierLabel = target.acceptedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Clear Completed Order',
+        desc: 'Data will be permanently deleted. Are you sure?',
+        confirmLabel: 'Delete Permanently',
+        summaryHtml: `
+          <div><strong>Stock:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Supplier &rarr; Buyer:</strong> ${escapeHtml(supplierLabel)} &rarr; ${escapeHtml(buyerLabel)}</div>
+          <div><strong>Pairs &amp; Price:</strong> ${escapeHtml(priceInfo.pairsDisplay)} &middot; ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Completed:</strong> Sent (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
+        `,
+        onConfirm: async () => {
+          let permanentlyRemovedItem = null;
+          let updatedClearedItem = null;
+          const updated = getStockList()
+            .map(item => {
+              if (item.id !== id) return item;
+              const nextItem = {
+                ...item,
+                hiddenForBuyer: isBuyerDelete ? true : Boolean(item.hiddenForBuyer),
+                hiddenForSupplier: isSupplierDelete ? true : Boolean(item.hiddenForSupplier)
+              };
+              if (nextItem.hiddenForBuyer && nextItem.hiddenForSupplier) {
+                permanentlyRemovedItem = nextItem;
+              } else {
+                updatedClearedItem = nextItem;
+              }
+              return nextItem;
+            })
+            .filter(item => !(item.hiddenForBuyer && item.hiddenForSupplier));
+
+          saveStockList(updated);
+          renderStockCards();
+          if (activeDetailOrderId === id) {
+            window.closeStockDetailModal();
+          }
+          try {
+            if (permanentlyRemovedItem) {
+              await deleteRequirementFromSupabase(id);
+            } else if (updatedClearedItem) {
+              await upsertRequirementToSupabase(updatedClearedItem);
+            }
+          } catch (err) {
+            showStatusBanner(`Updated locally; database sync warning: ${err?.message || err}`, true);
+          }
+        }
+      });
+    };
 
     shopRequirementForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+
       if (!canUseShopOwnerControls()) {
         showStatusBanner('Only shop owners can add required stock.', true);
         return;
       }
+
       const activeUser = getActiveUser();
       if (!activeUser || !activeUser.name) {
         showStatusBanner('Please sign up or log in on the home page first so your fixed buyer name is loaded.', true);
         return;
       }
 
-      const category = fishCategoryInput.value.trim();
-      const strain = fishStrainInput.value.trim();
-      const quantity = formatPairsLabel(requiredQuantityInput.value.trim() || '100 pairs');
-      const price = targetPriceInput.value.trim();
+      const categoryVal = fishCategoryInput.value.trim();
+      const strainVal = fishStrainInput.value.trim();
+      const quantityVal = requiredQuantityInput.value.trim() || '100 pairs';
+      const priceVal = targetPriceInput.value.trim();
       const file1 = orderPhoto1Input.files?.[0];
       const file2 = orderPhoto2Input.files?.[0];
 
-      if (!category || !strain || !quantity || !price || !file1 || !file2) {
+      if (!categoryVal || !strainVal || !quantityVal || !priceVal || !file1 || !file2) {
         showStatusBanner('Please fill all stock fields and attach both Picture 1 and Picture 2 before publishing.', true);
         return;
       }
@@ -2984,72 +3518,120 @@
         return;
       }
 
-      const matchedMember = lookupGuildMemberDetails(activeUser);
+      const matchedBuyerMember = lookupGuildMemberDetails(activeUser);
       const lockedName = activeUser.name.trim();
       const optionalContact = shopContactInput.value.trim();
-      const buyerMobile = optionalContact || activeUser.mobile || (matchedMember && matchedMember.mobile) || '';
-      const buyerEmail = activeUser.email || (matchedMember && matchedMember.email) || '';
-      const buyerRole = activeUser.role || (matchedMember && matchedMember.role) || 'Shop Owner';
-      const cityState = getSignUpCityState(activeUser) || 'Not listed';
-      const priceInfo = computePriceBreakdown(quantity, price);
-      const stamp = formatTimestamp(new Date());
+      const buyerMobile = optionalContact || activeUser.mobile || (matchedBuyerMember && matchedBuyerMember.mobile) || '';
+      const buyerEmail = activeUser.email || (matchedBuyerMember && matchedBuyerMember.email) || '';
+      const buyerRole = activeUser.role || (matchedBuyerMember && matchedBuyerMember.role) || 'Shop Owner';
+      const cityStateVal = getSignUpCityState(activeUser) || 'Not listed';
+      const nowStamp = formatTimestamp(new Date());
+      const priceInfo = computePriceBreakdown(quantityVal, priceVal);
 
-      const newEntry = {
+      const entry = {
         id: entryId,
-        name: lockedName, postedByName: lockedName,
+        name: lockedName,
+        postedByName: lockedName,
         ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
-        ownerMobile: buyerMobile, ownerEmail: buyerEmail,
-        cityState, districtState: cityState, location: cityState,
-        buyerDetails: { id: (currentAuthUser && currentAuthUser.id) || activeUser.id || '', name: lockedName, role: buyerRole, mobile: buyerMobile || 'Not listed', email: buyerEmail || 'Not listed', cityState, districtState: cityState },
-        category: category.toUpperCase(), strain: strain.toUpperCase(), quantity, price,
+        ownerMobile: buyerMobile,
+        ownerEmail: buyerEmail,
+        cityState: cityStateVal,
+        districtState: cityStateVal,
+        location: cityStateVal,
+        buyerDetails: {
+          id: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
+          name: lockedName,
+          role: buyerRole,
+          mobile: buyerMobile || 'Not listed',
+          email: buyerEmail || 'Not listed',
+          cityState: cityStateVal,
+          districtState: cityStateVal
+        },
+        category: categoryVal.toUpperCase(),
+        strain: strainVal.toUpperCase(),
+        quantity: priceInfo.pairsDisplay,
+        price: priceVal,
         totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
-        contact: optionalContact, pincode: activeUser.pin || '',
-        photo1Url, photo2Url,
-        status: 'available', acceptedBy: null, acceptedById: '', acceptedByMobile: '', acceptedByEmail: '', supplierDetails: null,
-        sentAt: null, receivedAt: null, hiddenForBuyer: false, hiddenForSupplier: false,
-        postedTime: stamp, acceptedTime: null, acceptedAt: null, editedTime: null, createdAt: stamp
+        contact: optionalContact,
+        photo1Url,
+        photo2Url,
+        status: 'available',
+        acceptedBy: null,
+        acceptedById: '',
+        acceptedByMobile: '',
+        acceptedByEmail: '',
+        supplierDetails: null,
+        sentAt: null,
+        receivedAt: null,
+        hiddenForBuyer: false,
+        hiddenForSupplier: false,
+        postedTime: nowStamp,
+        acceptedTime: null,
+        createdAt: nowStamp
       };
 
-      const updated = [newEntry, ...getStockList()];
+      const updated = [entry, ...getStockList()];
       saveStockList(updated);
 
-      searchQuery = ''; stockSearchInput.value = '';
-      sortField = 'default'; stockSortField.value = 'default';
-      currentFilter = 'active'; syncFilterButtons();
+      searchQuery = '';
+      stockSearchInput.value = '';
+      sortField = 'default';
+      stockSortField.value = 'default';
+      currentFilter = 'active';
+      syncFilterButtons();
       renderStockCards();
 
       let dbSynced = false;
       let dbErrorMsg = '';
       try {
-        await upsertRequirementToSupabase(newEntry);
+        await upsertRequirementToSupabase(entry);
         dbSynced = true;
       } catch (dbErr) {
         dbErrorMsg = dbErr?.message || String(dbErr);
       }
 
-      fishCategoryInput.value = ''; fishStrainInput.value = ''; requiredQuantityInput.value = '100 pairs'; targetPriceInput.value = '';
+      fishCategoryInput.value = '';
+      fishStrainInput.value = '';
+      requiredQuantityInput.value = '100 pairs';
+      targetPriceInput.value = '';
       shopContactInput.value = getSignUpContact(activeUser);
-      orderPhoto1Input.value = ''; orderPhoto2Input.value = '';
-      orderPhoto1Name.textContent = 'No file selected'; orderPhoto2Name.textContent = 'No file selected';
+      orderPhoto1Input.value = '';
+      orderPhoto2Input.value = '';
+      orderPhoto1Name.textContent = 'No file selected';
+      orderPhoto2Name.textContent = 'No file selected';
       publishRequirementBtn.textContent = 'Publish Stock';
-      syncLockedSignUpFields(); syncAddPricePreview(); toggleStockBox(false);
+      syncLockedSignUpFields();
+      syncAddPricePreview();
+      toggleStockBox(false);
 
-      if (dbSynced) showStatusBanner(`Published ${newEntry.category} (${newEntry.strain}) with 2 pictures.`, false);
-      else showStatusBanner(`Published locally, but Supabase sync reported: ${dbErrorMsg}`, true);
+      if (dbSynced) {
+        showStatusBanner(`Published ${entry.category} (${entry.strain}) with 2 pictures.`, false);
+      } else {
+        showStatusBanner(`Published locally, but Supabase sync reported: ${dbErrorMsg}`, true);
+      }
       renderStockCards();
     });
 
-    window.openSupplyConfirm = function(id, event) {
+    window.acceptSupplyOrder = function(id, event) {
       if (event) event.stopPropagation();
-      if (!canUseSupplierControls()) { alert('Only breeders and wholesale suppliers can accept supply orders.'); return; }
+      if (!canUseSupplierControls()) {
+        alert('Only breeders and wholesale suppliers can accept supply orders.');
+        return;
+      }
+
       const target = getStockList().find(item => item.id === id);
-      if (!target || target.status === 'accepted' || isPostedByCurrentUser(target)) return;
+      if (!target || target.status === 'accepted') return;
+      if (isPostedByCurrentUser(target)) return;
+
+      const buyerProfile = getShopBuyerProfileDetails(target);
       const priceInfo = computePriceBreakdown(target.quantity, target.price);
+      const cityState = getLocationCityState(target);
+
       pendingSupplyOrderId = id;
       supplyConfirmSummary.innerHTML = `
-        <div><strong>Buyer:</strong> ${escapeHtml(target.postedByName || target.name || 'Shop Buyer')}</div>
+        <div><strong>Shop Buyer:</strong> ${escapeHtml(buyerProfile.name)}</div>
         <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category || '—')} &middot; ${escapeHtml(target.strain || '—')}</div>
-        <div><strong>City &amp; State:</strong> ${escapeHtml(getLocationCityState(target))}</div>
+        <div><strong>City &amp; State:</strong> ${escapeHtml(cityState)}</div>
         <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
         <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
         <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
@@ -3058,35 +3640,277 @@
       setTimeout(() => confirmSupplyOrderBtn.focus(), 80);
     };
 
-    window.openStockDetailModal = function(orderId) {
-      const target = getStockList().find(item => String(item.id) === String(orderId));
-      if (!target) return;
-      activeDetailOrderId = target.id;
-      renderDetailModalContent(target.id);
-      stockDetailModalBackdrop.classList.add('open');
-      stockDetailModalBackdrop.setAttribute('aria-hidden', 'false');
+    window.markOrderSent = function(id, event) {
+      if (event) event.stopPropagation();
+      const target = getStockList().find(item => item.id === id);
+      if (!target || target.status !== 'accepted' || target.sentAt) return;
+      if (!isAcceptedByCurrentUser(target)) {
+        alert('Only the supplier who accepted this order can mark it as Sent.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
+      const buyerLabel = target.postedByName || target.name || 'Shop Buyer';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Order Dispatch (Send)',
+        desc: 'Are you sure you want to confirm that this order has been sent?',
+        confirmLabel: 'Confirm Send',
+        summaryHtml: `
+          <div><strong>Stock:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Buyer:</strong> ${escapeHtml(buyerLabel)}</div>
+        `,
+        onConfirm: async () => {
+          const sentStamp = formatTimestamp(new Date());
+          let updatedItem = null;
+          const updated = getStockList().map(item => {
+            if (item.id !== id || item.sentAt) return item;
+            updatedItem = {
+              ...item,
+              sentAt: sentStamp
+            };
+            return updatedItem;
+          });
+          saveStockList(updated);
+          renderStockCards();
+          if (activeDetailOrderId === id) {
+            renderDetailModalContent(id);
+          }
+          if (updatedItem) {
+            try {
+              await upsertRequirementToSupabase(updatedItem);
+            } catch (err) {
+              showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+            }
+          }
+        }
+      });
     };
 
-    function closeStockDetailModal() {
-      activeDetailOrderId = null;
-      stockDetailModalBackdrop.classList.remove('open');
-      stockDetailModalBackdrop.setAttribute('aria-hidden', 'true');
-      stockDetailModalCard.innerHTML = '';
+    window.markOrderReceived = function(id, event) {
+      if (event) event.stopPropagation();
+      const target = getStockList().find(item => item.id === id);
+      if (!target || target.status !== 'accepted' || target.receivedAt) return;
+      if (!target.sentAt) {
+        alert('Confirm Received unlocks after the supplier marks the order as Sent.');
+        return;
+      }
+      if (!isPostedByCurrentUser(target)) {
+        alert('Only the shop buyer who posted this requirement can confirm receipt.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
+      const supplierLabel = target.acceptedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Order Receipt',
+        desc: 'Confirming receipt will mark this order as Completed.',
+        confirmLabel: 'Confirm Received',
+        summaryHtml: `
+          <div><strong>Stock:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Supplier:</strong> ${escapeHtml(supplierLabel)}</div>
+          <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
+        `,
+        onConfirm: async () => {
+          const receivedStamp = formatTimestamp(new Date());
+          let updatedItem = null;
+          const updated = getStockList().map(item => {
+            if (item.id !== id || item.receivedAt) return item;
+            updatedItem = {
+              ...item,
+              receivedAt: receivedStamp
+            };
+            return updatedItem;
+          });
+          saveStockList(updated);
+          renderStockCards();
+          if (activeDetailOrderId === id) {
+            renderDetailModalContent(id);
+          }
+          if (updatedItem) {
+            try {
+              await upsertRequirementToSupabase(updatedItem);
+            } catch (err) {
+              showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+            }
+          }
+        }
+      });
+    };
+
+    window.removeStockEntry = function(id, event) {
+      if (event) event.stopPropagation();
+      const target = getStockList().find(item => item.id === id);
+      if (!target || !canRemoveEntry(target)) {
+        alert('Accepted orders cannot be removed, and only the buyer who posted it can remove it.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Remove Stock',
+        desc: 'Are you sure you want to remove this required stock listing?',
+        confirmLabel: 'Yes, Remove',
+        summaryHtml: `
+          <div><strong>Stock:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: async () => {
+          const updated = getStockList().filter(item => item.id !== id);
+          saveStockList(updated);
+          renderStockCards();
+          if (activeDetailOrderId === id) {
+            window.closeStockDetailModal();
+          }
+          try {
+            await deleteRequirementFromSupabase(id);
+          } catch (err) {
+            showStatusBanner(`Removed locally; database sync warning: ${err?.message || err}`, true);
+          }
+        }
+      });
+    };
+
+    function performOpenEditModal(target) {
+      const activeUser = getActiveUser();
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const lockedLocation = getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target));
+
+      document.getElementById('editEntryId').value = target.id;
+      document.getElementById('editShopOwnerName').value = lockedName;
+      document.getElementById('editShopContact').value = target.contact || '';
+      document.getElementById('editFishCategory').value = target.category || '';
+      document.getElementById('editFishStrain').value = target.strain || '';
+      document.getElementById('editStockLocation').value = lockedLocation;
+      document.getElementById('editRequiredQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
+      document.getElementById('editTargetPrice').value = target.price || '';
+      syncEditPricePreview();
+      editStockError.classList.remove('show');
+      editStockModalBackdrop.classList.add('open');
     }
-    stockDetailModalBackdrop.addEventListener('click', (e) => { if (e.target === stockDetailModalBackdrop) closeStockDetailModal(); });
-    window.closeStockDetailModal = closeStockDetailModal;
+
+    window.openEditStockModal = function(id, event) {
+      if (event) event.stopPropagation();
+      const target = getStockList().find(item => item.id === id);
+      if (!target || !canEditEntry(target)) {
+        alert('Accepted orders cannot be edited, and only the buyer who posted it can edit it.');
+        return;
+      }
+
+      const fishLabel = `${target.category || 'STOCK'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      openFulfillConfirmation({
+        title: 'Confirm Edit Stock',
+        desc: 'Do you want to open the editor for this required stock listing?',
+        confirmLabel: 'Open Editor',
+        summaryHtml: `
+          <div><strong>Stock:</strong> ${escapeHtml(fishLabel)}</div>
+          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+        `,
+        onConfirm: () => {
+          performOpenEditModal(target);
+        }
+      });
+    };
+
+    cancelEditStockBtn.addEventListener('click', () => {
+      editStockModalBackdrop.classList.remove('open');
+    });
+
+    editStockForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const entryId = document.getElementById('editEntryId').value;
+      const list = getStockList();
+      const target = list.find(item => item.id === entryId);
+
+      if (!target || !canEditEntry(target)) {
+        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer who posted it can save edits.';
+        editStockError.classList.add('show');
+        return;
+      }
+
+      const cat = document.getElementById('editFishCategory').value.trim();
+      const strn = document.getElementById('editFishStrain').value.trim();
+      const qty = document.getElementById('editRequiredQuantity').value.trim() || '100 pairs';
+      const prc = document.getElementById('editTargetPrice').value.trim();
+
+      if (!cat || !strn || !qty || !prc) {
+        editStockError.textContent = 'Fish Name / Category, Strain, Quantity (Pairs), and Price per Pair are required.';
+        editStockError.classList.add('show');
+        return;
+      }
+
+      const activeUser = getActiveUser();
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const optionalContact = document.getElementById('editShopContact').value.trim();
+      const cityStateVal = getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed';
+      const priceInfo = computePriceBreakdown(qty, prc);
+      let updatedItem = null;
+
+      const updated = list.map(item => {
+        if (item.id !== entryId) return item;
+        updatedItem = {
+          ...item,
+          name: lockedName,
+          postedByName: lockedName,
+          contact: optionalContact,
+          cityState: cityStateVal,
+          districtState: cityStateVal,
+          location: cityStateVal,
+          buyerDetails: item.buyerDetails
+            ? { ...item.buyerDetails, cityState: cityStateVal, districtState: cityStateVal }
+            : item.buyerDetails,
+          category: cat.toUpperCase(),
+          strain: strn.toUpperCase(),
+          quantity: priceInfo.pairsDisplay,
+          price: prc,
+          totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
+          editedTime: formatTimestamp(new Date())
+        };
+        return updatedItem;
+      });
+
+      saveStockList(updated);
+      editStockModalBackdrop.classList.remove('open');
+      renderStockCards();
+      if (activeDetailOrderId === entryId) {
+        renderDetailModalContent(entryId);
+      }
+      if (updatedItem) {
+        try {
+          await upsertRequirementToSupabase(updatedItem);
+        } catch (err) {
+          showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true);
+        }
+      }
+    });
 
     function renderDetailFulfillmentSection(item) {
-      const isOwner = isPostedByCurrentUser(item);
+      const isBuyer = isPostedByCurrentUser(item);
       const isSupplier = isAcceptedByCurrentUser(item);
       const isAccepted = item.status === 'accepted';
-      const isSuppliedView = currentFilter === 'sell' && isAccepted;
+      const isSellOrderView = currentFilter === 'sell' && isAccepted;
       const sentDone = Boolean(item.sentAt);
       const receivedDone = Boolean(item.receivedAt);
       const safeId = sanitizeIdAttr(item.id);
-      const adminUnlocked = isAdminUnlocked();
 
-      if (currentFilter === 'buy' && isOwner && !isAccepted) {
+      if (currentFilter === 'buy' && isBuyer && !isAccepted) {
         return `
           <div class="detail-fulfill-wrap">
             <div class="fulfillment-slot">
@@ -3099,27 +3923,33 @@
 
       if (!isAccepted) return '';
 
-      const canSend = adminUnlocked || isSuppliedView || (isSupplier && !isOwner);
-      const canReceive = adminUnlocked || (isOwner && !isSupplier);
-
-      if (canSend) {
+      if (isSellOrderView || (isSupplier && !isBuyer)) {
         return `
           <div class="detail-fulfill-wrap">
             <div class="fulfillment-slot">
-              <button type="button" class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}" ${sentDone ? 'disabled' : `onclick="triggerSendConfirmation('${safeId}', event)"`}>
+              <button
+                type="button"
+                class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
+                ${sentDone ? 'disabled' : `onclick="markOrderSent('${safeId}', event)"`}
+              >
                 ${sentDone ? '✓ Sent · Done' : 'Send Order'}
               </button>
               <div class="fulfill-time-caption">
-                ${receivedDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · <strong>Completed</strong>` : sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Awaiting buyer receipt` : 'Press Send once stock is dispatched'}
+                ${receivedDone
+                  ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · <strong>Completed</strong>`
+                  : sentDone
+                    ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Awaiting buyer receipt`
+                    : 'Press Send once stock is dispatched'}
               </div>
             </div>
           </div>
         `;
       }
 
-      if (canReceive) {
+      if (isBuyer) {
         let buyerBtnHtml = '';
         let buyerCaptionHtml = '';
+
         if (receivedDone) {
           buyerBtnHtml = `<button type="button" class="btn-fulfill-received btn-fulfill-done" disabled>✓ Completed</button>`;
           buyerCaptionHtml = `<strong>Received:</strong> ${escapeHtml(item.receivedAt)} · Order Completed`;
@@ -3127,10 +3957,18 @@
           buyerBtnHtml = `<button type="button" class="btn-fulfill-received btn-fulfill-locked locked-before-send" disabled>Received (Awaiting Send)</button>`;
           buyerCaptionHtml = 'Waiting for supplier to press Send';
         } else {
-          buyerBtnHtml = `<button type="button" class="btn-fulfill-received" onclick="triggerReceiveConfirmation('${safeId}', event)">Received · Confirm</button>`;
+          buyerBtnHtml = `<button type="button" class="btn-fulfill-received" onclick="markOrderReceived('${safeId}', event)">Received · Confirm</button>`;
           buyerCaptionHtml = `<strong>Sent:</strong> ${escapeHtml(item.sentAt)} · Confirm receipt to complete`;
         }
-        return `<div class="detail-fulfill-wrap"><div class="fulfillment-slot">${buyerBtnHtml}<div class="fulfill-time-caption">${buyerCaptionHtml}</div></div></div>`;
+
+        return `
+          <div class="detail-fulfill-wrap">
+            <div class="fulfillment-slot">
+              ${buyerBtnHtml}
+              <div class="fulfill-time-caption">${buyerCaptionHtml}</div>
+            </div>
+          </div>
+        `;
       }
 
       return '';
@@ -3138,67 +3976,100 @@
 
     function renderDetailModalContent(orderId) {
       const item = getStockList().find(entry => String(entry.id) === String(orderId));
-      if (!item) { closeStockDetailModal(); return; }
+      if (!item) {
+        window.closeStockDetailModal();
+        return;
+      }
 
       const safeId = sanitizeIdAttr(item.id);
-      const adminUnlocked = isAdminUnlocked();
       const isAccepted = item.status === 'accepted';
-      const isCompleted = isOrderCompleted(item);
-      const isOwner = isPostedByCurrentUser(item);
-      const isSupplier = isAcceptedByCurrentUser(item);
-      const isSuppliedView = currentFilter === 'sell' && isAccepted;
+      const isBuyerOfCard = isPostedByCurrentUser(item);
+      const isSellOrderView = currentFilter === 'sell' && isAccepted;
       const sentDone = Boolean(item.sentAt);
-      const canSeePrivateContacts = adminUnlocked || (isAccepted && (isOwner || isSupplier));
+      const completed = isAccepted && isOrderCompleted(item);
 
       let statusLabel = 'Available';
       if (isAccepted) {
-        if (isCompleted) statusLabel = 'Completed';
-        else if (isSuppliedView) statusLabel = sentDone ? 'Sent' : 'Currently Activated';
-        else statusLabel = sentDone ? 'Received' : 'Accepted';
+        if (completed) statusLabel = 'Completed';
+        else if (isSellOrderView) statusLabel = sentDone ? 'Sent' : 'Currently Activated';
+        else statusLabel = sentDone ? 'Received' : 'Accepted by Supplier';
       }
 
-      const buyer = getShopBuyerProfileDetails(item);
+      const buyerProfile = getShopBuyerProfileDetails(item);
       const cityState = getLocationCityState(item);
       const priceInfo = computePriceBreakdown(item.quantity, item.price);
       const [p1, p2] = getOrderPhotos(item);
-      const supplier = item.supplierDetails || {};
-      const supplierName = item.acceptedBy || supplier.name || 'Supplier';
-      const supplierRole = supplier.role || 'Breeder / Wholesale';
-      const supplierMobile = item.acceptedByMobile || supplier.mobile || 'Not listed';
-      const supplierEmail = item.acceptedByEmail || supplier.email || 'Not listed';
-      const supplierCityState = extractCityState(supplier.cityState || supplier.districtState || '') || 'Not listed';
+      const allowEdit = canEditEntry(item);
+      const allowDelete = canRemoveEntry(item);
+      const showSupplyOrderBtn = !isAccepted && !isBuyerOfCard && canUseSupplierControls();
+      const postedTimeText = item.postedTime || item.createdAt || 'Recorded';
+      const acceptedTimeText = item.acceptedTime || item.acceptedAt || '';
 
-      const buyerCopyKey = `shop_buyer_${safeId}`;
-      copyPayloadStore.set(buyerCopyKey, `Buyer: ${buyer.name} | Role: ${buyer.role} | Mobile: ${buyer.mobile} | Email: ${buyer.email} | City & State: ${cityState}`);
-      const supplierCopyKey = `shop_sup_${safeId}`;
-      copyPayloadStore.set(supplierCopyKey, `Supplier: ${supplierName} | Role: ${supplierRole} | Mobile: ${supplierMobile} | Email: ${supplierEmail} | City & State: ${supplierCityState}`);
+      const sup = item.supplierDetails || {
+        name: item.acceptedBy || 'Supplier',
+        role: 'Breeder / Wholesale',
+        mobile: 'Not listed',
+        email: 'Not listed',
+        cityState: 'Not listed'
+      };
+      const supplierName = item.acceptedBy || sup.name;
+      const supplierCityState = extractCityState(sup.cityState || sup.districtState || sup.address) || 'Not listed';
 
-      let contactHtml = '';
+      const canSeePrivateContact = isAccepted && (isAcceptedByCurrentUser(item) || isPostedByCurrentUser(item) || isAdminUnlocked());
+
+      let contactSectionHtml = '';
       if (!isAccepted) {
-        contactHtml = `<div class="detail-locked-note">Contact details are revealed only after accepting an order. City &amp; State: <strong>${escapeHtml(cityState)}</strong>.</div>`;
-      } else if (canSeePrivateContacts) {
-        contactHtml = `
+        contactSectionHtml = `
+          <div class="detail-locked-note">
+            Contact details are revealed only after accepting an order. City &amp; State: <strong>${escapeHtml(cityState)}</strong>.
+          </div>
+        `;
+      } else if (canSeePrivateContact) {
+        const copyKey = `detail_${safeId}`;
+        const copyLines = isSellOrderView
+          ? [
+              `Shop Buyer: ${buyerProfile.name}`,
+              `Role: ${buyerProfile.role}`,
+              `Mobile: ${buyerProfile.mobile}`,
+              `Email: ${buyerProfile.email}`,
+              `City & State: ${buyerProfile.cityState}`
+            ]
+          : [
+              `Supplier: ${supplierName}`,
+              `Role: ${sup.role}`,
+              `Mobile: ${sup.mobile}`,
+              `Email: ${sup.email}`,
+              `City & State: ${supplierCityState}`
+            ];
+        copyPayloadStore.set(copyKey, copyLines.join(' | '));
+
+        contactSectionHtml = isSellOrderView ? `
           <div class="detail-contact-box">
             <div class="detail-contact-header">
-              <span>Buyer Details: <strong>${escapeHtml(buyer.name)}</strong></span>
-              <button type="button" class="btn-copy-contact" data-copy-key="${buyerCopyKey}" data-label="Copy Contact">Copy Contact</button>
+              <span>Shop Buyer Details: <strong>${escapeHtml(buyerProfile.name)}</strong></span>
+              <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(copyKey)}">Copy Contact</button>
             </div>
-            <div>Role: <strong>${escapeHtml(buyer.role)}</strong> &middot; Mobile: <strong>${escapeHtml(buyer.mobile)}</strong></div>
-            <div>Email: <strong>${escapeHtml(buyer.email)}</strong></div>
-            <div>City &amp; State: <strong>${escapeHtml(cityState)}</strong></div>
+            <div>Role: <strong>${escapeHtml(buyerProfile.role)}</strong> &middot; Mobile: <strong>${escapeHtml(buyerProfile.mobile)}</strong></div>
+            <div>Email: <strong>${escapeHtml(buyerProfile.email)}</strong></div>
+            <div>City &amp; State: <strong>${escapeHtml(buyerProfile.cityState)}</strong></div>
           </div>
+        ` : `
           <div class="detail-contact-box">
             <div class="detail-contact-header">
               <span>Supplier Details: <strong>${escapeHtml(supplierName)}</strong></span>
-              <button type="button" class="btn-copy-contact" data-copy-key="${supplierCopyKey}" data-label="Copy Contact">Copy Contact</button>
+              <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(copyKey)}">Copy Contact</button>
             </div>
-            <div>Role: <strong>${escapeHtml(supplierRole)}</strong> &middot; Mobile: <strong>${escapeHtml(supplierMobile)}</strong></div>
-            <div>Email: <strong>${escapeHtml(supplierEmail)}</strong></div>
+            <div>Role: <strong>${escapeHtml(sup.role)}</strong> &middot; Mobile: <strong>${escapeHtml(sup.mobile)}</strong></div>
+            <div>Email: <strong>${escapeHtml(sup.email)}</strong></div>
             <div>City &amp; State: <strong>${escapeHtml(supplierCityState)}</strong></div>
           </div>
         `;
       } else {
-        contactHtml = `<div class="detail-locked-note">Accepted by <strong>${escapeHtml(supplierName)}</strong> (${escapeHtml(supplierCityState)}). Full contact details remain private to buyer &amp; supplier.</div>`;
+        contactSectionHtml = `
+          <div class="detail-locked-note">
+            Accepted by <strong>${escapeHtml(supplierName)}</strong> (${escapeHtml(supplierCityState)}). Full contact details remain private to buyer &amp; supplier.
+          </div>
+        `;
       }
 
       const photosHtml = (p1 || p2) ? `
@@ -3208,31 +4079,33 @@
         </div>
       ` : '';
 
-      const actionButtons = [];
-      if (!isAccepted && !isOwner && canUseSupplierControls()) {
-        actionButtons.push(`<button type="button" class="btn-accept-order" onclick="openSupplyConfirm('${safeId}', event)">Buy Order</button>`);
-      }
-      if (!isAccepted && (isOwner || adminUnlocked)) {
-        actionButtons.push(`<button type="button" class="btn-edit-stock" onclick="openEditStockModal('${safeId}', event)">Edit</button>`);
-      }
-      if (!isAccepted && (isOwner || adminUnlocked)) {
-        actionButtons.push(`<button type="button" class="btn-delete-stock" onclick="deleteStockEntry('${safeId}', event)">Remove</button>`);
-      }
-      actionButtons.push(`<button type="button" class="btn-close-box" onclick="window.closeStockDetailModal()">Close</button>`);
-
       stockDetailModalCard.innerHTML = `
         <div class="detail-modal-header">
-          <div><h3>${escapeHtml((item.category || 'STOCK').toUpperCase())} &middot; ${escapeHtml((item.strain || '').toUpperCase())}</h3></div>
-          <span class="detail-status-pill ${isCompleted ? 'is-completed' : ''}">${escapeHtml(statusLabel)}</span>
+          <div>
+            <h3>${escapeHtml((item.category || 'STOCK').toUpperCase())} &middot; ${escapeHtml((item.strain || '').toUpperCase())}</h3>
+          </div>
+          <span class="detail-status-pill ${completed ? 'is-completed' : ''}">${escapeHtml(statusLabel)}</span>
         </div>
 
         ${photosHtml}
 
         <div class="detail-specs-grid">
-          <div class="stock-spec-item"><span>Fish &amp; Strain</span><div class="stock-spec-value">${escapeHtml((item.category || '—').toUpperCase())} &middot; ${escapeHtml((item.strain || '—').toUpperCase())}</div></div>
-          <div class="stock-spec-item"><span>Buyer &amp; City, State</span><div class="stock-spec-value">${escapeHtml(buyer.name)} (${escapeHtml(cityState)})</div></div>
-          <div class="stock-spec-item"><span>Quantity (Pairs)</span><div class="stock-spec-value">${escapeHtml(priceInfo.pairsDisplay)}</div></div>
-          <div class="stock-spec-item"><span>Price per Pair</span><div class="stock-spec-value">${escapeHtml(priceInfo.perPairText)}</div></div>
+          <div class="stock-spec-item">
+            <span>Fish &amp; Strain</span>
+            <div class="stock-spec-value">${escapeHtml((item.category || '—').toUpperCase())} &middot; ${escapeHtml((item.strain || '—').toUpperCase())}</div>
+          </div>
+          <div class="stock-spec-item">
+            <span>Buyer &amp; City, State</span>
+            <div class="stock-spec-value">${escapeHtml(buyerProfile.name)} (${escapeHtml(cityState)})</div>
+          </div>
+          <div class="stock-spec-item">
+            <span>Quantity (Pairs)</span>
+            <div class="stock-spec-value">${escapeHtml(priceInfo.pairsDisplay)}</div>
+          </div>
+          <div class="stock-spec-item">
+            <span>Price per Pair</span>
+            <div class="stock-spec-value">${escapeHtml(priceInfo.perPairText)}</div>
+          </div>
           <div class="card-total-price-box">
             <div class="card-total-label-group">
               <span class="card-total-label">Total Price</span>
@@ -3242,317 +4115,160 @@
           </div>
         </div>
 
-        ${contactHtml}
+        ${contactSectionHtml}
+
         ${renderDetailFulfillmentSection(item)}
 
         <div class="detail-footer-bar">
           <div class="timestamps-row">
-            <span><strong>Posted:</strong> ${escapeHtml(item.postedTime || item.createdAt || 'Recorded')}</span>
-            ${item.acceptedTime ? `<span><strong>Accepted:</strong> ${escapeHtml(item.acceptedTime)}</span>` : ''}
+            <span><strong>Posted:</strong> ${escapeHtml(postedTimeText)}</span>
+            ${isAccepted && acceptedTimeText ? `<span><strong>Accepted:</strong> ${escapeHtml(acceptedTimeText)}</span>` : ''}
           </div>
-          <div class="card-btn-group">${actionButtons.join('')}</div>
+          <div class="card-btn-group">
+            ${showSupplyOrderBtn ? `<button type="button" class="btn-accept-order" onclick="acceptSupplyOrder('${safeId}', event)">Supply Order</button>` : ''}
+            ${allowEdit ? `<button type="button" class="btn-edit-stock" onclick="openEditStockModal('${safeId}', event)">Edit</button>` : ''}
+            ${allowDelete ? `<button type="button" class="btn-delete-stock" onclick="removeStockEntry('${safeId}', event)">Remove</button>` : ''}
+            <button type="button" class="btn-close-box" onclick="window.closeStockDetailModal()">Close</button>
+          </div>
         </div>
       `;
     }
 
-    window.triggerSendConfirmation = function(orderId, event) {
-      if (event) event.stopPropagation();
-      const target = getStockList().find(item => item.id === orderId);
-      if (!target || target.status !== 'accepted' || target.sentAt) return;
-      const adminUnlocked = isAdminUnlocked();
-      if (!adminUnlocked && !isAcceptedByCurrentUser(target)) { alert('Only the supplier who accepted this order can mark it as Sent.'); return; }
-
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-      openFulfillConfirmation({
-        title: 'Confirm Order Dispatch (Send)',
-        desc: 'Are you sure you want to confirm that this order has been sent?',
-        confirmLabel: 'Confirm Send',
-        summaryHtml: `
-          <div><strong>Stock:</strong> ${escapeHtml(target.category || '—')} (${escapeHtml(target.strain || '—')})</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Buyer:</strong> ${escapeHtml(target.postedByName || target.name || 'Shop Buyer')}</div>
-        `,
-        onConfirm: async () => {
-          const sentStamp = formatTimestamp(new Date());
-          let updatedItem = null;
-          const updated = getStockList().map(item => {
-            if (item.id !== orderId || item.sentAt) return item;
-            updatedItem = { ...item, sentAt: sentStamp };
-            return updatedItem;
-          });
-          saveStockList(updated);
-          renderStockCards();
-          if (activeDetailOrderId === orderId) renderDetailModalContent(orderId);
-          if (updatedItem) {
-            try { await upsertRequirementToSupabase(updatedItem); }
-            catch (err) { showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true); }
-          }
-        }
-      });
+    window.openStockDetailModal = function(orderId) {
+      activeDetailOrderId = orderId;
+      renderDetailModalContent(orderId);
+      stockDetailModalBackdrop.classList.add('open');
+      stockDetailModalBackdrop.setAttribute('aria-hidden', 'false');
     };
 
-    window.triggerReceiveConfirmation = function(orderId, event) {
-      if (event) event.stopPropagation();
-      const target = getStockList().find(item => item.id === orderId);
-      if (!target || target.status !== 'accepted' || !target.sentAt || target.receivedAt) return;
-      const adminUnlocked = isAdminUnlocked();
-      if (!adminUnlocked && !isPostedByCurrentUser(target)) { alert('Only the buyer who posted this requirement can confirm receipt.'); return; }
+    function renderStockCards() {
+      copyPayloadStore.clear();
+      const allList = getStockList();
+      const isShopOwnerViewer = getUserRoleGroup() === 'shop_owner' && !isAdminUnlocked();
 
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-      openFulfillConfirmation({
-        title: 'Confirm Order Receipt',
-        desc: 'Confirming receipt will mark this order as Completed.',
-        confirmLabel: 'Confirm Received',
-        summaryHtml: `
-          <div><strong>Stock:</strong> ${escapeHtml(target.category || '—')} (${escapeHtml(target.strain || '—')})</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Supplier:</strong> ${escapeHtml(target.acceptedBy || 'Supplier')}</div>
-          <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
-        `,
-        onConfirm: async () => {
-          const receivedStamp = formatTimestamp(new Date());
-          let updatedItem = null;
-          const updated = getStockList().map(item => {
-            if (item.id !== orderId || !item.sentAt || item.receivedAt) return item;
-            updatedItem = { ...item, receivedAt: receivedStamp };
-            return updatedItem;
-          });
-          saveStockList(updated);
-          renderStockCards();
-          if (activeDetailOrderId === orderId) renderDetailModalContent(orderId);
-          if (updatedItem) {
-            try { await upsertRequirementToSupabase(updatedItem); }
-            catch (err) { showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true); }
-          }
-        }
+      const visibleActivePool = allList.filter(item => {
+        if (item.status === 'accepted') return false;
+        if (isShopOwnerViewer && !isPostedByCurrentUser(item)) return false;
+        return true;
       });
-    };
+      const availableTotal = visibleActivePool.length;
 
-    window.deleteCompletedOrderForParty = function(orderId, event) {
-      if (event) event.stopPropagation();
-      const target = getStockList().find(item => item.id === orderId);
-      if (!target || !canClearCompletedOrder(target)) return;
-      const isOwner = isPostedByCurrentUser(target);
-      const isSupplier = isAcceptedByCurrentUser(target);
-      const adminUnlocked = isAdminUnlocked();
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Clear Completed Order',
-        desc: 'Data will be permanently deleted. Are you sure?',
-        confirmLabel: 'Delete Permanently',
-        summaryHtml: `
-          <div><strong>Stock:</strong> ${escapeHtml(target.category || '—')} (${escapeHtml(target.strain || '—')})</div>
-          <div><strong>Quantity &amp; Price:</strong> ${escapeHtml(priceInfo.pairsDisplay)} &middot; ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Completed:</strong> Sent (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
-        `,
-        onConfirm: async () => {
-          let permanentlyRemovedItem = null;
-          let updatedClearedItem = null;
-          const updated = getStockList()
-            .map(item => {
-              if (item.id !== orderId) return item;
-              const nextItem = {
-                ...item,
-                hiddenForBuyer: (isOwner || adminUnlocked) ? true : Boolean(item.hiddenForBuyer),
-                hiddenForSupplier: (isSupplier || adminUnlocked) ? true : Boolean(item.hiddenForSupplier)
-              };
-              if (nextItem.hiddenForBuyer && nextItem.hiddenForSupplier) permanentlyRemovedItem = nextItem;
-              else updatedClearedItem = nextItem;
-              return nextItem;
-            })
-            .filter(item => !(item.hiddenForBuyer && item.hiddenForSupplier));
-
-          saveStockList(updated);
-          renderStockCards();
-          if (activeDetailOrderId === orderId) closeStockDetailModal();
-          try {
-            if (permanentlyRemovedItem) await deleteRequirementFromSupabase(orderId);
-            else if (updatedClearedItem) await upsertRequirementToSupabase(updatedClearedItem);
-          } catch (err) { showStatusBanner(`Updated locally; database sync warning: ${err?.message || err}`, true); }
-        }
-      });
-    };
-
-    function performOpenEditStockModal(target) {
-      const user = getActiveUser();
-      editStockError.classList.remove('show');
-      editEntryIdInput.value = target.id;
-      editShopOwnerNameInput.value = (user && user.name) || target.postedByName || target.name || '';
-      editShopContactInput.value = target.contact || '';
-      editFishCategoryInput.value = target.category || '';
-      editFishStrainInput.value = target.strain || '';
-      editStockLocationInput.value = getSignUpCityState(user) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target));
-      editRequiredQuantityInput.value = formatPairsLabel(target.quantity || '100 pairs');
-      editTargetPriceInput.value = target.price || '';
-      syncEditPricePreview();
-      editStockModalBackdrop.classList.add('open');
-      setTimeout(() => editFishCategoryInput.focus(), 100);
-    }
-
-    window.openEditStockModal = function(id, event) {
-      if (event) event.stopPropagation();
-      const target = getStockList().find(item => item.id === id);
-      if (!target || !canEditEntry(target)) { alert('Accepted orders cannot be edited, and only the buyer who posted it can edit it.'); return; }
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-      openFulfillConfirmation({
-        title: 'Confirm Edit Stock',
-        desc: 'Do you want to open the editor for this required stock listing?',
-        confirmLabel: 'Open Editor',
-        summaryHtml: `<div><strong>Stock:</strong> ${escapeHtml(target.category || '—')} (${escapeHtml(target.strain || '—')})</div><div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
-        onConfirm: () => performOpenEditStockModal(target)
-      });
-    };
-
-    cancelEditStockBtn.addEventListener('click', () => editStockModalBackdrop.classList.remove('open'));
-
-    editStockForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = editEntryIdInput.value;
-      const category = editFishCategoryInput.value.trim();
-      const strain = editFishStrainInput.value.trim();
-      const quantity = formatPairsLabel(editRequiredQuantityInput.value.trim() || '100 pairs');
-      const price = editTargetPriceInput.value.trim();
-      const contact = editShopContactInput.value.trim();
-      const user = getActiveUser();
-
-      if (!category || !strain || !quantity || !price) {
-        editStockError.textContent = 'Fish Name / Category, Strain, Quantity (Pairs), and Price per Pair are required.';
-        editStockError.classList.add('show');
-        return;
+      let filteredList = allList;
+      if (currentFilter === 'active') {
+        filteredList = visibleActivePool;
+      } else if (currentFilter === 'buy') {
+        filteredList = allList.filter(item => isPostedByCurrentUser(item) && !isHiddenForCurrentParty(item));
+      } else if (currentFilter === 'sell') {
+        filteredList = allList.filter(item => isAcceptedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item));
       }
-
-      const editedStamp = formatTimestamp(new Date());
-      const priceInfo = computePriceBreakdown(quantity, price);
-      let updatedItem = null;
-
-      const updated = getStockList().map(item => {
-        if (item.id !== id) return item;
-        const fixedName = (user && user.name) || item.postedByName || item.name || '';
-        const fixedCityState = getSignUpCityState(user) || getLocationCityState(item);
-        updatedItem = {
-          ...item, name: fixedName, postedByName: fixedName, contact,
-          category: category.toUpperCase(), strain: strain.toUpperCase(), cityState: fixedCityState, districtState: fixedCityState, location: fixedCityState,
-          quantity, price, totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '', editedTime: editedStamp
-        };
-        return updatedItem;
-      });
-
-      saveStockList(updated);
-      editStockModalBackdrop.classList.remove('open');
-      renderStockCards();
-      if (activeDetailOrderId === id) renderDetailModalContent(id);
-      if (updatedItem) {
-        try { await upsertRequirementToSupabase(updatedItem); }
-        catch (err) { showStatusBanner(`Saved locally; database sync warning: ${err?.message || err}`, true); }
-      }
-    });
-
-    window.deleteStockEntry = function(id, event) {
-      if (event) event.stopPropagation();
-      const target = getStockList().find(item => item.id === id);
-      if (!target || !canRemoveEntry(target)) { alert('Accepted orders cannot be removed, and only the buyer who posted it can remove it.'); return; }
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-      openFulfillConfirmation({
-        title: 'Confirm Remove Stock',
-        desc: 'Are you sure you want to remove this required stock listing?',
-        confirmLabel: 'Yes, Remove',
-        summaryHtml: `<div><strong>Stock:</strong> ${escapeHtml(target.category || '—')} (${escapeHtml(target.strain || '—')})</div><div><strong>Total Price:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
-        onConfirm: async () => {
-          saveStockList(getStockList().filter(item => item.id !== id));
-          renderStockCards();
-          if (activeDetailOrderId === id) closeStockDetailModal();
-          try { await deleteRequirementFromSupabase(id); }
-          catch (err) { showStatusBanner(`Removed locally; database sync warning: ${err?.message || err}`, true); }
-        }
-      });
-    };
-
-    function getFilteredStockList() {
-      const all = getStockList();
-      let filtered = [];
-      if (currentFilter === 'buy') filtered = all.filter(item => isPostedByCurrentUser(item) && !isHiddenForCurrentParty(item));
-      else if (currentFilter === 'sell') filtered = all.filter(item => isAcceptedByCurrentUser(item) && !isHiddenForCurrentParty(item));
-      else filtered = all.filter(item => item.status !== 'accepted');
 
       if (searchQuery) {
-        filtered = filtered.filter(item => {
+        filteredList = filteredList.filter(item => {
           const fish = String(item.category || '').toLowerCase();
           const strain = String(item.strain || '').toLowerCase();
           const loc = getLocationCityState(item).toLowerCase();
-          return fish.includes(searchQuery) || strain.includes(searchQuery) || loc.includes(searchQuery);
+          return (
+            fish.includes(searchQuery) ||
+            strain.includes(searchQuery) ||
+            loc.includes(searchQuery)
+          );
         });
       }
 
       const factor = sortAsc ? 1 : -1;
       if (sortField !== 'default') {
-        filtered = [...filtered].sort((a, b) => {
-          let valA = '', valB = '';
-          if (sortField === 'location') { valA = getLocationCityState(a); valB = getLocationCityState(b); }
-          else if (sortField === 'fish') { valA = String(a.category || ''); valB = String(b.category || ''); }
-          else if (sortField === 'strain') { valA = String(a.strain || ''); valB = String(b.strain || ''); }
+        filteredList = [...filteredList].sort((a, b) => {
+          let valA = '';
+          let valB = '';
+          if (sortField === 'location') {
+            valA = getLocationCityState(a);
+            valB = getLocationCityState(b);
+          } else if (sortField === 'fish') {
+            valA = String(a.category || '');
+            valB = String(b.category || '');
+          } else if (sortField === 'strain') {
+            valA = String(a.strain || '');
+            valB = String(b.strain || '');
+          }
           if (!valA && valB) return 1;
           if (valA && !valB) return -1;
           return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' }) * factor;
         });
       } else if (currentFilter === 'buy' || currentFilter === 'sell') {
-        filtered = [...filtered].sort((a, b) => {
-          const rank = item => item.status !== 'accepted' ? 0 : (!isOrderCompleted(item) ? 1 : 2);
+        filteredList = [...filteredList].sort((a, b) => {
+          const rank = item => {
+            if (item.status !== 'accepted') return 0;
+            if (!isOrderCompleted(item)) return 1;
+            return 2;
+          };
           return rank(a) - rank(b);
         });
       }
-      return filtered;
-    }
 
-    function renderStockCards() {
-      copyPayloadStore.clear();
-      const all = getStockList();
-      const availableTotal = all.filter(item => item.status !== 'accepted').length;
-      const list = getFilteredStockList();
       stockCountBadge.textContent = currentFilter === 'active'
-        ? `${list.length} Shown · ${availableTotal} Available`
-        : `${list.length} Matching`;
+        ? `${filteredList.length} Shown · ${availableTotal} Available`
+        : `${filteredList.length} Matching`;
 
-      if (!list.length) {
+      if (filteredList.length === 0) {
         const emptyText = searchQuery
-          ? `No matching fish stocks found for "<strong>${escapeHtml(searchQuery)}</strong>".`
-          : (currentFilter === 'buy' ? 'No buy orders placed by you yet.' : (currentFilter === 'sell' ? 'No stocks or sell orders posted by you yet.' : 'No available stocks listed right now.'));
-        stockCardsContainer.innerHTML = `<div class="empty-ledger" style="grid-column: 1 / -1;">${emptyText}</div>`;
+          ? `No matching fish requirements found for "<strong>${escapeHtml(searchQuery)}</strong>".`
+          : currentFilter === 'buy'
+            ? 'No requirements or buy orders posted by you yet.'
+            : currentFilter === 'sell'
+              ? 'No supply orders accepted by you yet.'
+              : 'No required stocks listed right now.';
+
+        stockCardsContainer.innerHTML = `
+          <div class="empty-ledger" style="grid-column: 1 / -1;">
+            ${emptyText}
+          </div>
+        `;
         return;
       }
 
-      stockCardsContainer.innerHTML = list.map(item => {
+      stockCardsContainer.innerHTML = filteredList.map(item => {
         const safeId = sanitizeIdAttr(item.id);
         const isAccepted = item.status === 'accepted';
-        const isCompleted = isOrderCompleted(item);
-        const cardStateClass = !isAccepted ? 'is-available' : (isCompleted ? 'is-accepted-completed' : 'is-accepted-active');
-        const buyer = getShopBuyerProfileDetails(item);
+        const completed = isAccepted && isOrderCompleted(item);
+
+        let cardStateClass = 'is-available';
+        if (isAccepted) {
+          cardStateClass = completed ? 'is-accepted-completed' : 'is-accepted-active';
+        }
+
+        const buyerProfile = getShopBuyerProfileDetails(item);
         const fishUpper = (item.category || '').toUpperCase();
         const strainUpper = (item.strain || '').toUpperCase();
         const cityState = getLocationCityState(item);
-        const showWaBtn = canForwardWhatsApp(item);
+        const showWhatsApp = canForwardWhatsApp(item);
         const showCompletedDeleteBtn = canClearCompletedOrder(item);
 
-        const waBtnHtml = showWaBtn
-          ? `<button type="button" class="btn-wa-forward" title="Forward to WhatsApp (+918592899766)" onclick="forwardRequirementToWhatsApp('${safeId}', event)">${WHATSAPP_LOGO_SVG}WhatsApp</button>`
-          : '';
+        const waBtnHtml = showWhatsApp ? `
+          <button
+            type="button"
+            class="btn-wa-forward"
+            title="Forward to WhatsApp (+918592899766)"
+            onclick="forwardRequirementToWhatsApp('${safeId}', event)"
+          >${WHATSAPP_LOGO_SVG}WhatsApp</button>
+        ` : '';
 
-        const completedDeleteIconHtml = showCompletedDeleteBtn
-          ? `<button type="button" class="btn-delete-completed" title="Clear completed order" aria-label="Clear completed order" onclick="deleteCompletedOrderForParty('${safeId}', event)">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                <path d="M10 11v6"></path>
-                <path d="M14 11v6"></path>
-                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-              </svg>
-            </button>`
-          : '';
+        const completedDeleteIconHtml = showCompletedDeleteBtn ? `
+          <button
+            type="button"
+            class="btn-delete-completed"
+            title="Clear completed order"
+            aria-label="Clear completed order"
+            onclick="deleteCompletedOrder('${safeId}', event)"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+        ` : '';
 
         return `
           <article class="stock-card ${cardStateClass}" onclick="openStockDetailModal('${safeId}')">
@@ -3568,10 +4284,10 @@
                 </div>
               </div>
 
-              <div class="minimal-meta-stack" style="margin-top: 0.5rem;">
+              <div class="minimal-meta-stack" style="margin-top:0.5rem;">
                 <div class="minimal-meta-row">
                   <span class="minimal-meta-label">Buyer</span>
-                  <span class="minimal-meta-val">${escapeHtml(buyer.name)}</span>
+                  <span class="minimal-meta-val">${escapeHtml(buyerProfile.name)}</span>
                 </div>
                 <div class="minimal-meta-row">
                   <span class="minimal-meta-label">City &amp; State</span>
@@ -3588,30 +4304,18 @@
       }).join('');
     }
 
-    async function init() {
+    (async function initShopSanctuary() {
       cachedStockList = readLocalStockList();
-      syncAddPricePreview();
-      syncEditPricePreview();
       hydrateSessionUI();
+      syncAddPricePreview();
       renderStockCards();
+
       await syncSupabaseSession();
       hydrateSessionUI();
       await loadRequirementsFromSupabase();
       renderStockCards();
-    }
-
-    supabase.auth.onAuthStateChange(async () => {
-      await syncSupabaseSession();
-      hydrateSessionUI();
-      renderStockCards();
-    });
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === SESSION_KEY || e.key === GUILD_MEMBERS_KEY) { hydrateSessionUI(); renderStockCards(); }
-      if (e.key === SHOP_REQUIREMENTS_KEY) { cachedStockList = readLocalStockList(); renderStockCards(); }
-    });
-
-    init();
+    })();
   </script>
+
 </body>
 </html>
