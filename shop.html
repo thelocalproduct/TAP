@@ -1278,6 +1278,16 @@
       display: block;
     }
 
+    .detail-photo-empty {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--platinum-muted);
+      text-align: center;
+      padding: 0.5rem;
+    }
+
     .detail-specs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1738,31 +1748,14 @@
     @media (max-width: 780px) {
       .form-grid-2,
       .photo-upload-grid,
+      .stock-cards,
       .detail-photos-grid,
       .detail-specs-grid {
         grid-template-columns: 1fr;
       }
 
-      .stock-cards {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.75rem;
-        width: 100%;
-      }
-
       .stock-card {
-        width: 100%;
-        height: auto !important;
-        min-height: 120px;
-        flex-shrink: 0;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-
-      .ledger-section {
-        overflow: visible;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+        height: auto;
       }
 
       .btn-add-stock {
@@ -2069,7 +2062,7 @@
   <div class="modal-backdrop" id="editStockModalBackdrop">
     <div class="modal-card">
       <h3>Edit Required Stock</h3>
-      <p>Update your required fish stock. Shop buyer name and city &amp; state stay fixed to your sign-up details (or original buyer when edited by Admin); contact is optional.</p>
+      <p>Update your required fish stock. Shop buyer name and city &amp; state stay fixed to your sign-up details; contact is optional.</p>
       <div class="modal-error" id="editStockError"></div>
       <form id="editStockForm" class="stock-form">
         <input type="hidden" id="editEntryId">
@@ -2157,10 +2150,7 @@
       const candidates = [
         'shop.jpg',
         './shop.jpg',
-        'breeder.jpg',
-        './breeder.jpg',
         'images/shop.jpg',
-        'images/breeder.jpg',
         svgFallback
       ];
       let idx = 0;
@@ -2358,8 +2348,28 @@
 
     function getOrderPhotos(item) {
       const p = (item && typeof item.payload === 'object' && item.payload !== null) ? item.payload : {};
-      const p1 = item.photo1Url || item.photo_1_url || p.photo1Url || p.photo_1_url || '';
-      const p2 = item.photo2Url || item.photo_2_url || p.photo2Url || p.photo_2_url || '';
+      const arr = Array.isArray(item?.photos)
+        ? item.photos
+        : (Array.isArray(p.photos) ? p.photos : []);
+
+      const p1 =
+        item?.photo1Url ||
+        item?.photo_1_url ||
+        item?.photo1_url ||
+        arr[0] ||
+        p.photo1Url ||
+        p.photo_1_url ||
+        p.photo1_url ||
+        '';
+      const p2 =
+        item?.photo2Url ||
+        item?.photo_2_url ||
+        item?.photo2_url ||
+        arr[1] ||
+        p.photo2Url ||
+        p.photo_2_url ||
+        p.photo2_url ||
+        '';
       return [p1, p2];
     }
 
@@ -2766,8 +2776,7 @@
       );
       const quantity = row.quantity || payload.quantity || '100 pairs';
       const price = row.price || payload.price || '';
-      const photo1Url = row.photo_1_url || payload.photo1Url || payload.photo_1_url || '';
-      const photo2Url = row.photo_2_url || payload.photo2Url || payload.photo_2_url || '';
+      const [photo1Url, photo2Url] = getOrderPhotos({ ...payload, ...row, payload });
 
       return {
         ...payload,
@@ -3403,11 +3412,11 @@
     }
 
     function canEditEntry(item) {
-      return item.status !== 'accepted' && (isAdminUnlocked() || isPostedByCurrentUser(item));
+      return item.status !== 'accepted' && isPostedByCurrentUser(item);
     }
 
     function canRemoveEntry(item) {
-      return item.status !== 'accepted' && (isAdminUnlocked() || isPostedByCurrentUser(item));
+      return item.status !== 'accepted' && isPostedByCurrentUser(item);
     }
 
     function canClearCompletedOrder(item) {
@@ -3519,7 +3528,7 @@
       publishRequirementBtn.textContent = 'Uploading Pictures...';
       showStatusBanner('Compressing and uploading Picture 1 and Picture 2...', false);
 
-      const entryId = `shop_req_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const entryId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       let photo1Url = '';
       let photo2Url = '';
 
@@ -3768,7 +3777,7 @@
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
       if (!target || !canRemoveEntry(target)) {
-        alert('Accepted orders cannot be removed, and only the buyer or Admin can remove it.');
+        alert('Accepted orders cannot be removed, and only the buyer who posted it can remove it.');
         return;
       }
 
@@ -3803,13 +3812,8 @@
 
     function performOpenEditModal(target) {
       const activeUser = getActiveUser();
-      const useTargetIdentity = isAdminUnlocked() && !isPostedByCurrentUser(target);
-      const lockedName = useTargetIdentity
-        ? (target.postedByName || target.name || '')
-        : ((activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || ''));
-      const lockedLocation = useTargetIdentity
-        ? (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target))
-        : (getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target)));
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const lockedLocation = getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target));
 
       document.getElementById('editEntryId').value = target.id;
       document.getElementById('editShopOwnerName').value = lockedName;
@@ -3828,7 +3832,7 @@
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
       if (!target || !canEditEntry(target)) {
-        alert('Accepted orders cannot be edited, and only the buyer or Admin can edit it.');
+        alert('Accepted orders cannot be edited, and only the buyer who posted it can edit it.');
         return;
       }
 
@@ -3862,7 +3866,7 @@
       const target = list.find(item => item.id === entryId);
 
       if (!target || !canEditEntry(target)) {
-        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer or Admin can save edits.';
+        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer who posted it can save edits.';
         editStockError.classList.add('show');
         return;
       }
@@ -3879,14 +3883,9 @@
       }
 
       const activeUser = getActiveUser();
-      const useTargetIdentity = isAdminUnlocked() && !isPostedByCurrentUser(target);
-      const lockedName = useTargetIdentity
-        ? (target.postedByName || target.name || '')
-        : ((activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || ''));
+      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
       const optionalContact = document.getElementById('editShopContact').value.trim();
-      const cityStateVal = useTargetIdentity
-        ? (getLocationCityState(target) || 'Not listed')
-        : (getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed');
+      const cityStateVal = getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed';
       const priceInfo = computePriceBreakdown(qty, prc);
       let updatedItem = null;
 
@@ -4099,30 +4098,19 @@
         `;
       }
 
-      const renderPhotoSlot = (url, label) => {
-        if (!url) {
-          return `<div class="detail-photo-frame"><span style="font-size:0.7rem;color:var(--platinum-muted);">${escapeHtml(label)} not available</span></div>`;
-        }
-        const safeUrl = escapeHtml(url);
-        return `
-          <div class="detail-photo-frame">
-            <img
-              src="${safeUrl}"
-              alt="${escapeHtml(label)} of ${escapeHtml(item.category || 'stock')}"
-              loading="lazy"
-              onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Image failed to load', style: 'font-size:0.7rem;color:#f2a2a2;padding:0.5rem;text-align:center;' }))"
-            />
-          </div>
-        `;
-      };
-
-      const photosHtml = (p1 || p2) ? `
+      const photosHtml = `
         <div class="detail-photos-grid">
-          ${renderPhotoSlot(p1, 'Picture 1')}
-          ${renderPhotoSlot(p2, 'Picture 2')}
+          <div class="detail-photo-frame">
+            ${p1
+              ? `<img src="${escapeHtml(p1)}" alt="Picture 1 of ${escapeHtml(item.category || 'stock')}" />`
+              : `<span class="detail-photo-empty">No Picture 1</span>`}
+          </div>
+          <div class="detail-photo-frame">
+            ${p2
+              ? `<img src="${escapeHtml(p2)}" alt="Picture 2 of ${escapeHtml(item.category || 'stock')}" />`
+              : `<span class="detail-photo-empty">No Picture 2</span>`}
+          </div>
         </div>
-      ` : `
-        <div class="detail-locked-note">No pictures attached to this listing.</div>
       `;
 
       stockDetailModalCard.innerHTML = `
