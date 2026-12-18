@@ -3416,11 +3416,11 @@
     }
 
     function canEditEntry(item) {
-      return normalizeOrderStatus(item.status) !== 'accepted' && isPostedByCurrentUser(item);
+      return normalizeOrderStatus(item.status) !== 'accepted' && (isPostedByCurrentUser(item) || isAdminUnlocked());
     }
 
     function canRemoveEntry(item) {
-      return normalizeOrderStatus(item.status) !== 'accepted' && isPostedByCurrentUser(item);
+      return normalizeOrderStatus(item.status) !== 'accepted' && (isPostedByCurrentUser(item) || isAdminUnlocked());
     }
 
     function canClearCompletedOrder(item) {
@@ -3781,7 +3781,7 @@
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
       if (!target || !canRemoveEntry(target)) {
-        alert('Accepted orders cannot be removed, and only the buyer who posted it can remove it.');
+        alert('Accepted orders cannot be removed, and only the buyer who posted it (or admin) can remove it.');
         return;
       }
 
@@ -3815,9 +3815,14 @@
     };
 
     function performOpenEditModal(target) {
+      const isAdminEdit = isAdminUnlocked() && !isPostedByCurrentUser(target);
       const activeUser = getActiveUser();
-      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
-      const lockedLocation = getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target));
+      const lockedName = isAdminEdit
+        ? (target.postedByName || target.name || '')
+        : ((activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || ''));
+      const lockedLocation = isAdminEdit
+        ? (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target))
+        : (getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target)));
 
       document.getElementById('editEntryId').value = target.id;
       document.getElementById('editShopOwnerName').value = lockedName;
@@ -3836,7 +3841,7 @@
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
       if (!target || !canEditEntry(target)) {
-        alert('Accepted orders cannot be edited, and only the buyer who posted it can edit it.');
+        alert('Accepted orders cannot be edited, and only the buyer who posted it (or admin) can edit it.');
         return;
       }
 
@@ -3870,7 +3875,7 @@
       const target = list.find(item => item.id === entryId);
 
       if (!target || !canEditEntry(target)) {
-        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer who posted it can save edits.';
+        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer who posted it (or admin) can save edits.';
         editStockError.classList.add('show');
         return;
       }
@@ -3886,10 +3891,15 @@
         return;
       }
 
+      const isAdminEdit = isAdminUnlocked() && !isPostedByCurrentUser(target);
       const activeUser = getActiveUser();
-      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const lockedName = isAdminEdit
+        ? (target.postedByName || target.name || '')
+        : ((activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || ''));
       const optionalContact = document.getElementById('editShopContact').value.trim();
-      const cityStateVal = getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed';
+      const cityStateVal = isAdminEdit
+        ? (getLocationCityState(target) || 'Not listed')
+        : (getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed');
       const priceInfo = computePriceBreakdown(qty, prc);
       let updatedItem = null;
 
