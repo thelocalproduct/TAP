@@ -2379,9 +2379,9 @@
     const manualCopyTextarea = document.getElementById('manualCopyTextarea');
 
     // View modes:
-    // Shop:     'available' | 'accepted_stocks' | 'my_request' | 'accepted_request'
-    // Breeder:  'active_requests' | 'accepted_requests' | 'my_stocks' | 'accepted_stocks'
-    // Default/Wholesale/Admin: 'available' | 'required' | 'requests' | 'active'
+    // Shop & Wholesale: 'available' | 'accepted_stocks' | 'my_request' | 'accepted_request'
+    // Breeder:          'active_requests' | 'accepted_requests' | 'my_stocks' | 'accepted_stocks'
+    // Default/Admin:    'available' | 'required' | 'requests' | 'active'
     let currentFilter = 'available';
     let searchQuery = '';
     let sortField = 'default';
@@ -2581,16 +2581,19 @@
         .replace(/\s{2,}/g, ' ')
         .trim();
 
+      let street = String(fallbackParts.street || '').trim();
       let city = String(fallbackParts.city || '').trim();
       let district = String(fallbackParts.district || '').trim();
       let state = String(fallbackParts.state || '').trim();
       let pin = String(fallbackParts.pin || '').trim();
 
+      const labeledStreet = str.match(/(?:address|street|road|area)\s*[:=-]\s*([^,;/]+)/i);
       const labeledCity = str.match(/(?:city|town)\s*[:=-]\s*([^,;/]+)/i);
       const labeledDistrict = str.match(/(?:district|dist)\s*[:=-]\s*([^,;/]+)/i);
       const labeledState = str.match(/(?:state)\s*[:=-]\s*([^,;/]+)/i);
       const labeledPin = str.match(/(?:pin|pincode|pin\s*code|postal|zip)\s*[:=-]?\s*(\d{5,6})/i);
 
+      if (labeledStreet) street = street || labeledStreet[1].trim();
       if (labeledCity) city = city || labeledCity[1].trim();
       if (labeledDistrict) district = district || labeledDistrict[1].trim();
       if (labeledState) state = state || labeledState[1].trim();
@@ -2602,17 +2605,24 @@
       }
 
       const stripped = str
-        .replace(/(?:city|town|district|dist|state|pin|pincode|pin\s*code|postal|zip)\s*[:=-]?/gi, '')
+        .replace(/(?:address|street|road|area|city|town|district|dist|state|pin|pincode|pin\s*code|postal|zip)\s*[:=-]?/gi, '')
         .replace(/\b\d{5,6}\b/g, '')
         .split(/[,;/]+/)
         .map(part => part.trim())
         .filter(Boolean);
 
-      if (!city && stripped.length >= 1) city = stripped[0];
-      if (!district && stripped.length >= 2) district = stripped[1];
-      if (!state && stripped.length >= 3) state = stripped[stripped.length - 1];
+      if (stripped.length >= 4) {
+        if (!street) street = stripped[0];
+        if (!city) city = stripped[1];
+        if (!district) district = stripped[2];
+        if (!state) state = stripped[3];
+      } else {
+        if (!city && stripped.length >= 1) city = stripped[0];
+        if (!district && stripped.length >= 2) district = stripped[1];
+        if (!state && stripped.length >= 3) state = stripped[stripped.length - 1];
+      }
 
-      return { city, district, state, pin };
+      return { street, city, district, state, pin };
     }
 
     function getMissingAddressParts(parts) {
@@ -2629,12 +2639,12 @@
     }
 
     function formatStructuredAddress(parts) {
-      const segments = [parts.city, parts.district, parts.state, parts.pin].filter(Boolean);
+      const segments = [parts.street, parts.city, parts.district, parts.state, parts.pin].filter(Boolean);
       return segments.join(', ');
     }
 
     function cleanAddressText(rawLocation, fallbackParts = {}) {
-      if (!rawLocation && !fallbackParts.city && !fallbackParts.district && !fallbackParts.state && !fallbackParts.pin) {
+      if (!rawLocation && !fallbackParts.street && !fallbackParts.city && !fallbackParts.district && !fallbackParts.state && !fallbackParts.pin) {
         return '';
       }
       const lower = String(rawLocation || '').trim().toLowerCase();
@@ -2644,7 +2654,7 @@
     }
 
     function getSignUpAddressParts(user) {
-      if (!user) return { city: '', district: '', state: '', pin: '' };
+      if (!user) return { street: '', city: '', district: '', state: '', pin: '' };
       const member = lookupGuildMemberDetails(user) || {};
       const raw =
         user.address ||
@@ -2661,6 +2671,7 @@
         '';
 
       return parseStructuredAddress(raw, {
+        street: user.street || member.street || '',
         city: user.city || member.city || '',
         district: user.district || member.district || '',
         state: user.state || member.state || '',
@@ -2673,7 +2684,7 @@
       return formatStructuredAddress(parts);
     }
 
-    function getLocationAddress(item) {
+    function getLocationAddressParts(item) {
       const seller = item.sellerDetails || {};
       const matchedMember = lookupGuildMemberDetails({
         id: item.ownerId || seller.id || '',
@@ -2699,13 +2710,17 @@
         matchedMember.districtState ||
         '';
 
-      const parsed = parseStructuredAddress(rawLoc, {
+      return parseStructuredAddress(rawLoc, {
+        street: item.street || seller.street || matchedMember.street || '',
         city: item.city || seller.city || matchedMember.city || '',
         district: item.district || seller.district || matchedMember.district || '',
         state: item.state || seller.state || matchedMember.state || '',
         pin: item.pin || seller.pin || matchedMember.pin || matchedMember.pincode || ''
       });
+    }
 
+    function getLocationAddress(item) {
+      const parsed = getLocationAddressParts(item);
       return formatStructuredAddress(parsed) || 'Not listed';
     }
 
@@ -2921,6 +2936,7 @@
           email: currentAuthUser.email || mem.email || (localUser && localUser.email) || '',
           mobile: mem.mobile || meta.mobile || (localUser && localUser.mobile) || '',
           role: mem.role || meta.role || (localUser && localUser.role) || '',
+          street: mem.street || meta.street || (localUser && localUser.street) || '',
           city: mem.city || meta.city || (localUser && localUser.city) || '',
           district: mem.district || meta.district || (localUser && localUser.district) || '',
           state: mem.state || meta.state || (localUser && localUser.state) || '',
@@ -2974,6 +2990,7 @@
         (sellerDetails && (sellerDetails.address || sellerDetails.fullAddress || sellerDetails.cityState || sellerDetails.districtState)) ||
         '',
         {
+          street: payload.street || (sellerDetails && sellerDetails.street) || '',
           city: payload.city || (sellerDetails && sellerDetails.city) || '',
           district: payload.district || (sellerDetails && sellerDetails.district) || '',
           state: payload.state || (sellerDetails && sellerDetails.state) || '',
@@ -3147,7 +3164,8 @@
     }
 
     function isShopModeActive() {
-      return getUserRoleGroup() === 'shop' && !isAdminUnlocked();
+      const g = getUserRoleGroup();
+      return (g === 'shop' || g === 'wholesale') && !isAdminUnlocked();
     }
 
     function canAddAvailableStock() {
@@ -3200,7 +3218,9 @@
         tabActiveOrdersBtn.textContent = 'Accepted Request';
         tabMyRequestsBtn.classList.remove('role-hidden');
 
-        deskSubtitleText.textContent = 'Shop owner view: browse breeder stocks, track accepted stocks, manage open requests, and follow accepted requests.';
+        deskSubtitleText.textContent = g === 'wholesale'
+          ? 'Wholesale dealer view: browse breeder stocks, track accepted stocks, manage open requests, and follow accepted requests.'
+          : 'Shop owner view: browse breeder stocks, track accepted stocks, manage open requests, and follow accepted requests.';
 
         if (!['available', 'accepted_stocks', 'my_request', 'accepted_request'].includes(currentFilter)) {
           currentFilter = 'available';
@@ -3221,11 +3241,7 @@
           currentFilter = 'available';
         }
 
-        if (g === 'wholesale') {
-          deskSubtitleText.textContent = 'Wholesale dealer view: request stock, browse all available stocks, and track your requests.';
-        } else {
-          deskSubtitleText.textContent = 'Publish available breeding pairs, post stock requirements, and coordinate shop, wholesale & breeder handoffs.';
-        }
+        deskSubtitleText.textContent = 'Publish available breeding pairs, post stock requirements, and coordinate shop, wholesale & breeder handoffs.';
       }
 
       syncFilterButtons();
@@ -3254,13 +3270,15 @@
       const role = item.requesterRole || stored.role || (matchedMember && matchedMember.role) || (item.entryType === 'requirement' ? 'Requester' : 'Breeder');
       const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
       const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
-      const formattedAddress = getLocationAddress(item);
+      const addressParts = getLocationAddressParts(item);
+      const formattedAddress = formatStructuredAddress(addressParts) || 'Not listed';
 
       return {
         name: breederName,
         role,
         mobile,
         email,
+        addressParts,
         address: formattedAddress
       };
     }
@@ -3276,27 +3294,29 @@
         name: item.acceptedBy || buy.name || ''
       });
 
-      const buyerAddress = cleanAddressText(
+      const rawBuyerLoc =
         buy.address ||
         buy.fullAddress ||
         buy.cityState ||
         buy.districtState ||
         (buyerMember && (buyerMember.address || buyerMember.fullAddress || buyerMember.city_state || buyerMember.cityState || buyerMember.districtState)) ||
-        '',
-        {
-          city: buy.city || (buyerMember && buyerMember.city) || '',
-          district: buy.district || (buyerMember && buyerMember.district) || '',
-          state: buy.state || (buyerMember && buyerMember.state) || '',
-          pin: buy.pin || (buyerMember && (buyerMember.pin || buyerMember.pincode)) || ''
-        }
-      ) || 'Not listed';
+        '';
+
+      const buyerAddressParts = parseStructuredAddress(rawBuyerLoc, {
+        street: buy.street || (buyerMember && buyerMember.street) || '',
+        city: buy.city || (buyerMember && buyerMember.city) || '',
+        district: buy.district || (buyerMember && buyerMember.district) || '',
+        state: buy.state || (buyerMember && buyerMember.state) || '',
+        pin: buy.pin || (buyerMember && (buyerMember.pin || buyerMember.pincode)) || ''
+      });
 
       const buyerProfile = {
         name: item.acceptedBy || buy.name || (buyerMember && buyerMember.name) || 'Member',
         role: buy.role || (buyerMember && buyerMember.role) || 'Shop Owner',
         mobile: item.acceptedByMobile || buy.mobile || (buyerMember && buyerMember.mobile) || 'Not listed',
         email: item.acceptedByEmail || buy.email || (buyerMember && buyerMember.email) || 'Not listed',
-        address: buyerAddress
+        addressParts: buyerAddressParts,
+        address: formatStructuredAddress(buyerAddressParts) || 'Not listed'
       };
 
       if (isPostedByCurrentUser(item)) {
@@ -3374,13 +3394,15 @@
       const user = getActiveUser();
       const matchedMember = lookupGuildMemberDetails(user);
       const acceptorName = (user && user.name) ? user.name : (isReq ? 'Breeder' : 'Buyer');
-      const acceptorAddress = getSignUpFullAddress(user) || 'Not listed';
+      const acceptorParts = getSignUpAddressParts(user);
+      const acceptorAddress = formatStructuredAddress(acceptorParts) || 'Not listed';
       const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
       const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
       const role = (user && user.role) || (matchedMember && matchedMember.role) || (isReq ? 'Breeder' : 'Shop Owner');
 
       const acceptedStamp = formatTimestamp(new Date());
       const sellerProfile = getBreederProfileDetails(target);
+      const sellerParts = sellerProfile.addressParts;
       const sellerAddress = getLocationAddress(target);
       let updatedItem = null;
 
@@ -3389,6 +3411,11 @@
         updatedItem = {
           ...item,
           status: 'accepted',
+          street: sellerParts.street,
+          city: sellerParts.city,
+          district: sellerParts.district,
+          state: sellerParts.state,
+          pin: sellerParts.pin,
           address: sellerAddress,
           fullAddress: sellerAddress,
           cityState: sellerAddress,
@@ -3400,6 +3427,11 @@
             role: sellerProfile.role,
             mobile: sellerProfile.mobile,
             email: sellerProfile.email,
+            street: sellerParts.street,
+            city: sellerParts.city,
+            district: sellerParts.district,
+            state: sellerParts.state,
+            pin: sellerParts.pin,
             address: sellerAddress,
             fullAddress: sellerAddress,
             cityState: sellerAddress,
@@ -3415,6 +3447,11 @@
             role: role,
             mobile: mobile || 'Not listed',
             email: email || 'Not listed',
+            street: acceptorParts.street,
+            city: acceptorParts.city,
+            district: acceptorParts.district,
+            state: acceptorParts.state,
+            pin: acceptorParts.pin,
             address: acceptorAddress,
             fullAddress: acceptorAddress,
             cityState: acceptorAddress,
@@ -3977,6 +4014,7 @@
         ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
         ownerMobile: sellerMobile,
         ownerEmail: sellerEmail,
+        street: addrParts.street,
         city: addrParts.city,
         district: addrParts.district,
         state: addrParts.state,
@@ -3992,6 +4030,7 @@
           role: sellerRole,
           mobile: sellerMobile || 'Not listed',
           email: sellerEmail || 'Not listed',
+          street: addrParts.street,
           city: addrParts.city,
           district: addrParts.district,
           state: addrParts.state,
@@ -4117,6 +4156,7 @@
         ownerId: (currentAuthUser && currentAuthUser.id) || activeUser.id || '',
         ownerMobile: mobile,
         ownerEmail: email,
+        street: addrParts.street,
         city: addrParts.city,
         district: addrParts.district,
         state: addrParts.state,
@@ -4132,6 +4172,7 @@
           role: role,
           mobile: mobile || 'Not listed',
           email: email || 'Not listed',
+          street: addrParts.street,
           city: addrParts.city,
           district: addrParts.district,
           state: addrParts.state,
@@ -4444,6 +4485,7 @@
         if (item.id !== entryId) return item;
         updatedItem = {
           ...item,
+          street: addrParts.street,
           city: addrParts.city,
           district: addrParts.district,
           state: addrParts.state,
@@ -4581,24 +4623,28 @@
         `;
       } else if (canSeeOppositeContact) {
         const opposite = getCounterpartyProfileDetails(item);
+        const ap = opposite.addressParts || {};
+        const addrLine1 = [ap.street || 'Not listed', ap.city || 'Not listed'].join(', ') + ',';
+        const addrLine2 = [ap.district || 'Not listed', ap.state || 'Not listed'].join(', ');
+
         const copyKey = `detail_${safeId}`;
         const copyLines = [
-          `Name: ${opposite.name}`,
-          `Role: ${opposite.role}`,
-          `Full Address: ${opposite.address}`,
-          `Contact: ${opposite.mobile}`
+          `${opposite.name}, ${opposite.role}`,
+          addrLine1,
+          addrLine2,
+          opposite.mobile
         ];
-        copyPayloadStore.set(copyKey, copyLines.join(' | '));
+        copyPayloadStore.set(copyKey, copyLines.join('\n'));
 
         contactSectionHtml = `
           <div class="detail-contact-box">
             <div class="detail-contact-header">
-              <span>Name: <strong>${escapeHtml(opposite.name)}</strong></span>
+              <span><strong>${escapeHtml(opposite.name)}, ${escapeHtml(opposite.role)}</strong></span>
               <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(copyKey)}">Copy Contact</button>
             </div>
-            <div class="detail-contact-line">Role: <strong>${escapeHtml(opposite.role)}</strong></div>
-            <div class="detail-contact-line">Full Address: <strong>${escapeHtml(opposite.address)}</strong></div>
-            <div class="detail-contact-line">Contact: <strong>${escapeHtml(opposite.mobile)}</strong></div>
+            <div class="detail-contact-line"><strong>${escapeHtml(addrLine1)}</strong></div>
+            <div class="detail-contact-line"><strong>${escapeHtml(addrLine2)}</strong></div>
+            <div class="detail-contact-line"><strong>${escapeHtml(opposite.mobile)}</strong></div>
           </div>
         `;
       } else {
@@ -4694,7 +4740,7 @@
       const breederMode = isBreederModeActive();
       const shopMode = isShopModeActive();
 
-      // Standard / Wholesale / Admin pools
+      // Standard / Admin pools
       const availablePool = allList.filter(item => item.entryType !== 'requirement' && item.status !== 'accepted');
       const requiredPool = allList.filter(item => item.entryType === 'requirement' && item.status !== 'accepted' && isRequirementFromShopOrWholesale(item));
       const myRequestsPool = allList.filter(item => item.entryType === 'requirement' && isPostedByCurrentUser(item));
@@ -4722,7 +4768,7 @@
         return isPostedByCurrentUser(item);
       });
 
-      // Shop Owner pools
+      // Shop Owner & Wholesale pools
       const shopAvailableStocksPool = availablePool;
       const shopAcceptedStocksPool = allList.filter(item => {
         if (item.entryType === 'requirement' || item.status !== 'accepted') return false;
