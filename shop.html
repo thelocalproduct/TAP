@@ -2270,9 +2270,13 @@
 
     const WHATSAPP_LOGO_SVG = `
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.93 1.35-.5.05-1.13.07-1.82-.15-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.93 1.35-.5.05-1.13.07-1.82-.15-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 201.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
       </svg>
     `;
+
+    function normalizeOrderStatus(status) {
+      return String(status || 'available').trim().toLowerCase();
+    }
 
     function showStatusBanner(msg, isError = false) {
       if (!stockStatusMsg) return;
@@ -2798,7 +2802,7 @@
         contact: row.buyer_contact || row.contact || payload.contact || '',
         photo1Url,
         photo2Url,
-        status: row.status || payload.status || 'available',
+        status: normalizeOrderStatus(row.status || payload.status || 'available'),
         acceptedBy: row.accepted_by || payload.acceptedBy || null,
         acceptedById: row.accepted_by_id || payload.acceptedById || '',
         acceptedByMobile: row.accepted_by_mobile || payload.acceptedByMobile || '',
@@ -2832,7 +2836,7 @@
         total_price: entry.totalPrice || '',
         photo_1_url: entry.photo1Url || '',
         photo_2_url: entry.photo2Url || '',
-        status: entry.status || 'available',
+        status: normalizeOrderStatus(entry.status || 'available'),
         accepted_by: entry.acceptedBy || null,
         accepted_by_id: entry.acceptedById || null,
         accepted_by_mobile: entry.acceptedByMobile || null,
@@ -3075,7 +3079,7 @@
       }
 
       const target = getStockList().find(item => item.id === id);
-      if (!target || target.status === 'accepted' || isPostedByCurrentUser(target)) return;
+      if (!target || normalizeOrderStatus(target.status) === 'accepted' || isPostedByCurrentUser(target)) return;
 
       const user = getActiveUser();
       const matchedMember = lookupGuildMemberDetails(user);
@@ -3091,7 +3095,7 @@
       let updatedItem = null;
 
       const updated = getStockList().map(item => {
-        if (item.id !== id || item.status === 'accepted') return item;
+        if (item.id !== id || normalizeOrderStatus(item.status) === 'accepted') return item;
         updatedItem = {
           ...item,
           status: 'accepted',
@@ -3284,7 +3288,7 @@
 
     function isAcceptedByCurrentUser(item) {
       const user = getActiveUser();
-      if (!user || item.status !== 'accepted') return false;
+      if (!user || normalizeOrderStatus(item.status) !== 'accepted') return false;
 
       const authId = (currentAuthUser && currentAuthUser.id ? String(currentAuthUser.id) : '').trim();
       const userId = (user.id || '').toString().trim();
@@ -3412,15 +3416,15 @@
     }
 
     function canEditEntry(item) {
-      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+      return normalizeOrderStatus(item.status) !== 'accepted' && isPostedByCurrentUser(item);
     }
 
     function canRemoveEntry(item) {
-      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+      return normalizeOrderStatus(item.status) !== 'accepted' && isPostedByCurrentUser(item);
     }
 
     function canClearCompletedOrder(item) {
-      if (item.status !== 'accepted' || !isOrderCompleted(item)) return false;
+      if (normalizeOrderStatus(item.status) !== 'accepted' || !isOrderCompleted(item)) return false;
       if (currentFilter === 'buy') return isPostedByCurrentUser(item) && !item.hiddenForBuyer;
       if (currentFilter === 'sell') return isAcceptedByCurrentUser(item) && !item.hiddenForSupplier;
       return false;
@@ -3646,7 +3650,7 @@
       }
 
       const target = getStockList().find(item => item.id === id);
-      if (!target || target.status === 'accepted') return;
+      if (!target || normalizeOrderStatus(target.status) === 'accepted') return;
       if (isPostedByCurrentUser(target)) return;
 
       const buyerProfile = getShopBuyerProfileDetails(target);
@@ -3669,7 +3673,7 @@
     window.markOrderSent = function(id, event) {
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
-      if (!target || target.status !== 'accepted' || target.sentAt) return;
+      if (!target || normalizeOrderStatus(target.status) !== 'accepted' || target.sentAt) return;
       if (!isAcceptedByCurrentUser(target)) {
         alert('Only the supplier who accepted this order can mark it as Sent.');
         return;
@@ -3720,7 +3724,7 @@
     window.markOrderReceived = function(id, event) {
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
-      if (!target || target.status !== 'accepted' || target.receivedAt) return;
+      if (!target || normalizeOrderStatus(target.status) !== 'accepted' || target.receivedAt) return;
       if (!target.sentAt) {
         alert('Confirm Received unlocks after the supplier marks the order as Sent.');
         return;
@@ -3930,7 +3934,7 @@
     function renderDetailFulfillmentSection(item) {
       const isBuyer = isPostedByCurrentUser(item);
       const isSupplier = isAcceptedByCurrentUser(item);
-      const isAccepted = item.status === 'accepted';
+      const isAccepted = normalizeOrderStatus(item.status) === 'accepted';
       const isSellOrderView = currentFilter === 'sell' && isAccepted;
       const sentDone = Boolean(item.sentAt);
       const receivedDone = Boolean(item.receivedAt);
@@ -4008,7 +4012,7 @@
       }
 
       const safeId = sanitizeIdAttr(item.id);
-      const isAccepted = item.status === 'accepted';
+      const isAccepted = normalizeOrderStatus(item.status) === 'accepted';
       const isBuyerOfCard = isPostedByCurrentUser(item);
       const isSellOrderView = currentFilter === 'sell' && isAccepted;
       const sentDone = Boolean(item.sentAt);
@@ -4178,11 +4182,10 @@
     function renderStockCards() {
       copyPayloadStore.clear();
       const allList = getStockList();
-      const isShopOwnerViewer = getUserRoleGroup() === 'shop_owner' && !isAdminUnlocked();
 
       const visibleActivePool = allList.filter(item => {
-        if (item.status === 'accepted') return false;
-        if (isShopOwnerViewer && !isPostedByCurrentUser(item)) return false;
+        const st = normalizeOrderStatus(item.status);
+        if (st === 'accepted' || st === 'completed') return false;
         return true;
       });
       const availableTotal = visibleActivePool.length;
@@ -4193,7 +4196,7 @@
       } else if (currentFilter === 'buy') {
         filteredList = allList.filter(item => isPostedByCurrentUser(item) && !isHiddenForCurrentParty(item));
       } else if (currentFilter === 'sell') {
-        filteredList = allList.filter(item => isAcceptedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item));
+        filteredList = allList.filter(item => isAcceptedByCurrentUser(item) && normalizeOrderStatus(item.status) === 'accepted' && !isHiddenForCurrentParty(item));
       }
 
       if (searchQuery) {
@@ -4231,7 +4234,7 @@
       } else if (currentFilter === 'buy' || currentFilter === 'sell') {
         filteredList = [...filteredList].sort((a, b) => {
           const rank = item => {
-            if (item.status !== 'accepted') return 0;
+            if (normalizeOrderStatus(item.status) !== 'accepted') return 0;
             if (!isOrderCompleted(item)) return 1;
             return 2;
           };
@@ -4262,7 +4265,7 @@
 
       stockCardsContainer.innerHTML = filteredList.map(item => {
         const safeId = sanitizeIdAttr(item.id);
-        const isAccepted = item.status === 'accepted';
+        const isAccepted = normalizeOrderStatus(item.status) === 'accepted';
         const completed = isAccepted && isOrderCompleted(item);
 
         let cardStateClass = 'is-available';
