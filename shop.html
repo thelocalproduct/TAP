@@ -1738,14 +1738,31 @@
     @media (max-width: 780px) {
       .form-grid-2,
       .photo-upload-grid,
-      .stock-cards,
       .detail-photos-grid,
       .detail-specs-grid {
         grid-template-columns: 1fr;
       }
 
+      .stock-cards {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem;
+        width: 100%;
+      }
+
       .stock-card {
-        height: auto;
+        width: 100%;
+        height: auto !important;
+        min-height: 120px;
+        flex-shrink: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .ledger-section {
+        overflow: visible;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
 
       .btn-add-stock {
@@ -3386,11 +3403,11 @@
     }
 
     function canEditEntry(item) {
-      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+      return item.status !== 'accepted' && (isAdminUnlocked() || isPostedByCurrentUser(item));
     }
 
     function canRemoveEntry(item) {
-      return item.status !== 'accepted' && isPostedByCurrentUser(item);
+      return item.status !== 'accepted' && (isAdminUnlocked() || isPostedByCurrentUser(item));
     }
 
     function canClearCompletedOrder(item) {
@@ -3751,7 +3768,7 @@
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
       if (!target || !canRemoveEntry(target)) {
-        alert('Accepted orders cannot be removed, and only the buyer who posted it can remove it.');
+        alert('Accepted orders cannot be removed, and only the buyer or Admin can remove it.');
         return;
       }
 
@@ -3786,8 +3803,13 @@
 
     function performOpenEditModal(target) {
       const activeUser = getActiveUser();
-      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
-      const lockedLocation = getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target));
+      const useTargetIdentity = isAdminUnlocked() && !isPostedByCurrentUser(target);
+      const lockedName = useTargetIdentity
+        ? (target.postedByName || target.name || '')
+        : ((activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || ''));
+      const lockedLocation = useTargetIdentity
+        ? (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target))
+        : (getSignUpCityState(activeUser) || (getLocationCityState(target) === 'Not listed' ? '' : getLocationCityState(target)));
 
       document.getElementById('editEntryId').value = target.id;
       document.getElementById('editShopOwnerName').value = lockedName;
@@ -3806,7 +3828,7 @@
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
       if (!target || !canEditEntry(target)) {
-        alert('Accepted orders cannot be edited, and only the buyer who posted it can edit it.');
+        alert('Accepted orders cannot be edited, and only the buyer or Admin can edit it.');
         return;
       }
 
@@ -3840,7 +3862,7 @@
       const target = list.find(item => item.id === entryId);
 
       if (!target || !canEditEntry(target)) {
-        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer who posted it can save edits.';
+        editStockError.textContent = 'Accepted orders cannot be edited, and only the buyer or Admin can save edits.';
         editStockError.classList.add('show');
         return;
       }
@@ -3857,9 +3879,14 @@
       }
 
       const activeUser = getActiveUser();
-      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
+      const useTargetIdentity = isAdminUnlocked() && !isPostedByCurrentUser(target);
+      const lockedName = useTargetIdentity
+        ? (target.postedByName || target.name || '')
+        : ((activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || ''));
       const optionalContact = document.getElementById('editShopContact').value.trim();
-      const cityStateVal = getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed';
+      const cityStateVal = useTargetIdentity
+        ? (getLocationCityState(target) || 'Not listed')
+        : (getSignUpCityState(activeUser) || getLocationCityState(target) || 'Not listed');
       const priceInfo = computePriceBreakdown(qty, prc);
       let updatedItem = null;
 
