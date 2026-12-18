@@ -32,16 +32,8 @@
       --warn-border: rgba(242, 162, 162, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      min-height: 100%;
-      background-color: var(--charcoal-void);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; background-color: var(--charcoal-void); }
 
     body {
       width: 100%;
@@ -54,1735 +46,383 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    .bg-photo-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
+    .bg-photo-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     .bg-photo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      opacity: 0.72;
-      filter: grayscale(42%) contrast(1.06) brightness(0.84);
+      width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
+      opacity: 0.72; filter: grayscale(42%) contrast(1.06) brightness(0.84);
     }
-
     .bg-photo-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(11, 13, 16, 0.56) 0%,
-        rgba(20, 24, 31, 0.48) 50%,
-        rgba(11, 13, 16, 0.74) 100%
-      );
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(11,13,16,0.56) 0%, rgba(20,24,31,0.48) 50%, rgba(11,13,16,0.74) 100%);
     }
 
     .fixed-topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--topbar-height);
-      padding: 0 6%;
-      padding-left: max(6%, env(safe-area-inset-left));
-      padding-right: max(6%, env(safe-area-inset-right));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--glass-charcoal);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--hairline-border);
-      z-index: 100;
+      position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-height);
+      padding: 0 max(6%, env(safe-area-inset-right)) 0 max(6%, env(safe-area-inset-left));
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      background: var(--glass-charcoal); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline-border); z-index: 100;
     }
 
     .brand {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(0.9rem, 2vw, 1.25rem);
-      font-weight: 600;
-      letter-spacing: clamp(1.4px, 0.4vw, 3.5px);
-      text-transform: uppercase;
-      color: var(--platinum-bright);
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      user-select: none;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
-      cursor: pointer;
+      font-family: 'Cinzel', serif; font-size: clamp(0.9rem, 2vw, 1.25rem); font-weight: 600;
+      letter-spacing: clamp(1.4px, 0.4vw, 3.5px); text-transform: uppercase; color: var(--platinum-bright);
+      text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      user-select: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75); cursor: pointer;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
 
     .btn-admin-mode {
-      display: none;
-      padding: 0.56rem 0.95rem;
+      display: none; padding: 0.56rem 0.95rem;
       background: linear-gradient(145deg, rgba(215, 222, 231, 0.14), rgba(26, 31, 38, 0.82));
-      border: 1px solid var(--hairline-strong);
-      color: var(--platinum-silver);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      white-space: nowrap;
-      touch-action: manipulation;
+      border: 1px solid var(--hairline-strong); color: var(--platinum-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
+      white-space: nowrap; touch-action: manipulation;
     }
-
-    .btn-admin-mode.revealed {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-admin-mode.unlocked {
-      background: rgba(126, 200, 169, 0.2);
-      border-color: var(--avail-accent);
-      color: var(--avail-text);
-    }
+    .btn-admin-mode.revealed { display: inline-flex; align-items: center; justify-content: center; }
+    .btn-admin-mode.unlocked { background: rgba(126, 200, 169, 0.2); border-color: var(--avail-accent); color: var(--avail-text); }
 
     .btn-arctic {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--platinum-bright);
-      text-decoration: none;
-      border: 1px solid var(--hairline-strong);
-      padding: 0.62rem 1.45rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--platinum-bright); text-decoration: none;
+      border: 1px solid var(--hairline-strong); padding: 0.62rem 1.45rem;
       background: linear-gradient(145deg, rgba(215, 222, 231, 0.16), rgba(26, 31, 38, 0.82));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; white-space: nowrap; touch-action: manipulation;
     }
-
     .btn-arctic:hover {
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      border-color: var(--platinum-bright);
-      color: var(--charcoal-void);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(215, 222, 231, 0.25);
+      border-color: var(--platinum-bright); color: var(--charcoal-void); transform: translateY(-1px);
     }
 
     .stage {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: calc(var(--topbar-height) + clamp(1.25rem, 3.5vw, 2rem)) clamp(1rem, 4vw, 2.5rem) calc(clamp(2.75rem, 5vw, 3.75rem) + env(safe-area-inset-bottom));
-      padding-left: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left));
-      padding-right: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right));
+      position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto;
+      padding: calc(var(--topbar-height) + clamp(1.25rem, 3.5vw, 2rem))
+               max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right))
+               calc(clamp(2.75rem, 5vw, 3.75rem) + env(safe-area-inset-bottom))
+               max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left));
     }
 
     .desk-header-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.15rem 1.5rem;
-      padding: clamp(1.15rem, 3vw, 2.15rem);
-      margin-bottom: 1.25rem;
-      background: linear-gradient(
-        145deg,
-        rgba(215, 222, 231, 0.12),
-        rgba(26, 31, 38, 0.84) 52%,
-        rgba(11, 13, 16, 0.92) 100%
-      );
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline-border);
-      border-left: 3px solid var(--platinum-silver);
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 1.15rem 1.5rem; padding: clamp(1.15rem, 3vw, 2.15rem); margin-bottom: 1.25rem;
+      background: linear-gradient(145deg, rgba(215,222,231,0.12), rgba(26,31,38,0.84) 52%, rgba(11,13,16,0.92) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-border); border-left: 3px solid var(--platinum-silver);
       box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 246, 250, 0.12);
     }
 
-    .desk-header-main {
-      max-width: 760px;
-      min-width: 0;
-      flex: 1 1 320px;
-    }
+    .desk-header-main { max-width: 760px; min-width: 0; flex: 1 1 320px; }
+    .desk-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--platinum-mist); margin-bottom: 0.45rem; }
+    .desk-header-card h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 4vw, 2.9rem); font-weight: 600; line-height: 1.08; color: var(--platinum-bright); margin-bottom: 0.55rem; }
+    .desk-header-card p { font-size: clamp(0.84rem, 1.4vw, 0.92rem); line-height: 1.55; color: var(--platinum-silver); }
 
-    .desk-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--platinum-mist);
-      margin-bottom: 0.45rem;
-    }
-
-    .desk-header-card h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.75rem, 4vw, 2.9rem);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: 0.5px;
-      color: var(--platinum-bright);
-      margin-bottom: 0.55rem;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
-    }
-
-    .desk-header-card p {
-      font-size: clamp(0.84rem, 1.4vw, 0.92rem);
-      line-height: 1.55;
-      color: var(--platinum-silver);
-    }
-
-    .session-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      margin-top: 1rem;
-    }
-
-    .identity-chip {
-      padding: 0.45rem 0.82rem;
-      background: rgba(11, 13, 16, 0.82);
-      border: 1px solid var(--hairline-border);
-      font-size: 0.74rem;
-      color: var(--platinum-silver);
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    .identity-chip strong {
-      color: var(--platinum-bright);
-    }
+    .session-controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 1rem; }
+    .identity-chip { padding: 0.45rem 0.82rem; background: rgba(11, 13, 16, 0.82); border: 1px solid var(--hairline-border); font-size: 0.74rem; color: var(--platinum-silver); max-width: 100%; overflow-wrap: anywhere; }
+    .identity-chip strong { color: var(--platinum-bright); }
 
     .role-badge-pill {
-      display: inline-block;
-      margin-left: 0.35rem;
-      padding: 0.12rem 0.48rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--avail-text);
-      background: rgba(126, 200, 169, 0.16);
-      border: 1px solid var(--avail-border);
+      display: inline-block; margin-left: 0.35rem; padding: 0.12rem 0.48rem;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+      color: var(--avail-text); background: rgba(126, 200, 169, 0.16); border: 1px solid var(--avail-border);
     }
 
     .order-filter-btn {
-      padding: 0.48rem 0.88rem;
-      background: rgba(26, 31, 38, 0.78);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-silver);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      touch-action: manipulation;
+      padding: 0.48rem 0.88rem; background: rgba(26, 31, 38, 0.78); border: 1px solid var(--hairline-border);
+      color: var(--platinum-silver); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.85px; text-transform: uppercase; cursor: pointer; transition: all 0.22s ease; touch-action: manipulation;
     }
-
-    .order-filter-btn.role-hidden {
-      display: none !important;
-    }
-
-    .order-filter-btn:hover,
-    .order-filter-btn.active {
+    .order-filter-btn.role-hidden { display: none !important; }
+    .order-filter-btn:hover, .order-filter-btn.active {
       background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border-color: var(--platinum-bright);
+      color: var(--charcoal-void); border-color: var(--platinum-bright);
     }
 
     .btn-add-stock {
-      padding: 0.82rem 1.45rem;
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border: 1px solid var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      touch-action: manipulation;
+      padding: 0.82rem 1.45rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+      transition: all 0.25s ease; white-space: nowrap; flex-shrink: 0; touch-action: manipulation;
     }
-
-    .btn-add-stock.role-hidden {
-      display: none !important;
-    }
-
-    .btn-add-stock:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
-    }
+    .btn-add-stock.role-hidden { display: none !important; }
+    .btn-add-stock:hover { background: #ffffff; transform: translateY(-1px); }
 
     .payment-notice-banner {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-      padding: clamp(0.85rem, 2.2vw, 1.15rem);
-      margin-bottom: 1.25rem;
-      background: linear-gradient(
-        135deg,
-        rgba(184, 199, 219, 0.14),
-        rgba(26, 31, 38, 0.84) 65%,
-        rgba(11, 13, 16, 0.92) 100%
-      );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--done-acc-border);
-      border-left: 4px solid var(--done-acc-accent);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      display: flex; align-items: flex-start; gap: 0.85rem; padding: clamp(0.85rem, 2.2vw, 1.15rem); margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, rgba(184,199,219,0.14), rgba(26,31,38,0.84) 65%, rgba(11,13,16,0.92) 100%);
+      backdrop-filter: blur(12px); border: 1px solid var(--done-acc-border); border-left: 4px solid var(--done-acc-accent);
     }
-
     .payment-notice-icon {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(184, 199, 219, 0.16);
-      border: 1px solid var(--done-acc-border);
-      color: var(--done-acc-text);
-      margin-top: 0.05rem;
+      flex-shrink: 0; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(184, 199, 219, 0.16); border: 1px solid var(--done-acc-border); color: var(--done-acc-text);
     }
+    .payment-notice-content { display: flex; flex-direction: column; gap: 0.22rem; min-width: 0; }
+    .payment-notice-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; color: var(--done-acc-text); }
+    .payment-notice-text { font-size: 0.8rem; line-height: 1.48; color: var(--platinum-silver); }
+    .payment-notice-text strong { color: var(--platinum-bright); }
 
-    .payment-notice-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-      min-width: 0;
-    }
-
-    .payment-notice-title {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1.15px;
-      text-transform: uppercase;
-      color: var(--done-acc-text);
-    }
-
-    .payment-notice-text {
-      font-size: 0.8rem;
-      line-height: 1.48;
-      color: var(--platinum-silver);
-    }
-
-    .payment-notice-text strong {
-      color: var(--platinum-bright);
-      font-weight: 700;
-    }
-
-    /* Mobile Status Lookup Bar */
     .mobile-status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 1rem;
-      padding: 0.85rem 1.05rem;
-      margin-bottom: 1.35rem;
-      background: rgba(11, 13, 16, 0.84);
-      border: 1px solid var(--hairline-border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem 1rem;
+      padding: 0.85rem 1.05rem; margin-bottom: 1.35rem; background: rgba(11, 13, 16, 0.84); border: 1px solid var(--hairline-border);
     }
-
-    .mobile-status-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      flex: 1 1 280px;
-    }
-
+    .mobile-status-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; flex: 1 1 280px; }
     .mobile-status-input {
-      flex: 1 1 180px;
-      min-width: 150px;
-      padding: 0.52rem 0.78rem;
-      background: rgba(20, 24, 31, 0.9);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.82rem, 16px);
-      outline: none;
+      flex: 1 1 180px; min-width: 150px; padding: 0.52rem 0.78rem; background: rgba(20, 24, 31, 0.9);
+      border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.82rem, 16px); outline: none;
     }
-
-    .mobile-status-input:focus {
-      border-color: var(--platinum-bright);
-    }
-
+    .mobile-status-input:focus { border-color: var(--platinum-bright); }
     .btn-status-lookup {
-      padding: 0.54rem 0.95rem;
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border: 1px solid var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
+      padding: 0.54rem 0.95rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
     }
-
     .mobile-status-output {
-      display: none;
-      width: 100%;
-      padding: 0.7rem 0.85rem;
-      font-size: 0.78rem;
-      line-height: 1.48;
-      background: rgba(26, 31, 38, 0.88);
-      border-left: 3px solid var(--avail-accent);
-      color: var(--platinum-bright);
+      display: none; width: 100%; padding: 0.7rem 0.85rem; font-size: 0.78rem; line-height: 1.48;
+      background: rgba(26, 31, 38, 0.88); border-left: 3px solid var(--avail-accent); color: var(--platinum-bright);
     }
+    .mobile-status-output.show { display: block; }
+    .mobile-status-output.warn { border-left-color: var(--warn-accent); color: var(--warn-text); }
 
-    .mobile-status-output.show {
-      display: block;
-    }
-
-    .mobile-status-output.warn {
-      border-left-color: var(--warn-accent);
-      color: var(--warn-text);
-    }
-
-    .stock-box-wrap {
-      display: none;
-      margin-bottom: 1.75rem;
-    }
-
-    .stock-box-wrap.open {
-      display: block;
-      animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+    .stock-box-wrap { display: none; margin-bottom: 1.75rem; }
+    .stock-box-wrap.open { display: block; animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
     .platinum-box {
-      background: linear-gradient(
-        155deg,
-        rgba(215, 222, 231, 0.13),
-        rgba(26, 31, 38, 0.88) 55%,
-        rgba(11, 13, 16, 0.95) 100%
-      );
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline-strong);
-      padding: clamp(1.1rem, 3vw, 2rem);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(243, 246, 250, 0.12);
+      background: linear-gradient(155deg, rgba(215,222,231,0.13), rgba(26,31,38,0.88) 55%, rgba(11,13,16,0.95) 100%);
+      backdrop-filter: blur(14px); border: 1px solid var(--hairline-strong); padding: clamp(1.1rem, 3vw, 2rem);
     }
 
     .box-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-bottom: 1rem;
-      margin-bottom: 1.3rem;
-      border-bottom: 1px solid var(--hairline-border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      padding-bottom: 1rem; margin-bottom: 1.3rem; border-bottom: 1px solid var(--hairline-border);
     }
-
-    .box-top h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-      font-weight: 600;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--platinum-bright);
-    }
+    .box-top h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 600; text-transform: uppercase; color: var(--platinum-bright); }
 
     .btn-close-box {
-      background: rgba(26, 31, 38, 0.8);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-silver);
-      padding: 0.45rem 0.85rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
+      background: rgba(26, 31, 38, 0.8); border: 1px solid var(--hairline-border); color: var(--platinum-silver);
+      padding: 0.45rem 0.85rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
     }
+    .btn-close-box:hover { background: rgba(215, 222, 231, 0.2); color: var(--platinum-bright); border-color: var(--hairline-strong); }
 
-    .btn-close-box:hover {
-      background: rgba(215, 222, 231, 0.2);
-      color: var(--platinum-bright);
-      border-color: var(--hairline-strong);
-    }
-
-    .stock-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      min-width: 0;
-    }
-
+    .stock-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
     .field label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--platinum-silver);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.35rem;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--platinum-silver); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem;
     }
+    .optional-tag { font-size: 0.64rem; font-style: italic; text-transform: lowercase; color: var(--platinum-muted); }
+    .locked-tag { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--platinum-silver); background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-border); padding: 0.12rem 0.42rem; }
 
-    .optional-tag {
-      font-size: 0.64rem;
-      font-style: italic;
-      text-transform: lowercase;
-      letter-spacing: 0.4px;
-      color: var(--platinum-muted);
+    .field input, .field textarea {
+      width: 100%; min-width: 0; padding: 0.76rem 0.9rem; background: rgba(11, 13, 16, 0.88);
+      border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: max(0.88rem, 16px); outline: none;
     }
-
-    .locked-tag {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--platinum-silver);
-      background: rgba(37, 44, 54, 0.85);
-      border: 1px solid var(--hairline-border);
-      padding: 0.12rem 0.42rem;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      min-width: 0;
-      padding: 0.76rem 0.9rem;
-      background: rgba(11, 13, 16, 0.88);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.88rem, 16px);
-      outline: none;
-      transition: border-color 0.24s ease, background 0.24s ease;
-    }
-
-    .field textarea {
-      min-height: 76px;
-      resize: vertical;
-      line-height: 1.45;
-    }
-
-    .field input:read-only,
-    .field input[readonly] {
-      background: rgba(26, 31, 38, 0.82);
-      border-color: var(--hairline-border);
-      color: var(--platinum-mist);
-      cursor: not-allowed;
-    }
-
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: rgba(171, 181, 194, 0.58);
-    }
-
-    .field input:not(:read-only):focus,
-    .field textarea:focus {
-      border-color: var(--platinum-bright);
-      background: rgba(37, 44, 54, 0.92);
-    }
+    .field textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
+    .field input:read-only { background: rgba(26, 31, 38, 0.82); color: var(--platinum-mist); cursor: not-allowed; }
+    .field input:not(:read-only):focus, .field textarea:focus { border-color: var(--platinum-bright); background: rgba(37, 44, 54, 0.92); }
 
     .form-total-box {
-      padding: 0.95rem 1.15rem;
-      background: linear-gradient(
-        135deg,
-        rgba(126, 200, 169, 0.14),
-        rgba(26, 31, 38, 0.86) 65%,
-        rgba(11, 13, 16, 0.94) 100%
-      );
-      border: 1px solid var(--avail-border);
-      border-left: 4px solid var(--avail-accent);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+      padding: 0.95rem 1.15rem; background: linear-gradient(135deg, rgba(126,200,169,0.14), rgba(26,31,38,0.86) 65%, rgba(11,13,16,0.94) 100%);
+      border: 1px solid var(--avail-border); border-left: 4px solid var(--avail-accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
     }
-
-    .form-total-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-      min-width: 0;
-    }
-
-    .form-total-eyebrow {
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      color: var(--avail-text);
-    }
-
-    .form-total-formula {
-      font-size: 0.78rem;
-      color: var(--platinum-silver);
-    }
-
-    .form-total-amount {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.5vw, 1.75rem);
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--platinum-bright);
-    }
+    .form-total-meta { display: flex; flex-direction: column; gap: 0.22rem; }
+    .form-total-eyebrow { font-size: 0.66rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--avail-text); }
+    .form-total-formula { font-size: 0.78rem; color: var(--platinum-silver); }
+    .form-total-amount { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.5vw, 1.75rem); font-weight: 700; color: var(--platinum-bright); }
 
     .card-total-price-box {
-      grid-column: 1 / -1;
-      margin-top: 0.25rem;
-      padding: 0.78rem 0.95rem;
-      background: linear-gradient(
-        135deg,
-        rgba(126, 200, 169, 0.14),
-        rgba(26, 31, 38, 0.84) 70%
-      );
-      border: 1px solid var(--avail-border);
-      border-left: 4px solid var(--avail-accent);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 0.75rem;
+      grid-column: 1 / -1; margin-top: 0.25rem; padding: 0.78rem 0.95rem;
+      background: linear-gradient(135deg, rgba(126,200,169,0.14), rgba(26,31,38,0.84) 70%);
+      border: 1px solid var(--avail-border); border-left: 4px solid var(--avail-accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem;
     }
-
     .stock-card.is-accepted-completed .card-total-price-box {
-      background: linear-gradient(
-        135deg,
-        rgba(184, 199, 219, 0.15),
-        rgba(26, 31, 38, 0.84) 70%
-      );
-      border-color: var(--done-acc-border);
-      border-left-color: var(--done-acc-accent);
+      background: linear-gradient(135deg, rgba(184,199,219,0.15), rgba(26,31,38,0.84) 70%);
+      border-color: var(--done-acc-border); border-left-color: var(--done-acc-accent);
     }
+    .card-total-label-group { display: flex; flex-direction: column; gap: 0.14rem; }
+    .card-total-label { font-size: 0.64rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--avail-text); }
+    .stock-card.is-accepted-completed .card-total-label { color: var(--done-acc-text); }
+    .card-total-sub { font-size: 0.7rem; color: var(--platinum-silver); }
+    .card-total-value { font-size: clamp(1rem, 1.6vw, 1.12rem); font-weight: 700; color: var(--platinum-bright); white-space: nowrap; }
 
-    .card-total-label-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.14rem;
-      min-width: 0;
-    }
-
-    .card-total-label {
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--avail-text);
-    }
-
-    .stock-card.is-accepted-completed .card-total-label {
-      color: var(--done-acc-text);
-    }
-
-    .card-total-sub {
-      font-size: 0.7rem;
-      color: var(--platinum-silver);
-    }
-
-    .card-total-value {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1rem, 1.6vw, 1.12rem);
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--platinum-bright);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
-    }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 0.35rem; }
 
     .btn-save-stock {
-      padding: 0.82rem 1.75rem;
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border: 1px solid var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.24s ease;
-      touch-action: manipulation;
+      padding: 0.82rem 1.75rem; background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
+      color: var(--charcoal-void); border: 1px solid var(--platinum-bright); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
     }
-
-    .btn-save-stock:hover:not(:disabled) {
-      background: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .btn-save-stock:disabled {
-      background: rgba(26, 31, 38, 0.55);
-      color: var(--platinum-muted);
-      border-color: var(--hairline-border);
-      cursor: not-allowed;
-      opacity: 0.65;
-      transform: none;
-    }
+    .btn-save-stock:hover:not(:disabled) { background: #ffffff; transform: translateY(-1px); }
+    .btn-save-stock:disabled { background: rgba(26, 31, 38, 0.55); color: var(--platinum-muted); border-color: var(--hairline-border); cursor: not-allowed; opacity: 0.65; }
 
     .status-msg {
-      display: none;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      font-size: 0.8rem;
-      background: rgba(37, 44, 54, 0.85);
-      border: 1px solid var(--hairline-strong);
-      border-left: 3px solid var(--platinum-bright);
-      color: var(--platinum-bright);
+      display: none; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.8rem;
+      background: rgba(37, 44, 54, 0.85); border: 1px solid var(--hairline-strong); border-left: 3px solid var(--platinum-bright); color: var(--platinum-bright);
     }
-
-    .status-msg.show {
-      display: block;
-    }
+    .status-msg.show { display: block; }
+    .status-msg.error { border-left-color: var(--warn-accent); color: var(--warn-text); }
 
     .ledger-section {
-      background: linear-gradient(
-        155deg,
-        rgba(215, 222, 231, 0.11),
-        rgba(26, 31, 38, 0.86) 55%,
-        rgba(11, 13, 16, 0.94) 100%
-      );
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline-border);
-      padding: clamp(1.1rem, 3vw, 2rem);
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(155deg, rgba(215,222,231,0.11), rgba(26,31,38,0.86) 55%, rgba(11,13,16,0.94) 100%);
+      backdrop-filter: blur(14px); border: 1px solid var(--hairline-border); padding: clamp(1.1rem, 3vw, 2rem);
     }
-
     .ledger-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem 1rem;
-      padding-bottom: 1rem;
-      margin-bottom: 1.1rem;
-      border-bottom: 1px solid var(--hairline-border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.85rem 1rem; padding-bottom: 1rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--hairline-border);
     }
+    .ledger-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 0.95rem; flex: 1 1 480px; min-width: 0; }
+    .ledger-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 600; text-transform: uppercase; color: var(--platinum-bright); }
 
-    .ledger-title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 0.95rem;
-      flex: 1 1 480px;
-      min-width: 0;
-    }
+    .ledger-search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; flex: 1 1 280px; min-width: 0; }
+    .ledger-search-input { flex: 1 1 170px; min-width: 140px; padding: 0.5rem 0.75rem; background: rgba(11,13,16,0.86); border: 1px solid var(--hairline-border); color: var(--platinum-bright); font-size: max(0.8rem, 16px); outline: none; }
+    .ledger-sort-select, .btn-sort-dir { padding: 0.5rem 0.68rem; background: rgba(11,13,16,0.88); border: 1px solid var(--hairline-border); color: var(--platinum-silver); font-size: 0.74rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 
-    .ledger-header h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--platinum-bright);
-    }
+    .ledger-right-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+    .btn-clear-filter { display: none; padding: 0.38rem 0.72rem; background: transparent; border: 1px solid var(--hairline-strong); color: var(--platinum-bright); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .btn-clear-filter.show { display: inline-block; }
+    .ledger-count { font-size: 0.74rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 0.38rem 0.75rem; color: var(--platinum-silver); background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); white-space: nowrap; }
 
-    .ledger-search-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      flex: 1 1 280px;
-      min-width: 0;
-    }
+    .color-legend { display: none; flex-wrap: wrap; align-items: center; gap: 0.65rem 1rem; margin-bottom: 1.25rem; padding: 0.65rem 0.9rem; background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); font-size: 0.72rem; color: var(--platinum-silver); }
+    .color-legend.show { display: flex; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .legend-swatch { width: 11px; height: 11px; display: inline-block; }
+    .legend-swatch.swatch-active-acc { background: var(--avail-accent); }
+    .legend-swatch.swatch-completed { background: var(--done-acc-accent); }
 
-    .ledger-search-input {
-      flex: 1 1 170px;
-      min-width: 140px;
-      padding: 0.5rem 0.75rem;
-      background: rgba(11, 13, 16, 0.86);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.8rem, 16px);
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .ledger-search-input:focus {
-      border-color: var(--platinum-bright);
-      background: rgba(37, 44, 54, 0.9);
-    }
-
-    .ledger-search-input::placeholder {
-      color: rgba(171, 181, 194, 0.62);
-    }
-
-    .ledger-sort-select {
-      padding: 0.5rem 0.68rem;
-      background: rgba(11, 13, 16, 0.88);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-silver);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 500;
-      outline: none;
-      cursor: pointer;
-      transition: border-color 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .ledger-sort-select:focus {
-      border-color: var(--platinum-bright);
-      color: var(--platinum-bright);
-    }
-
-    .btn-sort-dir {
-      padding: 0.5rem 0.68rem;
-      background: rgba(26, 31, 38, 0.78);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-silver);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .btn-sort-dir:hover {
-      background: rgba(215, 222, 231, 0.18);
-      color: var(--platinum-bright);
-      border-color: var(--hairline-strong);
-    }
-
-    .ledger-right-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .btn-clear-filter {
-      display: none;
-      padding: 0.38rem 0.72rem;
-      background: transparent;
-      border: 1px solid var(--hairline-strong);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .btn-clear-filter.show {
-      display: inline-block;
-    }
-
-    .ledger-count {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.38rem 0.75rem;
-      color: var(--platinum-silver);
-      background: rgba(11, 13, 16, 0.82);
-      border: 1px solid var(--hairline-border);
-      white-space: nowrap;
-    }
-
-    .color-legend {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem 1rem;
-      margin-bottom: 1.25rem;
-      padding: 0.65rem 0.9rem;
-      background: rgba(11, 13, 16, 0.82);
-      border: 1px solid var(--hairline-border);
-      font-size: 0.72rem;
-      color: var(--platinum-silver);
-    }
-
-    .color-legend.show {
-      display: flex;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .legend-swatch {
-      width: 11px;
-      height: 11px;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-
-    .legend-swatch.swatch-active-acc {
-      background: var(--avail-accent);
-      box-shadow: 0 0 7px rgba(126, 200, 169, 0.45);
-    }
-
-    .legend-swatch.swatch-completed {
-      background: var(--done-acc-accent);
-      box-shadow: 0 0 7px rgba(184, 199, 219, 0.4);
-    }
-
-    .stock-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem;
-    }
-
-    @keyframes availableGreenGlow {
-      0%, 100% {
-        box-shadow: 0 0 10px rgba(126, 200, 169, 0.14), 0 12px 26px rgba(0, 0, 0, 0.42);
-        border-color: var(--avail-border);
-      }
-      50% {
-        box-shadow: 0 0 18px rgba(126, 200, 169, 0.25), 0 14px 30px rgba(0, 0, 0, 0.48);
-        border-color: rgba(196, 240, 221, 0.58);
-      }
-    }
+    .stock-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
 
     .stock-card {
-      border-radius: 0;
-      padding: clamp(1rem, 2.4vw, 1.4rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-      min-width: 0;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      padding: clamp(1rem, 2.4vw, 1.4rem); display: flex; flex-direction: column; justify-content: space-between;
+      gap: 1rem; min-width: 0; backdrop-filter: blur(12px);
     }
-
-    .stock-card.is-available {
-      background: linear-gradient(
-        155deg,
-        rgba(126, 200, 169, 0.11),
-        rgba(26, 31, 38, 0.86) 55%,
-        rgba(11, 13, 16, 0.94) 100%
-      );
-      border: 1px solid var(--avail-border);
-      border-left: 3px solid var(--avail-accent);
-      animation: availableGreenGlow 2.8s ease-in-out infinite;
+    .stock-card.is-available, .stock-card.is-accepted-active {
+      background: linear-gradient(155deg, rgba(126,200,169,0.11), rgba(26,31,38,0.86) 55%, rgba(11,13,16,0.94) 100%);
+      border: 1px solid var(--avail-border); border-left: 3px solid var(--avail-accent);
     }
-
-    .stock-card.is-accepted-active {
-      animation: none !important;
-      background: linear-gradient(
-        158deg,
-        rgba(126, 200, 169, 0.12),
-        rgba(26, 31, 38, 0.86) 54%,
-        rgba(11, 13, 16, 0.94) 100%
-      );
-      border: 1px solid var(--avail-border);
-      border-left: 3px solid var(--avail-accent);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-    }
-
     .stock-card.is-accepted-completed {
-      animation: none !important;
-      background: linear-gradient(
-        158deg,
-        rgba(184, 199, 219, 0.12),
-        rgba(26, 31, 38, 0.86) 54%,
-        rgba(11, 13, 16, 0.94) 100%
-      );
-      border: 1px solid var(--done-acc-border);
-      border-left: 3px solid var(--done-acc-accent);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      background: linear-gradient(158deg, rgba(184,199,219,0.12), rgba(26,31,38,0.86) 54%, rgba(11,13,16,0.94) 100%);
+      border: 1px solid var(--done-acc-border); border-left: 3px solid var(--done-acc-accent);
     }
 
-    .stock-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.65rem 0.75rem;
+    .stock-card-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem 0.75rem; }
+    .stock-card-heading { min-width: 0; flex: 1 1 200px; }
+    .fish-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.55rem; }
+    .fish-name-highlight { font-size: clamp(1rem, 1.7vw, 1.18rem); font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--platinum-bright); overflow-wrap: anywhere; }
+
+    .strain-pill-btn, .status-pill {
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.64rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; padding: 0.24rem 0.62rem; white-space: nowrap;
+    }
+    .stock-card.is-available .strain-pill-btn, .stock-card.is-accepted-active .strain-pill-btn,
+    .stock-card.is-available .status-pill, .stock-card.is-accepted-active .status-pill {
+      color: var(--avail-text); background: rgba(126,200,169,0.14); border: 1px solid var(--avail-border);
+    }
+    .stock-card.is-accepted-completed .strain-pill-btn, .stock-card.is-accepted-completed .status-pill {
+      color: var(--done-acc-text); background: rgba(184,199,219,0.14); border: 1px solid var(--done-acc-border);
     }
 
-    .stock-card-heading {
-      min-width: 0;
-      flex: 1 1 200px;
-    }
-
-    .fish-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem 0.55rem;
-    }
-
-    .fish-name-highlight {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1rem, 1.7vw, 1.18rem);
-      font-weight: 700;
-      line-height: 1.22;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--platinum-bright);
-      overflow-wrap: anywhere;
-    }
-
-    .strain-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.24rem 0.62rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    .stock-card.is-available .strain-pill-btn,
-    .stock-card.is-accepted-active .strain-pill-btn {
-      color: var(--avail-text);
-      background: rgba(126, 200, 169, 0.14);
-      border: 1px solid var(--avail-border);
-    }
-
-    .stock-card.is-accepted-completed .strain-pill-btn {
-      color: var(--done-acc-text);
-      background: rgba(184, 199, 219, 0.14);
-      border: 1px solid var(--done-acc-border);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-      justify-content: flex-end;
-    }
-
-    .status-pill {
-      font-size: 0.63rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.26rem 0.62rem;
-      white-space: nowrap;
-    }
-
-    .stock-card.is-available .status-pill,
-    .stock-card.is-accepted-active .status-pill {
-      color: var(--avail-text);
-      background: rgba(126, 200, 169, 0.14);
-      border: 1px solid var(--avail-border);
-    }
-
-    .stock-card.is-accepted-completed .status-pill {
-      color: var(--done-acc-text);
-      background: rgba(184, 199, 219, 0.14);
-      border: 1px solid var(--done-acc-border);
-    }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .seller-line { margin-top: 0.44rem; font-size: 0.77rem; color: var(--platinum-silver); overflow-wrap: anywhere; }
+    .seller-line strong { color: var(--platinum-bright); }
 
     .btn-delete-completed {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      background: rgba(184, 199, 219, 0.12);
-      border: 1px solid var(--done-acc-border);
-      color: var(--done-acc-text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-      touch-action: manipulation;
+      display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+      background: rgba(184,199,219,0.12); border: 1px solid var(--done-acc-border); color: var(--done-acc-text); cursor: pointer;
     }
-
-    .btn-delete-completed:hover {
-      background: rgba(242, 162, 162, 0.18);
-      border-color: rgba(242, 162, 162, 0.65);
-      color: #ffd4d4;
-      transform: translateY(-1px);
-    }
-
-    .seller-line {
-      margin-top: 0.44rem;
-      font-size: 0.77rem;
-      color: var(--platinum-silver);
-      overflow-wrap: anywhere;
-    }
-
-    .seller-line strong {
-      color: var(--platinum-bright);
-      font-weight: 600;
-    }
-
-    .stock-card.is-available .seller-line strong,
-    .stock-card.is-accepted-active .seller-line strong {
-      color: var(--avail-text);
-    }
-
-    .stock-card.is-accepted-completed .seller-line strong {
-      color: var(--done-acc-text);
-    }
+    .btn-delete-completed:hover { background: rgba(242,162,162,0.18); border-color: rgba(242,162,162,0.65); color: #ffd4d4; }
 
     .accepted-dossier {
-      margin-top: 0.8rem;
-      padding: 0.78rem 0.92rem;
-      font-size: 0.78rem;
-      color: var(--platinum-bright);
-      background: rgba(11, 13, 16, 0.82);
-      border: 1px solid var(--hairline-border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      margin-top: 0.8rem; padding: 0.78rem 0.92rem; font-size: 0.78rem; color: var(--platinum-bright);
+      background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); display: flex; flex-direction: column; gap: 0.35rem;
     }
-
-    .stock-card.is-available .accepted-dossier,
-    .stock-card.is-accepted-active .accepted-dossier {
-      border-left: 2px solid var(--avail-accent);
-    }
-
-    .stock-card.is-accepted-completed .accepted-dossier {
-      border-left: 2px solid var(--done-acc-accent);
-    }
-
-    .accepted-dossier-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .accepted-dossier-headline {
-      color: var(--platinum-bright);
-      font-weight: 600;
-      overflow-wrap: anywhere;
-      min-width: 0;
-      flex: 1 1 160px;
-    }
-
-    .stock-card.is-available .accepted-dossier-headline strong,
-    .stock-card.is-accepted-active .accepted-dossier-headline strong {
-      color: var(--avail-text);
-    }
-
-    .stock-card.is-accepted-completed .accepted-dossier-headline strong {
-      color: var(--done-acc-text);
-    }
+    .accepted-dossier-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .accepted-dossier-headline { font-weight: 600; flex: 1 1 160px; overflow-wrap: anywhere; }
+    .accepted-dossier-meta { font-size: 0.73rem; color: var(--platinum-silver); line-height: 1.48; overflow-wrap: anywhere; }
+    .dossier-direct-pay-note { margin-top: 0.15rem; padding-top: 0.35rem; border-top: 1px dashed var(--hairline-border); font-size: 0.69rem; color: var(--done-acc-text); }
+    .waiting-buyer-badge { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: var(--avail-text); background: rgba(126,200,169,0.14); border: 1px solid var(--avail-border); padding: 0.22rem 0.52rem; width: fit-content; }
 
     .btn-copy-contact {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.3rem;
-      padding: 0.34rem 0.68rem;
-      min-height: 32px;
-      background: rgba(37, 44, 54, 0.85);
-      border: 1px solid var(--hairline-strong);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.34rem 0.68rem; min-height: 32px;
+      background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-strong); color: var(--platinum-bright);
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
     }
+    .btn-copy-contact.copied { background: rgba(126,200,169,0.2); border-color: var(--avail-accent); color: var(--avail-text); }
 
-    .btn-copy-contact:hover {
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border-color: var(--platinum-bright);
-    }
+    .stock-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.9rem; font-size: 0.8rem; color: var(--platinum-silver); margin-top: 0.85rem; }
+    .stock-spec-item { min-width: 0; overflow-wrap: anywhere; }
+    .stock-spec-item span { display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase; color: var(--platinum-muted); margin-bottom: 0.12rem; }
 
-    .btn-copy-contact.copied {
-      background: rgba(126, 200, 169, 0.2);
-      border-color: var(--avail-accent);
-      color: var(--avail-text);
-    }
+    .fulfillment-panel { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--hairline-border); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; }
+    .fulfillment-slot { background: rgba(11,13,16,0.82); border: 1px solid var(--hairline-border); padding: 0.68rem 0.78rem; display: flex; flex-direction: column; gap: 0.45rem; }
 
-    .accepted-dossier-meta {
-      font-size: 0.73rem;
-      color: var(--platinum-silver);
-      line-height: 1.48;
-      overflow-wrap: anywhere;
+    .btn-fulfill-send, .btn-fulfill-received, .btn-fulfill-waiting {
+      width: 100%; padding: 0.56rem 0.82rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
+    .btn-fulfill-send { background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); color: var(--charcoal-void); border: 1px solid var(--platinum-bright); }
+    .btn-fulfill-received { background: rgba(126,200,169,0.22); color: var(--avail-text); border: 1px solid var(--avail-accent); }
+    .btn-fulfill-waiting { background: rgba(126,200,169,0.14); color: var(--avail-text); border: 1px solid var(--avail-border); cursor: not-allowed; }
+    .btn-fulfill-locked { background: rgba(26,31,38,0.6) !important; color: var(--platinum-muted) !important; border: 1px solid var(--hairline-border) !important; opacity: 0.62; cursor: not-allowed !important; }
+    .btn-fulfill-done { background: rgba(184,199,219,0.14) !important; color: var(--done-acc-text) !important; border: 1px solid var(--done-acc-border) !important; cursor: not-allowed !important; }
 
-    .accepted-dossier-meta strong {
-      color: var(--platinum-bright);
-      font-weight: 500;
-    }
+    .fulfill-time-caption { font-size: 0.67rem; color: var(--platinum-muted); line-height: 1.38; }
+    .timestamps-row { display: flex; flex-direction: column; gap: 0.18rem; font-size: 0.71rem; color: var(--platinum-muted); }
+    .timestamps-row span strong { color: var(--platinum-silver); font-weight: 500; }
 
-    .dossier-direct-pay-note {
-      margin-top: 0.15rem;
-      padding-top: 0.35rem;
-      border-top: 1px dashed var(--hairline-border);
-      font-size: 0.69rem;
-      color: var(--done-acc-text);
-    }
+    .stock-card-footer { padding-top: 0.78rem; border-top: 1px solid var(--hairline-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+    .card-btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 
-    .waiting-buyer-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.85px;
-      text-transform: uppercase;
-      color: var(--avail-text);
-      background: rgba(126, 200, 169, 0.14);
-      border: 1px solid var(--avail-border);
-      padding: 0.22rem 0.52rem;
-      width: fit-content;
-    }
+    .btn-accept-order { background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver)); border: 1px solid var(--platinum-bright); color: var(--charcoal-void); padding: 0.42rem 0.82rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .btn-edit-stock { background: rgba(37,44,54,0.85); border: 1px solid var(--hairline-strong); color: var(--platinum-bright); padding: 0.42rem 0.76rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .btn-delete-stock { background: transparent; border: 1px solid var(--hairline-border); color: var(--platinum-mist); padding: 0.42rem 0.76rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .btn-delete-stock:hover { background: rgba(242,162,162,0.14); color: #ffd4d4; border-color: rgba(242,162,162,0.55); }
 
-    .stock-specs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem 0.9rem;
-      font-size: 0.8rem;
-      color: var(--platinum-silver);
-    }
+    .empty-ledger { padding: 2.2rem 1.25rem; text-align: center; border: 1px dashed var(--hairline-strong); background: rgba(11,13,16,0.78); color: var(--platinum-silver); font-size: 0.88rem; }
 
-    .stock-spec-item {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11,13,16,0.88); backdrop-filter: blur(12px); z-index: 200; display: none; align-items: center; justify-content: center; padding: clamp(0.75rem, 3vw, 1.25rem); }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; background: linear-gradient(155deg, rgba(37,44,54,0.96), rgba(11,13,16,0.98)); border: 1px solid var(--hairline-strong); padding: clamp(1.15rem, 3.5vw, 1.65rem); }
+    .modal-card h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 3vw, 1.7rem); font-weight: 600; color: var(--platinum-bright); margin-bottom: 0.35rem; }
+    .modal-card p { font-size: 0.8rem; color: var(--platinum-silver); margin-bottom: 1rem; line-height: 1.45; }
 
-    .stock-spec-item span {
-      display: block;
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--platinum-muted);
-      margin-bottom: 0.12rem;
-    }
+    .confirm-summary-box { padding: 0.75rem 0.9rem; margin-bottom: 0.9rem; background: rgba(11,13,16,0.86); border: 1px solid var(--hairline-border); border-left: 2px solid var(--avail-accent); font-size: 0.78rem; color: var(--platinum-silver); line-height: 1.5; }
+    .confirm-summary-box strong { color: var(--platinum-bright); }
+    .modal-reason-wrap { display: none; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .modal-reason-wrap.show { display: flex; }
+    .modal-payment-disclaimer { padding: 0.75rem 0.9rem; margin-bottom: 0.9rem; background: rgba(184,199,219,0.12); border: 1px solid var(--done-acc-border); border-left: 3px solid var(--done-acc-accent); font-size: 0.78rem; line-height: 1.5; color: var(--done-acc-text); }
 
-    .fulfillment-panel {
-      margin-top: 0.9rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--hairline-border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.7rem;
-    }
+    .manual-copy-box { display: none; margin-top: 0.75rem; padding: 0.65rem 0.75rem; background: rgba(11,13,16,0.92); border: 1px solid var(--hairline-strong); font-size: 0.75rem; color: var(--platinum-bright); }
+    .manual-copy-box.show { display: block; }
+    .manual-copy-box textarea { width: 100%; margin-top: 0.4rem; padding: 0.5rem; background: rgba(26,31,38,0.82); border: 1px solid var(--hairline-border); color: var(--platinum-bright); min-height: 64px; }
 
-    .fulfillment-slot {
-      background: rgba(11, 13, 16, 0.82);
-      border: 1px solid var(--hairline-border);
-      padding: 0.68rem 0.78rem;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.45rem;
-    }
-
-    .btn-fulfill-send {
-      width: 100%;
-      padding: 0.56rem 0.82rem;
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border: 1px solid var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      touch-action: manipulation;
-    }
-
-    .btn-fulfill-send:hover:not(:disabled) {
-      background: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .btn-fulfill-waiting {
-      width: 100%;
-      padding: 0.56rem 0.82rem;
-      background: rgba(126, 200, 169, 0.14) !important;
-      color: var(--avail-text) !important;
-      border: 1px solid var(--avail-border) !important;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: not-allowed !important;
-      opacity: 0.92;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-    }
-
-    .btn-fulfill-received {
-      width: 100%;
-      padding: 0.56rem 0.82rem;
-      background: rgba(126, 200, 169, 0.22);
-      color: var(--avail-text);
-      border: 1px solid var(--avail-accent);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      touch-action: manipulation;
-    }
-
-    .btn-fulfill-received:hover:not(:disabled) {
-      background: var(--avail-accent);
-      color: var(--charcoal-void);
-      border-color: var(--avail-accent);
-    }
-
-    .btn-fulfill-locked,
-    .btn-fulfill-received.locked-before-send {
-      background: rgba(26, 31, 38, 0.6) !important;
-      color: var(--platinum-muted) !important;
-      border: 1px solid var(--hairline-border) !important;
-      opacity: 0.62 !important;
-      cursor: not-allowed !important;
-      transform: none !important;
-    }
-
-    .btn-fulfill-done,
-    .btn-fulfill-send:disabled,
-    .btn-fulfill-received:disabled {
-      background: rgba(184, 199, 219, 0.14) !important;
-      color: var(--done-acc-text) !important;
-      border: 1px solid var(--done-acc-border) !important;
-      opacity: 0.95;
-      cursor: not-allowed !important;
-      transform: none !important;
-    }
-
-    .btn-fulfill-waiting:disabled {
-      background: rgba(126, 200, 169, 0.14) !important;
-      color: var(--avail-text) !important;
-      border: 1px solid var(--avail-border) !important;
-      opacity: 0.92;
-    }
-
-    .fulfill-time-caption {
-      font-size: 0.67rem;
-      color: var(--platinum-muted);
-      line-height: 1.38;
-      min-height: 1.15em;
-    }
-
-    .fulfill-time-caption strong {
-      color: var(--platinum-silver);
-      font-weight: 600;
-    }
-
-    .timestamps-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.18rem;
-      font-size: 0.71rem;
-      color: var(--platinum-muted);
-      min-width: 0;
-    }
-
-    .timestamps-row span strong {
-      color: var(--platinum-silver);
-      font-weight: 500;
-    }
-
-    .stock-card-footer {
-      padding-top: 0.78rem;
-      border-top: 1px solid var(--hairline-border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
-
-    .card-btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .btn-accept-order {
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      border: 1px solid var(--platinum-bright);
-      color: var(--charcoal-void);
-      padding: 0.42rem 0.82rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .btn-accept-order:hover {
-      background: #ffffff;
-    }
-
-    .btn-edit-stock {
-      background: rgba(37, 44, 54, 0.85);
-      border: 1px solid var(--hairline-strong);
-      color: var(--platinum-bright);
-      padding: 0.42rem 0.76rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .btn-edit-stock:hover {
-      background: linear-gradient(145deg, var(--platinum-bright), var(--platinum-silver));
-      color: var(--charcoal-void);
-      border-color: var(--platinum-bright);
-    }
-
-    .btn-delete-stock {
-      background: transparent;
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-mist);
-      padding: 0.42rem 0.76rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
-    }
-
-    .btn-delete-stock:hover {
-      background: rgba(242, 162, 162, 0.14);
-      color: #ffd4d4;
-      border-color: rgba(242, 162, 162, 0.55);
-    }
-
-    .empty-ledger {
-      padding: 2.2rem 1.25rem;
-      text-align: center;
-      border: 1px dashed var(--hairline-strong);
-      background: rgba(11, 13, 16, 0.78);
-      color: var(--platinum-silver);
-      font-size: 0.88rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 13, 16, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(0.75rem, 3vw, 1.25rem);
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: linear-gradient(155deg, rgba(37, 44, 54, 0.96), rgba(11, 13, 16, 0.98));
-      border: 1px solid var(--hairline-strong);
-      padding: clamp(1.15rem, 3.5vw, 1.65rem);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
-    }
-
-    .modal-card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 3vw, 1.7rem);
-      font-weight: 600;
-      color: var(--platinum-bright);
-      margin-bottom: 0.35rem;
-    }
-
-    .modal-card p {
-      font-size: 0.8rem;
-      color: var(--platinum-silver);
-      margin-bottom: 1rem;
-      line-height: 1.45;
-    }
-
-    .confirm-summary-box {
-      padding: 0.75rem 0.9rem;
-      margin-bottom: 0.9rem;
-      background: rgba(11, 13, 16, 0.86);
-      border: 1px solid var(--hairline-border);
-      border-left: 2px solid var(--avail-accent);
-      font-size: 0.78rem;
-      color: var(--platinum-silver);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .confirm-summary-box strong {
-      color: var(--platinum-bright);
-    }
-
-    .modal-reason-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .modal-reason-wrap.show {
-      display: flex;
-    }
-
-    .modal-payment-disclaimer {
-      padding: 0.75rem 0.9rem;
-      margin-bottom: 0.9rem;
-      background: rgba(184, 199, 219, 0.12);
-      border: 1px solid var(--done-acc-border);
-      border-left: 3px solid var(--done-acc-accent);
-      font-size: 0.78rem;
-      line-height: 1.5;
-      color: var(--done-acc-text);
-    }
-
-    .manual-copy-box {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 0.65rem 0.75rem;
-      background: rgba(11, 13, 16, 0.92);
-      border: 1px solid var(--hairline-strong);
-      font-size: 0.75rem;
-      color: var(--platinum-bright);
-    }
-
-    .manual-copy-box.show {
-      display: block;
-    }
-
-    .manual-copy-box textarea {
-      width: 100%;
-      margin-top: 0.4rem;
-      padding: 0.5rem;
-      background: rgba(26, 31, 38, 0.82);
-      border: 1px solid var(--hairline-border);
-      color: var(--platinum-bright);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: max(0.76rem, 15px);
-      resize: vertical;
-      min-height: 64px;
-    }
-
-    .modal-error {
-      display: none;
-      font-size: 0.76rem;
-      color: #f2a2a2;
-      margin-bottom: 0.75rem;
-      padding: 0.5rem 0.65rem;
-      background: rgba(242, 162, 162, 0.1);
-      border: 1px solid rgba(242, 162, 162, 0.35);
-    }
-
-    .modal-error.show {
-      display: block;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      justify-content: flex-end;
-      margin-top: 1.15rem;
-    }
-
-    @media (max-width: 1024px) {
-      .stock-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-      }
-    }
+    .modal-error { display: none; font-size: 0.76rem; color: #f2a2a2; margin-bottom: 0.75rem; padding: 0.5rem 0.65rem; background: rgba(242,162,162,0.1); border: 1px solid rgba(242,162,162,0.35); }
+    .modal-error.show { display: block; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: flex-end; margin-top: 1.15rem; }
 
     @media (max-width: 780px) {
-      .form-grid-2,
-      .stock-cards {
-        grid-template-columns: 1fr;
-      }
-
-      .desk-header-card {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn-add-stock {
-        width: 100%;
-      }
+      .form-grid-2, .stock-cards { grid-template-columns: 1fr; }
+      .desk-header-card { flex-direction: column; align-items: stretch; }
+      .btn-add-stock { width: 100%; }
     }
 
     @media (max-width: 540px) {
-      .fixed-topbar {
-        height: var(--topbar-height);
-        padding: 0 4.5%;
-        padding-left: max(4.5%, env(safe-area-inset-left));
-        padding-right: max(4.5%, env(safe-area-inset-right));
-      }
-
-      .btn-arctic {
-        padding: 0.55rem 0.9rem;
-        font-size: 0.74rem;
-      }
-
-      .btn-admin-mode,
-      .order-filter-btn,
-      .btn-close-box,
-      .btn-save-stock,
-      .btn-edit-stock,
-      .btn-delete-stock,
-      .btn-accept-order,
-      .btn-copy-contact,
-      .btn-sort-dir,
-      .ledger-sort-select,
-      .btn-status-lookup {
-        min-height: 42px;
-      }
-
-      .btn-admin-mode {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.68rem;
-      }
-
-      .session-controls-row .order-filter-btn {
-        flex: 1 1 calc(33.333% - 0.35rem);
-        text-align: center;
-      }
-
-      .ledger-search-bar,
-      .ledger-search-input,
-      .mobile-status-input,
-      .btn-status-lookup {
-        flex: 1 1 100%;
-      }
-
-      .ledger-sort-select,
-      .btn-sort-dir {
-        flex: 1 1 auto;
-      }
-
-      .stock-specs {
-        grid-template-columns: 1fr;
-      }
-
-      .accepted-dossier-header .btn-copy-contact {
-        width: 100%;
-      }
-
-      .stock-card-footer {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .card-btn-group,
-      .card-btn-group button,
-      .modal-actions button {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .session-controls-row .order-filter-btn {
-        flex: 1 1 100%;
-      }
+      .stock-specs { grid-template-columns: 1fr; }
+      .accepted-dossier-header .btn-copy-contact { width: 100%; }
+      .stock-card-footer { flex-direction: column; align-items: stretch; }
+      .card-btn-group, .card-btn-group button, .modal-actions button { width: 100%; }
     }
   </style>
 </head>
 <body>
-
   <div class="bg-photo-layer" aria-hidden="true">
     <img id="wholesaleBgImg" class="bg-photo-img" src="wholesale.jpg" alt="" />
   </div>
@@ -1817,7 +457,7 @@
 
     <aside class="payment-notice-banner" role="note" aria-label="Direct Payment Notice">
       <div class="payment-notice-icon" aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -1831,16 +471,9 @@
       </div>
     </aside>
 
-    <!-- Mobile Number Status Checker -->
     <section class="mobile-status-bar" aria-label="Check Bulk Order Status by Mobile Number">
       <div class="mobile-status-controls">
-        <input
-          type="tel"
-          id="mobileStatusLookupInput"
-          class="mobile-status-input"
-          placeholder="Check request status by mobile number..."
-          aria-label="Check request status by mobile number"
-        >
+        <input type="tel" id="mobileStatusLookupInput" class="mobile-status-input" placeholder="Check request status by mobile number..." aria-label="Check request status by mobile number">
         <button type="button" class="btn-status-lookup" id="mobileStatusLookupBtn">Check Status</button>
       </div>
       <div class="mobile-status-output" id="mobileStatusOutput"></div>
@@ -1853,7 +486,7 @@
           <button type="button" class="btn-close-box" id="closeStockBoxBtn">Close</button>
         </div>
 
-        <div class="status-msg" id="stockStatusMsg"></div>
+        <div class="status-msg" id="stockStatusMsg" role="status" aria-live="polite"></div>
 
         <form id="wholesaleRequestForm" class="stock-form">
           <div class="form-grid-2">
@@ -1861,7 +494,6 @@
               <label for="dealerName">Wholesale Dealer Name <span class="locked-tag">Fixed · From Sign Up</span></label>
               <input type="text" id="dealerName" placeholder="Sign up required" readonly required>
             </div>
-
             <div class="field">
               <label for="dealerContact">Dealer Contact <span class="optional-tag">(optional)</span></label>
               <input type="text" id="dealerContact" placeholder="Optional contact number or email">
@@ -1873,7 +505,6 @@
               <label for="fishCategory">Fish Name / Category</label>
               <input type="text" id="fishCategory" placeholder="e.g. Guppy, Betta, Cichlids" required>
             </div>
-
             <div class="field">
               <label for="fishStrain">Strain</label>
               <input type="text" id="fishStrain" placeholder="e.g. Full Black, Tuxedo" required>
@@ -1885,7 +516,6 @@
               <label for="requestedQuantity">Required Quantity (Pairs)</label>
               <input type="text" id="requestedQuantity" value="100 pairs" placeholder="100 pairs" required>
             </div>
-
             <div class="field">
               <label for="offerPrice">Offered Price per Pair</label>
               <input type="text" id="offerPrice" placeholder="e.g. ₹350 / pair" required>
@@ -1912,13 +542,7 @@
         <div class="ledger-title-group">
           <h2 id="ledgerHeading">OPEN BULK REQUESTS</h2>
           <div class="ledger-search-bar" role="search" aria-label="Search and sort bulk requests">
-            <input
-              type="search"
-              id="stockSearchInput"
-              class="ledger-search-input"
-              placeholder="Search pincode, fish, strain..."
-              aria-label="Search by pincode, name of fish, or strain"
-            >
+            <input type="search" id="stockSearchInput" class="ledger-search-input" placeholder="Search pincode, fish, strain..." aria-label="Search by pincode, name of fish, or strain">
             <select id="stockSortField" class="ledger-sort-select" aria-label="Sort by field">
               <option value="default">Sort: Default</option>
               <option value="pincode">Pincode</option>
@@ -1935,14 +559,8 @@
       </div>
 
       <div class="color-legend" id="orderColorLegend">
-        <span class="legend-item">
-          <span class="legend-swatch swatch-active-acc"></span>
-          <span>Supply Active (In Progress)</span>
-        </span>
-        <span class="legend-item">
-          <span class="legend-swatch swatch-completed"></span>
-          <span>Completed (Supplied &amp; Received)</span>
-        </span>
+        <span class="legend-item"><span class="legend-swatch swatch-active-acc"></span><span>Supply Active (In Progress)</span></span>
+        <span class="legend-item"><span class="legend-swatch swatch-completed"></span><span>Completed (Supplied &amp; Received)</span></span>
       </div>
 
       <div class="stock-cards" id="stockCardsContainer"></div>
@@ -1954,6 +572,7 @@
     </section>
   </main>
 
+  <!-- Modals -->
   <div class="modal-backdrop" id="fulfillConfirmModalBackdrop">
     <div class="modal-card">
       <h3 id="fulfillConfirmTitle">Confirm Action</h3>
@@ -2059,119 +678,84 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    (function setupBackgroundImageFallback() {
-      const bgImg = document.getElementById('wholesaleBgImg');
-      if (!bgImg) return;
-
-      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-          <defs>
-            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#252C36"/>
-              <stop offset="50%" stop-color="#14181F"/>
-              <stop offset="100%" stop-color="#0B0D10"/>
-            </linearGradient>
-          </defs>
-          <rect width="1600" height="900" fill="url(#cg)"/>
-          <circle cx="320" cy="220" r="180" fill="#D7DEE7" fill-opacity="0.05"/>
-          <circle cx="1240" cy="640" r="240" fill="#ABB5C2" fill-opacity="0.04"/>
-        </svg>
-      `);
-
-      const candidates = [
-        'wholesale.jpg',
-        './wholesale.jpg',
-        'images/wholesale.jpg',
-        './images/wholesale.jpg',
-        'assets/wholesale.jpg',
-        './assets/wholesale.jpg',
-        svgFallback
-      ];
-      let idx = 0;
-
-      bgImg.addEventListener('error', () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          bgImg.src = candidates[idx];
-        }
-      });
-    })();
-
     const WHOLESALE_REQUESTS_KEY = 'tropical_ocean_wholesale_bulk_requests';
     const GUILD_MEMBERS_KEY = 'tropical_ocean_guild_members';
     const SESSION_KEY = 'tropical_ocean_active_user';
     const ADMIN_SESSION_KEY = 'tropical_ocean_admin_unlocked';
     const ADMIN_PASS = '126542';
 
-    const holdTitleTrigger = document.getElementById('holdTitleTrigger');
-    const backToTradeBtn = document.getElementById('backToTradeBtn');
-    const openStockBoxBtn = document.getElementById('openStockBoxBtn');
-    const closeStockBoxBtn = document.getElementById('closeStockBoxBtn');
-    const stockBoxWrap = document.getElementById('stockBoxWrap');
-    const wholesaleRequestForm = document.getElementById('wholesaleRequestForm');
-    const publishStockBtn = document.getElementById('publishStockBtn');
-    const stockStatusMsg = document.getElementById('stockStatusMsg');
-    const stockCardsContainer = document.getElementById('stockCardsContainer');
-    const stockCountBadge = document.getElementById('stockCountBadge');
-    const sessionUserDisplay = document.getElementById('sessionUserDisplay');
-    const sessionRoleBadge = document.getElementById('sessionRoleBadge');
-    const adminAuthBtn = document.getElementById('adminAuthBtn');
-    const orderColorLegend = document.getElementById('orderColorLegend');
+    const $ = (id) => document.getElementById(id);
 
-    const mobileStatusLookupInput = document.getElementById('mobileStatusLookupInput');
-    const mobileStatusLookupBtn = document.getElementById('mobileStatusLookupBtn');
-    const mobileStatusOutput = document.getElementById('mobileStatusOutput');
+    const bgImg = $('wholesaleBgImg');
+    const holdTitleTrigger = $('holdTitleTrigger');
+    const backToTradeBtn = $('backToTradeBtn');
+    const openStockBoxBtn = $('openStockBoxBtn');
+    const closeStockBoxBtn = $('closeStockBoxBtn');
+    const stockBoxWrap = $('stockBoxWrap');
+    const wholesaleRequestForm = $('wholesaleRequestForm');
+    const publishStockBtn = $('publishStockBtn');
+    const stockStatusMsg = $('stockStatusMsg');
+    const stockCardsContainer = $('stockCardsContainer');
+    const stockCountBadge = $('stockCountBadge');
+    const sessionUserDisplay = $('sessionUserDisplay');
+    const sessionRoleBadge = $('sessionRoleBadge');
+    const adminAuthBtn = $('adminAuthBtn');
+    const orderColorLegend = $('orderColorLegend');
 
-    const stockSearchInput = document.getElementById('stockSearchInput');
-    const stockSortField = document.getElementById('stockSortField');
-    const stockSortDirBtn = document.getElementById('stockSortDirBtn');
+    const mobileStatusLookupInput = $('mobileStatusLookupInput');
+    const mobileStatusLookupBtn = $('mobileStatusLookupBtn');
+    const mobileStatusOutput = $('mobileStatusOutput');
 
-    const fulfillConfirmModalBackdrop = document.getElementById('fulfillConfirmModalBackdrop');
-    const fulfillConfirmTitle = document.getElementById('fulfillConfirmTitle');
-    const fulfillConfirmDesc = document.getElementById('fulfillConfirmDesc');
-    const fulfillConfirmSummary = document.getElementById('fulfillConfirmSummary');
-    const fulfillReasonWrap = document.getElementById('fulfillReasonWrap');
-    const fulfillReasonInput = document.getElementById('fulfillReasonInput');
-    const cancelFulfillConfirmBtn = document.getElementById('cancelFulfillConfirmBtn');
-    const confirmFulfillActionBtn = document.getElementById('confirmFulfillActionBtn');
+    const stockSearchInput = $('stockSearchInput');
+    const stockSortField = $('stockSortField');
+    const stockSortDirBtn = $('stockSortDirBtn');
 
-    const dealerNameInput = document.getElementById('dealerName');
-    const dealerContactInput = document.getElementById('dealerContact');
-    const fishCategoryInput = document.getElementById('fishCategory');
-    const fishStrainInput = document.getElementById('fishStrain');
-    const requestedQuantityInput = document.getElementById('requestedQuantity');
-    const offerPriceInput = document.getElementById('offerPrice');
-    const addPerPairPreview = document.getElementById('addPerPairPreview');
-    const addTotalPricePreview = document.getElementById('addTotalPricePreview');
+    const fulfillConfirmModalBackdrop = $('fulfillConfirmModalBackdrop');
+    const fulfillConfirmTitle = $('fulfillConfirmTitle');
+    const fulfillConfirmDesc = $('fulfillConfirmDesc');
+    const fulfillConfirmSummary = $('fulfillConfirmSummary');
+    const fulfillReasonWrap = $('fulfillReasonWrap');
+    const fulfillReasonInput = $('fulfillReasonInput');
+    const cancelFulfillConfirmBtn = $('cancelFulfillConfirmBtn');
+    const confirmFulfillActionBtn = $('confirmFulfillActionBtn');
 
-    const editRequestedQuantityInput = document.getElementById('editRequestedQuantity');
-    const editOfferPriceInput = document.getElementById('editOfferPrice');
-    const editPerPairPreview = document.getElementById('editPerPairPreview');
-    const editTotalPricePreview = document.getElementById('editTotalPricePreview');
+    const dealerNameInput = $('dealerName');
+    const dealerContactInput = $('dealerContact');
+    const fishCategoryInput = $('fishCategory');
+    const fishStrainInput = $('fishStrain');
+    const requestedQuantityInput = $('requestedQuantity');
+    const offerPriceInput = $('offerPrice');
+    const addPerPairPreview = $('addPerPairPreview');
+    const addTotalPricePreview = $('addTotalPricePreview');
 
-    const adminModalBackdrop = document.getElementById('adminModalBackdrop');
-    const adminUnlockForm = document.getElementById('adminUnlockForm');
-    const cancelAdminModalBtn = document.getElementById('cancelAdminModalBtn');
-    const adminModalError = document.getElementById('adminModalError');
+    const editRequestedQuantityInput = $('editRequestedQuantity');
+    const editOfferPriceInput = $('editOfferPrice');
+    const editPerPairPreview = $('editPerPairPreview');
+    const editTotalPricePreview = $('editTotalPricePreview');
 
-    const acceptOrderConfirmModalBackdrop = document.getElementById('acceptOrderConfirmModalBackdrop');
-    const acceptOrderConfirmSummary = document.getElementById('acceptOrderConfirmSummary');
-    const cancelAcceptOrderConfirmBtn = document.getElementById('cancelAcceptOrderConfirmBtn');
-    const confirmAcceptOrderBtn = document.getElementById('confirmAcceptOrderBtn');
+    const adminModalBackdrop = $('adminModalBackdrop');
+    const adminUnlockForm = $('adminUnlockForm');
+    const cancelAdminModalBtn = $('cancelAdminModalBtn');
+    const adminModalError = $('adminModalError');
 
-    const editStockModalBackdrop = document.getElementById('editStockModalBackdrop');
-    const editStockForm = document.getElementById('editStockForm');
-    const editStockError = document.getElementById('editStockError');
-    const cancelEditStockBtn = document.getElementById('cancelEditStockBtn');
+    const acceptOrderConfirmModalBackdrop = $('acceptOrderConfirmModalBackdrop');
+    const acceptOrderConfirmSummary = $('acceptOrderConfirmSummary');
+    const cancelAcceptOrderConfirmBtn = $('cancelAcceptOrderConfirmBtn');
+    const confirmAcceptOrderBtn = $('confirmAcceptOrderBtn');
 
-    const activeOrdersBtn = document.getElementById('activeOrdersBtn');
-    const myRequestsBtn = document.getElementById('myRequestsBtn');
-    const supplyOrdersBtn = document.getElementById('supplyOrdersBtn');
-    const clearFilterBtn = document.getElementById('clearFilterBtn');
-    const ledgerHeading = document.getElementById('ledgerHeading');
+    const editStockModalBackdrop = $('editStockModalBackdrop');
+    const editStockForm = $('editStockForm');
+    const editStockError = $('editStockError');
+    const cancelEditStockBtn = $('cancelEditStockBtn');
 
-    const manualCopyFallbackBox = document.getElementById('manualCopyFallbackBox');
-    const manualCopyTextarea = document.getElementById('manualCopyTextarea');
+    const activeOrdersBtn = $('activeOrdersBtn');
+    const myRequestsBtn = $('myRequestsBtn');
+    const supplyOrdersBtn = $('supplyOrdersBtn');
+    const clearFilterBtn = $('clearFilterBtn');
+    const ledgerHeading = $('ledgerHeading');
+
+    const manualCopyFallbackBox = $('manualCopyFallbackBox');
+    const manualCopyTextarea = $('manualCopyTextarea');
 
     let currentFilter = 'open';
     let searchQuery = '';
@@ -2179,51 +763,76 @@
     let sortAsc = true;
     let holdTimer = null;
     let holdTriggered = false;
+    let contactSeededForUser = '';
     let pendingAcceptRequestId = null;
     let pendingFulfillCallback = null;
     let cachedRequests = [];
     const copyPayloadStore = new Map();
 
-    function navigateToTrade() {
-      window.location.href = 'trade.html';
+    // Backdrop click-to-close for modals
+    [
+      [fulfillConfirmModalBackdrop, closeFulfillConfirmation],
+      [acceptOrderConfirmModalBackdrop, closeAcceptOrderConfirmModal],
+      [editStockModalBackdrop, () => editStockModalBackdrop.classList.remove('open')],
+      [adminModalBackdrop, () => adminModalBackdrop.classList.remove('open')]
+    ].forEach(([backdrop, closeFn]) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeFn();
+      });
+    });
+
+    // Background image fallback
+    (() => {
+      if (!bgImg) return;
+      const svgFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#252C36"/><stop offset="100%" stop-color="#0B0D10"/></linearGradient></defs><rect width="1600" height="900" fill="url(#cg)"/></svg>'
+      );
+      const candidates = ['wholesale.jpg', './wholesale.jpg', 'images/wholesale.jpg', 'assets/wholesale.jpg', svgFallback];
+      let idx = 0;
+      bgImg.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) bgImg.src = candidates[idx];
+      });
+    })();
+
+    const navigateToTrade = () => { window.location.href = 'trade.html'; };
+    backToTradeBtn.addEventListener('click', (e) => { e.preventDefault(); navigateToTrade(); });
+
+    function setBannerMessage(msg, isError = false) {
+      stockStatusMsg.textContent = msg;
+      stockStatusMsg.classList.toggle('error', isError);
+      stockStatusMsg.classList.add('show');
     }
 
-    if (backToTradeBtn) {
-      backToTradeBtn.setAttribute('href', 'trade.html');
-      backToTradeBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateToTrade();
-      });
+    function clearBannerMessage() {
+      stockStatusMsg.classList.remove('show', 'error');
+      stockStatusMsg.textContent = '';
     }
 
     function getActiveUser() {
       try {
-        const raw = localStorage.getItem(SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.name) return parsed;
-      } catch (_) {}
-      return null;
+        const parsed = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        return parsed && parsed.name ? parsed : null;
+      } catch {
+        return null;
+      }
     }
 
     function lookupGuildMemberDetails(nameOrUser) {
       try {
         const members = JSON.parse(localStorage.getItem(GUILD_MEMBERS_KEY) || '[]');
         if (!Array.isArray(members)) return null;
-
         if (nameOrUser && typeof nameOrUser === 'object') {
-          return members.find(m =>
+          return members.find((m) =>
             (nameOrUser.id && m.id === nameOrUser.id) ||
             (nameOrUser.mobile && m.mobile === nameOrUser.mobile) ||
             (nameOrUser.email && m.email && m.email.toLowerCase() === nameOrUser.email.toLowerCase()) ||
             (nameOrUser.name && m.name && m.name.toLowerCase() === nameOrUser.name.toLowerCase())
           ) || null;
         }
-
-        const targetName = String(nameOrUser || '').trim().toLowerCase();
-        if (!targetName) return null;
-        return members.find(m => m.name && m.name.toLowerCase() === targetName) || null;
-      } catch (_) {
+        const target = String(nameOrUser || '').trim().toLowerCase();
+        return target ? members.find((m) => m.name && m.name.toLowerCase() === target) || null : null;
+      } catch {
         return null;
       }
     }
@@ -2231,27 +840,12 @@
     function getUserRoleType(user = getActiveUser()) {
       if (!user) return 'guest';
       const member = lookupGuildMemberDetails(user);
-      const rawRole = String(
-        user.role ||
-        user.accountType ||
-        user.userType ||
-        user.memberType ||
-        (member && (member.role || member.accountType || member.userType || member.memberType)) ||
-        ''
-      ).trim().toLowerCase();
-
-      if (rawRole.includes('dealer') || rawRole.includes('wholesale')) {
-        return 'dealer';
-      }
-      if (
-        rawRole.includes('breeder') ||
-        rawRole.includes('shop') ||
-        rawRole.includes('supplier') ||
-        rawRole.includes('seller') ||
-        rawRole.includes('vendor')
-      ) {
-        return 'supplier';
-      }
+      const raw = String(
+        user.role || user.accountType || user.userType || user.memberType ||
+        member?.role || member?.accountType || member?.userType || member?.memberType || ''
+      ).toLowerCase();
+      if (raw.includes('dealer') || raw.includes('wholesale')) return 'dealer';
+      if (['breeder', 'shop', 'supplier', 'seller', 'vendor'].some((k) => raw.includes(k))) return 'supplier';
       return 'guest';
     }
 
@@ -2259,8 +853,7 @@
       const roleType = getUserRoleType(user);
       if (roleType === 'dealer') return 'Wholesale Dealer';
       if (roleType === 'supplier') {
-        const member = lookupGuildMemberDetails(user);
-        const raw = String((user && user.role) || (member && member.role) || '').trim();
+        const raw = String(user?.role || lookupGuildMemberDetails(user)?.role || '').trim();
         if (/shop/i.test(raw) && /breed/i.test(raw)) return raw;
         if (/shop/i.test(raw)) return 'Shop Owner';
         if (/breed/i.test(raw)) return 'Breeder';
@@ -2271,88 +864,49 @@
 
     function applyRoleVisibility() {
       const roleType = getUserRoleType();
-      const roleLabel = getRoleDisplayLabel();
-      sessionRoleBadge.textContent = `Role: ${roleLabel}`;
-
+      sessionRoleBadge.textContent = `Role: ${getRoleDisplayLabel()}`;
       const isDealer = roleType === 'dealer';
       const isSupplier = roleType === 'supplier';
-
       openStockBoxBtn.classList.toggle('role-hidden', !isDealer);
       myRequestsBtn.classList.toggle('role-hidden', !isDealer);
       supplyOrdersBtn.classList.toggle('role-hidden', !isSupplier);
-
-      if (!isDealer) {
-        toggleStockBox(false);
-      }
-
-      if (currentFilter === 'dealer' && !isDealer) {
-        currentFilter = 'open';
-      } else if (currentFilter === 'supply' && !isSupplier) {
+      if (!isDealer) toggleStockBox(false);
+      if ((currentFilter === 'dealer' && !isDealer) || (currentFilter === 'supply' && !isSupplier)) {
         currentFilter = 'open';
       }
-
       syncFilterButtons();
     }
 
-    function parseNumericValue(rawStr) {
-      if (!rawStr) return null;
-      const cleaned = String(rawStr).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
-      if (!cleaned) return null;
-      const num = parseFloat(cleaned[0]);
-      return Number.isFinite(num) ? num : null;
-    }
+    const parseNumericValue = (s) => {
+      const m = String(s || '').replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+      if (!m) return null;
+      const n = parseFloat(m[0]);
+      return Number.isFinite(n) ? n : null;
+    };
 
-    function formatPairsLabel(quantityRaw) {
-      const raw = String(quantityRaw || '').trim();
+    const formatPairsLabel = (q) => {
+      const raw = String(q || '').trim();
       if (!raw) return '100 pairs';
-      const qtyNum = parseNumericValue(raw);
-      if (qtyNum === null) return raw;
-      if (/pair/i.test(raw)) return raw;
-      return `${qtyNum} pairs`;
-    }
+      const n = parseNumericValue(raw);
+      return n === null ? raw : (/pair/i.test(raw) ? raw : `${n} pairs`);
+    };
 
-    function extractCurrencyPrefix(rawStr) {
-      if (!rawStr) return '₹';
-      const str = String(rawStr).trim();
-      const symMatch = str.match(/[₹$€£¥]|Rs\.?/i);
-      return symMatch ? symMatch[0] : '₹';
-    }
+    const extractCurrencyPrefix = (s) => String(s || '').trim().match(/[₹$€£¥]|Rs\.?/i)?.[0] || '₹';
 
-    function formatAmount(amount, currencySymbol = '₹') {
-      const hasDecimals = Math.abs(amount % 1) > 0.001;
-      const formattedNum = amount.toLocaleString('en-IN', {
-        minimumFractionDigits: hasDecimals ? 2 : 0,
-        maximumFractionDigits: hasDecimals ? 2 : 0
-      });
-      return `${currencySymbol}${formattedNum}`;
-    }
+    const formatAmount = (amount, sym = '₹') => {
+      const hasDec = Math.abs(amount % 1) > 0.001;
+      return `${sym}${amount.toLocaleString('en-IN', { minimumFractionDigits: hasDec ? 2 : 0, maximumFractionDigits: hasDec ? 2 : 0 })}`;
+    };
 
     function computePriceBreakdown(quantityRaw, priceRaw) {
       const qtyNum = parseNumericValue(quantityRaw);
       const unitNum = parseNumericValue(priceRaw);
-      const symbol = extractCurrencyPrefix(priceRaw);
+      const sym = extractCurrencyPrefix(priceRaw);
       const pairsDisplay = formatPairsLabel(quantityRaw);
-
-      const perPairText = unitNum !== null
-        ? `${formatAmount(unitNum, symbol)} / pair`
-        : (String(priceRaw || '').trim() || '—');
-
-      const totalAmountText = (qtyNum !== null && unitNum !== null)
-        ? formatAmount(qtyNum * unitNum, symbol)
-        : '—';
-
-      const formulaText = (qtyNum !== null && unitNum !== null)
-        ? `${qtyNum} pairs × ${formatAmount(unitNum, symbol)} / pair`
-        : `Per Pair: ${perPairText}`;
-
-      return {
-        qtyNum,
-        unitNum,
-        pairsDisplay,
-        perPairText,
-        totalAmountText,
-        formulaText
-      };
+      const perPairText = unitNum !== null ? `${formatAmount(unitNum, sym)} / pair` : (String(priceRaw || '').trim() || '—');
+      const totalAmountText = qtyNum !== null && unitNum !== null ? formatAmount(qtyNum * unitNum, sym) : '—';
+      const formulaText = qtyNum !== null && unitNum !== null ? `${qtyNum} pairs × ${formatAmount(unitNum, sym)} / pair` : `Per Pair: ${perPairText}`;
+      return { qtyNum, unitNum, pairsDisplay, perPairText, totalAmountText, formulaText };
     }
 
     function syncAddPricePreview() {
@@ -2367,119 +921,58 @@
       editTotalPricePreview.textContent = info.totalAmountText;
     }
 
-    requestedQuantityInput.addEventListener('input', syncAddPricePreview);
-    offerPriceInput.addEventListener('input', syncAddPricePreview);
-    editRequestedQuantityInput.addEventListener('input', syncEditPricePreview);
-    editOfferPriceInput.addEventListener('input', syncEditPricePreview);
+    [requestedQuantityInput, offerPriceInput].forEach((el) => el.addEventListener('input', syncAddPricePreview));
+    [editRequestedQuantityInput, editOfferPriceInput].forEach((el) => el.addEventListener('input', syncEditPricePreview));
 
-    stockSearchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      renderRequestCards();
-    });
+    stockSearchInput.addEventListener('input', (e) => { searchQuery = e.target.value.trim().toLowerCase(); renderRequestCards(); });
+    stockSortField.addEventListener('change', (e) => { sortField = e.target.value; renderRequestCards(); });
+    stockSortDirBtn.addEventListener('click', () => { sortAsc = !sortAsc; stockSortDirBtn.textContent = sortAsc ? 'ASC' : 'DESC'; renderRequestCards(); });
 
-    stockSortField.addEventListener('change', (e) => {
-      sortField = e.target.value;
-      renderRequestCards();
-    });
-
-    stockSortDirBtn.addEventListener('click', () => {
-      sortAsc = !sortAsc;
-      stockSortDirBtn.textContent = sortAsc ? 'ASC' : 'DESC';
-      renderRequestCards();
-    });
-
-    function normalizeDigits(val) {
-      return String(val || '').replace(/\D+/g, '');
-    }
+    const normalizeDigits = (v) => String(v || '').replace(/\D+/g, '');
 
     function runMobileStatusLookup() {
-      const queryDigits = normalizeDigits(mobileStatusLookupInput.value);
+      const q = normalizeDigits(mobileStatusLookupInput.value);
       mobileStatusOutput.classList.add('show');
-
-      if (queryDigits.length < 4) {
+      if (q.length < 4) {
         mobileStatusOutput.classList.add('warn');
         mobileStatusOutput.innerHTML = 'Enter a valid mobile number (at least 4 digits) to check request status.';
         return;
       }
-
-      const matches = getRequestList().filter(item => {
-        const dealer = item.dealerDetails || {};
-        const supplier = item.supplierDetails || {};
-        const candidates = [
-          item.contact,
-          item.ownerMobile,
-          dealer.mobile,
-          item.suppliedByMobile,
-          supplier.mobile
-        ];
-        return candidates.some(num => {
+      const matches = cachedRequests.filter((item) => {
+        const candidates = [item.contact, item.ownerMobile, item.dealerDetails?.mobile, item.suppliedByMobile, item.supplierDetails?.mobile];
+        return candidates.some((num) => {
           const d = normalizeDigits(num);
-          return d.length >= 4 && (d === queryDigits || d.endsWith(queryDigits) || queryDigits.endsWith(d));
+          return d.length >= 4 && (d === q || d.endsWith(q) || q.endsWith(d));
         });
       });
-
       if (!matches.length) {
         mobileStatusOutput.classList.add('warn');
         mobileStatusOutput.innerHTML = `No wholesale bulk request found for mobile number <strong>${escapeHtml(mobileStatusLookupInput.value.trim())}</strong>.`;
         return;
       }
-
       mobileStatusOutput.classList.remove('warn');
-      mobileStatusOutput.innerHTML = matches.map(item => {
-        const statusText = item.status === 'declined'
-          ? 'Declined'
-          : (item.status === 'accepted'
-              ? (isOrderCompleted(item) ? 'Completed' : 'Supply Active')
-              : 'Open Request');
-        const reasonLine = item.statusReason
-          ? `<div><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>`
-          : '';
-        return `
-          <div style="padding: 0.25rem 0;">
-            <strong>${escapeHtml(item.category || 'BULK ORDER')} (${escapeHtml(item.strain || '—')})</strong> &mdash; Status: <strong>${escapeHtml(statusText)}</strong> (${escapeHtml(formatPairsLabel(item.quantity))})
-            ${reasonLine}
-          </div>
-        `;
+      mobileStatusOutput.innerHTML = matches.map((item) => {
+        const statusText = item.status === 'declined' ? 'Declined' : (item.status === 'accepted' ? (isOrderCompleted(item) ? 'Completed' : 'Supply Active') : 'Open Request');
+        const reasonLine = item.statusReason ? `<div><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>` : '';
+        return `<div style="padding:0.25rem 0;"><strong>${escapeHtml(item.category || 'BULK ORDER')} (${escapeHtml(item.strain || '—')})</strong> &mdash; Status: <strong>${escapeHtml(statusText)}</strong> (${escapeHtml(formatPairsLabel(item.quantity))})${reasonLine}</div>`;
       }).join('');
     }
 
     mobileStatusLookupBtn.addEventListener('click', runMobileStatusLookup);
-    mobileStatusLookupInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        runMobileStatusLookup();
-      }
-    });
+    mobileStatusLookupInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runMobileStatusLookup(); } });
 
     function extractPincode(item) {
-      const dealer = item.dealerDetails || {};
-      const supplier = item.supplierDetails || {};
-      const candidates = [
-        item.pincode,
-        item.pin,
-        dealer.pin,
-        dealer.address,
-        supplier.pin,
-        supplier.address
-      ];
+      const candidates = [item.pincode, item.pin, item.dealerDetails?.pin, item.dealerDetails?.address, item.supplierDetails?.pin, item.supplierDetails?.address];
       for (const val of candidates) {
         if (!val) continue;
-        const str = String(val);
-        const match = str.match(/\b[1-9][0-9]{5}\b/) || str.match(/\b[0-9]{4,8}\b/);
-        if (match) return match[0];
+        const m = String(val).match(/\b[1-9][0-9]{5}\b/) || String(val).match(/\b[0-9]{4,8}\b/);
+        if (m) return m[0];
       }
       return '';
     }
 
-    function formatTimestamp(dateObj = new Date()) {
-      const datePart = dateObj.toLocaleDateString('en-GB', {
-        day: '2-digit', month: 'short', year: 'numeric'
-      });
-      const timePart = dateObj.toLocaleTimeString('en-US', {
-        hour: '2-digit', minute: '2-digit', hour12: true
-      });
-      return `${datePart}, ${timePart}`;
-    }
+    const formatTimestamp = (d = new Date()) =>
+      `${d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}, ${d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
 
     function openFulfillConfirmation({ title, desc, summaryHtml, confirmLabel, requireReason = false, onConfirm }) {
       pendingFulfillCallback = onConfirm;
@@ -2490,13 +983,7 @@
       fulfillReasonWrap.classList.toggle('show', Boolean(requireReason));
       fulfillReasonInput.value = '';
       fulfillConfirmModalBackdrop.classList.add('open');
-      setTimeout(() => {
-        if (requireReason) {
-          fulfillReasonInput.focus();
-        } else {
-          confirmFulfillActionBtn.focus();
-        }
-      }, 80);
+      setTimeout(() => (requireReason ? fulfillReasonInput : confirmFulfillActionBtn).focus(), 80);
     }
 
     function closeFulfillConfirmation() {
@@ -2507,225 +994,99 @@
     }
 
     cancelFulfillConfirmBtn.addEventListener('click', closeFulfillConfirmation);
-
     confirmFulfillActionBtn.addEventListener('click', () => {
-      const reasonVal = fulfillReasonInput.value.trim();
+      const reason = fulfillReasonInput.value.trim();
       const cb = pendingFulfillCallback;
       closeFulfillConfirmation();
-      if (typeof cb === 'function') {
-        cb(reasonVal);
-      }
+      if (typeof cb === 'function') cb(reason);
     });
 
-    function showManualCopyFallback(text) {
-      if (!manualCopyFallbackBox || !manualCopyTextarea) return;
-      manualCopyTextarea.value = text;
-      manualCopyFallbackBox.classList.add('show');
-      manualCopyTextarea.focus();
-      manualCopyTextarea.select();
-      try {
-        manualCopyTextarea.setSelectionRange(0, text.length);
-      } catch (_) {}
-    }
-
-    function performClipboardCopy(text) {
-      return new Promise((resolve) => {
-        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
-            resolve(execCommandCopy(text));
-          });
-          return;
-        }
-        resolve(execCommandCopy(text));
-      });
-    }
-
-    function execCommandCopy(text) {
+    async function performClipboardCopy(text) {
+      if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+        try { await navigator.clipboard.writeText(text); return true; } catch {}
+      }
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '0';
-      ta.style.left = '-9999px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        ta.setSelectionRange(0, text.length);
-      } catch (_) {}
-
-      let succeeded = false;
-      try {
-        succeeded = Boolean(document.execCommand('copy'));
-      } catch (_) {
-        succeeded = false;
-      }
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      let ok = false;
+      try { ok = Boolean(document.execCommand('copy')); } catch { ok = false; }
       document.body.removeChild(ta);
-      return succeeded;
+      return ok;
     }
 
-    stockCardsContainer.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.btn-copy-contact');
-      if (!btn) return;
-      const key = btn.getAttribute('data-copy-key');
-      const contactText = key ? copyPayloadStore.get(key) : '';
-      if (!contactText) return;
-
-      const originalText = btn.getAttribute('data-label') || 'Copy Contact';
-      const copied = await performClipboardCopy(contactText);
-
-      if (copied) {
-        manualCopyFallbackBox.classList.remove('show');
-        btn.textContent = '✓ Copied';
-        btn.classList.add('copied');
-      } else {
-        showManualCopyFallback(contactText);
-        btn.textContent = 'Select Below';
-        btn.classList.add('copied');
-      }
-
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.classList.remove('copied');
-      }, 2200);
-    });
-
-    function startTitleHold() {
-      holdTriggered = false;
-      clearTimeout(holdTimer);
-      holdTimer = setTimeout(() => {
-        holdTriggered = true;
-        adminAuthBtn.classList.add('revealed');
-      }, 5000);
-    }
-
-    function cancelTitleHold() {
-      clearTimeout(holdTimer);
-    }
-
-    holdTitleTrigger.setAttribute('href', 'trade.html');
-    holdTitleTrigger.addEventListener('mousedown', startTitleHold);
-    holdTitleTrigger.addEventListener('touchstart', startTitleHold, { passive: true });
-    holdTitleTrigger.addEventListener('mouseup', cancelTitleHold);
-    holdTitleTrigger.addEventListener('mouseleave', cancelTitleHold);
-    holdTitleTrigger.addEventListener('touchend', cancelTitleHold);
-    holdTitleTrigger.addEventListener('touchcancel', cancelTitleHold);
-
-    holdTitleTrigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (holdTriggered) {
-        holdTriggered = false;
-      }
-      navigateToTrade();
-    });
+    // Admin hold trigger
+    const startTitleHold = () => { holdTriggered = false; clearTimeout(holdTimer); holdTimer = setTimeout(() => { holdTriggered = true; adminAuthBtn.classList.add('revealed'); }, 5000); };
+    const cancelTitleHold = () => clearTimeout(holdTimer);
+    ['mousedown', 'touchstart'].forEach((ev) => holdTitleTrigger.addEventListener(ev, startTitleHold, { passive: true }));
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((ev) => holdTitleTrigger.addEventListener(ev, cancelTitleHold));
+    holdTitleTrigger.addEventListener('click', (e) => { e.preventDefault(); holdTriggered = false; navigateToTrade(); });
 
     function getSignUpContact(user) {
       if (!user) return '';
-      if (user.mobile) return String(user.mobile).trim();
-      const member = lookupGuildMemberDetails(user);
-      if (member && member.mobile) return String(member.mobile).trim();
-      if (user.email) return String(user.email).trim();
-      if (member && member.email) return String(member.email).trim();
-      return '';
+      const m = lookupGuildMemberDetails(user);
+      return String(user.mobile || m?.mobile || user.email || m?.email || '').trim();
     }
 
     function getDealerProfileDetails(item) {
       const stored = item.dealerDetails || {};
-      const matchedMember = lookupGuildMemberDetails({
-        id: item.ownerId || stored.id || '',
-        mobile: item.ownerMobile || stored.mobile || '',
-        email: item.ownerEmail || stored.email || '',
-        name: item.postedByName || item.name || ''
-      });
-
-      const dealerName = item.postedByName || item.name || stored.name || (matchedMember && matchedMember.name) || 'Wholesale Dealer';
-      const role = stored.role || (matchedMember && matchedMember.role) || 'Wholesale Dealer';
-      const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || (matchedMember && matchedMember.mobile) || 'Not listed';
-      const email = item.ownerEmail || stored.email || (matchedMember && matchedMember.email) || 'Not listed';
-
-      let rawAddress = stored.address || (matchedMember && matchedMember.address) || '';
-      const rawPin = stored.pin || (matchedMember && matchedMember.pin) || '';
-      let formattedAddress = 'Not listed';
-      if (rawAddress && rawAddress !== 'Not listed') {
-        formattedAddress = (rawPin && !rawAddress.includes(rawPin)) ? `${rawAddress} - ${rawPin}` : rawAddress;
-      }
-
-      return {
-        name: dealerName,
-        role,
-        mobile,
-        email,
-        address: formattedAddress,
-        pin: rawPin
-      };
+      const m = lookupGuildMemberDetails({ id: item.ownerId || stored.id, mobile: item.ownerMobile || stored.mobile, email: item.ownerEmail || stored.email, name: item.postedByName || item.name });
+      const name = item.postedByName || item.name || stored.name || m?.name || 'Wholesale Dealer';
+      const role = stored.role || m?.role || 'Wholesale Dealer';
+      const mobile = (item.contact && item.contact.trim()) || item.ownerMobile || stored.mobile || m?.mobile || 'Not listed';
+      const email = item.ownerEmail || stored.email || m?.email || 'Not listed';
+      const rawAddr = stored.address || m?.address || '';
+      const rawPin = stored.pin || m?.pin || '';
+      const address = rawAddr && rawAddr !== 'Not listed' ? (rawPin && !rawAddr.includes(rawPin) ? `${rawAddr} - ${rawPin}` : rawAddr) : 'Not listed';
+      return { name, role, mobile, email, address, pin: rawPin };
     }
 
-    // Supabase + localStorage Sync Layer
     function readLocalRequests() {
-      try {
-        return JSON.parse(localStorage.getItem(WHOLESALE_REQUESTS_KEY) || '[]');
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function writeLocalRequests(list) {
-      try {
-        localStorage.setItem(WHOLESALE_REQUESTS_KEY, JSON.stringify(list));
-      } catch (_) {}
-    }
-
-    function getRequestList() {
-      return cachedRequests;
+      try { return JSON.parse(localStorage.getItem(WHOLESALE_REQUESTS_KEY) || '[]'); } catch { return []; }
     }
 
     function saveRequestList(list) {
       cachedRequests = list;
-      writeLocalRequests(list);
+      try { localStorage.setItem(WHOLESALE_REQUESTS_KEY, JSON.stringify(list)); } catch {}
     }
 
     function mapDbRowToRequest(row) {
-      const payload = row.payload && typeof row.payload === 'object' ? row.payload : {};
+      const p = row.payload && typeof row.payload === 'object' ? row.payload : {};
       return {
-        ...payload,
-        id: String(row.id || payload.id || Date.now()),
-        name: row.dealer_name || payload.name || '',
-        postedByName: row.dealer_name || payload.postedByName || payload.name || '',
-        contact: row.contact ?? payload.contact ?? '',
-        category: (row.category || payload.category || '').toUpperCase(),
-        strain: (row.strain || payload.strain || '').toUpperCase(),
-        quantity: row.quantity || payload.quantity || '100 pairs',
-        price: row.price || payload.price || '',
-        status: row.status || payload.status || 'available',
-        statusReason: row.status_reason ?? payload.statusReason ?? '',
-        suppliedBy: row.supplied_by ?? payload.suppliedBy ?? null,
-        sentAt: row.sent_at ?? payload.sentAt ?? null,
-        receivedAt: row.received_at ?? payload.receivedAt ?? null,
-        postedTime: row.posted_time || payload.postedTime || formatTimestamp(new Date())
+        ...p,
+        id: String(row.id || p.id || Date.now()),
+        name: row.dealer_name || p.name || '',
+        postedByName: row.dealer_name || p.postedByName || p.name || '',
+        contact: row.contact ?? p.contact ?? '',
+        category: (row.category || p.category || '').toUpperCase(),
+        strain: (row.strain || p.strain || '').toUpperCase(),
+        quantity: row.quantity || p.quantity || '100 pairs',
+        price: row.price || p.price || '',
+        status: row.status || p.status || 'available',
+        statusReason: row.status_reason ?? p.statusReason ?? '',
+        suppliedBy: row.supplied_by ?? p.suppliedBy ?? null,
+        sentAt: row.sent_at ?? p.sentAt ?? null,
+        receivedAt: row.received_at ?? p.receivedAt ?? null,
+        postedTime: row.posted_time || p.postedTime || formatTimestamp()
       };
     }
 
     async function syncRequestsFromDatabase() {
       const localList = readLocalRequests();
       try {
-        const { data, error } = await supabase
-          .from('wholesale_requests')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          cachedRequests = localList;
-          return;
-        }
-
+        const { data, error } = await supabase.from('wholesale_requests').select('*').order('created_at', { ascending: false });
+        if (error) { cachedRequests = localList; return; }
         if (Array.isArray(data) && data.length > 0) {
-          cachedRequests = data.map(mapDbRowToRequest);
-          writeLocalRequests(cachedRequests);
+          const remoteMap = new Map(data.map((row) => { const r = mapDbRowToRequest(row); return [r.id, r]; }));
+          // Keep any local-only items not yet in remote list (e.g. offline drafts)
+          for (const local of localList) {
+            if (!remoteMap.has(local.id) && local._offlineOnly) remoteMap.set(local.id, local);
+          }
+          saveRequestList(Array.from(remoteMap.values()));
         } else {
           cachedRequests = localList;
         }
-      } catch (_) {
+      } catch {
         cachedRequests = localList;
       }
     }
@@ -2733,272 +1094,171 @@
     async function upsertRequestToDatabase(entry) {
       try {
         const { data: authData } = await supabase.auth.getUser();
-        const uid = (authData && authData.user && authData.user.id) || entry.ownerId || null;
-        await supabase
-          .from('wholesale_requests')
-          .upsert({
-            id: entry.id,
-            user_id: uid,
-            dealer_name: entry.postedByName || entry.name || '',
-            contact: entry.contact || '',
-            category: entry.category || '',
-            strain: entry.strain || '',
-            quantity: entry.quantity || '100 pairs',
-            price: entry.price || '',
-            status: entry.status || 'available',
-            status_reason: entry.statusReason || '',
-            supplied_by: entry.suppliedBy || null,
-            sent_at: entry.sentAt || null,
-            received_at: entry.receivedAt || null,
-            posted_time: entry.postedTime || '',
-            payload: entry
-          }, { onConflict: 'id' });
-      } catch (_) {}
+        const uid = authData?.user?.id || entry.ownerId || null;
+        const { error } = await supabase.from('wholesale_requests').upsert({
+          id: entry.id,
+          user_id: uid,
+          dealer_name: entry.postedByName || entry.name || '',
+          contact: entry.contact || '',
+          category: entry.category || '',
+          strain: entry.strain || '',
+          quantity: entry.quantity || '100 pairs',
+          price: entry.price || '',
+          status: entry.status || 'available',
+          status_reason: entry.statusReason || '',
+          supplied_by: entry.suppliedBy || null,
+          sent_at: entry.sentAt || null,
+          received_at: entry.receivedAt || null,
+          posted_time: entry.postedTime || '',
+          payload: entry
+        }, { onConflict: 'id' });
+        if (error) {
+          setBannerMessage('Saved locally; cloud sync will retry shortly.', true);
+        }
+      } catch {
+        setBannerMessage('Saved locally; cloud sync unavailable.', true);
+      }
     }
 
     async function deleteRequestFromDatabase(id) {
       try {
-        await supabase.from('wholesale_requests').delete().eq('id', id);
-      } catch (_) {}
+        const { error } = await supabase.from('wholesale_requests').delete().eq('id', id);
+        if (error) setBannerMessage('Removed locally; cloud delete failed.', true);
+      } catch {
+        setBannerMessage('Removed locally; cloud delete unavailable.', true);
+      }
     }
 
-    function closeAcceptOrderConfirmModal() {
-      pendingAcceptRequestId = null;
-      acceptOrderConfirmModalBackdrop.classList.remove('open');
-    }
-
+    function closeAcceptOrderConfirmModal() { pendingAcceptRequestId = null; acceptOrderConfirmModalBackdrop.classList.remove('open'); }
     cancelAcceptOrderConfirmBtn.addEventListener('click', closeAcceptOrderConfirmModal);
 
     confirmAcceptOrderBtn.addEventListener('click', async () => {
       const id = pendingAcceptRequestId;
       closeAcceptOrderConfirmModal();
-      if (!id) return;
-
-      if (getUserRoleType() !== 'supplier') {
-        alert('Only breeders and shop owners can accept bulk orders to supply.');
-        return;
-      }
-
-      const target = getRequestList().find(item => item.id === id);
+      if (!id || getUserRoleType() !== 'supplier') return;
+      const target = cachedRequests.find((i) => i.id === id);
       if (!target || target.status === 'accepted' || isRequestedByCurrentUser(target)) return;
 
       const user = getActiveUser();
-      const matchedMember = lookupGuildMemberDetails(user);
-      const supplierName = (user && user.name) ? user.name : 'Supplier';
-      let address = (user && user.address) || (matchedMember && matchedMember.address) || '';
-      const pin = (user && user.pin) || (matchedMember && matchedMember.pin) || '';
-      const mobile = (user && user.mobile) || (matchedMember && matchedMember.mobile) || '';
-      const email = (user && user.email) || (matchedMember && matchedMember.email) || '';
-      const role = getRoleDisplayLabel(user);
-
-      const acceptedStamp = formatTimestamp(new Date());
+      const member = lookupGuildMemberDetails(user);
+      const supplierName = user?.name || 'Supplier';
+      const address = user?.address || member?.address || '';
+      const pin = user?.pin || member?.pin || '';
+      const mobile = user?.mobile || member?.mobile || '';
+      const email = user?.email || member?.email || '';
+      const acceptedStamp = formatTimestamp();
       const dealerProfile = getDealerProfileDetails(target);
       let updatedItem = null;
 
-      const updated = getRequestList().map(item => {
+      const updated = cachedRequests.map((item) => {
         if (item.id !== id || item.status === 'accepted') return item;
         updatedItem = {
           ...item,
           status: 'accepted',
-          dealerDetails: {
-            id: item.ownerId || '',
-            name: dealerProfile.name,
-            role: dealerProfile.role,
-            mobile: dealerProfile.mobile,
-            email: dealerProfile.email,
-            address: dealerProfile.address,
-            pin: dealerProfile.pin || ''
-          },
+          dealerDetails: { id: item.ownerId || '', name: dealerProfile.name, role: dealerProfile.role, mobile: dealerProfile.mobile, email: dealerProfile.email, address: dealerProfile.address, pin: dealerProfile.pin || '' },
           suppliedBy: supplierName,
-          suppliedById: (user && user.id) || '',
+          suppliedById: user?.id || '',
           suppliedByMobile: mobile,
           suppliedByEmail: email,
-          supplierDetails: {
-            id: (user && user.id) || '',
-            name: supplierName,
-            role: role,
-            mobile: mobile || 'Not listed',
-            email: email || 'Not listed',
-            address: address ? (pin ? `${address} - ${pin}` : address) : 'Not listed',
-            pin: pin || ''
-          },
+          supplierDetails: { id: user?.id || '', name: supplierName, role: getRoleDisplayLabel(user), mobile: mobile || 'Not listed', email: email || 'Not listed', address: address ? (pin ? `${address} - ${pin}` : address) : 'Not listed', pin: pin || '' },
           acceptedTime: acceptedStamp,
           acceptedAt: acceptedStamp
         };
         return updatedItem;
       });
-
       saveRequestList(updated);
       if (updatedItem) await upsertRequestToDatabase(updatedItem);
       renderRequestCards();
     });
 
-    function isAdminUnlocked() {
-      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-    }
-
+    const isAdminUnlocked = () => sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
     function setAdminUnlocked(val) {
-      if (val) {
-        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-      } else {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      }
+      if (val) sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      else sessionStorage.removeItem(ADMIN_SESSION_KEY);
       syncAdminButton();
       renderRequestCards();
     }
-
     function syncAdminButton() {
-      if (isAdminUnlocked()) {
-        adminAuthBtn.classList.add('revealed');
-        adminAuthBtn.textContent = 'Admin Unlocked';
-        adminAuthBtn.classList.add('unlocked');
-      } else {
-        adminAuthBtn.textContent = 'Admin Lock';
-        adminAuthBtn.classList.remove('unlocked');
-      }
+      const unlocked = isAdminUnlocked();
+      if (unlocked) adminAuthBtn.classList.add('revealed');
+      adminAuthBtn.textContent = unlocked ? 'Admin Unlocked' : 'Admin Lock';
+      adminAuthBtn.classList.toggle('unlocked', unlocked);
     }
 
     function updatePublishButtonState() {
       const user = getActiveUser();
       const isDealer = getUserRoleType(user) === 'dealer';
-      const hasFixedName = Boolean(user && user.name && dealerNameInput.value.trim());
-      const hasCategory = Boolean(fishCategoryInput.value.trim());
-      const hasStrain = Boolean(fishStrainInput.value.trim());
-      const hasQuantity = Boolean(requestedQuantityInput.value.trim());
-      const hasPrice = Boolean(offerPriceInput.value.trim());
-      publishStockBtn.disabled = !(isDealer && hasFixedName && hasCategory && hasStrain && hasQuantity && hasPrice);
+      publishStockBtn.disabled = !(isDealer && user?.name && dealerNameInput.value.trim() && fishCategoryInput.value.trim() && fishStrainInput.value.trim() && requestedQuantityInput.value.trim() && offerPriceInput.value.trim());
     }
 
     function syncLockedSignUpFields() {
       const user = getActiveUser();
       if (user) {
         dealerNameInput.value = user.name || '';
-        if (!dealerContactInput.value.trim()) {
+        const userKey = String(user.id || user.mobile || user.email || user.name);
+        if (contactSeededForUser !== userKey && !dealerContactInput.value.trim()) {
           dealerContactInput.value = getSignUpContact(user);
+          contactSeededForUser = userKey;
         }
-        dealerNameInput.placeholder = 'Fixed sign-up name';
-        dealerContactInput.placeholder = 'Optional contact';
       } else {
         dealerNameInput.value = '';
-        dealerNameInput.placeholder = 'Sign up / Log in on Home required';
-        dealerContactInput.placeholder = 'Optional contact';
+        contactSeededForUser = '';
       }
       updatePublishButtonState();
     }
 
-    [fishCategoryInput, fishStrainInput, requestedQuantityInput, offerPriceInput].forEach(inp => {
-      inp.addEventListener('input', updatePublishButtonState);
-    });
+    [fishCategoryInput, fishStrainInput, requestedQuantityInput, offerPriceInput].forEach((inp) => inp.addEventListener('input', updatePublishButtonState));
 
     function hydrateSessionUI() {
       const user = getActiveUser();
-      if (user) {
-        const loginId = user.mobile || user.email || user.id || 'Verified';
-        sessionUserDisplay.textContent = `${user.name} (${loginId})`;
-      } else {
-        sessionUserDisplay.textContent = 'Guest (Sign up / Log in on Home)';
-      }
+      sessionUserDisplay.textContent = user ? `${user.name} (${user.mobile || user.email || user.id || 'Verified'})` : 'Guest (Sign up / Log in on Home)';
       applyRoleVisibility();
       syncLockedSignUpFields();
       syncAdminButton();
     }
 
     adminAuthBtn.addEventListener('click', () => {
-      if (isAdminUnlocked()) {
-        setAdminUnlocked(false);
-        return;
-      }
+      if (isAdminUnlocked()) return setAdminUnlocked(false);
       adminModalError.classList.remove('show');
-      document.getElementById('adminPasscodeField').value = '';
+      $('adminPasscodeField').value = '';
       adminModalBackdrop.classList.add('open');
-      setTimeout(() => document.getElementById('adminPasscodeField').focus(), 100);
+      setTimeout(() => $('adminPasscodeField').focus(), 100);
     });
-
-    cancelAdminModalBtn.addEventListener('click', () => {
-      adminModalBackdrop.classList.remove('open');
-    });
-
+    cancelAdminModalBtn.addEventListener('click', () => adminModalBackdrop.classList.remove('open'));
     adminUnlockForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const code = document.getElementById('adminPasscodeField').value;
-      if (code === ADMIN_PASS) {
-        adminModalBackdrop.classList.remove('open');
-        setAdminUnlocked(true);
-      } else {
-        adminModalError.classList.add('show');
-      }
+      if ($('adminPasscodeField').value === ADMIN_PASS) { adminModalBackdrop.classList.remove('open'); setAdminUnlocked(true); }
+      else adminModalError.classList.add('show');
     });
 
     function isRequestedByCurrentUser(item) {
-      const user = getActiveUser();
-      if (!user) return false;
-
-      const userId = (user.id || '').toString().trim();
-      const userMobile = (user.mobile || '').toString().trim();
-      const userEmail = (user.email || '').toString().trim().toLowerCase();
-      const userName = (user.name || '').toString().trim().toLowerCase();
-
-      const ownerId = (item.ownerId || '').toString().trim();
-      const ownerMobile = (item.ownerMobile || '').toString().trim();
-      const ownerEmail = (item.ownerEmail || '').toString().trim().toLowerCase();
-      const dealerName = (item.postedByName || item.name || '').toString().trim().toLowerCase();
-
-      if (ownerId && userId && ownerId === userId) return true;
-      if (ownerMobile && userMobile && ownerMobile === userMobile) return true;
-      if (ownerEmail && userEmail && ownerEmail === userEmail) return true;
-      if (dealerName && userName && dealerName === userName) return true;
-
-      return false;
+      const u = getActiveUser();
+      if (!u) return false;
+      const eq = (a, b) => a && b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+      return eq(item.ownerId, u.id) || eq(item.ownerMobile, u.mobile) || eq(item.ownerEmail, u.email) || eq(item.postedByName || item.name, u.name);
     }
 
     function isSuppliedByCurrentUser(item) {
-      const user = getActiveUser();
-      if (!user || item.status !== 'accepted') return false;
-
-      const userId = (user.id || '').toString().trim();
-      const userMobile = (user.mobile || '').toString().trim();
-      const userEmail = (user.email || '').toString().trim().toLowerCase();
-      const userName = (user.name || '').toString().trim().toLowerCase();
-
+      const u = getActiveUser();
+      if (!u || item.status !== 'accepted') return false;
       const sup = item.supplierDetails || {};
-      const supId = (item.suppliedById || sup.id || '').toString().trim();
-      const supMobile = (item.suppliedByMobile || sup.mobile || '').toString().trim();
-      const supEmail = (item.suppliedByEmail || sup.email || '').toString().trim().toLowerCase();
-      const supName = (item.suppliedBy || sup.name || '').toString().trim().toLowerCase();
-
-      if (supId && userId && supId === userId) return true;
-      if (supMobile && userMobile && supMobile !== 'not listed' && supMobile === userMobile) return true;
-      if (supEmail && userEmail && supEmail !== 'not listed' && supEmail === userEmail) return true;
-      if (supName && userName && supName === userName) return true;
-
-      return false;
+      const eq = (a, b) => a && b && String(a).trim().toLowerCase() !== 'not listed' && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+      return eq(item.suppliedById || sup.id, u.id) || eq(item.suppliedByMobile || sup.mobile, u.mobile) || eq(item.suppliedByEmail || sup.email, u.email) || eq(item.suppliedBy || sup.name, u.name);
     }
 
-    function isOrderCompleted(item) {
-      return Boolean(item.sentAt && item.receivedAt);
-    }
+    const isOrderCompleted = (item) => Boolean(item.sentAt && item.receivedAt);
 
     function isHiddenForCurrentParty(item) {
       if (!isOrderCompleted(item)) return false;
-      if (currentFilter === 'dealer' && isRequestedByCurrentUser(item)) {
-        return Boolean(item.hiddenForDealer);
-      }
-      if (currentFilter === 'supply' && isSuppliedByCurrentUser(item)) {
-        return Boolean(item.hiddenForSupplier);
-      }
+      if (currentFilter === 'dealer' && isRequestedByCurrentUser(item)) return Boolean(item.hiddenForDealer);
+      if (currentFilter === 'supply' && isSuppliedByCurrentUser(item)) return Boolean(item.hiddenForSupplier);
       return false;
     }
 
     function setOrderFilter(mode) {
-      const roleType = getUserRoleType();
-      if (mode === 'dealer' && roleType !== 'dealer') {
-        alert('My Requests is only visible for wholesale dealers.');
-        return;
-      }
-      if (mode === 'supply' && roleType !== 'supplier') {
-        alert('Supply Orders is only visible for breeders and shop owners.');
-        return;
-      }
+      const role = getUserRoleType();
+      if (mode === 'dealer' && role !== 'dealer') return setBannerMessage('My Requests is only visible for wholesale dealers.', true);
+      if (mode === 'supply' && role !== 'supplier') return setBannerMessage('Supply Orders is only visible for breeders and shop owners.', true);
       currentFilter = mode;
       syncFilterButtons();
       renderRequestCards();
@@ -3009,17 +1269,8 @@
       myRequestsBtn.classList.toggle('active', currentFilter === 'dealer');
       supplyOrdersBtn.classList.toggle('active', currentFilter === 'supply');
       clearFilterBtn.classList.toggle('show', currentFilter !== 'open');
-
-      if (currentFilter === 'dealer') {
-        ledgerHeading.textContent = 'MY BULK REQUESTS';
-        orderColorLegend.classList.add('show');
-      } else if (currentFilter === 'supply') {
-        ledgerHeading.textContent = 'SUPPLY ORDERS';
-        orderColorLegend.classList.add('show');
-      } else {
-        ledgerHeading.textContent = 'OPEN BULK REQUESTS';
-        orderColorLegend.classList.remove('show');
-      }
+      ledgerHeading.textContent = currentFilter === 'dealer' ? 'MY BULK REQUESTS' : currentFilter === 'supply' ? 'SUPPLY ORDERS' : 'OPEN BULK REQUESTS';
+      orderColorLegend.classList.toggle('show', currentFilter !== 'open');
     }
 
     activeOrdersBtn.addEventListener('click', () => setOrderFilter('open'));
@@ -3031,855 +1282,388 @@
       const isDealer = getUserRoleType() === 'dealer';
       const shouldOpen = forceOpen !== null ? (forceOpen && isDealer) : (!stockBoxWrap.classList.contains('open') && isDealer);
       if (shouldOpen) {
-        if (!requestedQuantityInput.value.trim()) {
-          requestedQuantityInput.value = '100 pairs';
-        }
+        if (!requestedQuantityInput.value.trim()) requestedQuantityInput.value = '100 pairs';
         syncLockedSignUpFields();
         syncAddPricePreview();
       }
       stockBoxWrap.classList.toggle('open', shouldOpen);
-      if (shouldOpen) {
-        setTimeout(() => fishCategoryInput.focus(), 120);
-      }
+      if (shouldOpen) setTimeout(() => fishCategoryInput.focus(), 120);
     }
 
     openStockBoxBtn.addEventListener('click', () => toggleStockBox());
     closeStockBoxBtn.addEventListener('click', () => toggleStockBox(false));
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
+    const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    function canEditEntry(item) {
-      return getUserRoleType() === 'dealer' && item.status !== 'accepted' && isRequestedByCurrentUser(item);
-    }
-
-    function canRemoveEntry(item) {
-      return isAdminUnlocked() || (getUserRoleType() === 'dealer' && item.status !== 'accepted' && isRequestedByCurrentUser(item));
-    }
-
-    function canDeclineEntry(item) {
-      return isAdminUnlocked() && item.status !== 'accepted';
-    }
-
-    function canClearCompletedOrder(item) {
-      if (item.status !== 'accepted' || !isOrderCompleted(item)) return false;
-      if (currentFilter === 'supply' && getUserRoleType() === 'supplier') {
-        return isSuppliedByCurrentUser(item) && !item.hiddenForSupplier;
-      }
-      if (currentFilter === 'dealer' && getUserRoleType() === 'dealer') {
-        return isRequestedByCurrentUser(item) && !item.hiddenForDealer;
-      }
-      return false;
-    }
-
-    window.deleteCompletedOrder = function(id) {
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || !canClearCompletedOrder(target)) return;
-
-      const isSupplierDelete = currentFilter === 'supply' && isSuppliedByCurrentUser(target);
-      const isDealerDelete = currentFilter === 'dealer' && isRequestedByCurrentUser(target);
-      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
-      const dealerLabel = target.postedByName || target.name || 'Dealer';
-      const supplierLabel = target.suppliedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Clear Completed Order',
-        desc: 'Data will be permanently deleted. Are you sure?',
-        confirmLabel: 'Delete Permanently',
-        requireReason: true,
-        summaryHtml: `
-          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Dealer &larr; Supplier:</strong> ${escapeHtml(dealerLabel)} &larr; ${escapeHtml(supplierLabel)}</div>
-          <div><strong>Pairs &amp; Price:</strong> ${escapeHtml(priceInfo.pairsDisplay)} &middot; ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Completed:</strong> Supplied (${escapeHtml(target.sentAt)}) &middot; Received (${escapeHtml(target.receivedAt)})</div>
-        `,
-        onConfirm: async (reasonText) => {
-          let remaining = null;
-          const updated = getRequestList()
-            .map(item => {
-              if (item.id !== id) return item;
-              const next = {
-                ...item,
-                statusReason: reasonText || item.statusReason || '',
-                hiddenForSupplier: isSupplierDelete ? true : Boolean(item.hiddenForSupplier),
-                hiddenForDealer: isDealerDelete ? true : Boolean(item.hiddenForDealer)
-              };
-              if (!(next.hiddenForSupplier && next.hiddenForDealer)) {
-                remaining = next;
-              }
-              return next;
-            })
-            .filter(item => !(item.hiddenForSupplier && item.hiddenForDealer));
-
-          saveRequestList(updated);
-          if (remaining) {
-            await upsertRequestToDatabase(remaining);
-          } else {
-            await deleteRequestFromDatabase(id);
-          }
-          renderRequestCards();
-        }
-      });
-    };
+    const canEditEntry = (i) => getUserRoleType() === 'dealer' && i.status !== 'accepted' && isRequestedByCurrentUser(i);
+    const canRemoveEntry = (i) => isAdminUnlocked() || (getUserRoleType() === 'dealer' && i.status !== 'accepted' && isRequestedByCurrentUser(i));
+    const canDeclineEntry = (i) => isAdminUnlocked() && i.status !== 'accepted';
+    const canClearCompletedOrder = (i) => i.status === 'accepted' && isOrderCompleted(i) && (
+      (currentFilter === 'supply' && getUserRoleType() === 'supplier' && isSuppliedByCurrentUser(i) && !i.hiddenForSupplier) ||
+      (currentFilter === 'dealer' && getUserRoleType() === 'dealer' && isRequestedByCurrentUser(i) && !i.hiddenForDealer)
+    );
 
     wholesaleRequestForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-
-      const activeUser = getActiveUser();
-      if (!activeUser || !activeUser.name) {
-        stockStatusMsg.textContent = 'Please sign up or log in on the home page first so your fixed dealer name is loaded.';
-        stockStatusMsg.classList.add('show');
-        return;
-      }
-
-      if (getUserRoleType(activeUser) !== 'dealer') {
-        stockStatusMsg.textContent = 'Only wholesale dealers can post bulk order requests.';
-        stockStatusMsg.classList.add('show');
-        return;
-      }
+      clearBannerMessage();
+      const user = getActiveUser();
+      if (!user?.name) return setBannerMessage('Please sign up or log in on the home page first.', true);
+      if (getUserRoleType(user) !== 'dealer') return setBannerMessage('Only wholesale dealers can post bulk order requests.', true);
 
       const categoryVal = fishCategoryInput.value.trim();
       const strainVal = fishStrainInput.value.trim();
       const quantityVal = requestedQuantityInput.value.trim() || '100 pairs';
       const priceVal = offerPriceInput.value.trim();
+      if (!categoryVal || !strainVal || !quantityVal || !priceVal) return setBannerMessage('Please fill all required bulk request fields.', true);
 
-      if (!categoryVal || !strainVal || !quantityVal || !priceVal) {
-        stockStatusMsg.textContent = 'Please fill Fish Name / Category, Strain, Required Quantity (Pairs), and Offered Price per Pair.';
-        stockStatusMsg.classList.add('show');
-        return;
-      }
-
-      const matchedDealerMember = lookupGuildMemberDetails(activeUser);
-      const lockedName = activeUser.name.trim();
+      const member = lookupGuildMemberDetails(user);
+      const lockedName = user.name.trim();
       const optionalContact = dealerContactInput.value.trim();
-      const dealerMobile = optionalContact || activeUser.mobile || (matchedDealerMember && matchedDealerMember.mobile) || '';
-      const dealerEmail = activeUser.email || (matchedDealerMember && matchedDealerMember.email) || '';
-      const dealerRole = 'Wholesale Dealer';
-      const dealerAddress = activeUser.address || (matchedDealerMember && matchedDealerMember.address) || '';
-      const dealerPin = activeUser.pin || (matchedDealerMember && matchedDealerMember.pin) || '';
-      const nowStamp = formatTimestamp(new Date());
+      const dealerMobile = optionalContact || user.mobile || member?.mobile || '';
+      const dealerEmail = user.email || member?.email || '';
+      const dealerAddress = user.address || member?.address || '';
+      const dealerPin = user.pin || member?.pin || '';
+      const nowStamp = formatTimestamp();
       const priceInfo = computePriceBreakdown(quantityVal, priceVal);
 
       const entry = {
-        id: Date.now().toString(),
-        name: lockedName,
-        postedByName: lockedName,
-        ownerId: activeUser.id || '',
-        ownerMobile: dealerMobile,
-        ownerEmail: dealerEmail,
-        dealerDetails: {
-          id: activeUser.id || '',
-          name: lockedName,
-          role: dealerRole,
-          mobile: dealerMobile || 'Not listed',
-          email: dealerEmail || 'Not listed',
-          address: dealerAddress ? (dealerPin ? `${dealerAddress} - ${dealerPin}` : dealerAddress) : 'Not listed',
-          pin: dealerPin || ''
-        },
-        category: categoryVal.toUpperCase(),
-        strain: strainVal.toUpperCase(),
-        quantity: priceInfo.pairsDisplay,
-        price: priceVal,
-        totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
-        contact: optionalContact,
-        status: 'available',
-        statusReason: '',
-        suppliedBy: null,
-        suppliedById: '',
-        suppliedByMobile: '',
-        suppliedByEmail: '',
-        supplierDetails: null,
-        sentAt: null,
-        receivedAt: null,
-        hiddenForSupplier: false,
-        hiddenForDealer: false,
-        postedTime: nowStamp,
-        acceptedTime: null,
-        createdAt: nowStamp
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: lockedName, postedByName: lockedName, ownerId: user.id || '', ownerMobile: dealerMobile, ownerEmail: dealerEmail,
+        dealerDetails: { id: user.id || '', name: lockedName, role: 'Wholesale Dealer', mobile: dealerMobile || 'Not listed', email: dealerEmail || 'Not listed', address: dealerAddress ? (dealerPin ? `${dealerAddress} - ${dealerPin}` : dealerAddress) : 'Not listed', pin: dealerPin || '' },
+        category: categoryVal.toUpperCase(), strain: strainVal.toUpperCase(), quantity: priceInfo.pairsDisplay, price: priceVal,
+        totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '', contact: optionalContact,
+        status: 'available', statusReason: '', suppliedBy: null, suppliedById: '', suppliedByMobile: '', suppliedByEmail: '',
+        supplierDetails: null, sentAt: null, receivedAt: null, hiddenForSupplier: false, hiddenForDealer: false,
+        postedTime: nowStamp, acceptedTime: null, createdAt: nowStamp
       };
 
-      const updated = [entry, ...getRequestList()];
-      saveRequestList(updated);
+      saveRequestList([entry, ...cachedRequests]);
       await upsertRequestToDatabase(entry);
-
-      fishCategoryInput.value = '';
-      fishStrainInput.value = '';
-      requestedQuantityInput.value = '100 pairs';
-      offerPriceInput.value = '';
-      dealerContactInput.value = getSignUpContact(activeUser);
-      stockStatusMsg.classList.remove('show');
-      syncLockedSignUpFields();
+      fishCategoryInput.value = ''; fishStrainInput.value = ''; requestedQuantityInput.value = '100 pairs'; offerPriceInput.value = '';
       syncAddPricePreview();
-
       toggleStockBox(false);
       renderRequestCards();
     });
 
-    window.acceptBulkRequest = function(id) {
-      if (getUserRoleType() !== 'supplier') {
-        alert('Only breeders and shop owners can accept bulk orders to supply.');
-        return;
-      }
-
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || target.status === 'accepted') return;
-      if (isRequestedByCurrentUser(target)) return;
-
-      const dealerProfile = getDealerProfileDetails(target);
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-      const pinValue = extractPincode(target);
-
-      pendingAcceptRequestId = id;
-      acceptOrderConfirmSummary.innerHTML = `
-        <div><strong>Wholesale Dealer:</strong> ${escapeHtml(dealerProfile.name)}</div>
-        <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category || '—')} &middot; ${escapeHtml(target.strain || '—')}</div>
-        <div><strong>Required Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-        <div><strong>Offered Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-        <div><strong>Estimated Bulk Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-        <div><strong>Dealer Contact:</strong> ${escapeHtml(target.contact || dealerProfile.mobile || 'Not listed')}</div>
-        <div><strong>Pincode:</strong> ${escapeHtml(pinValue || 'Not listed')}</div>
-      `;
-      acceptOrderConfirmModalBackdrop.classList.add('open');
-      setTimeout(() => confirmAcceptOrderBtn.focus(), 80);
-    };
-
-    window.markOrderSent = function(id) {
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || target.status !== 'accepted' || target.sentAt) return;
-      if (getUserRoleType() !== 'supplier' || !isSuppliedByCurrentUser(target)) {
-        alert('Only the accepting breeder or shop owner supplier can mark this supply as Sent.');
-        return;
-      }
-
-      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
-      const dealerLabel = target.postedByName || target.name || 'Wholesale Dealer';
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Confirm Supply Dispatch (Send)',
-        desc: 'Are you sure you want to confirm that this bulk supply has been sent?',
-        confirmLabel: 'Confirm Send',
-        summaryHtml: `
-          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Wholesale Dealer:</strong> ${escapeHtml(dealerLabel)}</div>
-        `,
-        onConfirm: async () => {
-          const sentStamp = formatTimestamp(new Date());
-          let updatedItem = null;
-          const updated = getRequestList().map(item => {
-            if (item.id !== id || item.sentAt) return item;
-            updatedItem = { ...item, sentAt: sentStamp };
-            return updatedItem;
-          });
-          saveRequestList(updated);
-          if (updatedItem) await upsertRequestToDatabase(updatedItem);
-          renderRequestCards();
-        }
-      });
-    };
-
-    window.markOrderReceived = function(id) {
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || target.status !== 'accepted' || target.receivedAt) return;
-      if (!target.sentAt) {
-        alert('Received button remains locked until the supplier marks the supply as Sent.');
-        return;
-      }
-      if (getUserRoleType() !== 'dealer' || !isRequestedByCurrentUser(target)) {
-        alert('Only the wholesale dealer who posted this request can mark it as Received.');
-        return;
-      }
-
-      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
-      const supplierLabel = target.suppliedBy || (target.supplierDetails && target.supplierDetails.name) || 'Supplier';
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Confirm Supply Receipt (Received)',
-        desc: 'Are you sure you want to confirm that you have received this bulk supply?',
-        confirmLabel: 'Confirm Received',
-        summaryHtml: `
-          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-          <div><strong>Supplier:</strong> ${escapeHtml(supplierLabel)}</div>
-          <div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>
-        `,
-        onConfirm: async () => {
-          const receivedStamp = formatTimestamp(new Date());
-          let updatedItem = null;
-          const updated = getRequestList().map(item => {
-            if (item.id !== id || item.receivedAt) return item;
-            updatedItem = { ...item, receivedAt: receivedStamp };
-            return updatedItem;
-          });
-          saveRequestList(updated);
-          if (updatedItem) await upsertRequestToDatabase(updatedItem);
-          renderRequestCards();
-        }
-      });
-    };
-
-    window.declineStockEntry = function(id) {
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || !canDeclineEntry(target)) return;
-
-      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Decline Bulk Request',
-        desc: 'Provide a reason for declining this bulk order request.',
-        confirmLabel: 'Confirm Decline',
-        requireReason: true,
-        summaryHtml: `
-          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-        `,
-        onConfirm: async (reasonText) => {
-          let updatedItem = null;
-          const updated = getRequestList().map(item => {
-            if (item.id !== id) return item;
-            updatedItem = {
-              ...item,
-              status: 'declined',
-              statusReason: reasonText || 'Declined by admin',
-              declinedTime: formatTimestamp(new Date())
-            };
-            return updatedItem;
-          });
-          saveRequestList(updated);
-          if (updatedItem) await upsertRequestToDatabase(updatedItem);
-          renderRequestCards();
-        }
-      });
-    };
-
-    window.removeStockEntry = function(id) {
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || !canRemoveEntry(target)) {
-        alert('Accepted supply orders cannot be removed, and only the wholesale dealer who posted an open request can remove it.');
-        return;
-      }
-
-      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Confirm Remove Request',
-        desc: 'Enter a reason before removing this bulk order request.',
-        confirmLabel: 'Yes, Remove',
-        requireReason: true,
-        summaryHtml: `
-          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-        `,
-        onConfirm: async () => {
-          const updated = getRequestList().filter(item => item.id !== id);
-          saveRequestList(updated);
-          await deleteRequestFromDatabase(id);
-          renderRequestCards();
-        }
-      });
-    };
-
-    function performOpenEditModal(target) {
-      const activeUser = getActiveUser();
-      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
-
-      document.getElementById('editEntryId').value = target.id;
-      document.getElementById('editDealerName').value = lockedName;
-      document.getElementById('editDealerContact').value = target.contact || '';
-      document.getElementById('editFishCategory').value = target.category || '';
-      document.getElementById('editFishStrain').value = target.strain || '';
-      document.getElementById('editRequestedQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
-      document.getElementById('editOfferPrice').value = target.price || '';
-      syncEditPricePreview();
-      editStockError.classList.remove('show');
-      editStockModalBackdrop.classList.add('open');
-    }
-
-    window.openEditStockModal = function(id) {
-      const target = getRequestList().find(item => item.id === id);
-      if (!target || !canEditEntry(target)) {
-        alert('Accepted supply orders cannot be edited, and only the wholesale dealer who posted this request can edit it.');
-        return;
-      }
-
-      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
-      const priceInfo = computePriceBreakdown(target.quantity, target.price);
-
-      openFulfillConfirmation({
-        title: 'Confirm Edit Request',
-        desc: 'Do you want to open the editor for this bulk order request?',
-        confirmLabel: 'Open Editor',
-        summaryHtml: `
-          <div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div>
-          <div><strong>Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
-          <div><strong>Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
-          <div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
-        `,
-        onConfirm: () => {
-          performOpenEditModal(target);
-        }
-      });
-    };
-
-    cancelEditStockBtn.addEventListener('click', () => {
-      editStockModalBackdrop.classList.remove('open');
-    });
-
+    cancelEditStockBtn.addEventListener('click', () => editStockModalBackdrop.classList.remove('open'));
     editStockForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const entryId = document.getElementById('editEntryId').value;
-      const list = getRequestList();
-      const target = list.find(item => item.id === entryId);
-
+      const entryId = $('editEntryId').value;
+      const target = cachedRequests.find((i) => i.id === entryId);
       if (!target || !canEditEntry(target)) {
-        editStockError.textContent = 'Accepted supply orders cannot be edited, and only the wholesale dealer who posted this request can save edits.';
+        editStockError.textContent = 'Accepted supply orders cannot be edited.';
         editStockError.classList.add('show');
         return;
       }
-
-      const cat = document.getElementById('editFishCategory').value.trim();
-      const strn = document.getElementById('editFishStrain').value.trim();
-      const qty = document.getElementById('editRequestedQuantity').value.trim() || '100 pairs';
-      const prc = document.getElementById('editOfferPrice').value.trim();
-
+      const cat = $('editFishCategory').value.trim();
+      const strn = $('editFishStrain').value.trim();
+      const qty = editRequestedQuantityInput.value.trim() || '100 pairs';
+      const prc = editOfferPriceInput.value.trim();
       if (!cat || !strn || !qty || !prc) {
-        editStockError.textContent = 'Fish Name / Category, Strain, Required Quantity (Pairs), and Offered Price per Pair are required.';
+        editStockError.textContent = 'All required fields must be filled.';
         editStockError.classList.add('show');
         return;
       }
-
-      const activeUser = getActiveUser();
-      const lockedName = (activeUser && activeUser.name) ? activeUser.name : (target.postedByName || target.name || '');
-      const optionalContact = document.getElementById('editDealerContact').value.trim();
+      const user = getActiveUser();
+      const lockedName = user?.name || target.postedByName || target.name || '';
+      const optionalContact = $('editDealerContact').value.trim();
       const priceInfo = computePriceBreakdown(qty, prc);
       let updatedItem = null;
-
-      const updated = list.map(item => {
+      const updated = cachedRequests.map((item) => {
         if (item.id !== entryId) return item;
-        updatedItem = {
-          ...item,
-          name: lockedName,
-          postedByName: lockedName,
-          contact: optionalContact,
-          category: cat.toUpperCase(),
-          strain: strn.toUpperCase(),
-          quantity: priceInfo.pairsDisplay,
-          price: prc,
-          totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '',
-          editedTime: formatTimestamp(new Date())
-        };
+        updatedItem = { ...item, name: lockedName, postedByName: lockedName, contact: optionalContact, category: cat.toUpperCase(), strain: strn.toUpperCase(), quantity: priceInfo.pairsDisplay, price: prc, totalPrice: priceInfo.totalAmountText !== '—' ? priceInfo.totalAmountText : '', editedTime: formatTimestamp() };
         return updatedItem;
       });
-
       saveRequestList(updated);
       if (updatedItem) await upsertRequestToDatabase(updatedItem);
       editStockModalBackdrop.classList.remove('open');
       renderRequestCards();
     });
 
+    // Event delegation for card actions (safer than inline onclick)
+    stockCardsContainer.addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('.btn-copy-contact');
+      if (copyBtn) {
+        const text = copyPayloadStore.get(copyBtn.dataset.copyKey || '') || '';
+        if (!text) return;
+        const ok = await performClipboardCopy(text);
+        if (ok) {
+          manualCopyFallbackBox.classList.remove('show');
+          copyBtn.textContent = '✓ Copied';
+        } else {
+          manualCopyTextarea.value = text;
+          manualCopyFallbackBox.classList.add('show');
+          manualCopyTextarea.focus();
+          manualCopyTextarea.select();
+          copyBtn.textContent = 'Select Below';
+        }
+        copyBtn.classList.add('copied');
+        setTimeout(() => { copyBtn.textContent = copyBtn.dataset.label || 'Copy Contact'; copyBtn.classList.remove('copied'); }, 2200);
+        return;
+      }
+
+      const actionBtn = e.target.closest('[data-action]');
+      if (!actionBtn) return;
+      const action = actionBtn.dataset.action;
+      const id = actionBtn.dataset.id;
+      const target = cachedRequests.find((i) => i.id === id);
+      if (!target) return;
+
+      const fishLabel = `${target.category || 'BULK ORDER'}${target.strain ? ` (${target.strain})` : ''}`;
+      const priceInfo = computePriceBreakdown(target.quantity, target.price);
+
+      if (action === 'accept') {
+        if (getUserRoleType() !== 'supplier' || target.status === 'accepted' || isRequestedByCurrentUser(target)) return;
+        const dp = getDealerProfileDetails(target);
+        pendingAcceptRequestId = id;
+        acceptOrderConfirmSummary.innerHTML = `
+          <div><strong>Wholesale Dealer:</strong> ${escapeHtml(dp.name)}</div>
+          <div><strong>Fish &amp; Strain:</strong> ${escapeHtml(target.category)} &middot; ${escapeHtml(target.strain)}</div>
+          <div><strong>Required Quantity:</strong> ${escapeHtml(priceInfo.pairsDisplay)}</div>
+          <div><strong>Offered Price per Pair:</strong> ${escapeHtml(priceInfo.perPairText)}</div>
+          <div><strong>Estimated Bulk Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>
+          <div><strong>Dealer Contact:</strong> ${escapeHtml(target.contact || dp.mobile)}</div>
+          <div><strong>Pincode:</strong> ${escapeHtml(extractPincode(target) || 'Not listed')}</div>
+        `;
+        acceptOrderConfirmModalBackdrop.classList.add('open');
+        setTimeout(() => confirmAcceptOrderBtn.focus(), 80);
+      } else if (action === 'send') {
+        if (target.sentAt || getUserRoleType() !== 'supplier' || !isSuppliedByCurrentUser(target)) return;
+        openFulfillConfirmation({
+          title: 'Confirm Supply Dispatch (Send)',
+          desc: 'Are you sure you want to confirm that this bulk supply has been sent?',
+          confirmLabel: 'Confirm Send',
+          summaryHtml: `<div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div><div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
+          onConfirm: async () => {
+            const stamp = formatTimestamp();
+            let updatedItem = null;
+            saveRequestList(cachedRequests.map((i) => (i.id === id && !i.sentAt ? (updatedItem = { ...i, sentAt: stamp }) : i)));
+            if (updatedItem) await upsertRequestToDatabase(updatedItem);
+            renderRequestCards();
+          }
+        });
+      } else if (action === 'received') {
+        if (!target.sentAt || target.receivedAt || getUserRoleType() !== 'dealer' || !isRequestedByCurrentUser(target)) return;
+        openFulfillConfirmation({
+          title: 'Confirm Supply Receipt (Received)',
+          desc: 'Are you sure you want to confirm that you have received this bulk supply?',
+          confirmLabel: 'Confirm Received',
+          summaryHtml: `<div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div><div><strong>Sent At:</strong> ${escapeHtml(target.sentAt)}</div>`,
+          onConfirm: async () => {
+            const stamp = formatTimestamp();
+            let updatedItem = null;
+            saveRequestList(cachedRequests.map((i) => (i.id === id && !i.receivedAt ? (updatedItem = { ...i, receivedAt: stamp }) : i)));
+            if (updatedItem) await upsertRequestToDatabase(updatedItem);
+            renderRequestCards();
+          }
+        });
+      } else if (action === 'edit') {
+        if (!canEditEntry(target)) return;
+        openFulfillConfirmation({
+          title: 'Confirm Edit Request',
+          desc: 'Open the editor for this bulk order request?',
+          confirmLabel: 'Open Editor',
+          summaryHtml: `<div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div><div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
+          onConfirm: () => {
+            const user = getActiveUser();
+            $('editEntryId').value = target.id;
+            $('editDealerName').value = user?.name || target.postedByName || target.name || '';
+            $('editDealerContact').value = target.contact || '';
+            $('editFishCategory').value = target.category || '';
+            $('editFishStrain').value = target.strain || '';
+            editRequestedQuantityInput.value = formatPairsLabel(target.quantity);
+            editOfferPriceInput.value = target.price || '';
+            syncEditPricePreview();
+            editStockError.classList.remove('show');
+            editStockModalBackdrop.classList.add('open');
+          }
+        });
+      } else if (action === 'decline') {
+        if (!canDeclineEntry(target)) return;
+        openFulfillConfirmation({
+          title: 'Decline Bulk Request',
+          desc: 'Provide a reason for declining this bulk order request.',
+          confirmLabel: 'Confirm Decline',
+          requireReason: true,
+          summaryHtml: `<div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div><div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
+          onConfirm: async (reasonText) => {
+            let updatedItem = null;
+            saveRequestList(cachedRequests.map((i) => (i.id === id ? (updatedItem = { ...i, status: 'declined', statusReason: reasonText || 'Declined by admin', declinedTime: formatTimestamp() }) : i)));
+            if (updatedItem) await upsertRequestToDatabase(updatedItem);
+            renderRequestCards();
+          }
+        });
+      } else if (action === 'remove') {
+        if (!canRemoveEntry(target)) return;
+        openFulfillConfirmation({
+          title: 'Confirm Remove Request',
+          desc: 'Enter a reason before removing this bulk order request.',
+          confirmLabel: 'Yes, Remove',
+          requireReason: true,
+          summaryHtml: `<div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div><div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
+          onConfirm: async () => {
+            saveRequestList(cachedRequests.filter((i) => i.id !== id));
+            await deleteRequestFromDatabase(id);
+            renderRequestCards();
+          }
+        });
+      } else if (action === 'clear-completed') {
+        if (!canClearCompletedOrder(target)) return;
+        const isSupplierDelete = currentFilter === 'supply' && isSuppliedByCurrentUser(target);
+        const isDealerDelete = currentFilter === 'dealer' && isRequestedByCurrentUser(target);
+        openFulfillConfirmation({
+          title: 'Clear Completed Order',
+          desc: 'Data will be permanently deleted. Are you sure?',
+          confirmLabel: 'Delete Permanently',
+          requireReason: true,
+          summaryHtml: `<div><strong>Request:</strong> ${escapeHtml(fishLabel)}</div><div><strong>Total Value:</strong> ${escapeHtml(priceInfo.totalAmountText)}</div>`,
+          onConfirm: async (reasonText) => {
+            let remaining = null;
+            const updated = cachedRequests
+              .map((i) => {
+                if (i.id !== id) return i;
+                const next = { ...i, statusReason: reasonText || i.statusReason || '', hiddenForSupplier: isSupplierDelete ? true : Boolean(i.hiddenForSupplier), hiddenForDealer: isDealerDelete ? true : Boolean(i.hiddenForDealer) };
+                if (!(next.hiddenForSupplier && next.hiddenForDealer)) remaining = next;
+                return next;
+              })
+              .filter((i) => !(i.hiddenForSupplier && i.hiddenForDealer));
+            saveRequestList(updated);
+            if (remaining) await upsertRequestToDatabase(remaining);
+            else await deleteRequestFromDatabase(id);
+            renderRequestCards();
+          }
+        });
+      }
+    });
+
     function renderFulfillmentPanel(item) {
       const roleType = getUserRoleType();
       const isDealer = roleType === 'dealer' && isRequestedByCurrentUser(item);
       const isSupplier = roleType === 'supplier' && isSuppliedByCurrentUser(item);
-      const isAccepted = item.status === 'accepted';
       const sentDone = Boolean(item.sentAt);
       const receivedDone = Boolean(item.receivedAt);
 
-      if (currentFilter === 'dealer' && isDealer && !isAccepted) {
-        return `
-          <div class="fulfillment-panel">
-            <div class="fulfillment-slot">
-              <button type="button" class="btn-fulfill-waiting" disabled>Waiting for Supplier</button>
-              <div class="fulfill-time-caption">Open until a breeder or shop owner accepts to supply</div>
-            </div>
-          </div>
-        `;
+      if (currentFilter === 'dealer' && isDealer && item.status !== 'accepted') {
+        return `<div class="fulfillment-panel"><div class="fulfillment-slot"><button type="button" class="btn-fulfill-waiting" disabled>Waiting for Supplier</button><div class="fulfill-time-caption">Open until a breeder or shop owner accepts to supply</div></div></div>`;
       }
+      if (!isDealer && !isSupplier && !sentDone && !receivedDone) return '';
 
-      if (!isDealer && !isSupplier && !sentDone && !receivedDone) {
-        return '';
-      }
-
-      const sendSlotHtml = isSupplier ? `
+      const sendSlot = isSupplier ? `
         <div class="fulfillment-slot">
-          <button
-            type="button"
-            class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}"
-            ${sentDone ? 'disabled' : `onclick="markOrderSent('${item.id}')"`}
-          >
-            ${sentDone ? '✓ Sent · Done' : 'Send'}
-          </button>
-          <div class="fulfill-time-caption">
-            ${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}` : 'Supplier dispatch confirmation'}
-          </div>
-        </div>
-      ` : '';
+          <button type="button" class="btn-fulfill-send ${sentDone ? 'btn-fulfill-done' : ''}" ${sentDone ? 'disabled' : `data-action="send" data-id="${escapeHtml(item.id)}"`}>${sentDone ? '✓ Sent · Done' : 'Send'}</button>
+          <div class="fulfill-time-caption">${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}` : 'Supplier dispatch confirmation'}</div>
+        </div>` : '';
 
-      const canPressReceived = sentDone && !receivedDone;
-      const receivedBtnClass = receivedDone
-        ? 'btn-fulfill-done'
-        : (!sentDone ? 'btn-fulfill-locked locked-before-send' : '');
-
-      const receivedCaptionHtml = receivedDone
-        ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}`
-        : (!sentDone ? 'Waiting for supplier to press Send first' : 'Dealer receipt confirmation');
-
-      const receivedSlotHtml = isDealer ? `
+      const canReceive = sentDone && !receivedDone;
+      const receivedSlot = isDealer ? `
         <div class="fulfillment-slot">
-          <button
-            type="button"
-            class="btn-fulfill-received ${receivedBtnClass}"
-            ${canPressReceived ? `onclick="markOrderReceived('${item.id}')"` : 'disabled'}
-          >
-            ${receivedDone ? '✓ Received · Done' : 'Received'}
-          </button>
-          <div class="fulfill-time-caption">${receivedCaptionHtml}</div>
-        </div>
-      ` : '';
+          <button type="button" class="btn-fulfill-received ${receivedDone ? 'btn-fulfill-done' : (!sentDone ? 'btn-fulfill-locked' : '')}" ${canReceive ? `data-action="received" data-id="${escapeHtml(item.id)}"` : 'disabled'}>${receivedDone ? '✓ Received · Done' : 'Received'}</button>
+          <div class="fulfill-time-caption">${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : (!sentDone ? 'Waiting for supplier to press Send first' : 'Dealer receipt confirmation')}</div>
+        </div>` : '';
 
-      const statusSummaryHtml = (!isDealer && !isSupplier) ? `
-        <div class="fulfillment-slot">
-          <div class="fulfill-time-caption">
-            ${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}<br>` : ''}
-            ${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : ''}
-          </div>
-        </div>
-      ` : '';
-
-      return `
-        <div class="fulfillment-panel">
-          ${sendSlotHtml}
-          ${receivedSlotHtml}
-          ${statusSummaryHtml}
-        </div>
-      `;
+      const summarySlot = (!isDealer && !isSupplier) ? `<div class="fulfillment-slot"><div class="fulfill-time-caption">${sentDone ? `<strong>Sent:</strong> ${escapeHtml(item.sentAt)}<br>` : ''}${receivedDone ? `<strong>Received:</strong> ${escapeHtml(item.receivedAt)}` : ''}</div></div>` : '';
+      return `<div class="fulfillment-panel">${sendSlot}${receivedSlot}${summarySlot}</div>`;
     }
 
     function renderRequestCards() {
       copyPayloadStore.clear();
       const roleType = getUserRoleType();
-      const allList = getRequestList();
-      const openTotal = allList.filter(i => i.status !== 'accepted' && i.status !== 'declined').length;
+      const openTotal = cachedRequests.filter((i) => i.status !== 'accepted' && i.status !== 'declined').length;
 
-      let filteredList = allList;
-      if (currentFilter === 'open') {
-        filteredList = allList.filter(item => item.status !== 'accepted' && item.status !== 'declined');
-      } else if (currentFilter === 'dealer') {
-        filteredList = roleType === 'dealer'
-          ? allList.filter(item => isRequestedByCurrentUser(item) && !isHiddenForCurrentParty(item))
-          : [];
-      } else if (currentFilter === 'supply') {
-        filteredList = roleType === 'supplier'
-          ? allList.filter(item => isSuppliedByCurrentUser(item) && item.status === 'accepted' && !isHiddenForCurrentParty(item))
-          : [];
-      }
+      let list = cachedRequests;
+      if (currentFilter === 'open') list = list.filter((i) => i.status !== 'accepted' && i.status !== 'declined');
+      else if (currentFilter === 'dealer') list = roleType === 'dealer' ? list.filter((i) => isRequestedByCurrentUser(i) && !isHiddenForCurrentParty(i)) : [];
+      else if (currentFilter === 'supply') list = roleType === 'supplier' ? list.filter((i) => isSuppliedByCurrentUser(i) && i.status === 'accepted' && !isHiddenForCurrentParty(i)) : [];
 
       if (searchQuery) {
-        filteredList = filteredList.filter(item => {
-          const fish = String(item.category || '').toLowerCase();
-          const strain = String(item.strain || '').toLowerCase();
-          const pin = extractPincode(item).toLowerCase();
-          const dealerAddr = String((item.dealerDetails && item.dealerDetails.address) || '').toLowerCase();
-          const supplierAddr = String((item.supplierDetails && item.supplierDetails.address) || '').toLowerCase();
-          return (
-            fish.includes(searchQuery) ||
-            strain.includes(searchQuery) ||
-            pin.includes(searchQuery) ||
-            dealerAddr.includes(searchQuery) ||
-            supplierAddr.includes(searchQuery)
-          );
-        });
+        list = list.filter((i) => [i.category, i.strain, extractPincode(i), i.dealerDetails?.address, i.supplierDetails?.address].some((v) => String(v || '').toLowerCase().includes(searchQuery)));
       }
 
-      const factor = sortAsc ? 1 : -1;
+      const dir = sortAsc ? 1 : -1;
       if (sortField !== 'default') {
-        filteredList = [...filteredList].sort((a, b) => {
-          let valA = '';
-          let valB = '';
-          if (sortField === 'pincode') {
-            valA = extractPincode(a);
-            valB = extractPincode(b);
-          } else if (sortField === 'fish') {
-            valA = String(a.category || '');
-            valB = String(b.category || '');
-          } else if (sortField === 'strain') {
-            valA = String(a.strain || '');
-            valB = String(b.strain || '');
-          }
-          if (!valA && valB) return 1;
-          if (valA && !valB) return -1;
-          return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' }) * factor;
-        });
-      } else if (currentFilter === 'dealer' || currentFilter === 'supply') {
-        filteredList = [...filteredList].sort((a, b) => {
-          const rank = item => {
-            if (item.status !== 'accepted') return 0;
-            if (!isOrderCompleted(item)) return 1;
-            return 2;
-          };
-          return rank(a) - rank(b);
-        });
+        const keyFn = sortField === 'pincode' ? extractPincode : sortField === 'fish' ? (i) => i.category : (i) => i.strain;
+        list = [...list].sort((a, b) => String(keyFn(a) || '').localeCompare(String(keyFn(b) || ''), undefined, { numeric: true, sensitivity: 'base' }) * dir);
+      } else if (currentFilter !== 'open') {
+        const rank = (i) => (i.status !== 'accepted' ? 0 : !isOrderCompleted(i) ? 1 : 2);
+        list = [...list].sort((a, b) => rank(a) - rank(b));
       }
 
-      stockCountBadge.textContent = currentFilter === 'open'
-        ? `${filteredList.length} Shown · ${openTotal} Open`
-        : `${filteredList.length} Matching`;
+      stockCountBadge.textContent = currentFilter === 'open' ? `${list.length} Shown · ${openTotal} Open` : `${list.length} Matching`;
 
-      if (filteredList.length === 0) {
-        const emptyText = searchQuery
-          ? `No matching bulk requests found for "<strong>${escapeHtml(searchQuery)}</strong>".`
-          : currentFilter === 'dealer'
-            ? 'No bulk order requests posted by you yet. Click <strong>+ Request Bulk Order</strong> to create one.'
-            : currentFilter === 'supply'
-              ? 'No supply orders accepted by you yet. Open <strong>Open Requests</strong> to accept bulk orders to supply.'
-              : 'No open wholesale bulk requests right now.';
-
-        stockCardsContainer.innerHTML = `
-          <div class="empty-ledger" style="grid-column: 1 / -1;">
-            ${emptyText}
-          </div>
-        `;
+      if (!list.length) {
+        const msg = searchQuery ? `No matching bulk requests found for "<strong>${escapeHtml(searchQuery)}</strong>".` : currentFilter === 'dealer' ? 'No bulk order requests posted by you yet.' : currentFilter === 'supply' ? 'No supply orders accepted by you yet.' : 'No open wholesale bulk requests right now.';
+        stockCardsContainer.innerHTML = `<div class="empty-ledger" style="grid-column:1/-1;">${msg}</div>`;
         return;
       }
 
-      stockCardsContainer.innerHTML = filteredList.map(item => {
+      stockCardsContainer.innerHTML = list.map((item) => {
         const isAccepted = item.status === 'accepted';
         const isDeclined = item.status === 'declined';
         const isDealerOfCard = roleType === 'dealer' && isRequestedByCurrentUser(item);
         const isSupplyView = currentFilter === 'supply' && isAccepted;
         const completed = isAccepted && isOrderCompleted(item);
+        const cardClass = isAccepted ? (completed ? 'is-accepted-completed' : 'is-accepted-active') : 'is-available';
+        const statusLabel = isDeclined ? 'Declined' : isAccepted ? (completed ? 'Completed' : 'Supply Active') : 'Open Request';
 
-        let cardStateClass = 'is-available';
-        let statusLabel = 'Open Request';
-
-        if (isDeclined) {
-          statusLabel = 'Declined';
-        } else if (isAccepted) {
-          if (completed) {
-            cardStateClass = 'is-accepted-completed';
-            statusLabel = 'Completed';
-          } else {
-            cardStateClass = 'is-accepted-active';
-            statusLabel = 'Supply Active';
-          }
-        }
-
-        const dealerProfile = getDealerProfileDetails(item);
-        const dealerName = dealerProfile.name;
-        const fishUpper = (item.category || '').toUpperCase();
-        const strainUpper = (item.strain || '').toUpperCase();
-        const pinValue = extractPincode(item);
-        const priceInfo = computePriceBreakdown(item.quantity, item.price);
-        const allowEdit = canEditEntry(item);
-        const allowDelete = canRemoveEntry(item);
-        const allowDecline = canDeclineEntry(item);
-        const showCompletedDeleteBtn = canClearCompletedOrder(item);
-        const showAcceptOrderBtn = roleType === 'supplier' && !isAccepted && !isDeclined && !isRequestedByCurrentUser(item);
-        const postedTimeText = item.postedTime || item.createdAt || 'Recorded';
-        const acceptedTimeText = item.acceptedTime || item.acceptedAt || '';
-        const sup = item.supplierDetails || {
-          name: item.suppliedBy || 'Supplier',
-          role: 'Breeder / Shop Owner',
-          mobile: 'Not listed',
-          email: 'Not listed',
-          address: 'Not listed'
-        };
+        const dp = getDealerProfileDetails(item);
+        const sup = item.supplierDetails || { name: item.suppliedBy || 'Supplier', role: 'Breeder / Shop Owner', mobile: 'Not listed', email: 'Not listed', address: 'Not listed' };
         const supplierName = item.suppliedBy || sup.name;
+        const priceInfo = computePriceBreakdown(item.quantity, item.price);
+        const pinValue = extractPincode(item);
+        const reasonHtml = item.statusReason ? `<div class="dossier-direct-pay-note"><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>` : '';
 
-        const topPartyLineHtml = isSupplyView
-          ? `<div class="seller-line">Supplier: <strong>${escapeHtml(supplierName)}</strong></div>`
-          : `<div class="seller-line">Wholesale Dealer: <strong>${escapeHtml(dealerName)}</strong></div>`;
-
-        const reasonNoteHtml = item.statusReason
-          ? `<div class="dossier-direct-pay-note"><strong>Reason:</strong> ${escapeHtml(item.statusReason)}</div>`
-          : '';
-
-        let dossierBoxHtml = '';
+        let dossierHtml = '';
         if (isSupplyView) {
-          const dealerCopyKey = `dealer_${item.id}`;
-          copyPayloadStore.set(dealerCopyKey, [
-            `Dealer: ${dealerName}`,
-            `Role: ${dealerProfile.role}`,
-            `Mobile: ${dealerProfile.mobile}`,
-            `Email: ${dealerProfile.email}`,
-            `Address: ${dealerProfile.address}`
-          ].join(' | '));
-
-          dossierBoxHtml = `
-            <div class="accepted-dossier">
-              <div class="accepted-dossier-header">
-                <div class="accepted-dossier-headline">Dealer Contact: <strong>${escapeHtml(dealerName)}</strong></div>
-                <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(dealerCopyKey)}">Copy Contact</button>
-              </div>
-              <div class="accepted-dossier-meta">
-                <div><strong>Role:</strong> ${escapeHtml(dealerProfile.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(dealerProfile.mobile)}</div>
-                <div><strong>Email:</strong> ${escapeHtml(dealerProfile.email)}</div>
-                <div><strong>Dealer Address:</strong> ${escapeHtml(dealerProfile.address)}</div>
-              </div>
-              <div class="dossier-direct-pay-note">
-                Direct Payment: Coordinate payment directly with the dealer using the contact above. This site never handles payments.
-              </div>
-              ${reasonNoteHtml}
-            </div>
-          `;
+          const key = `d_${item.id}`;
+          copyPayloadStore.set(key, `Dealer: ${dp.name} | Role: ${dp.role} | Mobile: ${dp.mobile} | Email: ${dp.email} | Address: ${dp.address}`);
+          dossierHtml = `<div class="accepted-dossier"><div class="accepted-dossier-header"><div class="accepted-dossier-headline">Dealer Contact: <strong>${escapeHtml(dp.name)}</strong></div><button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(key)}">Copy Contact</button></div><div class="accepted-dossier-meta"><div><strong>Role:</strong> ${escapeHtml(dp.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(dp.mobile)}</div><div><strong>Email:</strong> ${escapeHtml(dp.email)}</div><div><strong>Dealer Address:</strong> ${escapeHtml(dp.address)}</div></div><div class="dossier-direct-pay-note">Direct Payment: Coordinate payment directly with the dealer.</div>${reasonHtml}</div>`;
         } else if (isAccepted) {
-          const showDetailedSupplier = isDealerOfCard || (roleType === 'supplier' && isSuppliedByCurrentUser(item));
-          const supplierCopyKey = `supplier_${item.id}`;
-          copyPayloadStore.set(supplierCopyKey, showDetailedSupplier
-            ? [
-                `Supplier: ${supplierName}`,
-                `Role: ${sup.role}`,
-                `Mobile: ${sup.mobile}`,
-                `Email: ${sup.email}`,
-                `Address: ${sup.address}`
-              ].join(' | ')
-            : `Supplier: ${supplierName}`);
-
-          dossierBoxHtml = `
-            <div class="accepted-dossier">
-              <div class="accepted-dossier-header">
-                <div class="accepted-dossier-headline">Supplier Contact: <strong>${escapeHtml(supplierName)}</strong></div>
-                <button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(supplierCopyKey)}">Copy Contact</button>
-              </div>
-              ${showDetailedSupplier ? `
-                <div class="accepted-dossier-meta">
-                  <div><strong>Role:</strong> ${escapeHtml(sup.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sup.mobile)}</div>
-                  <div><strong>Email:</strong> ${escapeHtml(sup.email)}</div>
-                  <div><strong>Address:</strong> ${escapeHtml(sup.address)}</div>
-                </div>
-              ` : ''}
-              <div class="dossier-direct-pay-note">
-                Direct Payment: Payments must be made directly between dealer and supplier. This site never processes payments.
-              </div>
-              ${reasonNoteHtml}
-            </div>
-          `;
-        } else if ((currentFilter === 'dealer' && isDealerOfCard) || reasonNoteHtml) {
-          dossierBoxHtml = `
-            <div class="accepted-dossier">
-              ${!isDeclined ? `<span class="waiting-buyer-badge">Waiting for Supplier</span>` : ''}
-              ${reasonNoteHtml || '<div class="accepted-dossier-meta">Supplier contact details will appear here once a breeder or shop owner accepts to supply this request.</div>'}
-            </div>
-          `;
+          const showDetailed = isDealerOfCard || (roleType === 'supplier' && isSuppliedByCurrentUser(item));
+          const key = `s_${item.id}`;
+          copyPayloadStore.set(key, showDetailed ? `Supplier: ${supplierName} | Role: ${sup.role} | Mobile: ${sup.mobile} | Email: ${sup.email} | Address: ${sup.address}` : `Supplier: ${supplierName}`);
+          dossierHtml = `<div class="accepted-dossier"><div class="accepted-dossier-header"><div class="accepted-dossier-headline">Supplier Contact: <strong>${escapeHtml(supplierName)}</strong></div><button type="button" class="btn-copy-contact" data-label="Copy Contact" data-copy-key="${escapeHtml(key)}">Copy Contact</button></div>${showDetailed ? `<div class="accepted-dossier-meta"><div><strong>Role:</strong> ${escapeHtml(sup.role)} &middot; <strong>Mobile:</strong> ${escapeHtml(sup.mobile)}</div><div><strong>Email:</strong> ${escapeHtml(sup.email)}</div><div><strong>Address:</strong> ${escapeHtml(sup.address)}</div></div>` : ''}<div class="dossier-direct-pay-note">Direct Payment: Payments must be made directly between dealer and supplier.</div>${reasonHtml}</div>`;
+        } else if ((currentFilter === 'dealer' && isDealerOfCard) || reasonHtml) {
+          dossierHtml = `<div class="accepted-dossier">${!isDeclined ? '<span class="waiting-buyer-badge">Waiting for Supplier</span>' : ''}${reasonHtml || '<div class="accepted-dossier-meta">Supplier contact details will appear once accepted.</div>'}</div>`;
         }
 
-        const thirdSpecHtml = isSupplyView
-          ? `
-            <div class="stock-spec-item">
-              <span>Supplier</span>
-              ${escapeHtml(supplierName)}
-            </div>
-            <div class="stock-spec-item">
-              <span>Pincode</span>
-              ${pinValue ? escapeHtml(pinValue) : 'Not listed'}
-            </div>
-          `
-          : `
-            <div class="stock-spec-item">
-              <span>Dealer Contact</span>
-              ${item.contact ? escapeHtml(item.contact) : 'Optional / Not listed'}
-            </div>
-            <div class="stock-spec-item">
-              <span>Pincode</span>
-              ${pinValue ? escapeHtml(pinValue) : 'Not listed'}
-            </div>
-          `;
-
-        const showFulfillmentSection = isAccepted || (currentFilter === 'dealer' && isDealerOfCard);
-
-        const completedDeleteIconHtml = showCompletedDeleteBtn ? `
-          <button
-            type="button"
-            class="btn-delete-completed"
-            title="Clear completed order"
-            aria-label="Clear completed order"
-            onclick="deleteCompletedOrder('${item.id}')"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="3 6 5 6 21 6"></polyline>
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-              <path d="M10 11v6"></path>
-              <path d="M14 11v6"></path>
-              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-            </svg>
-          </button>
-        ` : '';
+        const clearBtn = canClearCompletedOrder(item) ? `<button type="button" class="btn-delete-completed" title="Clear completed order" aria-label="Clear completed order" data-action="clear-completed" data-id="${escapeHtml(item.id)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>` : '';
 
         return `
-          <article class="stock-card ${cardStateClass}">
+          <article class="stock-card ${cardClass}">
             <div>
               <div class="stock-card-top">
                 <div class="stock-card-heading">
                   <div class="fish-title-row">
-                    <h3 class="fish-name-highlight">${escapeHtml(fishUpper)}</h3>
-                    <button type="button" class="strain-pill-btn" title="Strain: ${escapeHtml(strainUpper)}">${escapeHtml(strainUpper)}</button>
+                    <h3 class="fish-name-highlight">${escapeHtml((item.category || '').toUpperCase())}</h3>
+                    <span class="strain-pill-btn">${escapeHtml((item.strain || '').toUpperCase())}</span>
                   </div>
-                  ${topPartyLineHtml}
+                  <div class="seller-line">${isSupplyView ? 'Supplier' : 'Wholesale Dealer'}: <strong>${escapeHtml(isSupplyView ? supplierName : dp.name)}</strong></div>
                 </div>
-                <div class="badge-row">
-                  <span class="status-pill">${statusLabel}</span>
-                  ${completedDeleteIconHtml}
-                </div>
+                <div class="badge-row"><span class="status-pill">${statusLabel}</span>${clearBtn}</div>
               </div>
-
-              ${dossierBoxHtml}
-
-              <div class="stock-specs" style="margin-top: 0.85rem;">
-                <div class="stock-spec-item">
-                  <span>Required Quantity</span>
-                  ${escapeHtml(priceInfo.pairsDisplay)}
-                </div>
-                <div class="stock-spec-item">
-                  <span>Offered Price / Pair</span>
-                  ${escapeHtml(priceInfo.perPairText)}
-                </div>
-                ${thirdSpecHtml}
+              ${dossierHtml}
+              <div class="stock-specs">
+                <div class="stock-spec-item"><span>Required Quantity</span>${escapeHtml(priceInfo.pairsDisplay)}</div>
+                <div class="stock-spec-item"><span>Offered Price / Pair</span>${escapeHtml(priceInfo.perPairText)}</div>
+                <div class="stock-spec-item"><span>${isSupplyView ? 'Supplier' : 'Dealer Contact'}</span>${escapeHtml(isSupplyView ? supplierName : (item.contact || 'Optional / Not listed'))}</div>
+                <div class="stock-spec-item"><span>Pincode</span>${escapeHtml(pinValue || 'Not listed')}</div>
                 <div class="card-total-price-box">
-                  <div class="card-total-label-group">
-                    <span class="card-total-label">Estimated Bulk Value</span>
-                    <span class="card-total-sub">${escapeHtml(priceInfo.formulaText)}</span>
-                  </div>
+                  <div class="card-total-label-group"><span class="card-total-label">Estimated Bulk Value</span><span class="card-total-sub">${escapeHtml(priceInfo.formulaText)}</span></div>
                   <div class="card-total-value">${escapeHtml(priceInfo.totalAmountText)}</div>
                 </div>
               </div>
-
-              ${showFulfillmentSection ? renderFulfillmentPanel(item) : ''}
+              ${(isAccepted || (currentFilter === 'dealer' && isDealerOfCard)) ? renderFulfillmentPanel(item) : ''}
             </div>
-
             <div class="stock-card-footer">
               <div class="timestamps-row">
-                <span><strong>Posted:</strong> ${escapeHtml(postedTimeText)}</span>
-                ${isAccepted && acceptedTimeText ? `<span><strong>Accepted:</strong> ${escapeHtml(acceptedTimeText)}</span>` : ''}
+                <span><strong>Posted:</strong> ${escapeHtml(item.postedTime || item.createdAt || 'Recorded')}</span>
+                ${isAccepted && (item.acceptedTime || item.acceptedAt) ? `<span><strong>Accepted:</strong> ${escapeHtml(item.acceptedTime || item.acceptedAt)}</span>` : ''}
               </div>
               <div class="card-btn-group">
-                ${showAcceptOrderBtn ? `
-                  <button type="button" class="btn-accept-order" onclick="acceptBulkRequest('${item.id}')">Accept Supply</button>
-                ` : ''}
-                ${allowEdit ? `
-                  <button type="button" class="btn-edit-stock" onclick="openEditStockModal('${item.id}')">Edit</button>
-                ` : ''}
-                ${allowDecline ? `
-                  <button type="button" class="btn-delete-stock" onclick="declineStockEntry('${item.id}')">Decline</button>
-                ` : ''}
-                ${allowDelete ? `
-                  <button type="button" class="btn-delete-stock" onclick="removeStockEntry('${item.id}')">Remove</button>
-                ` : ''}
+                ${(roleType === 'supplier' && !isAccepted && !isDeclined && !isRequestedByCurrentUser(item)) ? `<button type="button" class="btn-accept-order" data-action="accept" data-id="${escapeHtml(item.id)}">Accept Supply</button>` : ''}
+                ${canEditEntry(item) ? `<button type="button" class="btn-edit-stock" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>` : ''}
+                ${canDeclineEntry(item) ? `<button type="button" class="btn-delete-stock" data-action="decline" data-id="${escapeHtml(item.id)}">Decline</button>` : ''}
+                ${canRemoveEntry(item) ? `<button type="button" class="btn-delete-stock" data-action="remove" data-id="${escapeHtml(item.id)}">Remove</button>` : ''}
               </div>
             </div>
           </article>
@@ -3891,11 +1675,7 @@
     syncAddPricePreview();
     cachedRequests = readLocalRequests();
     renderRequestCards();
-    syncRequestsFromDatabase().then(() => {
-      renderRequestCards();
-    });
+    syncRequestsFromDatabase().then(renderRequestCards);
   </script>
-
 </body>
 </html>
-```[cite: 11, 12]
