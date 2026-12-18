@@ -2069,7 +2069,7 @@
   <div class="modal-backdrop" id="editStockModalBackdrop">
     <div class="modal-card">
       <h3>Edit Required Stock</h3>
-      <p>Update your required fish stock. Shop buyer name and city &amp; state stay fixed to your sign-up details; contact is optional.</p>
+      <p>Update your required fish stock. Shop buyer name and city &amp; state stay fixed to your sign-up details (or original buyer when edited by Admin); contact is optional.</p>
       <div class="modal-error" id="editStockError"></div>
       <form id="editStockForm" class="stock-form">
         <input type="hidden" id="editEntryId">
@@ -3816,9 +3816,9 @@
       document.getElementById('editShopContact').value = target.contact || '';
       document.getElementById('editFishCategory').value = target.category || '';
       document.getElementById('editFishStrain').value = target.strain || '';
-      document.getElementById('editStockLocation').value = lockedLocation;
-      document.getElementById('editRequiredQuantity').value = formatPairsLabel(target.quantity || '100 pairs');
-      document.getElementById('editTargetPrice').value = target.price || '';
+      editStockLocationInput.value = lockedLocation;
+      editRequiredQuantityInput.value = formatPairsLabel(target.quantity || '100 pairs');
+      editTargetPriceInput.value = target.price || '';
       syncEditPricePreview();
       editStockError.classList.remove('show');
       editStockModalBackdrop.classList.add('open');
@@ -3869,8 +3869,8 @@
 
       const cat = document.getElementById('editFishCategory').value.trim();
       const strn = document.getElementById('editFishStrain').value.trim();
-      const qty = document.getElementById('editRequiredQuantity').value.trim() || '100 pairs';
-      const prc = document.getElementById('editTargetPrice').value.trim();
+      const qty = editRequiredQuantityInput.value.trim() || '100 pairs';
+      const prc = editTargetPriceInput.value.trim();
 
       if (!cat || !strn || !qty || !prc) {
         editStockError.textContent = 'Fish Name / Category, Strain, Quantity (Pairs), and Price per Pair are required.';
@@ -4099,12 +4099,31 @@
         `;
       }
 
+      const renderPhotoSlot = (url, label) => {
+        if (!url) {
+          return `<div class="detail-photo-frame"><span style="font-size:0.7rem;color:var(--platinum-muted);">${escapeHtml(label)} not available</span></div>`;
+        }
+        const safeUrl = escapeHtml(url);
+        return `
+          <div class="detail-photo-frame">
+            <img
+              src="${safeUrl}"
+              alt="${escapeHtml(label)} of ${escapeHtml(item.category || 'stock')}"
+              loading="lazy"
+              onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Image failed to load', style: 'font-size:0.7rem;color:#f2a2a2;padding:0.5rem;text-align:center;' }))"
+            />
+          </div>
+        `;
+      };
+
       const photosHtml = (p1 || p2) ? `
         <div class="detail-photos-grid">
-          ${p1 ? `<div class="detail-photo-frame"><img src="${escapeHtml(p1)}" alt="Picture 1 of ${escapeHtml(item.category || 'stock')}" /></div>` : ''}
-          ${p2 ? `<div class="detail-photo-frame"><img src="${escapeHtml(p2)}" alt="Picture 2 of ${escapeHtml(item.category || 'stock')}" /></div>` : ''}
+          ${renderPhotoSlot(p1, 'Picture 1')}
+          ${renderPhotoSlot(p2, 'Picture 2')}
         </div>
-      ` : '';
+      ` : `
+        <div class="detail-locked-note">No pictures attached to this listing.</div>
+      `;
 
       stockDetailModalCard.innerHTML = `
         <div class="detail-modal-header">
