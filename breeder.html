@@ -1331,6 +1331,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      cursor: zoom-in;
     }
 
     .detail-photo-frame img {
@@ -1338,6 +1339,33 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .image-lightbox-backdrop {
+      z-index: 300;
+    }
+
+    .image-lightbox-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      max-width: 96vw;
+      max-height: 92dvh;
+    }
+
+    .image-lightbox-img {
+      max-width: 96vw;
+      max-height: 82dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
+      display: block;
+      background: #0B0D10;
     }
 
     .detail-specs-grid {
@@ -2135,6 +2163,13 @@
     <div class="detail-modal-card" id="stockDetailModalCard"></div>
   </div>
 
+  <div class="modal-backdrop image-lightbox-backdrop" id="imageLightboxBackdrop" aria-hidden="true">
+    <div class="image-lightbox-inner">
+      <img id="imageLightboxImg" class="image-lightbox-img" src="" alt="Full view" />
+      <button type="button" class="btn-close-box" onclick="window.closeImageLightbox()">Close</button>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="fulfillConfirmModalBackdrop">
     <div class="modal-card">
       <h3 id="fulfillConfirmTitle">Confirm Action</h3>
@@ -2337,6 +2372,9 @@
 
     const stockDetailModalBackdrop = document.getElementById('stockDetailModalBackdrop');
     const stockDetailModalCard = document.getElementById('stockDetailModalCard');
+
+    const imageLightboxBackdrop = document.getElementById('imageLightboxBackdrop');
+    const imageLightboxImg = document.getElementById('imageLightboxImg');
 
     const fulfillConfirmModalBackdrop = document.getElementById('fulfillConfirmModalBackdrop');
     const fulfillConfirmTitle = document.getElementById('fulfillConfirmTitle');
@@ -3984,6 +4022,23 @@
       if (e.target === stockDetailModalBackdrop) window.closeStockDetailModal();
     });
 
+    window.openImageLightbox = function(src) {
+      if (!src) return;
+      imageLightboxImg.src = src;
+      imageLightboxBackdrop.classList.add('open');
+      imageLightboxBackdrop.setAttribute('aria-hidden', 'false');
+    };
+
+    window.closeImageLightbox = function() {
+      imageLightboxBackdrop.classList.remove('open');
+      imageLightboxBackdrop.setAttribute('aria-hidden', 'true');
+      imageLightboxImg.src = '';
+    };
+
+    imageLightboxBackdrop.addEventListener('click', (e) => {
+      if (e.target === imageLightboxBackdrop) window.closeImageLightbox();
+    });
+
     window.deleteCompletedOrder = function(id, event) {
       if (event) event.stopPropagation();
       const target = getStockList().find(item => item.id === id);
@@ -4753,8 +4808,8 @@
 
       const photosHtml = (p1 || p2) ? `
         <div class="detail-photos-grid">
-          ${p1 ? `<div class="detail-photo-frame"><img src="${escapeHtml(p1)}" alt="Picture 1 of ${escapeHtml(item.category || 'stock')}" /></div>` : ''}
-          ${p2 ? `<div class="detail-photo-frame"><img src="${escapeHtml(p2)}" alt="Picture 2 of ${escapeHtml(item.category || 'stock')}" /></div>` : ''}
+          ${p1 ? `<div class="detail-photo-frame" onclick="openImageLightbox(this.querySelector('img').src)"><img src="${escapeHtml(p1)}" alt="Picture 1 of ${escapeHtml(item.category || 'stock')}" /></div>` : ''}
+          ${p2 ? `<div class="detail-photo-frame" onclick="openImageLightbox(this.querySelector('img').src)"><img src="${escapeHtml(p2)}" alt="Picture 2 of ${escapeHtml(item.category || 'stock')}" /></div>` : ''}
         </div>
       ` : '';
 
@@ -5080,3 +5135,4 @@
 
 </body>
 </html>
+```[cite: 1]
