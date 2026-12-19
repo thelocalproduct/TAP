@@ -457,11 +457,11 @@
       max-width: 760px;
     }
 
-    /* 4 Harbor Navigation Cards / Buttons */
+    /* 2 Harbor Navigation Cards / Buttons */
     .needs-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
     }
 
     .need-card-btn {
@@ -471,7 +471,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 1.15rem;
-      padding: clamp(1.15rem, 2.4vw, 1.55rem);
+      padding: clamp(1.25rem, 2.8vw, 1.75rem);
       min-width: 0;
       text-decoration: none;
       color: var(--platinum-bright);
@@ -503,9 +503,9 @@
 
     .need-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 1.25px;
+      letter-spacing: 1.35px;
       text-transform: uppercase;
       color: var(--platinum-bright);
       min-width: 0;
@@ -576,15 +576,15 @@
     }
 
     .need-desc {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 300;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--platinum-silver);
     }
 
     .need-footer {
       width: 100%;
-      padding-top: 0.75rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--hairline-border);
       display: flex;
       align-items: center;
@@ -611,9 +611,10 @@
       transform: translateX(3px);
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 640px) {
       .needs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
       }
     }
 
@@ -648,11 +649,6 @@
         grid-template-columns: 1fr;
       }
 
-      .needs-grid {
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-      }
-
       .need-card-btn {
         gap: 0.9rem;
       }
@@ -673,42 +669,18 @@
     <section class="announcement-card" aria-label="Trade Announcement">
       <div class="announcement-tag">Guild Announcement &middot; Needs-Based Exchange</div>
       <h1>Trade According to Your Needs</h1>
-      <p>Select your designated trade desk below to post available stock, specify required inventory, coordinate wholesale supply, or arrange live shipping assistance.</p>
+      <p>Select your designated desk below to list available captive stock, connect with fellow traders, or coordinate live shipping assistance.</p>
     </section>
 
     <section class="needs-grid" aria-label="Guild Trade Desks">
       <a href="breeder.html" class="need-card-btn">
         <div class="need-header">
-          <span class="need-title">Breeder</span>
-          <span class="need-badge-grade">Supply</span>
+          <span class="need-title">Trade Circle</span>
+          <span class="need-badge-grade">Exchange</span>
         </div>
-        <p class="need-desc">Post available captive stock, lineage strains, batch sizes, and ready-to-dispatch inventory.</p>
+        <p class="need-desc">Post available captive stock, lineage strains, batch sizes, and connect directly for ready-to-dispatch inventory.</p>
         <div class="need-footer">
-          <span>Open Breeder Desk</span>
-          <span class="need-arrow">&rarr;</span>
-        </div>
-      </a>
-
-      <a href="shop.html" class="need-card-btn">
-        <div class="need-header">
-          <span class="need-title">Shop Owner</span>
-          <span class="need-badge-grade">Demand</span>
-        </div>
-        <p class="need-desc">Post required stock, display specifications, species demand, and preferred arrival windows.</p>
-        <div class="need-footer">
-          <span>Open Shop Desk</span>
-          <span class="need-arrow">&rarr;</span>
-        </div>
-      </a>
-
-      <a href="wholesale.html" class="need-card-btn">
-        <div class="need-header">
-          <span class="need-title">Wholesale Dealer</span>
-          <span class="need-badge-grade">Volume</span>
-        </div>
-        <p class="need-desc">Coordinate bulk lots, multi-box allocations, trade pricing tiers, and regional distribution.</p>
-        <div class="need-footer">
-          <span>Open Wholesale Desk</span>
+          <span>Enter Trade Circle</span>
           <span class="need-arrow">&rarr;</span>
         </div>
       </a>
@@ -771,7 +743,6 @@
             <select id="supportTopic">
               <option value="Account & Role Verification">Account &amp; Role Verification</option>
               <option value="Trade / Stock Listing Help">Trade / Stock Listing Help</option>
-              <option value="Wholesale Bulk Order Support">Wholesale Bulk Order Support</option>
               <option value="Shipping & Courier Assistance">Shipping &amp; Courier Assistance</option>
               <option value="Report an Issue / Feedback">Report an Issue / Feedback</option>
             </select>
