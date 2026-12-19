@@ -3478,29 +3478,61 @@
       return isAdminUnlocked() || isPostedByCurrentUser(item);
     }
 
+    function getOfficialWebsiteLink() {
+      try {
+        return `${window.location.origin}${window.location.pathname}`;
+      } catch (_) {
+        return window.location.href;
+      }
+    }
+
     function buildOfficialWhatsAppMessage(entry) {
       const priceInfo = computePriceBreakdown(entry.quantity, entry.price);
       const seller = getBreederProfileDetails(entry);
       const address = getLocationAddress(entry);
       const [p1, p2] = getOrderPhotos(entry);
       const isReq = entry.entryType === 'requirement';
+      const siteUrl = getOfficialWebsiteLink();
+      const refId = String(entry.id || '').slice(-6).toUpperCase() || 'LIVE';
 
-      return [
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `*TRADE CIRCLE*`,
-        isReq ? `_Stock Requirement Dispatch_` : `_Breeder Stock Dispatch_`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `*Fish:* ${entry.category || '—'}`,
-        `*Strain:* ${entry.strain || '—'}`,
-        `*${isReq ? 'Requester' : 'Breeder'}:* ${seller.name}`,
-        `*Location (City, District, State, PIN):* ${address}`,
-        `*Quantity:* ${priceInfo.pairsDisplay}`,
-        `*Price / Pair:* ${priceInfo.perPairText}`,
-        !isReq ? `*Total Price:* ${priceInfo.totalAmountText}` : null,
-        p1 ? `*Picture 1:* ${p1}` : null,
-        p2 ? `*Picture 2:* ${p2}` : null,
-        `━━━━━━━━━━━━━━━━━━━━━━`
-      ].filter(Boolean).join('\n');
+      const lines = [
+        `╔══════════════════════╗`,
+        `   *THE TROPICAL OCEAN*`,
+        `   _OFFICIAL TRADE CIRCLE_`,
+        `╚══════════════════════╝`,
+        ``,
+        `📌 *${isReq ? 'STOCK REQUIREMENT DISPATCH' : 'VERIFIED BREEDER STOCK'}*`,
+        `• *Ref ID:* #${refId}`,
+        `• *Posted:* ${entry.postedTime || entry.createdAt || formatTimestamp()}`,
+        ``,
+        `*SPECIFICATIONS*`,
+        `• *Species:* ${(entry.category || '—').toUpperCase()}`,
+        `• *Strain:* ${(entry.strain || '—').toUpperCase()}`,
+        `• *Quantity:* ${priceInfo.pairsDisplay}`,
+        `• *Price / Pair:* ${priceInfo.perPairText}`,
+        !isReq ? `• *Total Value:* ${priceInfo.totalAmountText}` : null,
+        ``,
+        `*${isReq ? 'REQUESTER' : 'BREEDER'} DETAILS*`,
+        `• *Name:* ${seller.name}`,
+        `• *Role:* ${seller.role}`,
+        `• *Location:* ${address}`,
+      ];
+
+      if (p1 || p2) {
+        lines.push(``);
+        lines.push(`*ATTACHED MEDIA*`);
+        if (p1) lines.push(`• *Photo 1:* ${p1}`);
+        if (p2) lines.push(`• *Photo 2:* ${p2}`);
+      }
+
+      lines.push(``);
+      lines.push(`🌐 *View & Accept on Trade Circle:*`);
+      lines.push(siteUrl);
+      lines.push(``);
+      lines.push(`━━━━━━━━━━━━━━━━━━━━━━`);
+      lines.push(`_Direct settlement between buyer & breeder. This portal never processes payment transactions._`);
+
+      return lines.filter((line) => line !== null).join('\n');
     }
 
     window.forwardStockToWhatsApp = function(orderId, event) {
@@ -5135,4 +5167,3 @@
 
 </body>
 </html>
-```[cite: 1]
