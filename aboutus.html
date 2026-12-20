@@ -30,9 +30,13 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Top Banner + Editorial Backdrop */
+    /* Fixed Top Banner + Editorial Backdrop (Original Size Preserved) */
     .top-stage {
-      position: relative;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
       width: 100%;
       background:
         linear-gradient(180deg, rgba(5, 22, 29, 0.82) 0%, rgba(6, 24, 31, 0.97) 100%),
@@ -40,6 +44,8 @@
       border-bottom: 1px solid rgba(229, 228, 226, 0.14);
       padding-top: 2.2rem;
       padding-bottom: clamp(2.8rem, 6vw, 4.5rem);
+      transition: opacity 0.12s linear, filter 0.12s linear;
+      will-change: opacity, filter;
     }
 
     /* Full-width Top Header Matching index.html */
@@ -111,6 +117,24 @@
       padding-right: clamp(1.1rem, 5vw, 2rem);
     }
 
+    .article-hero {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0px);
+      will-change: opacity, transform, filter;
+      transition: opacity 0.12s linear, transform 0.12s linear, filter 0.12s linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .article-hero,
+      .top-stage {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+
     .eyebrow {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.72rem;
@@ -160,7 +184,9 @@
 
     /* Editorial Article Body */
     .article-section {
-      padding-top: clamp(2.5rem, 6vw, 4rem);
+      position: relative;
+      z-index: 1;
+      padding-top: var(--top-stage-height, clamp(26rem, 48vw, 34rem));
       padding-bottom: clamp(3rem, 7vw, 5rem);
     }
 
@@ -242,6 +268,36 @@
       line-height: 1.6 !important;
       color: rgba(244, 247, 248, 0.78) !important;
       margin-bottom: 0 !important;
+    }
+
+    /* Role Capabilities List inside Pillar Cards */
+    .role-list {
+      list-style: none;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(229, 228, 226, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .role-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: rgba(244, 247, 248, 0.84);
+      font-weight: 300;
+    }
+
+    .role-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0.25rem;
+      top: -0.05rem;
+      color: #6bc4b8;
+      font-weight: 700;
+      font-size: 1rem;
     }
 
     /* Closing Sanctuary Callout */
@@ -403,6 +459,60 @@
           </div>
         </div>
 
+        <h2>What Each Category Can Do</h2>
+
+        <p>Every member enters <strong>Trade Circle</strong> under a verified role tailored to their part of the ornamental fish trade. Once logged in, your desk unlocks specific tools designed to keep stock listings, requirements, and dispatches organized—while all payments are settled directly between buyer and breeder.</p>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-tag">Role 01 &middot; Supply</div>
+            <h3>Breeders</h3>
+            <p>Publish verified breeding stock and respond directly to open buyer demand.</p>
+            <ul class="role-list">
+              <li>Add available stock with species, strain, pair quantity, price per pair, and 2 required photos</li>
+              <li>View and accept active stock requirements from shop owners and wholesale dealers</li>
+              <li>Manage your published listings and track accepted stocks in one ledger</li>
+              <li>Share your stock dispatches directly to WhatsApp and mark orders as <strong>Sent</strong></li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-tag">Role 02 &middot; Retail</div>
+            <h3>Shop Owners</h3>
+            <p>Source healthy captive-bred lines and post specific inventory needs.</p>
+            <ul class="role-list">
+              <li>Browse verified breeder stocks filtered by fish, strain, city, district, state, or PIN</li>
+              <li>Place buy orders on available stock and unlock breeder contact details upon acceptance</li>
+              <li>Post stock requirements with desired species, strain, quantity, and optional target price</li>
+              <li>Track accepted requests and confirm <strong>Received</strong> once dispatched stock arrives</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-tag">Role 03 &middot; Volume</div>
+            <h3>Wholesale Dealers</h3>
+            <p>Coordinate larger pair counts and steady supply across verified breeders.</p>
+            <ul class="role-list">
+              <li>Browse and purchase available breeder stock listings with automatic total-price calculation</li>
+              <li>Post bulk stock requirements to reach selected breeders directly</li>
+              <li>Review counterparty location and contact details privately after an order is accepted</li>
+              <li>Monitor order progress from acceptance to dispatch and confirm <strong>Received</strong> upon arrival</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-tag">Role 04 &middot; Transit</div>
+            <h3>Shipping Assistance</h3>
+            <p>Support safe, timely movement of live ornamental cargo between members.</p>
+            <ul class="role-list">
+              <li>Access the dedicated <strong>Shipping Assistance</strong> desk from the Trade Sanctuary</li>
+              <li>Coordinate live-cargo corridors, insulated transit slots, and thermal care</li>
+              <li>Align departure and arrival timing with breeder dispatch and buyer receipt</li>
+              <li>Help maintain fish welfare from packing to final delivery handoff</li>
+            </ul>
+          </div>
+        </div>
+
         <h2>Quiet Precision in Every Transition</h2>
 
         <p>The most critical moments in aquatic trade happen in transit and transition. A change of water, a shift in temperature, or an uncoordinated handoff can undo weeks of preparation. Quiet precision means planning ahead—matching stock readiness with dependable routing, clear communication, and respect for living cargo.</p>
@@ -431,5 +541,60 @@
     </div>
   </main>
 
+  <script>
+    (function setupHeroScrollDissolve() {
+      const hero = document.querySelector('.article-hero');
+      const topStage = document.querySelector('.top-stage');
+      if (!hero || !topStage) return;
+
+      function syncTopStageSpacing() {
+        const height = Math.ceil(topStage.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--top-stage-height', `${height + 36}px`);
+      }
+
+      syncTopStageSpacing();
+      window.addEventListener('resize', syncTopStageSpacing, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncTopStageSpacing);
+      }
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      let ticking = false;
+
+      function updateHeroDissolve() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const fadeDistance = Math.max(topStage.offsetHeight * 0.72, 220);
+        const progress = Math.min(Math.max(scrollY / fadeDistance, 0), 1);
+
+        const opacity = 1 - progress;
+        const translateY = progress * -28;
+        const blur = progress * 6;
+
+        hero.style.opacity = opacity.toFixed(3);
+        hero.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
+        hero.style.filter = blur > 0.05 ? `blur(${blur.toFixed(1)}px)` : 'blur(0px)';
+
+        topStage.style.opacity = opacity.toFixed(3);
+        topStage.style.pointerEvents = progress >= 0.98 ? 'none' : 'auto';
+
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeroDissolve);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateHeroDissolve();
+    })();
+  </script>
+
 </body>
 </html>
+```[cite: 6]
