@@ -3475,6 +3475,7 @@
     }
 
     function canForwardWhatsApp(item) {
+      if (item.status === 'accepted') return false;
       return isAdminUnlocked() || isPostedByCurrentUser(item);
     }
 
