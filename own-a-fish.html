@@ -109,7 +109,7 @@
       .header-cta { padding: 0.42rem 0.6rem; font-size: 0.58rem; letter-spacing: 0.6px; }
     }
 
-    /* Admin Ribbon (only visible after unlocking passcode) */
+    /* Admin Ribbon */
     .admin-ribbon {
       display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
       padding: 0.65rem 5%;
@@ -232,20 +232,29 @@
 
     .search-input { min-width: 180px; flex: 1 1 200px; max-width: 320px; min-height: 34px; padding: 0.38rem 0.72rem; border: 1px solid rgba(17, 17, 17, 0.24); background: #fff; color: #111; font-size: 14px; outline: none; }
 
-    .strain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1rem; touch-action: pan-y; }
+    /* Identical card structure on Web & Mobile */
+    .strain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1rem; touch-action: pan-y; }
     .strain-card { background: #fff; border: 1px solid rgba(17, 17, 17, 0.12); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.22s ease, box-shadow 0.22s ease; touch-action: pan-y; }
     .strain-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); }
 
     .strain-visual { aspect-ratio: 16 / 9; width: 100%; background: linear-gradient(135deg, #101010 0%, #242424 100%); position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0.55rem 0.65rem; color: #f5f5f3; overflow: hidden; }
     .strain-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.94; pointer-events: none; }
     .strain-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.6) 100%); }
-    .strain-badge { position: relative; z-index: 2; font-size: 0.56rem; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; padding: 0.2rem 0.45rem; background: rgba(7, 7, 7, 0.8); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; }
+    .strain-badge { position: relative; z-index: 2; font-size: 0.56rem; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; padding: 0.2rem 0.45rem; background: rgba(7, 7, 7, 0.8); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; white-space: nowrap; }
 
     .strain-body { padding: 0.8rem 0.9rem 0.7rem; display: flex; flex-direction: column; gap: 0.38rem; flex: 1; }
     .strain-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-    .strain-name { font-family: 'Cormorant Garamond', serif; font-size: 1.24rem; font-weight: 600; line-height: 1.12; color: #111; }
+    .strain-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #111;
+      overflow-wrap: anywhere;
+      unicode-bidi: plaintext;
+    }
     .strain-price { font-size: 0.92rem; font-weight: 600; color: #111; white-space: nowrap; }
-    .strain-details { font-size: 0.73rem; line-height: 1.4; color: #4f4f4c; }
+    .strain-details { font-size: 0.73rem; line-height: 1.4; color: #4f4f4c; overflow-wrap: anywhere; }
 
     .breeder-box { margin-top: auto; padding: 0.5rem 0.65rem; background: #f7f6f3; border: 1px solid rgba(17, 17, 17, 0.08); display: flex; flex-direction: column; gap: 0.18rem; font-size: 0.7rem; color: #2b2b28; }
     .breeder-box-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
@@ -571,7 +580,16 @@
     const DELETED_SPECIES_KEY = 'to_deleted_species';
     const SPECIES_TABLE = 'species_catalog';
     const SPECIES_TABLE_MISSING_KEY = 'to_species_table_missing';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // Prevent browser/proxy response caching from showing different listings per view
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      global: {
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache'
+        }
+      }
+    });
 
     const DEFAULT_SPECIES = [
       { key: 'Guppy', label: 'Guppy', image: 'guppy.jpg', lockedDefault: true },
@@ -630,13 +648,14 @@
     const imagePreview = document.getElementById('imagePreview');
 
     const escapeHtml = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const normalizeText = s => String(s || '').replace(/\s+/g, ' ').trim();
     const normalizeDigits = p => String(p || '').replace(/\D+/g, '');
     const phoneToAuthEmail = m => (normalizeDigits(m) ? `m${normalizeDigits(m)}@${PHONE_AUTH_DOMAIN}` : '');
     const normalizePack = v => String(v || '').trim().toUpperCase();
     const toSlug = v => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
     function normalizeSpeciesKey(val) {
-      const raw = String(val || '').trim();
+      const raw = normalizeText(val);
       const lower = raw.toLowerCase();
       const found = speciesList.find(s => s.key.toLowerCase() === lower || s.label.toLowerCase() === lower);
       return found ? found.key : raw || 'Other';
@@ -706,14 +725,14 @@
 
       if (Array.isArray(remoteSpeciesRows)) {
         for (const row of remoteSpeciesRows) {
-          const rawKey = String(row.key || row.label || '').trim();
+          const rawKey = normalizeText(row.key || row.label);
           if (!rawKey) continue;
           const lower = rawKey.toLowerCase();
           const existing = map.get(lower);
           const slug = toSlug(row.label || rawKey);
           map.set(lower, {
             key: existing?.key || rawKey,
-            label: row.label || existing?.label || rawKey,
+            label: normalizeText(row.label) || existing?.label || rawKey,
             image: row.image || existing?.image || (slug ? `${slug}.jpg` : ''),
             lockedDefault: Boolean(existing?.lockedDefault)
           });
@@ -721,7 +740,7 @@
       }
 
       for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
-        const rawKey = String(s.key || s.label || '').trim();
+        const rawKey = normalizeText(s.key || s.label);
         if (!rawKey) continue;
         const lower = rawKey.toLowerCase();
         if (deletedLocal.has(lower)) continue;
@@ -729,7 +748,7 @@
         if (!map.has(lower)) {
           map.set(lower, {
             key: rawKey,
-            label: s.label || rawKey,
+            label: normalizeText(s.label) || rawKey,
             image: s.image || (slug ? `${slug}.jpg` : ''),
             lockedDefault: false
           });
@@ -737,7 +756,7 @@
       }
 
       for (const item of listings) {
-        const raw = String(item.species || '').trim();
+        const raw = normalizeText(item.species);
         if (!raw) continue;
         const lower = raw.toLowerCase();
         if (!map.has(lower) && !deletedLocal.has(lower)) {
@@ -854,8 +873,8 @@
     speciesForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const editKey = document.getElementById('editSpeciesKey').value;
-      const label = document.getElementById('speciesNameInput').value.trim();
-      const rawImage = document.getElementById('speciesImageInput').value.trim();
+      const label = normalizeText(document.getElementById('speciesNameInput').value);
+      const rawImage = normalizeText(document.getElementById('speciesImageInput').value);
       if (!label) return;
 
       const slug = toSlug(label);
@@ -974,11 +993,27 @@
       reader.readAsDataURL(file);
     });
 
+    function sortListingsDeterministically(rows) {
+      return [...rows].sort((a, b) => {
+        const ta = Date.parse(a.created_at || 0) || 0;
+        const tb = Date.parse(b.created_at || 0) || 0;
+        if (tb !== ta) return tb - ta;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
+    }
+
     async function loadListings() {
       try {
-        const { data, error } = await supabase.from('fish_listings').select('*').order('created_at', { ascending: false });
+        const { data, error } = await supabase
+          .from('fish_listings')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: true });
         if (error) console.error('Supabase fish_listings SELECT error:', error);
-        else listings = (Array.isArray(data) ? data : []).filter(i => ['PAIR', 'TRIO'].includes(normalizePack(i.pack_type)));
+        else {
+          const filtered = (Array.isArray(data) ? data : []).filter(i => ['PAIR', 'TRIO'].includes(normalizePack(i.pack_type)));
+          listings = sortListingsDeterministically(filtered);
+        }
       } catch (err) { console.error('loadListings exception:', err); }
       rebuildSpeciesList();
     }
@@ -1003,13 +1038,17 @@
         const digits = normalizeDigits(item.breeder_phone);
         const packLabel = normalizePack(item.pack_type);
         const speciesLabel = normalizeSpeciesKey(item.species);
+        const strainTitle = normalizeText(item.strain) || 'Unnamed Strain';
+        const breederName = normalizeText(item.breeder_name) || 'Verified Breeder';
+        const locationText = normalizeText(item.location) || 'Kerala';
+        const notesText = normalizeText(item.notes) || 'Home-bred pair/trio. Contact breeder for videos and shipping details.';
         const speciesObj = speciesList.find(s => s.key.toLowerCase() === speciesLabel.toLowerCase());
         const slug = toSlug(speciesLabel);
         const displayImg = item.image_url || speciesObj?.image || (slug ? `${slug}.jpg` : '');
-        const waUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(`Hi ${item.breeder_name || ''}, I'm interested in your ${item.strain} (${packLabel}) listed on The Tropical Ocean for ₹${item.price}.`)}` : '#';
+        const waUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(`Hi ${breederName}, I'm interested in your ${strainTitle} (${packLabel}) listed on The Tropical Ocean for ₹${item.price}.`)}` : '#';
         const telUrl = digits ? `tel:+${digits}` : '#';
         const imgTag = displayImg
-          ? `<img src="${escapeHtml(displayImg)}" alt="${escapeHtml(item.strain)}" onerror="this.style.display='none'">`
+          ? `<img src="${escapeHtml(displayImg)}" alt="${escapeHtml(strainTitle)}" onerror="this.style.display='none'">`
           : '';
 
         return `
@@ -1021,18 +1060,18 @@
             </div>
             <div class="strain-body">
               <div class="strain-header-row">
-                <h3 class="strain-name">${escapeHtml(item.strain)}</h3>
+                <h3 class="strain-name" title="${escapeHtml(strainTitle)}">${escapeHtml(strainTitle)}</h3>
                 <div class="strain-price">₹${Number(item.price || 0).toLocaleString('en-IN')}</div>
               </div>
-              <p class="strain-details">${escapeHtml(item.notes || 'Home-bred pair/trio. Contact breeder for videos and shipping details.')}</p>
+              <p class="strain-details">${escapeHtml(notesText)}</p>
               <div class="breeder-box">
                 <div class="breeder-box-row">
                   <span class="breeder-box-label">Breeder</span>
-                  <span class="breeder-box-value">${escapeHtml(item.breeder_name || 'Verified Breeder')}</span>
+                  <span class="breeder-box-value">${escapeHtml(breederName)}</span>
                 </div>
                 <div class="breeder-box-row">
                   <span class="breeder-box-label">Place</span>
-                  <span class="breeder-box-value">${escapeHtml(item.location || 'Kerala')}</span>
+                  <span class="breeder-box-value">${escapeHtml(locationText)}</span>
                 </div>
               </div>
             </div>
@@ -1239,28 +1278,29 @@
         const payload = {
           species: normalizeSpeciesKey(document.getElementById('fishSpecies').value),
           pack_type: normalizePack(document.getElementById('fishPack').value),
-          strain: document.getElementById('fishStrain').value.trim(),
+          strain: normalizeText(document.getElementById('fishStrain').value),
           price: Number(document.getElementById('fishPrice').value),
-          location: fishLocation.value.trim(),
+          location: normalizeText(fishLocation.value),
           image_url: imageUrl,
-          notes: document.getElementById('fishNotes').value.trim(),
-          breeder_name: fishBreederName.value.trim(),
-          breeder_phone: fishBreederPhone.value.trim()
+          notes: normalizeText(document.getElementById('fishNotes').value),
+          breeder_name: normalizeText(fishBreederName.value),
+          breeder_phone: normalizeText(fishBreederPhone.value)
         };
 
         if (editId) {
           const { data: updated, error } = await supabase.from('fish_listings').update(payload).eq('id', editId).select().single();
           if (error) throw error;
-          if (updated) listings = listings.map(x => String(x.id) === String(editId) ? updated : x);
+          if (updated) listings = sortListingsDeterministically(listings.map(x => String(x.id) === String(editId) ? updated : x));
         } else {
           payload.user_id = ownerId;
           const { data: inserted, error } = await supabase.from('fish_listings').insert(payload).select().single();
           if (error) throw error;
-          if (inserted) listings = [inserted, ...listings.filter(x => x.id !== inserted.id)];
+          if (inserted) listings = sortListingsDeterministically([inserted, ...listings.filter(x => x.id !== inserted.id)]);
         }
 
         selectedSpecies = 'ALL';
         selectedPack = 'ALL';
+        strainSearchInput.value = '';
         document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.pack === 'ALL'));
         addFishForm.reset();
         addFishModal.classList.remove('open');
@@ -1275,6 +1315,11 @@
         publishFishBtn.textContent = 'Publish Listing';
       }
     });
+
+    // Start from a clean, identical filter state on every load
+    strainSearchInput.value = '';
+    selectedSpecies = 'ALL';
+    selectedPack = 'ALL';
 
     rebuildSpeciesList();
     await Promise.all([loadCurrentBreeder(), fetchRemoteSpecies(), loadListings()]);
