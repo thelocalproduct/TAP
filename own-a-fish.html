@@ -167,12 +167,15 @@
     .species-grid {
       display: flex;
       flex-direction: row;
+      flex-wrap: nowrap;
       gap: 0.9rem;
+      width: 100%;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x proximity;
+      touch-action: pan-x;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.65rem;
       scrollbar-width: thin;
       scrollbar-color: rgba(207, 214, 220, 0.35) transparent;
     }
@@ -182,6 +185,7 @@
     .species-card {
       position: relative;
       flex: 0 0 clamp(175px, 24vw, 250px);
+      flex-shrink: 0;
       display: flex; flex-direction: column; justify-content: flex-end;
       min-height: 225px; padding: 1.15rem;
       background-color: var(--bg-card); background-size: cover; background-position: center; background-repeat: no-repeat;
@@ -190,7 +194,7 @@
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
     @media (max-width: 520px) {
-      .species-card { flex: 0 0 43vw; min-width: 155px; min-height: 175px; padding: 0.9rem; }
+      .species-card { flex: 0 0 42vw; min-width: 148px; min-height: 175px; padding: 0.9rem; }
     }
 
     .species-card::before {
@@ -364,7 +368,7 @@
     <div class="section-head">
       <div>
         <h2>Categories of Excellence</h2>
-        <p class="section-sub">Swipe horizontally to browse all species (Pairs &amp; Trios only)</p>
+        <p class="section-sub" id="speciesSubText">Swipe horizontally to browse all species (Pairs &amp; Trios only)</p>
       </div>
       <button type="button" class="view-all-link" id="resetSpeciesBtn">View All &rarr;</button>
     </div>
@@ -579,6 +583,7 @@
     let brandClickTimer = null;
 
     const speciesGrid = document.getElementById('speciesGrid');
+    const speciesSubText = document.getElementById('speciesSubText');
     const fishSpeciesSelect = document.getElementById('fishSpecies');
     const strainGrid = document.getElementById('strainGrid');
     const strainSearchInput = document.getElementById('strainSearchInput');
@@ -642,8 +647,27 @@
         const slug = toSlug(s.label || s.key);
         return { ...s, image: s.image || (slug ? `${slug}.jpg` : '') };
       });
-      speciesList = [...base, ...normalizedCustom];
+      const listingKeys = new Set(speciesList.map(s => s.key.toLowerCase()));
+      const seenKeys = new Set([...base, ...normalizedCustom].map(s => s.key.toLowerCase()));
+      const merged = [...base, ...normalizedCustom];
+
+      // Include any species present in listings that are not yet in local storage on this device
+      for (const item of listings) {
+        const raw = String(item.species || '').trim();
+        if (!raw) continue;
+        const lower = raw.toLowerCase();
+        if (!seenKeys.has(lower) && !listingKeys.has(lower)) {
+          seenKeys.add(lower);
+          const slug = toSlug(raw);
+          merged.push({ key: raw, label: raw, image: slug ? `${slug}.jpg` : '', lockedDefault: false });
+        }
+      }
+
+      speciesList = merged;
       if (heroSpeciesCount) heroSpeciesCount.textContent = String(speciesList.length).padStart(2, '0');
+      if (speciesSubText) {
+        speciesSubText.textContent = `${speciesList.length} species available · Swipe horizontally to browse (Pairs & Trios only)`;
+      }
       renderSpeciesGrid();
       renderSpeciesSelect();
       renderListings();
@@ -848,8 +872,7 @@
         if (error) console.error('Supabase fish_listings SELECT error:', error);
         else listings = (Array.isArray(data) ? data : []).filter(i => ['PAIR', 'TRIO'].includes(normalizePack(i.pack_type)));
       } catch (err) { console.error('loadListings exception:', err); }
-      renderSpeciesGrid();
-      renderListings();
+      loadSpeciesList();
     }
 
     function renderListings() {
@@ -1065,7 +1088,12 @@
       }
     });
 
-    document.getElementById('resetSpeciesBtn').addEventListener('click', () => { selectedSpecies = 'ALL'; renderSpeciesGrid(); renderListings(); });
+    document.getElementById('resetSpeciesBtn').addEventListener('click', () => {
+      selectedSpecies = 'ALL';
+      speciesGrid.scrollTo({ left: 0, behavior: 'smooth' });
+      renderSpeciesGrid();
+      renderListings();
+    });
     document.querySelectorAll('.pill-btn').forEach(btn => btn.addEventListener('click', () => {
       selectedPack = btn.dataset.pack;
       document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
