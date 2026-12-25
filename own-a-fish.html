@@ -208,7 +208,16 @@
     .species-card:hover, .species-card.active { border-color: rgba(207, 214, 220, 0.65); transform: translateY(-2px); }
     .species-card-content { position: relative; z-index: 2; }
     .species-tag { font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-glow); margin-bottom: 0.25rem; display: block; }
-    .species-card h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.2vw, 1.58rem); font-weight: 500; color: #fff; margin-bottom: 0.2rem; }
+    .species-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.58rem);
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+      font-variant-caps: normal;
+      letter-spacing: 0.04em;
+    }
     .species-meta { font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-muted); display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; }
 
     .species-admin-bar { position: relative; z-index: 3; display: none; gap: 0.35rem; margin-bottom: auto; }
@@ -239,7 +248,7 @@
 
     .strain-visual { aspect-ratio: 16 / 9; width: 100%; background: linear-gradient(135deg, #101010 0%, #242424 100%); position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0.55rem 0.65rem; color: #f5f5f3; overflow: hidden; }
     .strain-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.94; pointer-events: none; }
-    .strain-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.6) 100%); }
+    .strain-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.6) 100%); pointer-events: none; }
     .strain-badge { position: relative; z-index: 2; font-size: 0.56rem; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; padding: 0.2rem 0.45rem; background: rgba(7, 7, 7, 0.8); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; white-space: nowrap; }
 
     .strain-body { padding: 0.8rem 0.9rem 0.7rem; display: flex; flex-direction: column; gap: 0.38rem; flex: 1; }
@@ -369,7 +378,7 @@
       <div class="hero-index">
         <span>01</span>
         <div class="hero-index-line"></div>
-        <span id="heroSpeciesCount">08</span>
+        <span id="heroSpeciesCount">09</span>
       </div>
     </div>
   </section>
@@ -595,11 +604,12 @@
       { key: 'Guppy', label: 'Guppy', image: 'guppy.jpg', lockedDefault: true },
       { key: 'Betta', label: 'Betta', image: 'betta.jpg', lockedDefault: true },
       { key: 'Cichlid', label: 'Cichlid', image: 'cichlid.jpg', lockedDefault: true },
-      { key: 'Other', label: 'Discus & Other', image: 'discus.jpg', lockedDefault: true },
+      { key: 'Discus', label: 'Discus', image: 'discus.jpg', lockedDefault: false },
       { key: 'Oscar', label: 'Oscar', image: 'oscar.jpg', lockedDefault: false },
       { key: 'Gourami', label: 'Gourami', image: 'gourami.jpg', lockedDefault: false },
       { key: 'Crab', label: 'Crab', image: 'crab.jpg', lockedDefault: false },
-      { key: 'Shrimp', label: 'Shrimp', image: 'shrimp.jpg', lockedDefault: false }
+      { key: 'Shrimp', label: 'Shrimp', image: 'shrimp.jpg', lockedDefault: false },
+      { key: 'Other', label: 'Other', image: 'other.jpg', lockedDefault: true }
     ];
 
     let remoteSpeciesRows = null;
