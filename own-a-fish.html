@@ -394,7 +394,7 @@
       <div class="hero-index">
         <span>01</span>
         <div class="hero-index-line"></div>
-        <span id="heroSpeciesCount">09</span>
+        <span id="heroSpeciesCount">07</span>
       </div>
     </div>
   </section>
@@ -683,7 +683,8 @@
 
     const SUPABASE_URL = 'https://ijrgmtiizujcctrlfvvu.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
-    const ADMIN_LISTINGS_ENDPOINT = `${SUPABASE_URL}/admin/listings`;
+    const PROXY_URL = 'https://tap-supabase-proxy.anoopspatteri.workers.dev';
+    const ADMIN_LISTINGS_ENDPOINT = `${PROXY_URL}/admin/listings`;
     const PHONE_AUTH_DOMAIN = 'phone.tropicalocean.local';
     const ADMIN_PASS = '126542';
     const CUSTOM_SPECIES_KEY = 'to_custom_species';
@@ -709,8 +710,6 @@
       { key: 'Discus', label: 'Discus', image: 'discus.jpg', lockedDefault: false },
       { key: 'Oscar', label: 'Oscar', image: 'oscar.jpg', lockedDefault: false },
       { key: 'Gourami', label: 'Gourami', image: 'gourami.jpg', lockedDefault: false },
-      { key: 'Crab', label: 'Crab', image: 'crab.jpg', lockedDefault: false },
-      { key: 'Shrimp', label: 'Shrimp', image: 'shrimp.jpg', lockedDefault: false },
       { key: 'Other', label: 'Other', image: 'other.jpg', lockedDefault: true }
     ];
 
@@ -894,7 +893,11 @@
     }
 
     async function fetchRemoteSpecies(force = false) {
-      if (force) sessionStorage.removeItem(SPECIES_TABLE_MISSING_KEY);
+      if (force) {
+        sessionStorage.removeItem(SPECIES_TABLE_MISSING_KEY);
+        localStorage.removeItem(SPECIES_OVERRIDES_KEY);
+        localStorage.removeItem(DELETED_SPECIES_KEY);
+      }
       if (!force && sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') return;
       try {
         const { data, error } = await supabase
@@ -910,6 +913,9 @@
         sessionStorage.removeItem(SPECIES_TABLE_MISSING_KEY);
         if (Array.isArray(data)) {
           remoteSpeciesRows = data;
+          // Clear stale device-only overrides so desktop and mobile match
+          localStorage.removeItem(SPECIES_OVERRIDES_KEY);
+          localStorage.removeItem(DELETED_SPECIES_KEY);
           rebuildSpeciesList();
         }
       } catch (_) {}
@@ -930,49 +936,57 @@
     }
 
     function rebuildSpeciesList() {
-      const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
-      const localCustom = readJson(CUSTOM_SPECIES_KEY, []);
-      const deletedLocal = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
-
-      const base = DEFAULT_SPECIES.map(d => ({
-        ...d, label: overrides[d.key]?.label ?? d.label, image: overrides[d.key]?.image ?? d.image
-      }));
-
       const map = new Map();
-      for (const d of base) map.set(d.key.toLowerCase(), { ...d });
 
-      if (Array.isArray(remoteSpeciesRows)) {
+      if (Array.isArray(remoteSpeciesRows) && remoteSpeciesRows.length > 0) {
+        // Use Supabase species_catalog as the exact source of truth across devices
         for (const row of remoteSpeciesRows) {
           const rawKey = normalizeText(row.key || row.label);
           if (!rawKey) continue;
           const lower = rawKey.toLowerCase();
-          const existing = map.get(lower);
           const slug = toSlug(row.label || rawKey);
           map.set(lower, {
-            key: existing?.key || rawKey,
-            label: normalizeText(row.label) || existing?.label || rawKey,
-            image: row.image || existing?.image || (slug ? `${slug}.jpg` : ''),
-            lockedDefault: Boolean(existing?.lockedDefault)
+            key: rawKey,
+            label: normalizeText(row.label) || rawKey,
+            image: row.image || (slug ? `${slug}.jpg` : ''),
+            lockedDefault: ['guppy', 'betta', 'cichlid', 'other'].includes(lower)
+          });
+        }
+      } else {
+        // Fallback before remote loads or if table is empty
+        const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
+        const localCustom = readJson(CUSTOM_SPECIES_KEY, []);
+        const deletedLocal = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
+
+        for (const d of DEFAULT_SPECIES) {
+          if (deletedLocal.has(d.key.toLowerCase())) continue;
+          map.set(d.key.toLowerCase(), {
+            ...d,
+            label: overrides[d.key]?.label ?? d.label,
+            image: overrides[d.key]?.image ?? d.image
+          });
+        }
+        for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
+          const rawKey = normalizeText(s.key || s.label);
+          if (!rawKey) continue;
+          const lower = rawKey.toLowerCase();
+          if (deletedLocal.has(lower) || map.has(lower)) continue;
+          const slug = toSlug(s.label || rawKey);
+          map.set(lower, {
+            key: rawKey,
+            label: normalizeText(s.label) || rawKey,
+            image: s.image || (slug ? `${slug}.jpg` : ''),
+            lockedDefault: false
           });
         }
       }
 
-      for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
-        const rawKey = normalizeText(s.key || s.label);
-        if (!rawKey) continue;
-        const lower = rawKey.toLowerCase();
-        if (deletedLocal.has(lower)) continue;
-        const slug = toSlug(s.label || rawKey);
-        if (!map.has(lower)) {
-          map.set(lower, { key: rawKey, label: normalizeText(s.label) || rawKey, image: s.image || (slug ? `${slug}.jpg` : ''), lockedDefault: false });
-        }
-      }
-
+      // Ensure any species used in active listings still shows up
       for (const item of listings) {
         const raw = normalizeText(item.species);
         if (!raw) continue;
         const lower = raw.toLowerCase();
-        if (!map.has(lower) && !deletedLocal.has(lower)) {
+        if (!map.has(lower)) {
           const slug = toSlug(raw);
           map.set(lower, { key: raw, label: raw, image: slug ? `${slug}.jpg` : '', lockedDefault: false });
         }
@@ -1103,6 +1117,7 @@
         localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
         await upsertRemoteSpecies(newEntry, 100 + custom.length);
       }
+      await fetchRemoteSpecies(true);
       rebuildSpeciesList();
       speciesModal.classList.remove('open');
     });
