@@ -275,8 +275,9 @@
     .btn-call { background: #111; color: #fff; }
     .btn-wa:hover { background: #1f5c54; border-color: #1f5c54; color: #fff; }
 
-    .strain-admin-actions { display: none; grid-template-columns: 1fr 1fr; gap: 0.45rem; padding: 0 0.9rem 0.85rem; }
-    body.admin-unlocked .strain-admin-actions { display: grid; }
+    .strain-owner-actions { display: none; grid-template-columns: 1fr 1fr; gap: 0.45rem; padding: 0 0.9rem 0.85rem; }
+    body.admin-unlocked .strain-owner-actions { display: grid; }
+    body.breeder-signed-in .strain-card[data-owner="1"] .strain-owner-actions { display: grid; }
     .btn-edit { background: #f6dfb2; color: #111; border-color: #b78d3e; }
     .btn-del { background: #fde6e6; color: #8c1d1d; border-color: #c96464; }
 
@@ -582,6 +583,7 @@
 
     const SUPABASE_URL = 'https://tap-supabase-proxy.anoopspatteri.workers.dev';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
+    const ADMIN_LISTINGS_ENDPOINT = `${SUPABASE_URL}/admin/listings`;
     const PHONE_AUTH_DOMAIN = 'phone.tropicalocean.local';
     const ADMIN_PASS = '126542';
     const CUSTOM_SPECIES_KEY = 'to_custom_species';
@@ -614,8 +616,10 @@
 
     let remoteSpeciesRows = null;
     let speciesList = [];
+    let currentUserId = null;
     let currentProfile = null;
     let isAdminUnlocked = false;
+    let unlockedAdminPass = '';
     let selectedSpecies = 'ALL';
     let selectedPack = 'ALL';
     let listings = [];
@@ -674,6 +678,31 @@
     function readJson(key, fallback) {
       try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
       catch (_) { return fallback; }
+    }
+
+    async function adminMutateListing(action, payload) {
+      try {
+        const res = await fetch(ADMIN_LISTINGS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-passcode': unlockedAdminPass
+          },
+          body: JSON.stringify({ action, adminPasscode: unlockedAdminPass, ...payload })
+        });
+        if (res.status === 404) return null; // Worker route not deployed yet
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const detail = json.error || `Admin ${action} failed (${res.status})`;
+          throw res.status === 401
+            ? new Error(`${detail} — Check ADMIN_PASSCODE secret in Cloudflare Worker tap-supabase-proxy.`)
+            : new Error(detail);
+        }
+        return json;
+      } catch (err) {
+        if (err instanceof TypeError) return null; // Network/CORS fallback
+        throw err;
+      }
     }
 
     async function fetchRemoteSpecies(force = false) {
@@ -857,8 +886,9 @@
       });
     }
 
-    function setAdminUnlocked(unlocked) {
+    function setAdminUnlocked(unlocked, pass = '') {
       isAdminUnlocked = unlocked;
+      unlockedAdminPass = unlocked ? pass : '';
       document.body.classList.toggle('admin-unlocked', unlocked);
       adminRibbon.classList.toggle('show', unlocked);
       renderSpeciesGrid();
@@ -970,11 +1000,18 @@
     async function loadCurrentBreeder() {
       try {
         const { data: { user } } = await supabase.auth.getUser();
+        currentUserId = user?.id || null;
+        document.body.classList.toggle('breeder-signed-in', Boolean(currentUserId));
         if (!user) { currentProfile = null; updateBreederUI(); return; }
         const { data } = await supabase.from('members').select('*').eq('user_id', user.id).maybeSingle();
         currentProfile = data || null;
-      } catch (_) { currentProfile = null; }
+      } catch (_) {
+        currentUserId = null;
+        currentProfile = null;
+        document.body.classList.remove('breeder-signed-in');
+      }
       updateBreederUI();
+      renderListings();
     }
 
     async function resolveLoginEmail(identifier) {
@@ -1052,6 +1089,7 @@
         const breederName = normalizeText(item.breeder_name) || 'Verified Breeder';
         const locationText = normalizeText(item.location) || 'Kerala';
         const notesText = normalizeText(item.notes) || 'Home-bred pair/trio. Contact breeder for videos and shipping details.';
+        const isOwner = Boolean(currentUserId && item.user_id && String(item.user_id) === String(currentUserId));
         const speciesObj = speciesList.find(s => s.key.toLowerCase() === speciesLabel.toLowerCase());
         const slug = toSlug(speciesLabel);
         const displayImg = item.image_url || speciesObj?.image || (slug ? `${slug}.jpg` : '');
@@ -1062,7 +1100,7 @@
           : '';
 
         return `
-          <article class="strain-card" data-id="${escapeHtml(item.id)}">
+          <article class="strain-card" data-id="${escapeHtml(item.id)}" data-owner="${isOwner ? '1' : '0'}">
             <div class="strain-visual">
               ${imgTag}
               <span class="strain-badge">${escapeHtml(packLabel)}</span>
@@ -1089,7 +1127,7 @@
               <a class="btn-contact btn-call" href="${telUrl}">Call</a>
               <a class="btn-contact btn-wa" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
             </div>
-            <div class="strain-admin-actions">
+            <div class="strain-owner-actions">
               <button type="button" class="btn-contact btn-edit" data-edit-strain="${escapeHtml(item.id)}">Edit</button>
               <button type="button" class="btn-contact btn-del" data-del-strain="${escapeHtml(item.id)}">Remove</button>
             </div>
@@ -1100,18 +1138,56 @@
       strainGrid.querySelectorAll('[data-edit-strain]').forEach(btn => {
         btn.addEventListener('click', () => {
           const row = listings.find(x => String(x.id) === String(btn.dataset.editStrain));
-          if (row) openAddModal({ adminEdit: true, row });
+          if (!row) return;
+          const isOwner = Boolean(currentUserId && row.user_id && String(row.user_id) === String(currentUserId));
+          if (!isAdminUnlocked && !isOwner) return;
+          openAddModal({ adminEdit: isAdminUnlocked, row });
         });
       });
 
       strainGrid.querySelectorAll('[data-del-strain]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const id = btn.dataset.delStrain;
+          const row = listings.find(x => String(x.id) === String(id));
+          const isOwner = Boolean(currentUserId && row?.user_id && String(row.user_id) === String(currentUserId));
+          if (!isAdminUnlocked && !isOwner) return;
           if (!confirm('Remove this strain listing?')) return;
-          const { error } = await supabase.from('fish_listings').delete().eq('id', id);
-          if (error) { alert(`Could not remove: ${error.message}`); return; }
+
+          if (isAdminUnlocked && !isOwner) {
+            try {
+              const adminRes = await adminMutateListing('delete', { id });
+              if (adminRes) {
+                listings = listings.filter(x => String(x.id) !== String(id));
+                rebuildSpeciesList();
+                await loadListings();
+                return;
+              }
+            } catch (err) {
+              alert(`Admin remove failed: ${err.message}`);
+              return;
+            }
+          }
+
+          const { data: deletedRows, error } = await supabase
+            .from('fish_listings')
+            .delete()
+            .eq('id', id)
+            .select('id');
+
+          if (error) {
+            alert(`Could not remove: ${error.message}`);
+            await loadListings();
+            return;
+          }
+          if (!deletedRows || deletedRows.length === 0) {
+            alert('Blocked by Supabase RLS: front-end passcode admin cannot delete another breeder\'s row without a Worker/service-role admin endpoint.');
+            await loadListings();
+            return;
+          }
+
           listings = listings.filter(x => String(x.id) !== String(id));
           rebuildSpeciesList();
+          await loadListings();
         });
       });
     }
@@ -1125,17 +1201,18 @@
       document.getElementById('existingImageUrl').value = row?.image_url || '';
 
       const isBreeder = currentProfile && String(currentProfile.role || '').toUpperCase() === 'BREEDER';
+      const isOwner = Boolean(row && currentUserId && row.user_id && String(row.user_id) === String(currentUserId));
       const allowAdminFields = isAdminUnlocked && (adminEdit || adminCreate);
 
-      if (!allowAdminFields && !isBreeder) {
+      if (!allowAdminFields && !isBreeder && !isOwner) {
         loginNotice.className = 'notice';
         breederLoginForm.reset();
         loginModal.classList.add('open');
-        showNotice(loginNotice, 'Sign in with a registered BREEDER account to list Pairs or Trios.', false);
+        showNotice(loginNotice, 'Sign in with a registered BREEDER account to list or manage Pairs and Trios.', false);
         return;
       }
 
-      addFishTitle.textContent = adminEdit ? 'Edit Strain Listing' : 'List a Pair or Trio';
+      addFishTitle.textContent = row ? 'Edit Strain Listing' : 'List a Pair or Trio';
       fishLocation.readOnly = !allowAdminFields;
       fishBreederName.readOnly = !allowAdminFields;
       fishBreederPhone.readOnly = !allowAdminFields;
@@ -1185,9 +1262,10 @@
 
     adminPassForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (document.getElementById('adminPassInput').value === ADMIN_PASS) {
+      const entered = document.getElementById('adminPassInput').value;
+      if (entered === ADMIN_PASS) {
         adminPassModal.classList.remove('open');
-        setAdminUnlocked(true);
+        setAdminUnlocked(true, entered);
       } else {
         showNotice(adminPassNotice, 'Incorrect Admin passcode.', true);
       }
@@ -1213,8 +1291,11 @@
 
     document.getElementById('breederSignOutBtn').addEventListener('click', async () => {
       await supabase.auth.signOut();
+      currentUserId = null;
       currentProfile = null;
+      document.body.classList.remove('breeder-signed-in');
       updateBreederUI();
+      renderListings();
     });
 
     breederLoginForm.addEventListener('submit', async (e) => {
@@ -1232,8 +1313,11 @@
           await supabase.auth.signOut();
           throw new Error('Only registered BREEDER accounts can sign in to Own a Fish.');
         }
+        currentUserId = data.user.id;
         currentProfile = profile;
+        document.body.classList.add('breeder-signed-in');
         updateBreederUI();
+        renderListings();
         loginModal.classList.remove('open');
         openAddModal();
       } catch (err) {
@@ -1273,13 +1357,14 @@
 
       try {
         const { data: { user } } = await supabase.auth.getUser();
-        const ownerId = user?.id || currentProfile?.user_id;
+        const ownerId = user?.id || currentUserId || currentProfile?.user_id;
         let imageUrl = existingUrl;
 
         if (file) {
-          if (!ownerId) throw new Error('Sign in with a Supabase account to upload photos.');
+          if (!ownerId && !isAdminUnlocked) throw new Error('Sign in with a Supabase account to upload photos.');
+          const uploadFolder = ownerId || 'admin';
           const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-          const filePath = `${ownerId}/${Date.now()}.${ext}`;
+          const filePath = `${uploadFolder}/${Date.now()}.${ext}`;
           const { error: upErr } = await supabase.storage.from('fish-photos').upload(filePath, file, { upsert: false });
           if (upErr) throw upErr;
           imageUrl = supabase.storage.from('fish-photos').getPublicUrl(filePath).data.publicUrl;
@@ -1298,9 +1383,24 @@
         };
 
         if (editId) {
-          const { data: updated, error } = await supabase.from('fish_listings').update(payload).eq('id', editId).select().single();
-          if (error) throw error;
-          if (updated) listings = sortListingsDeterministically(listings.map(x => String(x.id) === String(editId) ? updated : x));
+          const existingRow = listings.find(x => String(x.id) === String(editId));
+          const isOwner = Boolean(ownerId && existingRow?.user_id && String(existingRow.user_id) === String(ownerId));
+
+          if (isAdminUnlocked && !isOwner) {
+            const adminRes = await adminMutateListing('update', { id: editId, payload });
+            if (adminRes?.data) {
+              listings = sortListingsDeterministically(listings.map(x => String(x.id) === String(editId) ? adminRes.data : x));
+            } else {
+              throw new Error('Blocked by Supabase RLS: deploy POST /admin/listings on your Worker so Admin can edit other breeders\' strains.');
+            }
+          } else {
+            let query = supabase.from('fish_listings').update(payload).eq('id', editId);
+            if (!isAdminUnlocked && ownerId) query = query.eq('user_id', ownerId);
+            const { data: updatedRows, error } = await query.select().single();
+            if (error) throw error;
+            if (!updatedRows) throw new Error('Update was blocked by database permissions (RLS).');
+            listings = sortListingsDeterministically(listings.map(x => String(x.id) === String(editId) ? updatedRows : x));
+          }
         } else {
           payload.user_id = ownerId;
           const { data: inserted, error } = await supabase.from('fish_listings').insert(payload).select().single();
