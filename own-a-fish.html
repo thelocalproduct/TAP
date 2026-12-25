@@ -385,7 +385,7 @@
     <div class="section-head">
       <div>
         <h2>Categories of Excellence</h2>
-        <p class="section-sub" id="speciesSubText">Browse all species (Pairs &amp; Trios only)</p>
+        <p class="section-sub" id="speciesSubText">Browse all species · Pairs &amp; Trios only</p>
       </div>
       <div class="section-actions">
         <button type="button" class="view-all-link muted" id="syncSpeciesBtn" title="Refresh species from cloud">Sync</button>
@@ -589,6 +589,7 @@
     const SPECIES_TABLE_MISSING_KEY = 'to_species_table_missing';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+    // Add your extra 4 species here too if you want them visible offline on every device
     const DEFAULT_SPECIES = [
       { key: 'Guppy', label: 'Guppy', image: 'guppy.jpg', lockedDefault: true },
       { key: 'Betta', label: 'Betta', image: 'betta.jpg', lockedDefault: true },
@@ -596,7 +597,7 @@
       { key: 'Other', label: 'Discus & Other', image: 'discus.jpg', lockedDefault: true }
     ];
 
-    let remoteSpeciesRows = null; // null = table unavailable / not yet loaded
+    let remoteSpeciesRows = null;
     let speciesList = [];
     let currentProfile = null;
     let isAdminUnlocked = false;
@@ -715,7 +716,6 @@
         map.set(d.key.toLowerCase(), { ...d });
       }
 
-      // Apply Supabase catalog if available so mobile & desktop share updates
       if (Array.isArray(remoteSpeciesRows)) {
         for (const row of remoteSpeciesRows) {
           const rawKey = String(row.key || row.label || '').trim();
@@ -732,7 +732,6 @@
         }
       }
 
-      // Merge device-local custom species (unless deleted)
       for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
         const rawKey = String(s.key || s.label || '').trim();
         if (!rawKey) continue;
@@ -749,7 +748,6 @@
         }
       }
 
-      // Also surface any species referenced by live listings
       for (const item of listings) {
         const raw = String(item.species || '').trim();
         if (!raw) continue;
@@ -768,8 +766,7 @@
       speciesList = Array.from(map.values());
       if (heroSpeciesCount) heroSpeciesCount.textContent = String(speciesList.length).padStart(2, '0');
       if (speciesSubText) {
-        const sourceNote = Array.isArray(remoteSpeciesRows) ? 'Synced' : 'Local device';
-        speciesSubText.textContent = `${speciesList.length} species (${sourceNote}) · Pairs & Trios only`;
+        speciesSubText.textContent = 'Browse all species · Pairs & Trios only';
       }
       renderSpeciesGrid();
       renderSpeciesSelect();
