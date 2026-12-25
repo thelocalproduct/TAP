@@ -40,21 +40,22 @@
 
     html, body {
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-obsidian);
       color: var(--ink-light);
       -webkit-font-smoothing: antialiased;
-      overflow: hidden;
+      overflow-x: hidden;
+      overscroll-behavior-y: auto;
     }
 
     /* Editorial Hero (Velluré-inspired Monochrome) */
     .hero {
       position: relative;
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
       background:
         linear-gradient(90deg, rgba(7, 7, 7, 0.94) 0%, rgba(7, 7, 7, 0.72) 52%, rgba(7, 7, 7, 0.38) 100%),
         linear-gradient(180deg, rgba(7, 7, 7, 0.75) 0%, rgba(7, 7, 7, 0.28) 45%, rgba(7, 7, 7, 0.97) 100%),
@@ -62,8 +63,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.75rem 5% 2.5rem 5%;
-      overflow: hidden;
+      padding: 1.5rem 5% 1.75rem 5%;
+      overflow-x: hidden;
     }
 
     .hero::after {
@@ -340,6 +341,7 @@
 
     /* Auth Drawer / Panel */
     .auth-panel {
+      display: none;
       width: 100%;
       max-width: 455px;
       min-width: 0;
@@ -349,26 +351,16 @@
       border: 1px solid var(--border-strong);
       padding: 2rem;
       opacity: 0;
-      visibility: hidden;
-      transform: translateY(18px) scale(0.985);
-      pointer-events: none;
-      transition:
-        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0.45s;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.3s ease, transform 0.35s ease;
     }
 
     .auth-panel.open {
+      display: block;
       opacity: 1;
-      visibility: visible;
       transform: translateY(0) scale(1);
-      pointer-events: auto;
       max-height: 75dvh;
       overflow-y: auto;
-      transition:
-        opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0s;
     }
 
     .auth-tabs {
@@ -934,33 +926,78 @@
     }
 
     @media (max-width: 540px) {
-      .hero { padding: 1.25rem 5% 2rem 5%; }
-      .brand { font-size: 1.05rem; letter-spacing: 2.2px; }
+      .hero {
+        padding: 1.15rem 5% 1.25rem 5%;
+      }
+
+      header {
+        flex-wrap: nowrap;
+        gap: 0.65rem;
+        padding-bottom: 0.85rem;
+      }
+
+      .brand {
+        font-size: 0.92rem;
+        letter-spacing: 1.8px;
+        white-space: nowrap;
+      }
+
+      .brand-sub {
+        font-size: 0.48rem;
+        letter-spacing: 1.6px;
+      }
 
       /* Compact, premium tablet-style header buttons */
       .header-actions {
         width: auto;
-        gap: 0.5rem;
+        flex-wrap: nowrap;
+        gap: 0.4rem;
+        flex-shrink: 0;
       }
+
       .header-actions .btn-premium {
         flex: 0 0 auto;
-        min-height: 32px;
-        padding: 0.38rem 0.95rem;
-        font-size: 0.62rem;
-        letter-spacing: 1.4px;
+        min-height: 30px;
+        padding: 0.32rem 0.72rem;
+        font-size: 0.56rem;
+        letter-spacing: 1.1px;
         border-radius: 999px;
         border-color: rgba(255, 255, 255, 0.28);
-        background: rgba(14, 14, 14, 0.72);
+        background: rgba(14, 14, 14, 0.76);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-main {
+        padding: 1.5rem 0 1rem;
       }
 
       .hero-cta-row { width: 100%; }
       .hero-login-btn { flex: 1 1 100%; justify-content: center; }
       .hero-own-fish-btn { flex: 1 1 100%; }
+
+      .hero-index-bar {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1rem;
+        gap: 0.75rem;
+      }
+
+      .hero-index-line {
+        width: 64px;
+      }
+
+      .btn-support {
+        min-height: 32px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.58rem;
+        letter-spacing: 1.6px;
+        border-radius: 999px;
+      }
+
       .field-row, .member-detail-rows { grid-template-columns: 1fr; }
       .field input, .field textarea, .vault-search input, .side-search-wrap input, .confirm-reason-wrap textarea { font-size: 16px; }
       .guild-top-bar { grid-template-columns: 1fr; }
-      .hero-index-bar { flex-wrap: wrap; }
     }
   </style>
 </head>
