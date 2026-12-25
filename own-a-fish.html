@@ -162,9 +162,7 @@
     .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.85rem; margin-bottom: 1.75rem; }
     .section-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: var(--ink-light); }
     .section-head .section-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.35rem; }
-    .section-actions { display: flex; align-items: center; gap: 0.9rem; }
     .view-all-link { background: none; border: none; color: var(--ink-light); font-size: 0.72rem; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0; }
-    .view-all-link.muted { color: var(--ink-muted); }
 
     .species-grid {
       display: flex;
@@ -370,12 +368,9 @@
     <div class="section-head">
       <div>
         <h2>Categories of Excellence</h2>
-        <p class="section-sub" id="speciesSubText">Swipe horizontally to browse all species (Pairs &amp; Trios only)</p>
+        <p class="section-sub">Select a species to view all available breeder strains (Pairs &amp; Trios only)</p>
       </div>
-      <div class="section-actions">
-        <button type="button" class="view-all-link muted" id="syncSpeciesBtn" title="Refresh species from cloud">Sync</button>
-        <button type="button" class="view-all-link" id="resetSpeciesBtn">View All &rarr;</button>
-      </div>
+      <button type="button" class="view-all-link" id="resetSpeciesBtn">View All &rarr;</button>
     </div>
     <div class="species-grid" id="speciesGrid"></div>
   </section>
@@ -567,20 +562,16 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Th0fzTzZlEC_l4LlEMUvQQ_-hMYEwpT';
     const PHONE_AUTH_DOMAIN = 'phone.tropicalocean.local';
     const ADMIN_PASS = '126542';
-    const CUSTOM_SPECIES_KEY = 'to_custom_species';
-    const SPECIES_OVERRIDES_KEY = 'to_species_overrides';
-    const DELETED_SPECIES_KEY = 'to_deleted_species';
     const SPECIES_TABLE = 'species_catalog';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    const DEFAULT_SPECIES = [
-      { key: 'Guppy', label: 'Guppy', image: 'guppy.jpg', lockedDefault: true },
-      { key: 'Betta', label: 'Betta', image: 'betta.jpg', lockedDefault: true },
-      { key: 'Cichlid', label: 'Cichlid', image: 'cichlid.jpg', lockedDefault: true },
-      { key: 'Other', label: 'Discus & Other', image: 'discus.jpg', lockedDefault: true }
+    const FALLBACK_SPECIES = [
+      { key: 'Guppy', label: 'Guppy', image: 'guppy.jpg' },
+      { key: 'Betta', label: 'Betta', image: 'betta.jpg' },
+      { key: 'Cichlid', label: 'Cichlid', image: 'cichlid.jpg' },
+      { key: 'Other', label: 'Discus & Other', image: 'discus.jpg' }
     ];
 
-    let remoteSpeciesRows = null; // null = table unavailable / not yet loaded
     let speciesList = [];
     let currentProfile = null;
     let isAdminUnlocked = false;
@@ -591,7 +582,6 @@
     let brandClickTimer = null;
 
     const speciesGrid = document.getElementById('speciesGrid');
-    const speciesSubText = document.getElementById('speciesSubText');
     const fishSpeciesSelect = document.getElementById('fishSpecies');
     const strainGrid = document.getElementById('strainGrid');
     const strainSearchInput = document.getElementById('strainSearchInput');
@@ -638,114 +628,42 @@
       return found ? found.key : raw || 'Other';
     }
 
-    function readJson(key, fallback) {
-      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
-      catch (_) { return fallback; }
-    }
-
-    async function fetchRemoteSpecies() {
+    async function loadSpeciesFromSupabase() {
+      let rows = [];
       try {
         const { data, error } = await supabase
           .from(SPECIES_TABLE)
           .select('key, label, image, sort_order')
           .order('sort_order', { ascending: true });
-        if (error) return;
-        if (Array.isArray(data)) {
-          remoteSpeciesRows = data;
-          rebuildSpeciesList();
-        }
+        if (!error && Array.isArray(data)) rows = data;
       } catch (_) {}
-    }
-
-    async function upsertRemoteSpecies(entry, sortOrder = 100) {
-      try {
-        await supabase.from(SPECIES_TABLE).upsert({
-          key: entry.key,
-          label: entry.label,
-          image: entry.image || '',
-          sort_order: sortOrder
-        }, { onConflict: 'key' });
-      } catch (_) {}
-    }
-
-    async function deleteRemoteSpecies(key) {
-      try {
-        await supabase.from(SPECIES_TABLE).delete().eq('key', key);
-      } catch (_) {}
-    }
-
-    function rebuildSpeciesList() {
-      const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
-      const localCustom = readJson(CUSTOM_SPECIES_KEY, []);
-      const deletedLocal = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
-
-      const base = DEFAULT_SPECIES.map(d => ({
-        ...d,
-        label: overrides[d.key]?.label ?? d.label,
-        image: overrides[d.key]?.image ?? d.image
-      }));
 
       const map = new Map();
-      for (const d of base) {
-        map.set(d.key.toLowerCase(), { ...d });
-      }
-
-      // Apply Supabase catalog if available so mobile & desktop share updates
-      if (Array.isArray(remoteSpeciesRows)) {
-        for (const row of remoteSpeciesRows) {
-          const rawKey = String(row.key || row.label || '').trim();
-          if (!rawKey) continue;
-          const lower = rawKey.toLowerCase();
-          const existing = map.get(lower);
-          const slug = toSlug(row.label || rawKey);
-          map.set(lower, {
-            key: existing?.key || rawKey,
-            label: row.label || existing?.label || rawKey,
-            image: row.image || existing?.image || (slug ? `${slug}.jpg` : ''),
-            lockedDefault: Boolean(existing?.lockedDefault)
-          });
-        }
-      }
-
-      // Merge device-local custom species (unless deleted)
-      for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
-        const rawKey = String(s.key || s.label || '').trim();
+      for (const r of rows) {
+        const rawKey = String(r.key || r.label || '').trim();
         if (!rawKey) continue;
         const lower = rawKey.toLowerCase();
-        if (deletedLocal.has(lower)) continue;
-        const slug = toSlug(s.label || rawKey);
-        if (!map.has(lower)) {
-          map.set(lower, {
-            key: rawKey,
-            label: s.label || rawKey,
-            image: s.image || (slug ? `${slug}.jpg` : ''),
-            lockedDefault: false
-          });
-        }
+        const slug = toSlug(r.label || rawKey);
+        map.set(lower, {
+          key: rawKey,
+          label: r.label || rawKey,
+          image: r.image || (slug ? `${slug}.jpg` : '')
+        });
       }
 
-      // Also surface any species referenced by live listings
+      // Include species already present in fish_listings if catalog table is empty or missing them
       for (const item of listings) {
         const raw = String(item.species || '').trim();
         if (!raw) continue;
         const lower = raw.toLowerCase();
-        if (!map.has(lower) && !deletedLocal.has(lower)) {
+        if (!map.has(lower)) {
           const slug = toSlug(raw);
-          map.set(lower, {
-            key: raw,
-            label: raw,
-            image: slug ? `${slug}.jpg` : '',
-            lockedDefault: false
-          });
+          map.set(lower, { key: raw, label: raw, image: slug ? `${slug}.jpg` : '' });
         }
       }
 
-      speciesList = Array.from(map.values());
+      speciesList = map.size > 0 ? Array.from(map.values()) : [...FALLBACK_SPECIES];
       if (heroSpeciesCount) heroSpeciesCount.textContent = String(speciesList.length).padStart(2, '0');
-      if (speciesSubText) {
-        const sourceNote = Array.isArray(remoteSpeciesRows) ? 'Synced' : 'Local device';
-        speciesSubText.textContent = `${speciesList.length} species (${sourceNote}) · Swipe horizontally`;
-      }
       renderSpeciesGrid();
       renderSpeciesSelect();
       renderListings();
@@ -762,12 +680,11 @@
         const count = listings.filter(item => normalizeSpeciesKey(item.species).toLowerCase() === sp.key.toLowerCase()).length;
         const bgStyle = sp.image ? `style="background-image:url('${escapeHtml(sp.image)}');"` : '';
         const activeClass = selectedSpecies.toLowerCase() === sp.key.toLowerCase() ? ' active' : '';
-        const delBtn = sp.lockedDefault ? '' : `<button type="button" class="mini-action del" data-del-species="${escapeHtml(sp.key)}">Delete</button>`;
         return `
           <div class="species-card${activeClass}" data-species="${escapeHtml(sp.key)}" ${bgStyle} role="button" tabindex="0">
             <div class="species-admin-bar">
               <button type="button" class="mini-action" data-edit-species="${escapeHtml(sp.key)}">Edit</button>
-              ${delBtn}
+              <button type="button" class="mini-action del" data-del-species="${escapeHtml(sp.key)}">Delete</button>
             </div>
             <div class="species-card-content">
               <span class="species-tag">Pairs &amp; Trios</span>
@@ -803,17 +720,10 @@
           e.stopPropagation();
           const key = btn.dataset.delSpecies;
           if (!confirm(`Remove species "${key}"?`)) return;
-          const custom = readJson(CUSTOM_SPECIES_KEY, []).filter(s => s.key.toLowerCase() !== key.toLowerCase());
-          localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
-          const deleted = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
-          deleted.add(key.toLowerCase());
-          localStorage.setItem(DELETED_SPECIES_KEY, JSON.stringify(Array.from(deleted)));
-          if (Array.isArray(remoteSpeciesRows)) {
-            remoteSpeciesRows = remoteSpeciesRows.filter(r => String(r.key).toLowerCase() !== key.toLowerCase());
-          }
-          await deleteRemoteSpecies(key);
+          const { error } = await supabase.from(SPECIES_TABLE).delete().eq('key', key);
+          if (error) { alert(`Could not delete species: ${error.message}`); return; }
           if (selectedSpecies.toLowerCase() === key.toLowerCase()) selectedSpecies = 'ALL';
-          rebuildSpeciesList();
+          await loadSpeciesFromSupabase();
         });
       });
     }
@@ -843,6 +753,7 @@
 
     speciesForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      speciesModalNotice.className = 'notice';
       const editKey = document.getElementById('editSpeciesKey').value;
       const label = document.getElementById('speciesNameInput').value.trim();
       const rawImage = document.getElementById('speciesImageInput').value.trim();
@@ -850,43 +761,23 @@
 
       const slug = toSlug(label);
       const image = rawImage || (slug ? `${slug}.jpg` : '');
+      const key = editKey || label;
 
-      if (editKey) {
-        const isDefault = DEFAULT_SPECIES.some(d => d.key === editKey);
-        if (isDefault) {
-          const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
-          overrides[editKey] = { label, image };
-          localStorage.setItem(SPECIES_OVERRIDES_KEY, JSON.stringify(overrides));
-        } else {
-          const custom = readJson(CUSTOM_SPECIES_KEY, []).map(s =>
-            s.key === editKey ? { ...s, label, image } : s
-          );
-          localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
-        }
-        await upsertRemoteSpecies({ key: editKey, label, image }, 50);
-        if (Array.isArray(remoteSpeciesRows)) {
-          const idx = remoteSpeciesRows.findIndex(r => String(r.key).toLowerCase() === editKey.toLowerCase());
-          if (idx >= 0) remoteSpeciesRows[idx] = { ...remoteSpeciesRows[idx], label, image };
-          else remoteSpeciesRows.push({ key: editKey, label, image, sort_order: 50 });
-        }
-      } else {
-        if (speciesList.some(s => s.key.toLowerCase() === label.toLowerCase() || s.label.toLowerCase() === label.toLowerCase())) {
-          showNotice(speciesModalNotice, 'That species already exists.', true);
-          return;
-        }
-        const custom = readJson(CUSTOM_SPECIES_KEY, []);
-        const newEntry = { key: label, label, image, lockedDefault: false };
-        custom.push(newEntry);
-        localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
-        const deleted = (readJson(DELETED_SPECIES_KEY, []) || []).filter(k => String(k).toLowerCase() !== label.toLowerCase());
-        localStorage.setItem(DELETED_SPECIES_KEY, JSON.stringify(deleted));
-        await upsertRemoteSpecies(newEntry, 100 + custom.length);
-        if (Array.isArray(remoteSpeciesRows)) {
-          remoteSpeciesRows.push({ ...newEntry, sort_order: 100 + custom.length });
-        }
+      if (!editKey && speciesList.some(s => s.key.toLowerCase() === label.toLowerCase() || s.label.toLowerCase() === label.toLowerCase())) {
+        showNotice(speciesModalNotice, 'That species already exists.', true);
+        return;
       }
 
-      rebuildSpeciesList();
+      const { error } = await supabase
+        .from(SPECIES_TABLE)
+        .upsert({ key, label, image, sort_order: editKey ? 50 : 100 + speciesList.length }, { onConflict: 'key' });
+
+      if (error) {
+        showNotice(speciesModalNotice, error.message || 'Could not save species to Supabase.', true);
+        return;
+      }
+
+      await loadSpeciesFromSupabase();
       speciesModal.classList.remove('open');
     });
 
@@ -970,7 +861,7 @@
         if (error) console.error('Supabase fish_listings SELECT error:', error);
         else listings = (Array.isArray(data) ? data : []).filter(i => ['PAIR', 'TRIO'].includes(normalizePack(i.pack_type)));
       } catch (err) { console.error('loadListings exception:', err); }
-      rebuildSpeciesList();
+      await loadSpeciesFromSupabase();
     }
 
     function renderListings() {
@@ -1052,7 +943,8 @@
           const { error } = await supabase.from('fish_listings').delete().eq('id', id);
           if (error) { alert(`Could not remove: ${error.message}`); return; }
           listings = listings.filter(x => String(x.id) !== String(id));
-          rebuildSpeciesList();
+          renderSpeciesGrid();
+          renderListings();
         });
       });
     }
@@ -1185,14 +1077,11 @@
       }
     });
 
-    document.getElementById('syncSpeciesBtn').addEventListener('click', async () => {
-      await Promise.all([fetchRemoteSpecies(), loadListings()]);
-    });
-
     document.getElementById('resetSpeciesBtn').addEventListener('click', () => {
       selectedSpecies = 'ALL';
       speciesGrid.scrollTo({ left: 0, behavior: 'smooth' });
-      rebuildSpeciesList();
+      renderSpeciesGrid();
+      renderListings();
     });
     document.querySelectorAll('.pill-btn').forEach(btn => btn.addEventListener('click', () => {
       selectedPack = btn.dataset.pack;
@@ -1254,7 +1143,6 @@
         document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.pack === 'ALL'));
         addFishForm.reset();
         addFishModal.classList.remove('open');
-        rebuildSpeciesList();
         document.getElementById('strains').scrollIntoView({ behavior: 'smooth' });
         await loadListings();
       } catch (err) {
@@ -1266,8 +1154,7 @@
       }
     });
 
-    rebuildSpeciesList();
-    await Promise.all([loadCurrentBreeder(), fetchRemoteSpecies(), loadListings()]);
+    await Promise.all([loadCurrentBreeder(), loadListings()]);
   </script>
 </body>
 </html>
