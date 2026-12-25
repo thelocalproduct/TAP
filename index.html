@@ -116,13 +116,6 @@
       margin-top: 0.25rem;
     }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
     .btn-premium {
       display: inline-flex;
       align-items: center;
@@ -291,27 +284,40 @@
       color: var(--ink-muted);
     }
 
-    .hero-index-left {
+    .hero-footer-actions {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
-    .hero-index-line {
-      width: 110px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.22);
-      position: relative;
+    .btn-footer-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.15rem;
+      min-height: 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(7, 7, 7, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .hero-index-line::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 36%;
-      height: 1px;
-      background: var(--accent-champagne);
+    .btn-footer-pill:hover {
+      background: var(--ink-light);
+      border-color: var(--ink-light);
+      color: var(--ink-dark);
     }
 
     .btn-support {
@@ -329,6 +335,7 @@
       text-decoration: none;
       border: 1px solid rgba(200, 184, 154, 0.42);
       background: rgba(7, 7, 7, 0.6);
+      border-radius: 999px;
       transition: all 0.25s ease;
       white-space: nowrap;
     }
@@ -937,34 +944,14 @@
       }
 
       .brand {
-        font-size: 0.92rem;
-        letter-spacing: 1.8px;
+        font-size: 0.96rem;
+        letter-spacing: 2px;
         white-space: nowrap;
       }
 
       .brand-sub {
-        font-size: 0.48rem;
-        letter-spacing: 1.6px;
-      }
-
-      /* Compact, premium tablet-style header buttons */
-      .header-actions {
-        width: auto;
-        flex-wrap: nowrap;
-        gap: 0.4rem;
-        flex-shrink: 0;
-      }
-
-      .header-actions .btn-premium {
-        flex: 0 0 auto;
-        min-height: 30px;
-        padding: 0.32rem 0.72rem;
-        font-size: 0.56rem;
-        letter-spacing: 1.1px;
-        border-radius: 999px;
-        border-color: rgba(255, 255, 255, 0.28);
-        background: rgba(14, 14, 14, 0.76);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        font-size: 0.5rem;
+        letter-spacing: 1.8px;
       }
 
       .hero-main {
@@ -980,18 +967,20 @@
         align-items: center;
         justify-content: space-between;
         padding-top: 1rem;
-        gap: 0.75rem;
+        gap: 0.5rem;
       }
 
-      .hero-index-line {
-        width: 64px;
+      .hero-footer-actions {
+        flex-wrap: nowrap;
+        gap: 0.45rem;
       }
 
+      .btn-footer-pill,
       .btn-support {
         min-height: 32px;
-        padding: 0.35rem 0.85rem;
-        font-size: 0.58rem;
-        letter-spacing: 1.6px;
+        padding: 0.35rem 0.78rem;
+        font-size: 0.56rem;
+        letter-spacing: 1.2px;
         border-radius: 999px;
       }
 
@@ -1008,11 +997,6 @@
       <div class="brand-lockup" id="secretAdminTrigger" title="The Tropical Ocean">
         <span class="brand">The Tropical Ocean</span>
         <span class="brand-sub">Aquatic Commerce · Trade Archive</span>
-      </div>
-
-      <div class="header-actions">
-        <a href="aboutus.html" class="btn-premium">About Us</a>
-        <button type="button" class="btn-premium" id="headerJoinBtn">Join the Trade</button>
       </div>
     </header>
 
@@ -1145,10 +1129,9 @@
     </div>
 
     <div class="hero-index-bar">
-      <div class="hero-index-left">
-        <span>01</span>
-        <div class="hero-index-line"></div>
-        <span>03</span>
+      <div class="hero-footer-actions">
+        <a href="aboutus.html" class="btn-footer-pill">About Us</a>
+        <button type="button" class="btn-footer-pill" id="headerJoinBtn">Join the Trade</button>
       </div>
       <a
         class="btn-support"
