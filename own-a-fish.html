@@ -162,7 +162,9 @@
     .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.85rem; margin-bottom: 1.75rem; }
     .section-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: var(--ink-light); }
     .section-head .section-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.35rem; }
+    .section-actions { display: flex; align-items: center; gap: 0.9rem; }
     .view-all-link { background: none; border: none; color: var(--ink-light); font-size: 0.72rem; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0; }
+    .view-all-link.muted { color: var(--ink-muted); }
 
     .species-grid {
       display: flex;
@@ -370,7 +372,10 @@
         <h2>Categories of Excellence</h2>
         <p class="section-sub" id="speciesSubText">Swipe horizontally to browse all species (Pairs &amp; Trios only)</p>
       </div>
-      <button type="button" class="view-all-link" id="resetSpeciesBtn">View All &rarr;</button>
+      <div class="section-actions">
+        <button type="button" class="view-all-link muted" id="syncSpeciesBtn" title="Refresh species from cloud">Sync</button>
+        <button type="button" class="view-all-link" id="resetSpeciesBtn">View All &rarr;</button>
+      </div>
     </div>
     <div class="species-grid" id="speciesGrid"></div>
   </section>
@@ -564,6 +569,8 @@
     const ADMIN_PASS = '126542';
     const CUSTOM_SPECIES_KEY = 'to_custom_species';
     const SPECIES_OVERRIDES_KEY = 'to_species_overrides';
+    const DELETED_SPECIES_KEY = 'to_deleted_species';
+    const SPECIES_TABLE = 'species_catalog';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const DEFAULT_SPECIES = [
@@ -573,6 +580,7 @@
       { key: 'Other', label: 'Discus & Other', image: 'discus.jpg', lockedDefault: true }
     ];
 
+    let remoteSpeciesRows = null; // null = table unavailable / not yet loaded
     let speciesList = [];
     let currentProfile = null;
     let isAdminUnlocked = false;
@@ -635,38 +643,108 @@
       catch (_) { return fallback; }
     }
 
-    function loadSpeciesList() {
+    async function fetchRemoteSpecies() {
+      try {
+        const { data, error } = await supabase
+          .from(SPECIES_TABLE)
+          .select('key, label, image, sort_order')
+          .order('sort_order', { ascending: true });
+        if (error) return;
+        if (Array.isArray(data)) {
+          remoteSpeciesRows = data;
+          rebuildSpeciesList();
+        }
+      } catch (_) {}
+    }
+
+    async function upsertRemoteSpecies(entry, sortOrder = 100) {
+      try {
+        await supabase.from(SPECIES_TABLE).upsert({
+          key: entry.key,
+          label: entry.label,
+          image: entry.image || '',
+          sort_order: sortOrder
+        }, { onConflict: 'key' });
+      } catch (_) {}
+    }
+
+    async function deleteRemoteSpecies(key) {
+      try {
+        await supabase.from(SPECIES_TABLE).delete().eq('key', key);
+      } catch (_) {}
+    }
+
+    function rebuildSpeciesList() {
       const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
-      const custom = readJson(CUSTOM_SPECIES_KEY, []);
+      const localCustom = readJson(CUSTOM_SPECIES_KEY, []);
+      const deletedLocal = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
+
       const base = DEFAULT_SPECIES.map(d => ({
         ...d,
         label: overrides[d.key]?.label ?? d.label,
         image: overrides[d.key]?.image ?? d.image
       }));
-      const normalizedCustom = (Array.isArray(custom) ? custom : []).map(s => {
-        const slug = toSlug(s.label || s.key);
-        return { ...s, image: s.image || (slug ? `${slug}.jpg` : '') };
-      });
-      const listingKeys = new Set(speciesList.map(s => s.key.toLowerCase()));
-      const seenKeys = new Set([...base, ...normalizedCustom].map(s => s.key.toLowerCase()));
-      const merged = [...base, ...normalizedCustom];
 
-      // Include any species present in listings that are not yet in local storage on this device
+      const map = new Map();
+      for (const d of base) {
+        map.set(d.key.toLowerCase(), { ...d });
+      }
+
+      // Apply Supabase catalog if available so mobile & desktop share updates
+      if (Array.isArray(remoteSpeciesRows)) {
+        for (const row of remoteSpeciesRows) {
+          const rawKey = String(row.key || row.label || '').trim();
+          if (!rawKey) continue;
+          const lower = rawKey.toLowerCase();
+          const existing = map.get(lower);
+          const slug = toSlug(row.label || rawKey);
+          map.set(lower, {
+            key: existing?.key || rawKey,
+            label: row.label || existing?.label || rawKey,
+            image: row.image || existing?.image || (slug ? `${slug}.jpg` : ''),
+            lockedDefault: Boolean(existing?.lockedDefault)
+          });
+        }
+      }
+
+      // Merge device-local custom species (unless deleted)
+      for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
+        const rawKey = String(s.key || s.label || '').trim();
+        if (!rawKey) continue;
+        const lower = rawKey.toLowerCase();
+        if (deletedLocal.has(lower)) continue;
+        const slug = toSlug(s.label || rawKey);
+        if (!map.has(lower)) {
+          map.set(lower, {
+            key: rawKey,
+            label: s.label || rawKey,
+            image: s.image || (slug ? `${slug}.jpg` : ''),
+            lockedDefault: false
+          });
+        }
+      }
+
+      // Also surface any species referenced by live listings
       for (const item of listings) {
         const raw = String(item.species || '').trim();
         if (!raw) continue;
         const lower = raw.toLowerCase();
-        if (!seenKeys.has(lower) && !listingKeys.has(lower)) {
-          seenKeys.add(lower);
+        if (!map.has(lower) && !deletedLocal.has(lower)) {
           const slug = toSlug(raw);
-          merged.push({ key: raw, label: raw, image: slug ? `${slug}.jpg` : '', lockedDefault: false });
+          map.set(lower, {
+            key: raw,
+            label: raw,
+            image: slug ? `${slug}.jpg` : '',
+            lockedDefault: false
+          });
         }
       }
 
-      speciesList = merged;
+      speciesList = Array.from(map.values());
       if (heroSpeciesCount) heroSpeciesCount.textContent = String(speciesList.length).padStart(2, '0');
       if (speciesSubText) {
-        speciesSubText.textContent = `${speciesList.length} species available · Swipe horizontally to browse (Pairs & Trios only)`;
+        const sourceNote = Array.isArray(remoteSpeciesRows) ? 'Synced' : 'Local device';
+        speciesSubText.textContent = `${speciesList.length} species (${sourceNote}) · Swipe horizontally`;
       }
       renderSpeciesGrid();
       renderSpeciesSelect();
@@ -721,14 +799,21 @@
       });
 
       speciesGrid.querySelectorAll('[data-del-species]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
           e.stopPropagation();
           const key = btn.dataset.delSpecies;
           if (!confirm(`Remove species "${key}"?`)) return;
-          const custom = readJson(CUSTOM_SPECIES_KEY, []).filter(s => s.key !== key);
+          const custom = readJson(CUSTOM_SPECIES_KEY, []).filter(s => s.key.toLowerCase() !== key.toLowerCase());
           localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
-          if (selectedSpecies === key) selectedSpecies = 'ALL';
-          loadSpeciesList();
+          const deleted = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
+          deleted.add(key.toLowerCase());
+          localStorage.setItem(DELETED_SPECIES_KEY, JSON.stringify(Array.from(deleted)));
+          if (Array.isArray(remoteSpeciesRows)) {
+            remoteSpeciesRows = remoteSpeciesRows.filter(r => String(r.key).toLowerCase() !== key.toLowerCase());
+          }
+          await deleteRemoteSpecies(key);
+          if (selectedSpecies.toLowerCase() === key.toLowerCase()) selectedSpecies = 'ALL';
+          rebuildSpeciesList();
         });
       });
     }
@@ -756,7 +841,7 @@
       speciesModal.classList.add('open');
     }
 
-    speciesForm.addEventListener('submit', (e) => {
+    speciesForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const editKey = document.getElementById('editSpeciesKey').value;
       const label = document.getElementById('speciesNameInput').value.trim();
@@ -778,17 +863,30 @@
           );
           localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
         }
+        await upsertRemoteSpecies({ key: editKey, label, image }, 50);
+        if (Array.isArray(remoteSpeciesRows)) {
+          const idx = remoteSpeciesRows.findIndex(r => String(r.key).toLowerCase() === editKey.toLowerCase());
+          if (idx >= 0) remoteSpeciesRows[idx] = { ...remoteSpeciesRows[idx], label, image };
+          else remoteSpeciesRows.push({ key: editKey, label, image, sort_order: 50 });
+        }
       } else {
         if (speciesList.some(s => s.key.toLowerCase() === label.toLowerCase() || s.label.toLowerCase() === label.toLowerCase())) {
           showNotice(speciesModalNotice, 'That species already exists.', true);
           return;
         }
         const custom = readJson(CUSTOM_SPECIES_KEY, []);
-        custom.push({ key: label, label, image, lockedDefault: false });
+        const newEntry = { key: label, label, image, lockedDefault: false };
+        custom.push(newEntry);
         localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
+        const deleted = (readJson(DELETED_SPECIES_KEY, []) || []).filter(k => String(k).toLowerCase() !== label.toLowerCase());
+        localStorage.setItem(DELETED_SPECIES_KEY, JSON.stringify(deleted));
+        await upsertRemoteSpecies(newEntry, 100 + custom.length);
+        if (Array.isArray(remoteSpeciesRows)) {
+          remoteSpeciesRows.push({ ...newEntry, sort_order: 100 + custom.length });
+        }
       }
 
-      loadSpeciesList();
+      rebuildSpeciesList();
       speciesModal.classList.remove('open');
     });
 
@@ -872,7 +970,7 @@
         if (error) console.error('Supabase fish_listings SELECT error:', error);
         else listings = (Array.isArray(data) ? data : []).filter(i => ['PAIR', 'TRIO'].includes(normalizePack(i.pack_type)));
       } catch (err) { console.error('loadListings exception:', err); }
-      loadSpeciesList();
+      rebuildSpeciesList();
     }
 
     function renderListings() {
@@ -954,8 +1052,7 @@
           const { error } = await supabase.from('fish_listings').delete().eq('id', id);
           if (error) { alert(`Could not remove: ${error.message}`); return; }
           listings = listings.filter(x => String(x.id) !== String(id));
-          renderSpeciesGrid();
-          renderListings();
+          rebuildSpeciesList();
         });
       });
     }
@@ -1088,11 +1185,14 @@
       }
     });
 
+    document.getElementById('syncSpeciesBtn').addEventListener('click', async () => {
+      await Promise.all([fetchRemoteSpecies(), loadListings()]);
+    });
+
     document.getElementById('resetSpeciesBtn').addEventListener('click', () => {
       selectedSpecies = 'ALL';
       speciesGrid.scrollTo({ left: 0, behavior: 'smooth' });
-      renderSpeciesGrid();
-      renderListings();
+      rebuildSpeciesList();
     });
     document.querySelectorAll('.pill-btn').forEach(btn => btn.addEventListener('click', () => {
       selectedPack = btn.dataset.pack;
@@ -1154,8 +1254,7 @@
         document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.pack === 'ALL'));
         addFishForm.reset();
         addFishModal.classList.remove('open');
-        renderSpeciesGrid();
-        renderListings();
+        rebuildSpeciesList();
         document.getElementById('strains').scrollIntoView({ behavior: 'smooth' });
         await loadListings();
       } catch (err) {
@@ -1167,9 +1266,8 @@
       }
     });
 
-    loadSpeciesList();
-    await loadCurrentBreeder();
-    await loadListings();
+    rebuildSpeciesList();
+    await Promise.all([loadCurrentBreeder(), fetchRemoteSpecies(), loadListings()]);
   </script>
 </body>
 </html>
