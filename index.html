@@ -116,6 +116,46 @@
       margin-top: 0.25rem;
     }
 
+    .header-actions-desktop {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .footer-actions-mobile {
+      display: none;
+    }
+
+    .btn-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.15rem;
+      min-height: 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      text-decoration: none;
+      border: 1px solid rgba(200, 184, 154, 0.42);
+      background: rgba(7, 7, 7, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-nav-pill:hover {
+      background: var(--accent-champagne);
+      border-color: var(--accent-champagne);
+      color: var(--ink-dark);
+    }
+
     .btn-premium {
       display: inline-flex;
       align-items: center;
@@ -274,7 +314,7 @@
       z-index: 10;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 1rem;
       padding-top: 1.5rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -282,42 +322,6 @@
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--ink-muted);
-    }
-
-    .hero-footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-footer-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5rem 1.15rem;
-      min-height: 36px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.66rem;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(7, 7, 7, 0.6);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-radius: 999px;
-      transition: all 0.25s ease;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-footer-pill:hover {
-      background: var(--ink-light);
-      border-color: var(--ink-light);
-      color: var(--ink-dark);
     }
 
     .btn-support {
@@ -943,6 +947,10 @@
         padding-bottom: 0.85rem;
       }
 
+      .header-actions-desktop {
+        display: none;
+      }
+
       .brand {
         font-size: 0.96rem;
         letter-spacing: 2px;
@@ -970,12 +978,14 @@
         gap: 0.5rem;
       }
 
-      .hero-footer-actions {
+      .footer-actions-mobile {
+        display: flex;
         flex-wrap: nowrap;
+        align-items: center;
         gap: 0.45rem;
       }
 
-      .btn-footer-pill,
+      .btn-nav-pill,
       .btn-support {
         min-height: 32px;
         padding: 0.35rem 0.78rem;
@@ -997,6 +1007,26 @@
       <div class="brand-lockup" id="secretAdminTrigger" title="The Tropical Ocean">
         <span class="brand">The Tropical Ocean</span>
         <span class="brand-sub">Aquatic Commerce · Trade Archive</span>
+      </div>
+
+      <div class="header-actions-desktop">
+        <a href="aboutus.html" class="btn-nav-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          About Us
+        </a>
+        <button type="button" class="btn-nav-pill join-trade-trigger">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="19" y1="8" x2="19" y2="14"></line>
+            <line x1="16" y1="11" x2="22" y2="11"></line>
+          </svg>
+          Join the Trade
+        </button>
       </div>
     </header>
 
@@ -1129,10 +1159,26 @@
     </div>
 
     <div class="hero-index-bar">
-      <div class="hero-footer-actions">
-        <a href="aboutus.html" class="btn-footer-pill">About Us</a>
-        <button type="button" class="btn-footer-pill" id="headerJoinBtn">Join the Trade</button>
+      <div class="footer-actions-mobile">
+        <a href="aboutus.html" class="btn-nav-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          About Us
+        </a>
+        <button type="button" class="btn-nav-pill join-trade-trigger">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="19" y1="8" x2="19" y2="14"></line>
+            <line x1="16" y1="11" x2="22" y2="11"></line>
+          </svg>
+          Join the Trade
+        </button>
       </div>
+
       <a
         class="btn-support"
         href="mailto:thetropicalocean@gmail.com?subject=Official%20Support%20Request%20%E2%80%94%20The%20Tropical%20Ocean&body=Hello%20The%20Tropical%20Ocean%20Support%20Team%2C%0A%0AI%20am%20writing%20to%20request%20assistance%20with%20the%20following%3A%0A%0AName%3A%20%0ARegistered%20Mobile%20%2F%20Email%3A%20%0ARole%20(Breeder%20%2F%20Shop%20Owner%20%2F%20Wholesale%20%2F%20Logistics%20%2F%20Customer)%3A%20%0ASubject%20%2F%20Issue%20Details%3A%20%0A%0AThank%20you%2C%0A"
@@ -1294,7 +1340,7 @@
     const tabBtns = document.querySelectorAll('.tab-btn');
     const authForms = document.querySelectorAll('.auth-form');
     const authPanel = document.getElementById('authPanel');
-    const headerJoinBtn = document.getElementById('headerJoinBtn');
+    const joinTradeTriggers = document.querySelectorAll('.join-trade-trigger');
     const heroExploreBtn = document.getElementById('heroExploreBtn');
 
     const platinumDropdown = document.getElementById('platinumDropdown');
@@ -1419,7 +1465,7 @@
       platinumDropdown.classList.remove('open');
       const clickedInsidePanel = authPanel.contains(e.target);
       const clickedToggleBtn =
-        headerJoinBtn.contains(e.target) ||
+        Array.from(joinTradeTriggers).some(btn => btn.contains(e.target)) ||
         heroExploreBtn.contains(e.target);
       const clickedOverlay =
         adminOverlay.contains(e.target) ||
@@ -1447,7 +1493,7 @@
     }
 
     tabBtns.forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
-    headerJoinBtn.addEventListener('click', () => toggleAuth('signupForm', 'fullName'));
+    joinTradeTriggers.forEach(btn => btn.addEventListener('click', () => toggleAuth('signupForm', 'fullName')));
     heroExploreBtn.addEventListener('click', () => toggleAuth('loginForm', 'loginIdentifier'));
 
     function normalizeMemberRow(row) {
