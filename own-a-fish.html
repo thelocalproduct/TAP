@@ -394,7 +394,7 @@
       <div class="hero-index">
         <span>01</span>
         <div class="hero-index-line"></div>
-        <span id="heroSpeciesCount">07</span>
+        <span id="heroSpeciesCount">09</span>
       </div>
     </div>
   </section>
@@ -710,6 +710,8 @@
       { key: 'Discus', label: 'Discus', image: 'discus.jpg', lockedDefault: false },
       { key: 'Oscar', label: 'Oscar', image: 'oscar.jpg', lockedDefault: false },
       { key: 'Gourami', label: 'Gourami', image: 'gourami.jpg', lockedDefault: false },
+      { key: 'Crab', label: 'Crab', image: 'crab.jpg', lockedDefault: false },
+      { key: 'Shrimp', label: 'Shrimp', image: 'shrimp.jpg', lockedDefault: false },
       { key: 'Other', label: 'Other', image: 'other.jpg', lockedDefault: true }
     ];
 
@@ -893,11 +895,7 @@
     }
 
     async function fetchRemoteSpecies(force = false) {
-      if (force) {
-        sessionStorage.removeItem(SPECIES_TABLE_MISSING_KEY);
-        localStorage.removeItem(SPECIES_OVERRIDES_KEY);
-        localStorage.removeItem(DELETED_SPECIES_KEY);
-      }
+      if (force) sessionStorage.removeItem(SPECIES_TABLE_MISSING_KEY);
       if (!force && sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') return;
       try {
         const { data, error } = await supabase
@@ -908,85 +906,87 @@
           if (error.code === 'PGRST205' || String(error.message || '').includes('404')) {
             sessionStorage.setItem(SPECIES_TABLE_MISSING_KEY, '1');
           }
+          console.warn('fetchRemoteSpecies error:', error);
           return;
         }
         sessionStorage.removeItem(SPECIES_TABLE_MISSING_KEY);
         if (Array.isArray(data)) {
           remoteSpeciesRows = data;
-          // Clear stale device-only overrides so desktop and mobile match
-          localStorage.removeItem(SPECIES_OVERRIDES_KEY);
-          localStorage.removeItem(DELETED_SPECIES_KEY);
           rebuildSpeciesList();
         }
-      } catch (_) {}
+      } catch (err) {
+        console.warn('fetchRemoteSpecies exception:', err);
+      }
     }
 
     async function upsertRemoteSpecies(entry, sortOrder = 100) {
-      if (sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') return;
-      try {
-        await supabase.from(SPECIES_TABLE).upsert({
-          key: entry.key, label: entry.label, image: entry.image || '', sort_order: sortOrder
-        }, { onConflict: 'key' });
-      } catch (_) {}
+      if (sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') {
+        throw new Error('species_catalog table is marked missing in sessionStorage.');
+      }
+      const { error } = await supabase
+        .from(SPECIES_TABLE)
+        .upsert(
+          { key: entry.key, label: entry.label, image: entry.image || '', sort_order: sortOrder },
+          { onConflict: 'key' }
+        );
+      if (error) throw error;
     }
 
     async function deleteRemoteSpecies(key) {
-      if (sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') return;
-      try { await supabase.from(SPECIES_TABLE).delete().eq('key', key); } catch (_) {}
+      if (sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') {
+        throw new Error('species_catalog table is marked missing in sessionStorage.');
+      }
+      const { error } = await supabase
+        .from(SPECIES_TABLE)
+        .delete()
+        .eq('key', key);
+      if (error) throw error;
     }
 
     function rebuildSpeciesList() {
-      const map = new Map();
+      const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
+      const localCustom = readJson(CUSTOM_SPECIES_KEY, []);
+      const deletedLocal = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
 
-      if (Array.isArray(remoteSpeciesRows) && remoteSpeciesRows.length > 0) {
-        // Use Supabase species_catalog as the exact source of truth across devices
+      const base = DEFAULT_SPECIES.map(d => ({
+        ...d, label: overrides[d.key]?.label ?? d.label, image: overrides[d.key]?.image ?? d.image
+      }));
+
+      const map = new Map();
+      for (const d of base) map.set(d.key.toLowerCase(), { ...d });
+
+      if (Array.isArray(remoteSpeciesRows)) {
         for (const row of remoteSpeciesRows) {
           const rawKey = normalizeText(row.key || row.label);
           if (!rawKey) continue;
           const lower = rawKey.toLowerCase();
+          const existing = map.get(lower);
           const slug = toSlug(row.label || rawKey);
           map.set(lower, {
-            key: rawKey,
-            label: normalizeText(row.label) || rawKey,
-            image: row.image || (slug ? `${slug}.jpg` : ''),
-            lockedDefault: ['guppy', 'betta', 'cichlid', 'other'].includes(lower)
-          });
-        }
-      } else {
-        // Fallback before remote loads or if table is empty
-        const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
-        const localCustom = readJson(CUSTOM_SPECIES_KEY, []);
-        const deletedLocal = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
-
-        for (const d of DEFAULT_SPECIES) {
-          if (deletedLocal.has(d.key.toLowerCase())) continue;
-          map.set(d.key.toLowerCase(), {
-            ...d,
-            label: overrides[d.key]?.label ?? d.label,
-            image: overrides[d.key]?.image ?? d.image
-          });
-        }
-        for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
-          const rawKey = normalizeText(s.key || s.label);
-          if (!rawKey) continue;
-          const lower = rawKey.toLowerCase();
-          if (deletedLocal.has(lower) || map.has(lower)) continue;
-          const slug = toSlug(s.label || rawKey);
-          map.set(lower, {
-            key: rawKey,
-            label: normalizeText(s.label) || rawKey,
-            image: s.image || (slug ? `${slug}.jpg` : ''),
-            lockedDefault: false
+            key: existing?.key || rawKey,
+            label: normalizeText(row.label) || existing?.label || rawKey,
+            image: row.image || existing?.image || (slug ? `${slug}.jpg` : ''),
+            lockedDefault: Boolean(existing?.lockedDefault)
           });
         }
       }
 
-      // Ensure any species used in active listings still shows up
+      for (const s of (Array.isArray(localCustom) ? localCustom : [])) {
+        const rawKey = normalizeText(s.key || s.label);
+        if (!rawKey) continue;
+        const lower = rawKey.toLowerCase();
+        if (deletedLocal.has(lower)) continue;
+        const slug = toSlug(s.label || rawKey);
+        if (!map.has(lower)) {
+          map.set(lower, { key: rawKey, label: normalizeText(s.label) || rawKey, image: s.image || (slug ? `${slug}.jpg` : ''), lockedDefault: false });
+        }
+      }
+
       for (const item of listings) {
         const raw = normalizeText(item.species);
         if (!raw) continue;
         const lower = raw.toLowerCase();
-        if (!map.has(lower)) {
+        if (!map.has(lower) && !deletedLocal.has(lower)) {
           const slug = toSlug(raw);
           map.set(lower, { key: raw, label: raw, image: slug ? `${slug}.jpg` : '', lockedDefault: false });
         }
@@ -1049,15 +1049,22 @@
           e.stopPropagation();
           const key = btn.dataset.delSpecies;
           if (!confirm(`Remove species "${key}"?`)) return;
-          const custom = readJson(CUSTOM_SPECIES_KEY, []).filter(s => s.key.toLowerCase() !== key.toLowerCase());
-          localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
-          const deleted = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
-          deleted.add(key.toLowerCase());
-          localStorage.setItem(DELETED_SPECIES_KEY, JSON.stringify(Array.from(deleted)));
-          if (Array.isArray(remoteSpeciesRows)) remoteSpeciesRows = remoteSpeciesRows.filter(r => String(r.key).toLowerCase() !== key.toLowerCase());
-          await deleteRemoteSpecies(key);
-          if (selectedSpecies.toLowerCase() === key.toLowerCase()) selectedSpecies = 'ALL';
-          rebuildSpeciesList();
+          try {
+            await deleteRemoteSpecies(key);
+            const custom = readJson(CUSTOM_SPECIES_KEY, []).filter(s => s.key.toLowerCase() !== key.toLowerCase());
+            localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
+            const deleted = new Set((readJson(DELETED_SPECIES_KEY, []) || []).map(k => String(k).toLowerCase()));
+            deleted.add(key.toLowerCase());
+            localStorage.setItem(DELETED_SPECIES_KEY, JSON.stringify(Array.from(deleted)));
+            if (Array.isArray(remoteSpeciesRows)) {
+              remoteSpeciesRows = remoteSpeciesRows.filter(r => String(r.key).toLowerCase() !== key.toLowerCase());
+            }
+            if (selectedSpecies.toLowerCase() === key.toLowerCase()) selectedSpecies = 'ALL';
+            await fetchRemoteSpecies(true);
+            rebuildSpeciesList();
+          } catch (err) {
+            alert(`Could not delete species from cloud: ${err.message || err}`);
+          }
         });
       });
     }
@@ -1095,31 +1102,35 @@
       if (!label) return;
       const slug = toSlug(label);
       const image = rawImage || (slug ? `${slug}.jpg` : '');
-      if (editKey) {
-        const isDefault = DEFAULT_SPECIES.some(d => d.key === editKey);
-        if (isDefault) {
-          const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
-          overrides[editKey] = { label, image };
-          localStorage.setItem(SPECIES_OVERRIDES_KEY, JSON.stringify(overrides));
+      try {
+        if (editKey) {
+          const isDefault = DEFAULT_SPECIES.some(d => d.key === editKey);
+          if (isDefault) {
+            const overrides = readJson(SPECIES_OVERRIDES_KEY, {});
+            overrides[editKey] = { label, image };
+            localStorage.setItem(SPECIES_OVERRIDES_KEY, JSON.stringify(overrides));
+          } else {
+            const custom = readJson(CUSTOM_SPECIES_KEY, []).map(s => s.key === editKey ? { ...s, label, image } : s);
+            localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
+          }
+          await upsertRemoteSpecies({ key: editKey, label, image }, 50);
         } else {
-          const custom = readJson(CUSTOM_SPECIES_KEY, []).map(s => s.key === editKey ? { ...s, label, image } : s);
+          if (speciesList.some(s => s.key.toLowerCase() === label.toLowerCase() || s.label.toLowerCase() === label.toLowerCase())) {
+            showNotice(speciesModalNotice, 'That species already exists.', true);
+            return;
+          }
+          const custom = readJson(CUSTOM_SPECIES_KEY, []);
+          const newEntry = { key: label, label, image, lockedDefault: false };
+          custom.push(newEntry);
           localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
+          await upsertRemoteSpecies(newEntry, 100 + custom.length);
         }
-        await upsertRemoteSpecies({ key: editKey, label, image }, 50);
-      } else {
-        if (speciesList.some(s => s.key.toLowerCase() === label.toLowerCase() || s.label.toLowerCase() === label.toLowerCase())) {
-          showNotice(speciesModalNotice, 'That species already exists.', true);
-          return;
-        }
-        const custom = readJson(CUSTOM_SPECIES_KEY, []);
-        const newEntry = { key: label, label, image, lockedDefault: false };
-        custom.push(newEntry);
-        localStorage.setItem(CUSTOM_SPECIES_KEY, JSON.stringify(custom));
-        await upsertRemoteSpecies(newEntry, 100 + custom.length);
+        await fetchRemoteSpecies(true);
+        rebuildSpeciesList();
+        speciesModal.classList.remove('open');
+      } catch (err) {
+        showNotice(speciesModalNotice, `Could not sync species to cloud: ${err.message || err}`, true);
       }
-      await fetchRemoteSpecies(true);
-      rebuildSpeciesList();
-      speciesModal.classList.remove('open');
     });
 
     function getProfileLocation(profile) {
