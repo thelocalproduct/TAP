@@ -64,9 +64,7 @@
       font-weight: 600;
       letter-spacing: clamp(1.2px, 0.45vw, 3.5px);
       text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .brand-sub {
       font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase;
@@ -112,25 +110,19 @@
       .header-cta { padding: 0.42rem 0.6rem; font-size: 0.58rem; letter-spacing: 0.6px; }
     }
 
-    /* Admin Ribbon */
+    /* Admin Ribbon (only visible when unlocked) */
     .admin-ribbon {
-      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
-      padding: 0.65rem 5%;
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem;
+      padding: 0.65rem 4%;
       background: rgba(229, 184, 105, 0.12);
       border-bottom: 1px solid rgba(229, 184, 105, 0.4);
       color: #f6dfb2; font-size: 0.74rem;
     }
     .admin-ribbon.show { display: flex; }
-    .admin-ribbon-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .admin-ribbon-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     /* Dissolving Hero Stage */
-    .hero-stage {
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-dark);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
+    .hero-stage { position: relative; overflow: hidden; background: var(--bg-dark); border-bottom: 1px solid var(--border-subtle); }
     .hero {
       position: relative; min-height: min(74vh, 640px);
       display: flex; align-items: flex-end; padding: 3.5rem 5% 3rem;
@@ -146,9 +138,7 @@
       will-change: opacity, transform, filter;
       transition: opacity 0.12s linear;
     }
-    .hero.is-dissolved {
-      pointer-events: none;
-    }
+    .hero.is-dissolved { pointer-events: none; }
     .hero-inner { max-width: 620px; width: 100%; position: relative; z-index: 2; }
     .eyebrow { font-size: 0.66rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.85rem; display: inline-block; }
     .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6.2vw, 5rem); font-weight: 400; line-height: 0.98; text-transform: uppercase; color: #fff; margin-bottom: 1.15rem; }
@@ -163,7 +153,7 @@
       font-size: 0.7rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
       text-decoration: none; cursor: pointer; transition: all 0.25s ease;
     }
-    .btn-editorial.sm { min-height: 34px; padding: 0.35rem 0.75rem; font-size: 0.64rem; letter-spacing: 1px; }
+    .btn-editorial.sm { min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.64rem; letter-spacing: 1px; }
     .btn-editorial:hover { background: var(--ink-light); color: var(--ink-dark); border-color: var(--ink-light); }
     .btn-editorial.glow { border-color: rgba(207, 214, 220, 0.52); box-shadow: 0 0 7px rgba(207, 214, 220, 0.14); }
     .btn-editorial.glow:hover { background: var(--accent-glow); color: #090b0d; border-color: var(--accent-glow); }
@@ -219,7 +209,7 @@
     .species-tag { font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-glow); margin-bottom: 0.25rem; display: block; }
     .species-card h3 {
       font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.2vw, 1.58rem); font-weight: 500;
-      color: #fff; margin-bottom: 0.2rem; text-transform: uppercase; font-variant-caps: normal; letter-spacing: 0.04em;
+      color: #fff; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em;
     }
     .species-meta { font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-muted); display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; }
 
@@ -227,8 +217,8 @@
     body.admin-unlocked .species-admin-bar { display: flex; }
 
     .mini-action {
-      padding: 0.22rem 0.5rem; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
-      background: rgba(7, 7, 7, 0.86); border: 1px solid rgba(229, 184, 105, 0.7); color: #f6dfb2; cursor: pointer;
+      padding: 0.28rem 0.55rem; min-height: 28px; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
+      background: rgba(7, 7, 7, 0.88); border: 1px solid rgba(229, 184, 105, 0.7); color: #f6dfb2; cursor: pointer;
     }
     .mini-action.del { border-color: rgba(217, 107, 107, 0.8); color: #ffb4b4; }
 
@@ -239,10 +229,10 @@
 
     .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 1.5rem; padding-bottom: 0.85rem; border-bottom: 1px solid rgba(17, 17, 17, 0.14); }
     .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .pill-btn { padding: 0.4rem 0.78rem; min-height: 34px; border: 1px solid rgba(17, 17, 17, 0.24); background: transparent; color: #2b2b2b; font-size: 0.65rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+    .pill-btn { padding: 0.4rem 0.78rem; min-height: 36px; border: 1px solid rgba(17, 17, 17, 0.24); background: transparent; color: #2b2b2b; font-size: 0.65rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
     .pill-btn.active, .pill-btn:hover { background: #111; color: #f5f5f3; border-color: #111; }
 
-    .search-input { min-width: 180px; flex: 1 1 200px; max-width: 320px; min-height: 34px; padding: 0.38rem 0.72rem; border: 1px solid rgba(17, 17, 17, 0.24); background: #fff; color: #111; font-size: 14px; outline: none; }
+    .search-input { min-width: 180px; flex: 1 1 200px; max-width: 320px; min-height: 36px; padding: 0.38rem 0.72rem; border: 1px solid rgba(17, 17, 17, 0.24); background: #fff; color: #111; font-size: 16px; outline: none; }
 
     .strain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1rem; touch-action: pan-y; }
     .strain-card { background: #fff; border: 1px solid rgba(17, 17, 17, 0.12); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.22s ease, box-shadow 0.22s ease; touch-action: pan-y; cursor: pointer; }
@@ -265,7 +255,7 @@
     .breeder-box-value { font-weight: 500; color: #111; text-align: right; overflow-wrap: anywhere; }
 
     .strain-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; padding: 0 0.9rem 0.85rem; }
-    .btn-contact { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0.45rem 0.6rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase; text-decoration: none; border: 1px solid #111; cursor: pointer; background: #fff; color: #111; }
+    .btn-contact { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0.45rem 0.6rem; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.9px; text-transform: uppercase; text-decoration: none; border: 1px solid #111; cursor: pointer; background: #fff; color: #111; }
     .btn-call { background: #111; color: #fff; }
     .btn-wa:hover { background: #1f5c54; border-color: #1f5c54; color: #fff; }
 
@@ -287,11 +277,11 @@
     /* Modals */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(8px); z-index: 120; display: none; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
     .modal-overlay.open { display: flex; }
-    .modal-box { width: 100%; max-width: 540px; max-height: 92dvh; overflow-y: auto; background: #0e0e0e; border: 1px solid var(--border-strong); padding: 1.5rem; }
+    .modal-box { width: 100%; max-width: 540px; max-height: 92dvh; overflow-y: auto; background: #0e0e0e; border: 1px solid var(--border-strong); padding: 1.5rem; -webkit-overflow-scrolling: touch; }
     .modal-box.detail-box { max-width: 780px; }
     .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 0.95rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border-subtle); }
     .modal-top h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; }
-    .modal-close { background: none; border: 1px solid var(--border-subtle); color: var(--ink-light); padding: 0.38rem 0.8rem; min-height: 36px; cursor: pointer; }
+    .modal-close { background: none; border: 1px solid var(--border-subtle); color: var(--ink-light); padding: 0.38rem 0.8rem; min-height: 38px; cursor: pointer; }
 
     /* Detail Card & Social Icons */
     .detail-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; align-items: start; }
@@ -368,8 +358,8 @@
       .species-section, .strains-section, .breeder-band { padding: 2.25rem 4%; }
       .filter-bar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
       .filter-pills { gap: 0.35rem; }
-      .pill-btn { padding: 0.32rem 0.58rem; min-height: 30px; font-size: 0.6rem; }
-      .search-input { flex: 1 1 145px; max-width: 100%; min-height: 32px; padding: 0.3rem 0.6rem; font-size: 14px; }
+      .pill-btn { padding: 0.32rem 0.58rem; min-height: 32px; font-size: 0.6rem; }
+      .search-input { flex: 1 1 145px; max-width: 100%; min-height: 34px; padding: 0.3rem 0.6rem; font-size: 16px; }
       .strain-grid { grid-template-columns: 1fr; }
       .modal-box { padding: 1.15rem; }
     }
@@ -378,7 +368,7 @@
 <body>
 
   <header class="top-header">
-    <div class="brand-group" id="secretAdminTrigger" title="Click to refresh page (Alt + A for Admin)">
+    <div class="brand-group" id="secretAdminTrigger" title="Own a Fish · The Tropical Ocean">
       <span class="brand-title">The Tropical Ocean</span>
       <span class="brand-sub">Own a Fish · Breeder Select</span>
     </div>
@@ -711,6 +701,7 @@
     const ADMIN_LISTINGS_ENDPOINT = `${PROXY_URL}/admin/listings`;
     const PHONE_AUTH_DOMAIN = 'phone.tropicalocean.local';
     const ADMIN_PASS = '126542';
+    const ADMIN_SESSION_KEY = 'to_admin_pass_session';
     const CUSTOM_SPECIES_KEY = 'to_custom_species';
     const SPECIES_OVERRIDES_KEY = 'to_species_overrides';
     const DELETED_SPECIES_KEY = 'to_deleted_species';
@@ -750,6 +741,8 @@
     let memberProfilesByUserId = new Map();
     let activeDetailItem = null;
     let pushedDetailHistory = false;
+    let brandTapCount = 0;
+    let brandTapTimer = 0;
 
     const heroStage = document.getElementById('heroStage');
     const heroCard = document.getElementById('heroCard');
@@ -851,18 +844,14 @@
       detailModal.classList.remove('open');
       if (!fromPopstate && pushedDetailHistory) {
         pushedDetailHistory = false;
-        if (window.location.hash === '#breeder-card') {
-          history.back();
-        }
+        if (window.location.hash === '#breeder-card') history.back();
       } else {
         pushedDetailHistory = false;
       }
     }
 
     window.addEventListener('popstate', () => {
-      if (detailModal.classList.contains('open')) {
-        closeDetailModal({ fromPopstate: true });
-      }
+      if (detailModal.classList.contains('open')) closeDetailModal({ fromPopstate: true });
     });
 
     function parsePackAndNotes(item) {
@@ -930,8 +919,9 @@
     }
 
     async function adminMutateListing(action, payload) {
+      let res;
       try {
-        const res = await fetch(ADMIN_LISTINGS_ENDPOINT, {
+        res = await fetch(ADMIN_LISTINGS_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -939,19 +929,21 @@
           },
           body: JSON.stringify({ action, adminPasscode: unlockedAdminPass, ...payload })
         });
-        if (res.status === 404) return null;
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const detail = json.error || `Admin ${action} failed (${res.status})`;
-          throw res.status === 401
-            ? new Error(`${detail} — Check ADMIN_PASSCODE secret in Cloudflare Worker tap-supabase-proxy.`)
-            : new Error(detail);
-        }
-        return json;
       } catch (err) {
-        if (err instanceof TypeError) return null;
-        throw err;
+        throw new Error(`Worker unreachable (${ADMIN_LISTINGS_ENDPOINT}): ${err.message || err}`);
       }
+
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 404) {
+        throw new Error('Worker route POST /admin/listings is not deployed yet (404). Deploy the updated tap-supabase-proxy Worker.');
+      }
+      if (!res.ok) {
+        const detail = json.error || `Admin ${action} failed (${res.status})`;
+        throw res.status === 401
+          ? new Error(`${detail} — Check ADMIN_PASSCODE secret in Cloudflare Worker tap-supabase-proxy.`)
+          : new Error(detail);
+      }
+      return json;
     }
 
     async function fetchRemoteSpecies(force = false) {
@@ -989,36 +981,33 @@
     }
 
     async function upsertRemoteSpecies(entry, sortOrder = 100) {
+      if (isAdminUnlocked) {
+        const res = await adminMutateListing('upsert_species', {
+          species: { key: entry.key, label: entry.label, image: entry.image || '', sort_order: sortOrder }
+        });
+        if (res?.data) return res.data;
+      }
       if (sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') {
         throw new Error('species_catalog table not found in Supabase.');
       }
       const { data, error } = await supabase
         .from(SPECIES_TABLE)
-        .upsert(
-          {
-            key: entry.key,
-            label: entry.label,
-            image: entry.image || '',
-            sort_order: sortOrder
-          },
-          { onConflict: 'key' }
-        )
+        .upsert({ key: entry.key, label: entry.label, image: entry.image || '', sort_order: sortOrder }, { onConflict: 'key' })
         .select()
         .single();
-
       if (error) throw error;
       return data;
     }
 
     async function deleteRemoteSpecies(key) {
+      if (isAdminUnlocked) {
+        await adminMutateListing('delete_species', { key });
+        return;
+      }
       if (sessionStorage.getItem(SPECIES_TABLE_MISSING_KEY) === '1') {
         throw new Error('species_catalog table not found in Supabase.');
       }
-      const { error } = await supabase
-        .from(SPECIES_TABLE)
-        .delete()
-        .eq('key', key);
-
+      const { error } = await supabase.from(SPECIES_TABLE).delete().eq('key', key);
       if (error) throw error;
     }
 
@@ -1040,9 +1029,7 @@
           });
         }
       } else {
-        for (const d of DEFAULT_SPECIES) {
-          map.set(d.key.toLowerCase(), { ...d });
-        }
+        for (const d of DEFAULT_SPECIES) map.set(d.key.toLowerCase(), { ...d });
       }
 
       for (const item of listings) {
@@ -1052,12 +1039,7 @@
         if (lower === 'other') continue;
         if (!map.has(lower)) {
           const slug = toSlug(raw);
-          map.set(lower, {
-            key: raw,
-            label: raw,
-            image: slug ? `${slug}.jpg` : '',
-            lockedDefault: false
-          });
+          map.set(lower, { key: raw, label: raw, image: slug ? `${slug}.jpg` : '', lockedDefault: false });
         }
       }
 
@@ -1120,7 +1102,9 @@
           if (!confirm(`Remove species "${key}" and its matching listings for all devices?`)) return;
           try {
             await deleteRemoteSpecies(key);
-            await supabase.from('fish_listings').delete().ilike('species', key);
+            if (!isAdminUnlocked) {
+              await supabase.from('fish_listings').delete().ilike('species', key);
+            }
             if (selectedSpecies.toLowerCase() === key.toLowerCase()) selectedSpecies = 'ALL';
             await Promise.all([fetchRemoteSpecies(true), loadListings()]);
           } catch (err) {
@@ -1133,11 +1117,22 @@
     function setAdminUnlocked(unlocked, pass = '') {
       isAdminUnlocked = unlocked;
       unlockedAdminPass = unlocked ? pass : '';
+      try {
+        if (unlocked && pass) sessionStorage.setItem(ADMIN_SESSION_KEY, pass);
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (_) {}
       document.body.classList.toggle('admin-unlocked', unlocked);
       adminRibbon.classList.toggle('show', unlocked);
       renderSpeciesGrid();
       renderListings();
       if (activeDetailItem) openDetailModal(activeDetailItem);
+    }
+
+    function openAdminPassModal() {
+      adminPassNotice.className = 'notice';
+      adminPassForm.reset();
+      adminPassModal.classList.add('open');
+      setTimeout(() => document.getElementById('adminPassInput')?.focus(), 50);
     }
 
     function openSpeciesModal(editKey = '') {
@@ -1174,10 +1169,7 @@
           const existingRow = Array.isArray(remoteSpeciesRows)
             ? remoteSpeciesRows.find(r => String(r.key).toLowerCase() === editKey.toLowerCase())
             : null;
-          const sortOrder = Number.isFinite(Number(existingRow?.sort_order))
-            ? Number(existingRow.sort_order)
-            : 50;
-
+          const sortOrder = Number.isFinite(Number(existingRow?.sort_order)) ? Number(existingRow.sort_order) : 50;
           const keyChanged = editKey.toLowerCase() !== label.toLowerCase();
 
           if (keyChanged) {
@@ -1188,14 +1180,14 @@
               showNotice(speciesModalNotice, 'Another species already uses that name.', true);
               return;
             }
-
             await upsertRemoteSpecies({ key: label, label, image }, sortOrder);
-            await supabase.from('fish_listings').update({ species: label }).ilike('species', editKey);
-            await deleteRemoteSpecies(editKey);
-
-            if (selectedSpecies.toLowerCase() === editKey.toLowerCase()) {
-              selectedSpecies = label;
+            if (isAdminUnlocked) {
+              await adminMutateListing('rename_species_listings', { fromSpecies: editKey, toSpecies: label });
+            } else {
+              await supabase.from('fish_listings').update({ species: label }).ilike('species', editKey);
             }
+            await deleteRemoteSpecies(editKey);
+            if (selectedSpecies.toLowerCase() === editKey.toLowerCase()) selectedSpecies = label;
           } else {
             await upsertRemoteSpecies({ key: editKey, label, image }, sortOrder);
           }
@@ -1440,12 +1432,19 @@
         const existingMember = memberProfilesByUserId.get(uid) || {};
         const nextPayload = { ...(existingMember.payload || {}), instagram: ig, youtube: yt };
         try {
-          const { data } = await supabase.from('members').update({ payload: nextPayload }).eq('user_id', uid).select().maybeSingle();
-          memberProfilesByUserId.set(uid, data || { ...existingMember, user_id: uid, payload: nextPayload });
+          if (isAdminUnlocked) {
+            await adminMutateListing('update_member_social', { userId: uid, instagram: ig, youtube: yt });
+          } else {
+            await supabase.from('members').update({ payload: nextPayload }).eq('user_id', uid);
+          }
+          memberProfilesByUserId.set(uid, { ...existingMember, user_id: uid, payload: nextPayload });
           if (currentProfile && String(currentProfile.user_id) === uid) {
             currentProfile = { ...currentProfile, payload: nextPayload };
           }
-        } catch (_) {}
+        } catch (err) {
+          showNotice(socialNotice, `Saved locally, but cloud sync failed: ${err.message || err}`, true);
+          return;
+        }
       }
 
       socialModal.classList.remove('open');
@@ -1546,21 +1545,22 @@
 
           if (isAdminUnlocked && !isOwner) {
             try {
-              const adminRes = await adminMutateListing('delete', { id });
-              if (adminRes) {
-                listings = listings.filter(x => String(x.id) !== String(id));
-                if (activeDetailItem && String(activeDetailItem.id) === String(id)) closeDetailModal();
-                rebuildSpeciesList();
-                await loadListings();
-                return;
-              }
-            } catch (err) { alert(`Admin remove failed: ${err.message}`); return; }
+              await adminMutateListing('delete', { id });
+              listings = listings.filter(x => String(x.id) !== String(id));
+              if (activeDetailItem && String(activeDetailItem.id) === String(id)) closeDetailModal();
+              rebuildSpeciesList();
+              await loadListings();
+              return;
+            } catch (err) {
+              alert(`Admin remove failed: ${err.message}`);
+              return;
+            }
           }
 
           const { data: deletedRows, error } = await supabase.from('fish_listings').delete().eq('id', id).select('id');
           if (error) { alert(`Could not remove: ${error.message}`); await loadListings(); return; }
           if (!deletedRows || deletedRows.length === 0) {
-            alert('Blocked by Supabase RLS: front-end passcode admin cannot delete another breeder\'s row without a Worker/service-role admin endpoint.');
+            alert('Blocked by Supabase RLS: sign in as the owner or unlock Admin with the Worker deployed.');
             await loadListings();
             return;
           }
@@ -1620,14 +1620,26 @@
       addFishModal.classList.add('open');
     }
 
+    // Hidden Admin trigger: 5 taps within 2 seconds on brand title (mobile/tablet/mouse)
     document.getElementById('secretAdminTrigger').addEventListener('click', () => {
-      window.location.reload();
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        if (isAdminUnlocked) adminRibbon.scrollIntoView({ behavior: 'smooth' });
+        else openAdminPassModal();
+        return;
+      }
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2000);
     });
 
+    // Hidden Admin shortcut: Alt+A or Ctrl/Cmd+Shift+A (desktop)
     document.addEventListener('keydown', (e) => {
-      if (e.altKey && e.key.toLowerCase() === 'a') {
+      const isAdminCombo = (e.altKey && e.key.toLowerCase() === 'a') || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a');
+      if (isAdminCombo) {
+        e.preventDefault();
         if (isAdminUnlocked) openSpeciesModal();
-        else { adminPassNotice.className = 'notice'; adminPassForm.reset(); adminPassModal.classList.add('open'); }
+        else openAdminPassModal();
       } else if (e.key === 'Escape') {
         closeDetailModal();
         [socialModal, loginModal, adminPassModal, speciesModal, addFishModal].forEach(m => m.classList.remove('open'));
@@ -1701,6 +1713,15 @@
     }));
     strainSearchInput.addEventListener('input', renderListings);
 
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     addFishForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editStrainId').value;
@@ -1725,14 +1746,26 @@
         const { data: { user } } = await supabase.auth.getUser();
         const ownerId = user?.id || currentUserId || currentProfile?.user_id;
         let imageUrl = existingUrl;
+
         if (file) {
-          if (!ownerId && !isAdminUnlocked) throw new Error('Sign in with a Supabase account to upload photos.');
-          const uploadFolder = ownerId || 'admin';
           const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-          const filePath = `${uploadFolder}/${Date.now()}.${ext}`;
-          const { error: upErr } = await supabase.storage.from('fish-photos').upload(filePath, file, { upsert: false });
-          if (upErr) throw upErr;
-          imageUrl = supabase.storage.from('fish-photos').getPublicUrl(filePath).data.publicUrl;
+          if (ownerId) {
+            const filePath = `${ownerId}/${Date.now()}.${ext}`;
+            const { error: upErr } = await supabase.storage.from('fish-photos').upload(filePath, file, { upsert: false });
+            if (upErr) throw upErr;
+            imageUrl = supabase.storage.from('fish-photos').getPublicUrl(filePath).data.publicUrl;
+          } else if (isAdminUnlocked) {
+            const base64 = await fileToBase64(file);
+            const upRes = await adminMutateListing('upload_photo', {
+              fileName: `${Date.now()}.${ext}`,
+              contentType: file.type || 'image/jpeg',
+              base64
+            });
+            if (!upRes?.publicUrl) throw new Error('Admin photo upload failed on Worker.');
+            imageUrl = upRes.publicUrl;
+          } else {
+            throw new Error('Sign in with a Supabase account to upload photos.');
+          }
         }
 
         const dbPackType = selectedPackValue === 'CUSTOM' ? 'PAIR' : selectedPackValue;
@@ -1755,7 +1788,6 @@
           if (isAdminUnlocked && !isOwner) {
             const adminRes = await adminMutateListing('update', { id: editId, payload });
             if (adminRes?.data) listings = sortListingsDeterministically(listings.map(x => String(x.id) === String(editId) ? adminRes.data : x));
-            else throw new Error('Blocked by Supabase RLS: deploy POST /admin/listings on your Worker so Admin can edit other breeders\' strains.');
           } else {
             let query = supabase.from('fish_listings').update(payload).eq('id', editId);
             if (!isAdminUnlocked && ownerId) query = query.eq('user_id', ownerId);
@@ -1765,10 +1797,17 @@
             listings = sortListingsDeterministically(listings.map(x => String(x.id) === String(editId) ? updatedRows : x));
           }
         } else {
-          payload.user_id = ownerId;
-          const { data: inserted, error } = await supabase.from('fish_listings').insert(payload).select().single();
-          if (error) throw error;
-          if (inserted) listings = sortListingsDeterministically([inserted, ...listings.filter(x => x.id !== inserted.id)]);
+          if (ownerId) {
+            payload.user_id = ownerId;
+            const { data: inserted, error } = await supabase.from('fish_listings').insert(payload).select().single();
+            if (error) throw error;
+            if (inserted) listings = sortListingsDeterministically([inserted, ...listings.filter(x => x.id !== inserted.id)]);
+          } else if (isAdminUnlocked) {
+            const adminRes = await adminMutateListing('insert', { payload });
+            if (adminRes?.data) listings = sortListingsDeterministically([adminRes.data, ...listings.filter(x => x.id !== adminRes.data.id)]);
+          } else {
+            throw new Error('Sign in as a BREEDER or unlock Admin.');
+          }
         }
 
         selectedSpecies = 'ALL'; selectedPack = 'ALL'; strainSearchInput.value = '';
@@ -1789,6 +1828,17 @@
         loadListings();
       }
     });
+
+    // Restore Admin session for current browser tab if previously unlocked
+    try {
+      const savedAdminPass = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      if (savedAdminPass === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        unlockedAdminPass = savedAdminPass;
+        document.body.classList.add('admin-unlocked');
+        adminRibbon.classList.add('show');
+      }
+    } catch (_) {}
 
     strainSearchInput.value = ''; selectedSpecies = 'ALL'; selectedPack = 'ALL';
     syncCustomCountVisibility();

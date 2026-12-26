@@ -92,19 +92,10 @@
     .header-cta:hover { background: var(--accent-glow); color: #090b0d; }
     .header-cta.role-hidden { display: none; }
 
-    .header-login-btn {
-      display: none; align-items: center; justify-content: center;
-      padding: 0.55rem 0.9rem; min-height: 40px;
-      border: 1px solid var(--border-subtle); background: transparent;
-      color: var(--ink-light); font-size: 0.68rem; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
-      text-decoration: none; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
-    }
-    .header-login-btn:hover { border-color: var(--ink-light); }
     @media (min-width: 600px) {
       .top-header { padding: 1rem 5%; gap: 0.85rem; }
       .header-cta { padding: 0.55rem 1rem; min-height: 40px; font-size: 0.68rem; letter-spacing: 1.2px; }
       .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
-      .header-login-btn { display: inline-flex; }
     }
 
     /* Admin Ribbon */
@@ -356,7 +347,6 @@
 
     <div class="header-actions">
       <button type="button" class="btn-editorial sm admin-btn" id="adminAuthBtn" style="display:none;">Admin Lock</button>
-      <a href="index.html" class="header-login-btn" id="backHomeBtn">Home</a>
       <button type="button" class="header-cta" id="openStockBoxBtn">+ Add Stock</button>
     </div>
   </header>
