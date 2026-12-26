@@ -899,10 +899,12 @@
                 </div>
               </div>
             </div>
-            <div class="card-actions">
-              <a class="btn-contact btn-call ${digits ? '' : 'is-disabled'}" href="${telHref}">${CALL_ICON}Call</a>
-              <a class="btn-contact btn-whatsapp ${digits ? '' : 'is-disabled'}" href="${waHref}" target="_blank" rel="noopener noreferrer">${WA_ICON}WhatsApp</a>
-            </div>
+            ${activeTab === 'feed' ? `
+              <div class="card-actions">
+                <a class="btn-contact btn-call ${digits ? '' : 'is-disabled'}" href="${telHref}">${CALL_ICON}Call</a>
+                <a class="btn-contact btn-whatsapp ${digits ? '' : 'is-disabled'}" href="${waHref}" target="_blank" rel="noopener noreferrer">${WA_ICON}WhatsApp</a>
+              </div>
+            ` : ''}
             ${manageable ? `
               <div class="card-owner-row">
                 <button type="button" class="btn-edit" data-edit="${escapeHtml(item.id)}">Edit</button>
